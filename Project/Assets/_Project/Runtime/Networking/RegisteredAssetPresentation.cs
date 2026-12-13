@@ -16,15 +16,17 @@ namespace Jiangnan.Networking
         private readonly Dictionary<MeshShape, Mesh> shapeMeshes = new Dictionary<MeshShape, Mesh>();
         private readonly Dictionary<string, List<PresentationPart>> combinedPartsByAsset =
             new Dictionary<string, List<PresentationPart>>(StringComparer.Ordinal);
+        private readonly Dictionary<string, GardenPrefab> prefabsByAsset =
+            new Dictionary<string, GardenPrefab>(StringComparer.Ordinal);
         private Material pigmentMaterial;
         private bool resolvedPigment;
-        private readonly bool usesBuiltinBake;
+        private readonly bool useResourceOverrides;
 
         public RegisteredAssetPresentation() { }
 
-        private RegisteredAssetPresentation(bool usesBuiltinBake)
+        private RegisteredAssetPresentation(bool useResourceOverrides)
         {
-            this.usesBuiltinBake = usesBuiltinBake;
+            this.useResourceOverrides = useResourceOverrides;
         }
 
         public static RegisteredAssetPresentation CreateDefault()
@@ -87,6 +89,8 @@ namespace Jiangnan.Networking
             if (sharedMesh == null) throw new ArgumentNullException(nameof(sharedMesh));
             if (sharedMaterial == null) throw new ArgumentNullException(nameof(sharedMaterial));
 
+            if (useResourceOverrides && TryBuildPrefab(parent, spec)) return;
+
             if (!combinedPartsByAsset.TryGetValue(assetId, out List<PresentationPart> parts))
             {
                 if (!resolvedPigment)
@@ -96,7 +100,7 @@ namespace Jiangnan.Networking
                     if (shader != null && shader.isSupported)
                         pigmentMaterial = new Material(shader) { name = "Jiangnan Garden Pigments", enableInstancing = true, hideFlags = HideFlags.DontSave };
                 }
-                Mesh baked = usesBuiltinBake && pigmentMaterial != null ? Resources.Load<Mesh>(BakedResourceKey(assetId)) : null;
+                Mesh baked = useResourceOverrides && pigmentMaterial != null ? Resources.Load<Mesh>(BakedResourceKey(assetId)) : null;
                 if (baked != null)
                     parts = new List<PresentationPart> { new PresentationPart(baked, Color.white, false) };
                 else
@@ -124,6 +128,20 @@ namespace Jiangnan.Networking
             }
         }
 
+        private bool TryBuildPrefab(Transform parent, GrayboxAssetSpec spec)
+        {
+            // Cache misses too. One asset may be used by the scene, placement preview and several peers.
+            if (!prefabsByAsset.TryGetValue(spec.Id, out GardenPrefab prefab))
+            {
+                prefab = GardenPrefab.Load(spec);
+                prefabsByAsset.Add(spec.Id, prefab);
+            }
+            if (prefab == null) return false;
+            if (prefab.TryInstantiateUnder(parent)) return true;
+            prefabsByAsset[spec.Id] = null;
+            return false;
+        }
+
         public void Dispose()
         {
             foreach (List<PresentationPart> parts in combinedPartsByAsset.Values)
@@ -133,11 +151,13 @@ namespace Jiangnan.Networking
             Release(pigmentMaterial);
             shapeMeshes.Clear();
             combinedPartsByAsset.Clear();
+            prefabsByAsset.Clear();
             pigmentMaterial = null;
             resolvedPigment = false;
         }
 
         public static string BakedResourceKey(string assetId) => "GardenModels/" + assetId.Replace('.', '_');
+        public static string PrefabResourceKey(string assetId) => "GardenPrefabs/" + assetId.Replace('.', '_');
 
         public static Material CreateSolidMaterial()
         {

@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Jiangnan.Domain;
 using Jiangnan.Networking;
 using UnityEngine;
@@ -9,6 +11,7 @@ namespace Jiangnan.Validation
     [DefaultExecutionOrder(-120)]
     public sealed class GardenPresentationAudit : MonoBehaviour
     {
+        public const string FixtureId = "validation.garden.uv";
         private const string ReportArgument = "--garden-audit-report";
         private const int Width = 1200;
         private const int Height = 800;
@@ -45,6 +48,7 @@ namespace Jiangnan.Validation
             stage.transform.position = new Vector3(0f, -60f, 0f);
             try
             {
+                CheckTexturedFixture(stage.transform, presentation, cube, defaultMaterial, report, reportPath);
                 report.assets = new ModelInfo[EditorAssetLibrary.Items.Count];
                 int maximumTriangles = 0;
                 for (int index = 0; index < report.assets.Length; index++)
@@ -58,28 +62,9 @@ namespace Jiangnan.Validation
                     repeated.transform.SetParent(stage.transform, false);
                     repeated.SetActive(false);
                     presentation.Build(repeated.transform, spec.Id, spec, cube, defaultMaterial);
-                    MeshFilter[] filters = first.GetComponentsInChildren<MeshFilter>(true);
-                    Require(filters.Length == 1, spec.Id + " did not use a single baked mesh surface.");
-                    Mesh mesh = filters[0].sharedMesh;
-                    Mesh baked = Resources.Load<Mesh>(RegisteredAssetPresentation.BakedResourceKey(spec.Id));
-                    Require(mesh == baked && mesh == repeated.GetComponentInChildren<MeshFilter>(true).sharedMesh,
-                        spec.Id + " failed baked asset/instance sharing.");
-                    MeshRenderer renderer = filters[0].GetComponent<MeshRenderer>();
-                    Require(renderer.sharedMaterial.shader.name == "Jiangnan/Garden Surface" && renderer.sharedMaterial.shader.isSupported &&
-                        renderer.sharedMaterial == repeated.GetComponentInChildren<MeshRenderer>(true).sharedMaterial,
-                        spec.Id + " failed shared material and supported shader checks.");
-                    Require(mesh.subMeshCount == 1 && mesh.vertexCount > 0 && mesh.colors32.Length == mesh.vertexCount,
-                        spec.Id + " is missing baked vertex pigment or submesh geometry.");
-                    Bounds bounds = mesh.bounds;
-                    Require(bounds.min.x >= -spec.WidthMeters / 2f - 0.001f && bounds.max.x <= spec.WidthMeters / 2f + 0.001f &&
-                        bounds.min.z >= -spec.DepthMeters / 2f - 0.001f && bounds.max.z <= spec.DepthMeters / 2f + 0.001f &&
-                        Mathf.Abs(bounds.min.y) < 0.001f && bounds.max.y <= spec.HeightMeters + 0.001f,
-                        spec.Id + " is not grounded or exceeds the catalog envelope: " + bounds);
-                    int triangleCount = (int)mesh.GetIndexCount(0) / 3;
-                    maximumTriangles = Mathf.Max(maximumTriangles, triangleCount);
-                    System.Collections.Generic.HashSet<Color32> pigments = new System.Collections.Generic.HashSet<Color32>(mesh.colors32);
-                    report.assets[index] = new ModelInfo { id = spec.Id, triangles = triangleCount, vertices = mesh.vertexCount,
-                        uniquePigments = pigments.Count, size = bounds.size };
+                    report.assets[index] = CheckVisuals(first.transform, spec);
+                    CheckSharedParts(first, repeated, spec.Id);
+                    maximumTriangles = Mathf.Max(maximumTriangles, report.assets[index].triangles);
                 }
                 report.worstCaseAssetTrianglesAt60 = maximumTriangles * 60;
                 Require(report.worstCaseAssetTrianglesAt60 < 200000, "The maximum asset-only triangle bound exceeds the starting budget.");
@@ -94,9 +79,7 @@ namespace Jiangnan.Validation
                     Transform root = BuildSceneAsset(stage.transform, spec, entity.transform, presentation, cube, defaultMaterial);
                     if (entity.entityId == JiangnanCourtyardTemplate.WindowHostEntityId)
                     {
-                        MeshCollider wall = root.gameObject.AddComponent<MeshCollider>();
-                        wall.sharedMesh = root.GetComponentInChildren<MeshFilter>().sharedMesh;
-                        Physics.SyncTransforms();
+                        VisualSurface wall = new VisualSurface(root);
                         ThroughWindowChallengeConfig configuration = JiangnanCourtyardTemplate.CreateChallengeConfig(layout);
                         Vector3 observer = stage.transform.TransformPoint(new Vector3(0f, 1.6f, 0f));
                         foreach (PositionMeters sample in configuration.TargetSamples)
@@ -108,12 +91,15 @@ namespace Jiangnan.Validation
                         Vector3 outsideHole = root.TransformPoint(new Vector3(spec.WidthMeters * 0.45f, spec.HeightMeters * 0.65f, -2f));
                         Require(report.towerRaysClearOfVisualGate == 9 && wall.Raycast(new Ray(outsideHole, root.forward), out _, 4f),
                             "Visual mesh does not reveal all reference rays or incorrectly opens through the adjacent plaster.");
+                        bool bakedArch = GardenPrefab.LoadSource(spec.Id) == null;
                         foreach (int side in new[] { -1, 1 })
                         {
                             Vector3 origin = root.TransformPoint(new Vector3(0f, spec.HeightMeters * 0.45f, side * 2f));
                             Vector3 inward = -side * root.forward;
                             Require(wall.Raycast(new Ray(origin + root.right * (spec.WidthMeters * 0.43f), inward), out RaycastHit plaster, 4f),
                                 "Missing outer face of the gate.");
+                            // These exact trim locations are specific to the generated stone arch recipe.
+                            if (!bakedArch) continue;
                             for (int index = 0; index < 12; index++)
                             {
                                 float angle = (index * 2 + 4.5f) * Mathf.PI / 32f;
@@ -140,9 +126,7 @@ namespace Jiangnan.Validation
                 SceneEntity blocker = obstructed.entities.Find(e => e.entityId == JiangnanCourtyardTemplate.BlockedRockEntityId);
                 EditorAssetLibrary.TryGet(blocker.assetId, out GrayboxAssetSpec rockSpec);
                 Transform rock = BuildSceneAsset(stage.transform, rockSpec, blocker.transform, presentation, cube, defaultMaterial);
-                MeshCollider rockSurface = rock.gameObject.AddComponent<MeshCollider>();
-                rockSurface.sharedMesh = rock.GetComponentInChildren<MeshFilter>().sharedMesh;
-                Physics.SyncTransforms();
+                VisualSurface rockSurface = new VisualSurface(rock);
                 ThroughWindowChallengeConfig task = JiangnanCourtyardTemplate.CreateChallengeConfig(obstructed);
                 var result = ThroughWindowChallengeEvaluator.Evaluate(task, new PositionMeters(0f, 1.6f, 0f), 0f, 0f,
                     JiangnanCourtyardTemplate.CreateOcclusionProxies(obstructed));
@@ -168,6 +152,148 @@ namespace Jiangnan.Validation
                 Destroy(source);
                 Destroy(floorMaterial);
                 presentation.Dispose();
+            }
+        }
+
+        private static void CheckTexturedFixture(Transform stage, RegisteredAssetPresentation presentation, Mesh cube,
+            Material defaultMaterial, Report report, string reportPath)
+        {
+            GrayboxAssetSpec spec = new GrayboxAssetSpec(FixtureId, "UV fixture", 2f, 1f, 1f, 1f, 1f);
+            GameObject model = new GameObject(FixtureId);
+            model.transform.SetParent(stage, false);
+            BoxCollider proxy = model.AddComponent<BoxCollider>();
+            proxy.center = Vector3.up * 0.5f;
+            proxy.size = new Vector3(2f, 1f, 1f);
+            Require(Resources.Load<Mesh>(RegisteredAssetPresentation.BakedResourceKey(spec.Id)) != null,
+                "The test must exercise prefab precedence over an existing baked mesh.");
+            presentation.Build(model.transform, spec.Id, spec, cube, defaultMaterial);
+            ModelInfo info = CheckVisuals(model.transform, spec);
+            Require(info.prefab && info.renderers == 2 && info.triangles == 24 && (info.size - proxy.size).magnitude < 0.001f &&
+                proxy.enabled && model.GetComponentsInChildren<Collider>(true).Length == 3,
+                "The scaled two-part UV model did not fit its single active interaction proxy.");
+            Renderer[] parts = model.GetComponentsInChildren<Renderer>();
+            Require(parts[0].sharedMaterial.mainTexture != null && parts[1].sharedMaterials.Length == 2 &&
+                parts[1].sharedMaterials[1].mainTexture == parts[0].sharedMaterial.mainTexture &&
+                parts[1].sharedMaterials[1].shader.name == "Standard", "Lost the textured material or PBR slot.");
+            report.texturedPrefab = Render(stage, reportPath, "-TexturedPrefab.png", new Vector3(0f, 0.5f, -2f),
+                new Vector3(0f, 0.5f, 0f), false, true);
+            model.SetActive(false);
+
+            GrayboxAssetSpec empty = new GrayboxAssetSpec(FixtureId + ".empty", "Empty fixture", 1f, 1f, 1f, 1f, 1f);
+            Require(GardenPrefab.LoadSource(empty.Id) != null, "Missing the invalid model fixture.");
+            GameObject fallback = new GameObject(empty.Id);
+            fallback.transform.SetParent(stage, false);
+            fallback.SetActive(false);
+            presentation.Build(fallback.transform, empty.Id, empty, cube, defaultMaterial);
+            Renderer[] recovered = fallback.GetComponentsInChildren<Renderer>(true);
+            Require(recovered.Length == 1 && recovered[0].sharedMaterial.shader.name == "Jiangnan/Garden Surface" &&
+                fallback.GetComponentsInChildren<Collider>(true).Length == 0, "Empty model did not recover with the procedural mesh.");
+        }
+
+        private static void CheckSharedParts(GameObject source, GameObject instance, string id)
+        {
+            Renderer[] expected = source.GetComponentsInChildren<Renderer>(true);
+            Renderer[] actual = instance.GetComponentsInChildren<Renderer>(true);
+            Require(actual.Length == expected.Length && actual.Length > 0, id + " lost part of its renderer hierarchy.");
+            for (int index = 0; index < actual.Length; index++)
+                Require(actual[index] != expected[index] && GardenPrefab.MeshFor(actual[index]) == GardenPrefab.MeshFor(expected[index]) &&
+                    actual[index].sharedMaterials.SequenceEqual(expected[index].sharedMaterials),
+                    id + " failed to share the original mesh and material slots on " + actual[index].name);
+        }
+
+        internal static ModelInfo CheckVisuals(Transform root, GrayboxAssetSpec spec)
+        {
+            GameObject prefab = GardenPrefab.LoadSource(spec.Id);
+            ModelInfo info = new ModelInfo { id = spec.Id, prefab = prefab != null };
+            Renderer[] parts = root.GetComponentsInChildren<Renderer>(true);
+            if (prefab != null) CheckSharedParts(prefab, root.gameObject, spec.Id);
+            else
+            {
+                Mesh baked = Resources.Load<Mesh>(RegisteredAssetPresentation.BakedResourceKey(spec.Id));
+                Require(parts.Length == 1 && baked != null && GardenPrefab.MeshFor(parts[0]) == baked &&
+                    parts[0].transform.localScale == Vector3.one && parts[0].sharedMaterial.shader.name == "Jiangnan/Garden Surface" &&
+                    parts[0].sharedMaterial.shader.isSupported, spec.Id + " did not use its baked garden mesh and shader.");
+                Require(baked.subMeshCount == 1 && baked.vertexCount > 0 && baked.colors32.Length == baked.vertexCount,
+                    spec.Id + " is missing baked vertex pigment or submesh geometry.");
+                info.uniquePigments = new HashSet<Color32>(baked.colors32).Count;
+            }
+
+            foreach (Collider collider in root.GetComponentsInChildren<Collider>(true))
+                Require(collider.transform == root || !collider.enabled, spec.Id + " introduced a second interaction collider.");
+            foreach (Rigidbody body in root.GetComponentsInChildren<Rigidbody>(true))
+                Require(body.isKinematic && !body.detectCollisions, spec.Id + " introduced a simulated body.");
+            Bounds bounds = default;
+            foreach (Renderer renderer in parts)
+            {
+                if (!renderer.enabled || !GardenPrefab.IsActiveUnder(renderer.transform, root)) continue;
+                Mesh mesh = GardenPrefab.MeshFor(renderer);
+                Bounds part = GardenPrefab.TransformBounds(renderer is SkinnedMeshRenderer ? renderer.localBounds : mesh.bounds,
+                    root.worldToLocalMatrix * renderer.transform.localToWorldMatrix);
+                if (info.renderers == 0) bounds = part;
+                else bounds.Encapsulate(part);
+                info.renderers++;
+                info.vertices += mesh.vertexCount;
+                for (int subMesh = 0; subMesh < mesh.subMeshCount; subMesh++)
+                {
+                    int indices = (int)mesh.GetIndexCount(subMesh);
+                    MeshTopology topology = mesh.GetTopology(subMesh);
+                    if (topology == MeshTopology.Triangles) info.triangles += indices / 3;
+                    if (topology == MeshTopology.Quads) info.triangles += indices / 2;
+                }
+            }
+            Require(info.triangles > 0 && bounds.min.x >= -spec.WidthMeters / 2f - 0.001f && bounds.max.x <= spec.WidthMeters / 2f + 0.001f &&
+                bounds.min.z >= -spec.DepthMeters / 2f - 0.001f && bounds.max.z <= spec.DepthMeters / 2f + 0.001f &&
+                Mathf.Abs(bounds.min.y) < 0.001f && bounds.max.y <= spec.HeightMeters + 0.001f,
+                spec.Id + " is empty, ungrounded or exceeds the catalog envelope: " + bounds);
+            info.size = bounds.size;
+            return info;
+        }
+
+        // Test only. Keep each part's actual pose, and compare the nearest hit across the entire model.
+        private sealed class VisualSurface
+        {
+            private readonly List<MeshCollider> surfaces = new List<MeshCollider>();
+
+            public VisualSurface(Transform root)
+            {
+                // A lower-detail wall can close a distant opening. Inspect the near-view geometry for this task.
+                HashSet<Renderer> distantParts = new HashSet<Renderer>();
+                foreach (LODGroup group in root.GetComponentsInChildren<LODGroup>())
+                {
+                    if (!group.enabled || group.lodCount < 2) continue;
+                    LOD[] levels = group.GetLODs();
+                    for (int index = 1; index < levels.Length; index++) distantParts.UnionWith(levels[index].renderers);
+                    distantParts.ExceptWith(levels[0].renderers);
+                }
+                foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>())
+                {
+                    if (!renderer.enabled || distantParts.Contains(renderer)) continue;
+                    GameObject surface = new GameObject("Audit surface");
+                    surface.transform.SetParent(renderer.transform, false);
+                    MeshCollider collider = surface.AddComponent<MeshCollider>();
+                    if (renderer is SkinnedMeshRenderer skinned)
+                    {
+                        Mesh posed = new Mesh();
+                        skinned.BakeMesh(posed);
+                        collider.sharedMesh = posed;
+                        Destroy(posed); // All audit rays run synchronously before end-of-frame cleanup.
+                    }
+                    else collider.sharedMesh = GardenPrefab.MeshFor(renderer);
+                    surfaces.Add(collider);
+                }
+                Physics.SyncTransforms();
+            }
+
+            public bool Raycast(Ray ray, out RaycastHit hit, float distance)
+            {
+                hit = default;
+                foreach (MeshCollider surface in surfaces)
+                {
+                    if (!surface.Raycast(ray, out RaycastHit candidate, distance)) continue;
+                    hit = candidate;
+                    distance = candidate.distance;
+                }
+                return hit.collider != null;
             }
         }
 
@@ -204,7 +330,8 @@ namespace Jiangnan.Validation
             else RegisteredAssetPresentation.ApplySolidTint(renderer, color);
         }
 
-        private static string Render(Transform stage, string reportPath, string suffix, Vector3 position, Vector3 target, bool orthographic)
+        private static string Render(Transform stage, string reportPath, string suffix, Vector3 position, Vector3 target,
+            bool orthographic, bool checkUv = false)
         {
             GameObject cameraObject = new GameObject("Garden Model Evidence Camera");
             cameraObject.transform.SetParent(stage, false);
@@ -229,7 +356,12 @@ namespace Jiangnan.Validation
                 RenderTexture.active = texture;
                 capture.ReadPixels(new Rect(0f, 0f, Width, Height), 0, 0);
                 capture.Apply(false);
-                System.Collections.Generic.HashSet<Color32> colors = new System.Collections.Generic.HashSet<Color32>(capture.GetPixels32());
+                Color32[] pixels = capture.GetPixels32();
+                HashSet<Color32> colors = new HashSet<Color32>(pixels);
+                if (checkUv)
+                    Require(pixels.Count(p => p.r > 200 && p.g < 100 && p.b < 30) > 100 &&
+                        pixels.Count(p => p.g > 200 && p.r < 100 && p.b < 30) > 100,
+                        "The UV test image did not show both colors of the texture.");
                 Require(colors.Count > 18, "The staged camera returned a blank/non-detailed render.");
                 foreach (Color32 color in colors)
                     Require(color.r < 245 || color.g > 25 || color.b < 245, "A staged surface rendered with the unsupported-shader pink sentinel.");
@@ -270,13 +402,16 @@ namespace Jiangnan.Validation
             public bool chineseFontLoaded;
             public string overview;
             public string window;
-            public string boundary = "Staged Unity Windows Player renders and actual baked mesh checks; not Editor UI, headset pixels, PICO frame time or runtime collision acceptance.";
+            public string texturedPrefab;
+            public string boundary = "Staged Unity Windows Player renders, model geometry, shared materials and interaction proxy isolation.";
         }
 
         [Serializable]
-        private sealed class ModelInfo
+        internal sealed class ModelInfo
         {
             public string id;
+            public bool prefab;
+            public int renderers;
             public int triangles;
             public int vertices;
             public int uniquePigments;

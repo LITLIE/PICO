@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$SourceRoot = 'D:\VR_PICO\.agent_tmp\source-export\20261210T124054197Z\Extracted',
+    [string]$SourceRoot = (Split-Path -Parent $PSScriptRoot),
     [string]$PriorReportPath = 'D:\VR_PICO\Documents\TestEvidence\XrMenuRoslynCompile-20261210T122603041Z.json',
     [string]$ReportPath = ('D:\VR_PICO\Documents\TestEvidence\UnitySourceRoslynAudit-' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ') + '.json')
 )
@@ -71,8 +71,16 @@ try {
 
     $sourceFiles = [Collections.Generic.List[string]]::new()
     $sourceRecords = [Collections.Generic.List[object]]::new()
-    foreach ($sourceInput in $prior.sourceInputs) {
-        $relativePath = [string]$sourceInput.path
+    # The historical Player supplies references. Compile every runtime script in the selected Unity project.
+    $runtimeRoot = Join-Path $sourceRoot 'Project\Assets\_Project\Runtime'
+    Assert-WorkspacePath -Path $runtimeRoot
+    $runtimePaths = Get-ChildItem -LiteralPath $runtimeRoot -Recurse -File -Filter '*.cs' | ForEach-Object {
+        [IO.Path]::GetRelativePath($sourceRoot, $_.FullName).Replace('\', '/')
+    }
+    $extraPaths = $prior.sourceInputs.path | ForEach-Object { $_.Replace('\', '/') } | Where-Object {
+        $_ -notlike 'Project/Assets/_Project/Runtime/*'
+    }
+    foreach ($relativePath in (@($runtimePaths) + @($extraPaths) | Sort-Object -Unique)) {
         $fullPath = [IO.Path]::GetFullPath((Join-Path $sourceRoot $relativePath))
         Assert-WorkspacePath -Path $fullPath
         if (-not (Test-Path -LiteralPath $fullPath -PathType Leaf)) { throw "Source input is missing: $relativePath" }

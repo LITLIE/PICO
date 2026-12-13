@@ -48,7 +48,8 @@ namespace Jiangnan.Validation
                 CheckMenuDepthAndVisibility, CheckCommandAcknowledgements, CheckRemoteOccupancyAndPreview,
                 CheckMiniatureRepositionAndRoundTrip, CheckSnapControls, CheckEntityListSelection, CheckHostEntryRecovery,
                 CheckLocalAuthorityChallengeResult, CheckWorkReplacementConfirmation, CheckMenuTextAndRenderEvidence,
-                CheckContinuousWalkingAndCollision, CheckRepeatableVisitGuide, CheckTrackedLocomotionRecovery
+                CheckContinuousWalkingAndCollision, CheckRepeatableVisitGuide, CheckTrackedLocomotionRecovery,
+                CheckTexturedPreviewIsolation
             };
             if (initialized)
             {
@@ -127,7 +128,8 @@ namespace Jiangnan.Validation
                 "menu text reads left-to-right, fits its panels and renders a PNG preview",
                 "continuous walking moves only unit-scale origin and preserves collision and mode boundaries",
                 "single-player visit route explains occlusion, preserves edits and resets repeatably",
-                "left and right controller tracking recovery require independent stick release"
+                "left and right controller tracking recovery require independent stick release",
+                "textured ghosts tint each part without changing shared material slots or the formal proxy"
             }) report.cases.Add(new CaseResult { name = name });
         }
 
@@ -248,6 +250,44 @@ namespace Jiangnan.Validation
             Require(Field<GameObject>("dragGhostObject") == null && JsonUtility.ToJson(adapter.CurrentSnapshot) == beforeDocument,
                 "Cancelling the preview left a ghost or changed formal state.");
             report.observations.Add("Drag preview at garden(3,0,2) left committed cube at garden(2,0,1), with byte-identical serialized snapshot and unchanged actual collider bounds.");
+        }
+
+        private void CheckTexturedPreviewIsolation()
+        {
+            var spec = new GrayboxAssetSpec(GardenPresentationAudit.FixtureId, "UV fixture", 2f, 1f, 1f, 1f, 1f);
+            var presentation = Field<RegisteredAssetPresentation>("presentation");
+            GameObject formal = new GameObject("Committed textured model");
+            GameObject ghost = new GameObject("Provisional textured model");
+            try
+            {
+                BoxCollider proxy = formal.AddComponent<BoxCollider>();
+                foreach (GameObject root in new[] { formal, ghost })
+                {
+                    root.transform.SetParent(yard, false);
+                    presentation.Build(root.transform, spec.Id, spec, primitive.GetComponent<MeshFilter>().sharedMesh,
+                        primitive.GetComponent<MeshRenderer>().sharedMaterial);
+                }
+                Renderer[] previews = (Renderer[])Call("PreparePreviewRenderers", ghost);
+                Require(previews.Length == 2 && previews[0].sharedMaterial == Field<Material>("stageMaterial") &&
+                    previews[1].sharedMaterials[1].shader.name == "Standard", "Preview did not handle mixed shader slots.");
+                MaterialPropertyBlock block = new MaterialPropertyBlock();
+                foreach (Renderer part in previews)
+                {
+                    Call("ApplyRendererColor", part, Color.green);
+                    part.GetPropertyBlock(block);
+                    Require(block.GetColor("_Color") == Color.green && block.GetColor("_BaseColor") == Color.green,
+                        "A textured child did not receive placement feedback.");
+                }
+                foreach (Renderer part in formal.GetComponentsInChildren<Renderer>())
+                    Require(!part.HasPropertyBlock(), "Preview tint leaked onto the committed model.");
+                Require(proxy.enabled && GardenPresentationAudit.CheckVisuals(formal.transform, spec).prefab,
+                    "Preview setup affected the committed model or its proxy.");
+            }
+            finally
+            {
+                Destroy(formal);
+                Destroy(ghost);
+            }
         }
 
         private void CheckRoundTripsAndObservationGuard()
@@ -385,13 +425,9 @@ namespace Jiangnan.Validation
                     Near(rebuiltCollider.size, new Vector3(spec.WidthMeters, spec.HeightMeters, spec.DepthMeters)) &&
                     Near(rebuiltCollider.center, new Vector3(0f, spec.HeightMeters * 0.5f, 0f)),
                     "The reloaded presentation or collider dimensions still describe the previous cube.");
-                MeshFilter[] visuals = rebuiltView.GetComponentsInChildren<MeshFilter>(true);
-                Mesh wallMesh = Resources.Load<Mesh>(RegisteredAssetPresentation.BakedResourceKey(assetId));
-                Require(visuals.Length == 1 && wallMesh != null && visuals[0].sharedMesh == wallMesh &&
-                    Near(visuals[0].transform.localScale, Vector3.one) &&
-                    Mathf.Abs(wallMesh.bounds.size.x - spec.WidthMeters) < 0.001f &&
-                    wallMesh.bounds.size.y > spec.HeightMeters * 0.95f && wallMesh.bounds.size.y <= spec.HeightMeters + 0.001f,
-                    "The replacement did not use its unit-transform baked wall mesh and expected physical envelope.");
+                GardenPresentationAudit.ModelInfo wall = GardenPresentationAudit.CheckVisuals(rebuiltView.transform, spec);
+                Require(Mathf.Abs(wall.size.x - spec.WidthMeters) < 0.001f && wall.size.y > spec.HeightMeters * 0.95f,
+                    "The replacement wall does not fill the expected physical envelope.");
                 Physics.SyncTransforms();
                 Ray oldPositionRay = new Ray(yard.TransformPoint(new Vector3(2f, 5f, 1f)), -yard.up);
                 bool replacementHit = false;

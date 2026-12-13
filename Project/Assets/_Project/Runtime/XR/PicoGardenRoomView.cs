@@ -67,7 +67,8 @@ namespace Jiangnan.XR
         private GameObject primitiveSource;
         private bool ownsYardRoot;
         private Transform panelButtonsRoot;
-        private MeshRenderer[] previewRenderers;
+        private Renderer[] previewRenderers;
+        private MaterialPropertyBlock previewProperties;
         private TextMesh statusText;
         private string statusSource;
         private Font interfaceFont;
@@ -776,9 +777,7 @@ namespace Jiangnan.XR
                 dragGhostObject = new GameObject("XR Visual-only Drag Ghost");
                 dragGhostObject.transform.SetParent(yardRoot, false);
                 presentation.Build(dragGhostObject.transform, entity.assetId, spec, sharedCubeMesh, sharedCubeMaterial);
-                foreach (Collider collider in dragGhostObject.GetComponentsInChildren<Collider>(true))
-                    collider.enabled = false;
-                foreach (MeshRenderer renderer in dragGhostObject.GetComponentsInChildren<MeshRenderer>(true))
+                foreach (Renderer renderer in PreparePreviewRenderers(dragGhostObject))
                     ApplyRendererColor(renderer, new Color(0.15f, 0.9f, 0.7f, 0.65f));
             }
             ApplyEntityPose(pose, dragGhostObject.transform);
@@ -797,12 +796,36 @@ namespace Jiangnan.XR
         {
             if (previewObject == null) return;
             for (int index = previewObject.transform.childCount - 1; index >= 0; index--)
-                Destroy(previewObject.transform.GetChild(index).gameObject);
+            {
+                Transform old = previewObject.transform.GetChild(index);
+                old.gameObject.SetActive(false);
+                old.SetParent(null, false);
+                Destroy(old.gameObject);
+            }
             if (!EditorAssetLibrary.TryGet(selectedAssetId, out GrayboxAssetSpec spec)) return;
             presentation.Build(previewObject.transform, spec.Id, spec, sharedCubeMesh, sharedCubeMaterial);
-            previewRenderers = previewObject.GetComponentsInChildren<MeshRenderer>(true);
-            foreach (Collider collider in previewObject.GetComponentsInChildren<Collider>(true))
-                collider.enabled = false;
+            previewRenderers = PreparePreviewRenderers(previewObject);
+        }
+
+        private Renderer[] PreparePreviewRenderers(GameObject preview)
+        {
+            foreach (Collider collider in preview.GetComponentsInChildren<Collider>(true)) collider.enabled = false;
+            Renderer[] renderers = preview.GetComponentsInChildren<Renderer>(true);
+            foreach (Renderer renderer in renderers)
+            {
+                // Texture-only shaders cannot display red/green placement feedback. Swap only those ghost slots.
+                Material[] slots = renderer.sharedMaterials;
+                bool changed = false;
+                for (int index = 0; index < slots.Length; index++)
+                {
+                    Material material = slots[index];
+                    if (material != null && (material.HasProperty("_Color") || material.HasProperty("_BaseColor"))) continue;
+                    slots[index] = stageMaterial != null ? stageMaterial : sharedCubeMaterial;
+                    changed = true;
+                }
+                if (changed) renderer.sharedMaterials = slots;
+            }
+            return renderers;
         }
 
         private void UpdatePlacementPreview()
@@ -885,18 +908,18 @@ namespace Jiangnan.XR
             previewObject.SetActive(visible);
             if (!visible || previewRenderers == null) return;
             Color tint = valid ? new Color(0.18f, 0.92f, 0.35f, 0.82f) : new Color(0.95f, 0.18f, 0.12f, 0.82f);
-            foreach (MeshRenderer renderer in previewRenderers)
+            foreach (Renderer renderer in previewRenderers)
                 if (renderer != null) ApplyRendererColor(renderer, tint);
         }
 
-        private static void ApplyRendererColor(Renderer renderer, Color color)
+        private void ApplyRendererColor(Renderer renderer, Color color)
         {
             if (renderer == null) return;
-            MaterialPropertyBlock properties = new MaterialPropertyBlock();
-            renderer.GetPropertyBlock(properties);
-            properties.SetColor("_Color", color);
-            properties.SetColor("_BaseColor", color);
-            renderer.SetPropertyBlock(properties);
+            if (previewProperties == null) previewProperties = new MaterialPropertyBlock();
+            renderer.GetPropertyBlock(previewProperties);
+            previewProperties.SetColor("_Color", color);
+            previewProperties.SetColor("_BaseColor", color);
+            renderer.SetPropertyBlock(previewProperties);
         }
 
         private void CreatePlacement()
@@ -1118,14 +1141,12 @@ namespace Jiangnan.XR
                     ghost = new GameObject("XR Remote Visual-only Preview " + ShortId(entry.Key));
                     ghost.transform.SetParent(yardRoot, false);
                     presentation.Build(ghost.transform, entity.assetId, spec, sharedCubeMesh, sharedCubeMaterial);
-                    foreach (Collider collider in ghost.GetComponentsInChildren<Collider>(true)) collider.enabled = false;
-                    foreach (MeshRenderer renderer in ghost.GetComponentsInChildren<MeshRenderer>(true))
+                    foreach (Renderer renderer in PreparePreviewRenderers(ghost))
                         ApplyRendererColor(renderer, new Color(0.12f, 0.48f, 1f, 0.62f));
                     remotePreviewObjects[entry.Key] = ghost;
                     remotePreviewAssetIds[entry.Key] = entity.assetId;
                 }
 
-                foreach (Collider collider in ghost.GetComponentsInChildren<Collider>(true)) collider.enabled = false;
                 ApplyEntityPose(entry.Value.transform, ghost.transform);
                 ghost.SetActive(true);
             }
