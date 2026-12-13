@@ -1,46 +1,49 @@
 {
-  "acceptanceEvidence": "The detailed local evidence set remains in the originating workspace; device identifiers, machine-local paths, and raw runtime logs are intentionally not included in this public snapshot.",
-  "source": {
+  "candidate": "Garden-v11-NONFINAL-20261213T084347050Z",
+  "status": "NONFINAL",
+  "latestProject": {
+    "path": "Project",
     "unityVersion": "2022.3.34f1c1",
-    "originalSourceArchiveSha256": "1ff8cf6f065a665ecabad15f525abf7b373c8d2a87398bb9b00fb0f80b1d5802",
-    "sourceFilesInOriginalArchive": 323,
-    "unityProjectPath": "Project",
-    "androidWindowsBuildInputsMatched": "164/164 per platform"
+    "files": 174,
+    "perFileSha256": "../../Project/SOURCE-SHA256SUMS.txt",
+    "relationToV11": "Current workspace source includes changes after v11 was built; the attached v11 binaries are NOT built from the latest committed project."
+  },
+  "frozenV11Source": {
+    "archiveSha256": "1ff8cf6f065a665ecabad15f525abf7b373c8d2a87398bb9b00fb0f80b1d5802",
+    "archiveIncluded": false,
+    "archiveOmissionReason": "Original contains device identifiers, local paths and raw runtime evidence. Its Unity project inputs are preserved in the first repository commit; current Project adds later workspace changes.",
+    "buildInputMatchAtBuildTime": "164/164 per platform"
   },
   "android": {
-    "package": "com.jiangnan.zhichijiangnan",
-    "installedOnTestHeadsetButNotLaunchedInThisCandidate": "true",
+    "artifact": "Artifacts/Jiangnan-PICO-v11-NONFINAL-ARM64.apk",
     "sha256": "a394440a7ce84e29d1b8d4826524909f148627d2ca57925e20bfddb874f41400",
     "versionCode": 11,
+    "package": "com.jiangnan.zhichijiangnan",
     "architecture": "arm64-v8a",
     "buildGuid": "9c787fd1c8a3471194867b723e68f932",
-    "artifact": "Artifacts\\Jiangnan-PICO-v11-NONFINAL-ARM64.apk"
+    "physicalAcceptance": "installed and hash-checked; not launched in this candidate"
   },
-  "releaseStatus": "NONFINAL; physical and LAN acceptance remains incomplete",
-  "limitations": [
-    "PICO candidate was installed but not launched for physical runtime acceptance.",
-    "Headset locomotion, collision, WIM, offline use, and comfort/performance remain unverified.",
-    "Real PC-to-PICO LAN collaboration and disconnect recovery remain unverified.",
-    "The 50m template remains gated on 12m physical acceptance.",
-    "Windows visible interaction was blocked by the system security prompt.",
-    "Builds used an existing local Unity/tool package cache; no clean-machine or bit-identical binary rebuild is claimed."
-  ],
-  "verification": {
-    "windowsCrossProcessSaveReload": "passed",
-    "windowsScriptedRoles": 5,
-    "acceptanceMatrixRows": 40,
-    "sourceCore": "148/148",
-    "gardenMeshAudit": "17 assets",
-    "physicalHeadsetCasesFullyPassed": 0,
-    "syntheticUnityXr": "20/20",
-    "fullyPassedAcceptanceCases": 1
-  },
-  "candidate": "Garden-v11-NONFINAL-20261213T084347050Z",
   "windows": {
-    "artifact": "Artifacts\\Jiangnan-Windows-v11-NONFINAL.zip",
-    "freshDirectoryScriptedChecks": "passed",
-    "visibleHumanAcceptance": "partial; system security prompt blocked interaction",
+    "artifact": "Artifacts/Jiangnan-Windows-v11-NONFINAL.zip",
     "sha256": "68b7ef225fc3c29bf3404b095d6b4ba5efd4e5fd4bb261cd760d3807e8dce36f",
-    "buildGuid": "5626b28815da4507b680c483f3fb7cf0"
-  }
+    "buildGuid": "5626b28815da4507b680c483f3fb7cf0",
+    "scriptedChecks": "five roles and cross-process save/load passed",
+    "visibleHumanAcceptance": "partial; security prompt blocked interaction"
+  },
+  "recordedV11Verification": {
+    "core": "148/148",
+    "syntheticXR": "20/20",
+    "meshAssets": 17,
+    "acceptanceRows": 40,
+    "fullyPassedCases": 1,
+    "physicalHeadsetCasesFullyPassed": 0
+  },
+  "limitations": [
+    "Latest source is newer than the attached v11 APK/Windows artifacts.",
+    "Physical headset input, locomotion, collision, WIM, offline use and comfort/performance remain unaccepted.",
+    "Real PC-to-PICO LAN collaboration remains unaccepted.",
+    "50m template remains gated on 12m physical acceptance.",
+    "No clean-machine dependency restore or bit-identical binary rebuild is claimed."
+  ],
+  "publicEvidence": "Text copies redact the original device serial and user profile path; their bytes differ from the retained local originals. Original hashes in historical reports refer to those originals. New public-file hashes are recorded separately."
 }

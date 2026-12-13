@@ -123,7 +123,7 @@ namespace Jiangnan.Networking
             if (ground != null && stageMaterial != null && ground.TryGetComponent(out MeshRenderer groundRenderer))
             {
                 groundRenderer.sharedMaterial = stageMaterial;
-                RegisteredAssetPresentation.ApplySolidTint(groundRenderer, new Color(0.72f, 0.68f, 0.58f));
+                RegisteredAssetPresentation.ApplyGroundTint(groundRenderer);
             }
             outlineMaterial = new Material(Resources.Load<Shader>("GardenLines") ?? Shader.Find("Sprites/Default")) { hideFlags = HideFlags.HideAndDontSave };
             previewLines = CreateOutlineLines("TransientPlacementPreview");

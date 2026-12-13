@@ -547,7 +547,7 @@ namespace Jiangnan.XR
             floorObject.AddComponent<MeshFilter>().sharedMesh = sharedCubeMesh;
             MeshRenderer floorRenderer = floorObject.AddComponent<MeshRenderer>();
             floorRenderer.sharedMaterial = stageMaterial != null ? stageMaterial : sharedCubeMaterial;
-            RegisteredAssetPresentation.ApplySolidTint(floorRenderer, new Color(0.72f, 0.68f, 0.58f, 1f));
+            RegisteredAssetPresentation.ApplyGroundTint(floorRenderer);
             floorCollider = floorObject.AddComponent<BoxCollider>();
         }
 

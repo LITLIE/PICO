@@ -1,0 +1,251 @@
+{
+  "capturedUtc": "2026-12-13T09:08:21.5426698Z",
+  "kind": "Source, dual-platform NONFINAL artifact, runtime-regression and physical-install binding; not final V1 acceptance",
+  "status": "SAME_FROZEN_SOURCE_BUILT_FOR_WINDOWS_AND_ANDROID_V11_INSTALLED_HASH_VERIFIED_RUNTIME_ACCEPTANCE_PENDING",
+  "source": {
+    "checkpoint": "Releases/Checkpoints/Source-NONFINAL-20261213T055946977Z",
+    "archive": "SourceProject-NONFINAL.zip",
+    "bytes": 16975167,
+    "sha256": "1FF8CF6F065A665ECABAD15F525ABF7B373C8D2A87398BB9B00FB0F80B1D5802",
+    "sourceFiles": 323,
+    "freshExtractionStatus": "SOURCE_ZIP_AND_FRESH_EXTRACTION_HASHES_PASSED_NONFINAL",
+    "postExportWindowsVerification": {
+      "report": "Releases/Checkpoints/Source-NONFINAL-20261213T055946977Z/PostExportVerification-20261213T090405200Z/POST_EXPORT_VERIFICATION.json",
+      "status": "PASSED_POST_EXPORT_WINDOWS_REBUILD_AND_SCRIPTED_RUNTIME_LINKAGE_NONFINAL",
+      "reportSha256": "41A7FF3720885ADCF6BF228D98E16317B5D0E98EF22187EB94720FF3326777B0"
+    },
+    "sourceTreeInputsCrossChecked": [
+      {
+        "platform": "android",
+        "inputCount": 164,
+        "matched": 164,
+        "mismatches": []
+      },
+      {
+        "platform": "windows",
+        "inputCount": 164,
+        "matched": 164,
+        "mismatches": []
+      }
+    ]
+  },
+  "unity": {
+    "version": "2022.3.34f1c1",
+    "picoIntegration": "3.4.0 e0740bf309b26a0b9adae33c506514569bfe5d38",
+    "openXr": "1.14.1",
+    "xrManagement": "4.4.0",
+    "cachePolicy": "Existing local toolchain and package caches; not a zero-cache rebuild demonstration."
+  },
+  "android": {
+    "versionCode": 11,
+    "package": "com.jiangnan.zhichijiangnan",
+    "architecture": "arm64-v8a",
+    "buildGuid": "9c787fd1c8a3471194867b723e68f932",
+    "bytes": 51305412,
+    "apkSha256": "A394440A7CE84E29D1B8D4826524909F148627D2CA57925E20BFDDB874F41400",
+    "buildReport": {
+      "path": "Documents/TestEvidence/PicoGardenRoomBuild-20261213T084347050Z.json",
+      "bytes": 35400,
+      "sha256": "A32E0261B58D43E1B34A8E97FA7CBED32EB4D3C8C80E70153485245ADD1F35C5"
+    },
+    "buildLog": {
+      "path": "Logs/PicoGardenRoomBuild/Unity-PICO-GardenRoom-20261213T084347050Z.log",
+      "bytes": 498578,
+      "sha256": "9A4786472EF2E239DCFC9E3060AC714D67640ED64254B266930E5B6D1C2D8B6C"
+    },
+    "prepareLog": {
+      "path": "Logs/PicoGardenRoomBuild/Unity-PICO-GardenRoom-Prepare-20261213T084347050Z.log",
+      "bytes": 1196266,
+      "sha256": "DA5861BD1407DBBDE211FC3BDB14C08BA4DE718E2D56C0CEBA3AD6F33C4D0B73"
+    },
+    "preparationExitCode": 0,
+    "unityExitCode": 0,
+    "compilerErrors": 0,
+    "buildPipelineSuccess": true,
+    "logValidation": {
+      "accepted": true,
+      "requireBuildSuccess": true,
+      "buildPipelineSuccessObserved": true,
+      "compilerErrorCount": 0,
+      "exceptionCount": 0,
+      "validationErrorCount": 0,
+      "failureReasons": [],
+      "compilerErrors": [],
+      "exceptionLines": [],
+      "validationErrors": []
+    },
+    "sourceInputCount": 164,
+    "sourceInputsMatchFrozenArchive": true
+  },
+  "windows": {
+    "buildGuid": "5626b28815da4507b680c483f3fb7cf0",
+    "package": "Releases/Checkpoints/Windows-NONFINAL-20261213T060237881Z/Jiangnan-Windows-NONFINAL.zip",
+    "zipBytes": 42592549,
+    "zipSha256": "68B7EF225FC3C29BF3404B095D6B4BA5EFD4E5FD4BB261CD760D3807E8DCE36F",
+    "report": {
+      "path": "Documents/TestEvidence/WindowsCleanSettingsExcluded-20261213T060024927Z.json",
+      "bytes": 59527,
+      "sha256": "6D91F0E5C4BD47D48C3774CB46CAD51FD1759CB2C0AEB4EDA0CABE0875E42DBA"
+    },
+    "buildLog": {
+      "path": "Logs/WindowsCleanBuild/Unity-Windows-Clean-SettingsExcluded-20261213T060024927Z.log",
+      "bytes": 1111859,
+      "sha256": "665E0B4907778C08434B20DE18EA729D008DD79252010CE63CA7663C29C9EB02"
+    },
+    "executableSha256": "9833CED143716DA20C76D90AB0E14F3416506EE7726C7EAEAB7DEA6DA030E41F",
+    "managedAssemblySha256": "FB40BC463C9A064D5E42ADBE550978E86D7A1ED9E97DA16D31A4CBA0C3DA6E76",
+    "compilerErrorCount": 0,
+    "unityExitCode": 0,
+    "buildPipelineSuccess": true,
+    "sourceInputCount": 164,
+    "sourceInputsMatchFrozenArchive": true,
+    "freshDirectorySmoke": {
+      "status": "PASSED_NONFINAL_FRESH_DIRECTORY_SCRIPTED_SMOKES",
+      "roles": 5,
+      "allCasesPassed": true,
+      "originalWorkSlotUnchanged": true,
+      "ownedProcessesRemaining": 0
+    },
+    "packageLocalStorageSmoke": {
+      "status": "PASSED_WINDOWS_PACKAGE_LOCAL_SAVE_EXIT_AND_FRESH_PROCESS_LOAD",
+      "writeExitCode": 0,
+      "readExitCode": 0,
+      "entityCount": 26,
+      "documentIdMatches": true,
+      "formalWorkSlotUnchanged": true
+    },
+    "visibleGui": {
+      "status": "PARTIAL_SECURITY_PROMPT_BLOCKED",
+      "report": {
+        "path": "Documents/TestEvidence/Windows-v11-Visible-Launch-20261213.json",
+        "bytes": 2936,
+        "sha256": "3623BB6248C8BD22C06E3B4181BDF3E9FBD76CC819F15C90597BA2C1E4BD93D0"
+      },
+      "promptAction": "No allow/cancel click or firewall change",
+      "externalPlayerLogWriteObserved": true
+    }
+  },
+  "sourceInputBinding": {
+    "android": {
+      "platform": "android",
+      "inputCount": 164,
+      "matched": 164,
+      "mismatches": []
+    },
+    "windows": {
+      "platform": "windows",
+      "inputCount": 164,
+      "matched": 164,
+      "mismatches": []
+    },
+    "windowsToAndroidIdentical": true,
+    "xrSmokeManifestSourceCount": 168,
+    "xrSmokeManifestMismatches": [],
+    "xrSmokeOrchestrator": {
+      "path": "Tools/Invoke-XrViewSmoke.ps1",
+      "bytes": 21044,
+      "sha256": "A16620C02C637BF21F01A7795ADE642F40C505C7E85A0E82DF55EE02F83AC5D7"
+    }
+  },
+  "tests": {
+    "archiveCore": {
+      "status": "PASSED",
+      "passedChecks": 148,
+      "diagnostics": 0,
+      "report": {
+        "path": "Documents/TestEvidence/WorkRootCore-Source-20261213T055946977Z.json",
+        "bytes": 15560,
+        "sha256": "ED9A92FA8912CDBB339BE3CC58652F9E563E1502968E418C89033D5C60534530"
+      }
+    },
+    "unitySynthetic": {
+      "status": "PASSED",
+      "buildGuid": "27282d4f9363485baf5e5be483bb2d0a",
+      "cases": 20,
+      "passed": 20,
+      "failed": 0,
+      "cleanupVerified": true,
+      "gardenAudit": {
+        "status": "PASSED",
+        "assets": 17,
+        "worstCaseAssetTrianglesAt60": 177840,
+        "towerClearRays": 9,
+        "chineseFontLoaded": true
+      },
+      "runtimeBoundary": "Actual Windows Unity Player with synthetic camera/rig, offscreen menu render and reflection UI intents. Not PICO runtime, tracked controllers, visible GUI, real LAN, performance, or V1 acceptance."
+    },
+    "postExportWindowsVerificationFailedFirstRun": {
+      "status": "FAILED_POST_EXPORT_VERIFICATION",
+      "failure": "System.Management.Automation.RuntimeException: Unexpected file count under D:\\VR_PICO\\.agent_tmp\\checkpoint-fresh\\Windows-NONFINAL-20261213T060237881Z",
+      "report": "Retained; initial verifier counted package-local save files written by its own Player smoke as an unexpected extracted file. Corrected verifier rerun passed."
+    }
+  },
+  "physicalDevice": {
+    "inventory": {
+      "path": "Documents/TestEvidence/DeviceInventory-20261213T085621950Z.json",
+      "bytes": 20859,
+      "sha256": "5B349FEE816CF396BDC650454F65458BB01D497852E694478B31FFF49E22C354"
+    },
+    "model": "A8110",
+    "serial": "PICO_DEVICE_SERIAL",
+    "osDisplay": "5.9.2",
+    "osRelease": "10",
+    "sdk": "29",
+    "fingerprint": "Pico/Phoenix/PICOA8110:10/5.9.2/smartcm.1709320744:user/dev-keys",
+    "incremental": "smartcm.1709320744",
+    "installedPackageVersionCode": 11,
+    "installedApkSha256": "A394440A7CE84E29D1B8D4826524909F148627D2CA57925E20BFDDB874F41400",
+    "matchesCandidate": true,
+    "updatePreservedData": true,
+    "installOnlyReport": {
+      "path": "Documents/TestEvidence/PhysicalPicoGarden-v11-20261213T085550953Z.json",
+      "bytes": 25389,
+      "sha256": "50534E32D4F6F675FD2BA69FCC1D98357291271D6B419A8E0554BBEBF24EFD61"
+    },
+    "appLaunchedByThisUpdate": false
+  },
+  "v7Decision": {
+    "apkSha256": "C00C01FA97BF3F45BC7F5D77B29886A3E269BB8296F2695255A3370F157B47D7",
+    "buildLog": "Logs/PicoGardenRoomBuild/Build-v7.log",
+    "visitorSafetyDiagnosticCount": 2,
+    "successMarkerCount": 1,
+    "sourceInputManifestPresent": false,
+    "selectedAsReproducibleReleaseBase": false,
+    "reason": "The mixed incremental Csc diagnostics and later build success have no frozen input manifest; v7 stays historical. v11 is the newer source-bound candidate."
+  },
+  "externalWrite": {
+    "status": "OBSERVED_AND_REPORTED",
+    "path": "C:/Users/<USER>/AppData/LocalLow/DefaultCompany/Jiangnan M2 Room Graybox/Player.log",
+    "bytes": 1581,
+    "lastWriteUtc": "2026-12-13T06:07:26Z",
+    "contentRead": false,
+    "restoredOrDeleted": false,
+    "cause": "Direct unwrapped visible Player launch; firewall prompt blocked GUI acceptance."
+  },
+  "limitations": [
+    "v11 is installed on the physical headset but was not launched; no head-mounted inputs, stereo optics, tracking, walking collision, comfort, WIM or 10-minute performance data are captured for this candidate.",
+    "Real PC-to-PICO Wi-Fi LAN, bidirectional editing/occupancy and physical disconnect recovery remain unverified.",
+    "Windows scripted fresh-directory tests passed; visible GUI acceptance remains partial behind the observed Windows Defender Firewall prompt.",
+    "The Windows package-local data root passed a two-process save/exit/load test but is not yet visually accepted by a human.",
+    "The 50m template remains gated by 12m physical movement, collision, WIM and performance acceptance.",
+    "This source archive and build used existing machine tool/package caches; no clean-machine dependency restoration or bit-identical binary rebuild is claimed.",
+    "Final APK, Windows package, reproducible source delivery and T01-T30 acceptance remain NONFINAL pending real acceptance."
+  ],
+  "finalV1Release": false,
+  "supplementalVerificationUtc": "2026-12-13T09:31:12.5950863Z",
+  "apkIntegrity": {
+    "status": "PASSED_APK_BADGING_AND_V2_SIGNATURE",
+    "report": "Documents/TestEvidence/PicoV11-ApkIntegrity-20261213.json",
+    "reportSha256": "D6D1FE2C9E11EF84E15B3871D75ED246B058B514E19A597E67AECA69381BC649",
+    "apkSha256": "A394440A7CE84E29D1B8D4826524909F148627D2CA57925E20BFDDB874F41400",
+    "versionCode": 11,
+    "signatureScheme": "APK Signature Scheme v2"
+  },
+  "acceptanceMatrix": {
+    "path": "Documents/TestEvidence/V1-Acceptance-v11.csv",
+    "rows": 40,
+    "sha256": "9CCD2209AD8E656C5983D387A38049C3EE88538933D6BAD5A89ED0F94797F30A",
+    "passedCases": 1,
+    "physicalPicoCasesFullyPassed": 0
+  }
+}

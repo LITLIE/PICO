@@ -1,0 +1,57 @@
+{
+  "status": "NONFINAL_SOURCE_CHECKPOINT_NOT_INDEPENDENTLY_REBUILT",
+  "createdUtc": "2026-12-13T06:00:02.9364986Z",
+  "unity": "2022.3.34f1c1",
+  "package": {
+    "name": "com.unity.xr.picoxr",
+    "commit": "e0740bf309b26a0b9adae33c506514569bfe5d38",
+    "vendorPackageBundled": false,
+    "termsAcceptanceDate": "2026-12-09"
+  },
+  "sourceArchive": "SourceProject-NONFINAL.zip",
+  "sourceArchiveBytes": 16975167,
+  "sourceArchiveSha256": "1FF8CF6F065A665ECABAD15F525ABF7B373C8D2A87398BB9B00FB0F80B1D5802",
+  "sourceFileCount": 323,
+  "excludedAssets": [
+    "Resources/PICOProjectSetting.asset",
+    "Resources/PICOProjectSetting.asset.meta",
+    "Resources/PXR_PlatformSetting.asset",
+    "Resources/PXR_PlatformSetting.asset.meta",
+    "Resources/PXR_ProjectSetting.asset",
+    "Resources/PXR_ProjectSetting.asset.meta",
+    "XR/Loaders/PXR_Loader.asset",
+    "XR/Loaders/PXR_Loader.asset.meta",
+    "XR/Settings/PXR_Settings.asset",
+    "XR/Settings/PXR_Settings.asset.meta"
+  ],
+  "excludedGeneratedAndPrivateRoots": [
+    "Project/Library/",
+    "Project/Temp/",
+    "Project/Logs/",
+    "Project/UserSettings/",
+    "Builds/",
+    "Releases/",
+    "Logs/",
+    ".agent_cache/",
+    ".private/",
+    "Imports/",
+    "UserData/",
+    "swan_rls_spaceos_K_pico_emulator_win64/",
+    "Project/Library/PackageCache/com.unity.xr.picoxr@*",
+    "SDK-copy archives and vendor source clones",
+    "Generated/retained vendor settings assets listed below",
+    "Generated Windows Players, APKs and other binaries"
+  ],
+  "relatedHistoricalWindowsBuildGuid": "ab3f20674a5e412f98199907b2317edb",
+  "claimsVersionMatchToHistoricalWindowsBuild": false,
+  "independentlyRebuiltFromArchive": false,
+  "reproducibilityClaim": "NOT_ESTABLISHED",
+  "tests": {
+    "zipCreate": "PASSED",
+    "freshExtractionHashCheck": "PASSED",
+    "offlineCoreTestsFromExtractedArchive": "NOT_RUN",
+    "windowsRebuildFromExtractedArchive": "NOT_RUN",
+    "androidRebuildFromExtractedArchive": "NOT_RUN"
+  },
+  "finalV1Release": false
+}

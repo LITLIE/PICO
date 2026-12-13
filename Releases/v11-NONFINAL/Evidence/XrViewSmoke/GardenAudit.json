@@ -1,0 +1,202 @@
+{
+    "buildGuid": "27282d4f9363485baf5e5be483bb2d0a",
+    "startedUtc": "2026-12-13T08:51:23.2561278Z",
+    "finishedUtc": "2026-12-13T08:51:24.2822788Z",
+    "status": "PASSED",
+    "error": "",
+    "assets": [
+        {
+            "id": "builtin.graybox.cube",
+            "triangles": 12,
+            "vertices": 24,
+            "uniquePigments": 1,
+            "size": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "id": "builtin.yard.wall",
+            "triangles": 324,
+            "vertices": 648,
+            "uniquePigments": 6,
+            "size": {
+                "x": 4.0,
+                "y": 2.4000000953674318,
+                "z": 0.5
+            }
+        },
+        {
+            "id": "builtin.yard.low-wall",
+            "triangles": 36,
+            "vertices": 72,
+            "uniquePigments": 3,
+            "size": {
+                "x": 3.0,
+                "y": 0.7275000214576721,
+                "z": 0.6000000238418579
+            }
+        },
+        {
+            "id": "builtin.yard.moon-wall",
+            "triangles": 968,
+            "vertices": 2220,
+            "uniquePigments": 4,
+            "size": {
+                "x": 3.5999999046325685,
+                "y": 2.700000047683716,
+                "z": 0.44999998807907107
+            }
+        },
+        {
+            "id": "builtin.yard.lattice-wall",
+            "triangles": 156,
+            "vertices": 312,
+            "uniquePigments": 2,
+            "size": {
+                "x": 3.200000047683716,
+                "y": 2.5,
+                "z": 0.4000000059604645
+            }
+        },
+        {
+            "id": "builtin.yard.gazebo",
+            "triangles": 2964,
+            "vertices": 5682,
+            "uniquePigments": 5,
+            "size": {
+                "x": 2.4000000953674318,
+                "y": 2.7985999584198,
+                "z": 2.4000000953674318
+            }
+        },
+        {
+            "id": "builtin.yard.rock-a",
+            "triangles": 288,
+            "vertices": 864,
+            "uniquePigments": 3,
+            "size": {
+                "x": 0.9487861394882202,
+                "y": 0.8256567716598511,
+                "z": 0.6265935301780701
+            }
+        },
+        {
+            "id": "builtin.yard.rock-b",
+            "triangles": 288,
+            "vertices": 864,
+            "uniquePigments": 3,
+            "size": {
+                "x": 0.9563969373703003,
+                "y": 1.0094189643859864,
+                "z": 0.76125168800354
+            }
+        },
+        {
+            "id": "builtin.yard.rock-c",
+            "triangles": 288,
+            "vertices": 864,
+            "uniquePigments": 3,
+            "size": {
+                "x": 0.7051436901092529,
+                "y": 0.6417125463485718,
+                "z": 0.7122961282730103
+            }
+        },
+        {
+            "id": "builtin.yard.bamboo-sparse",
+            "triangles": 1512,
+            "vertices": 3324,
+            "uniquePigments": 3,
+            "size": {
+                "x": 1.190999150276184,
+                "y": 2.7922441959381105,
+                "z": 1.0896320343017579
+            }
+        },
+        {
+            "id": "builtin.yard.bamboo-dense",
+            "triangles": 2520,
+            "vertices": 5540,
+            "uniquePigments": 3,
+            "size": {
+                "x": 1.4904930591583253,
+                "y": 2.978104591369629,
+                "z": 1.3927161693572999
+            }
+        },
+        {
+            "id": "builtin.yard.pond",
+            "triangles": 1780,
+            "vertices": 4832,
+            "uniquePigments": 5,
+            "size": {
+                "x": 2.7393436431884767,
+                "y": 0.15000000596046449,
+                "z": 1.848728895187378
+            }
+        },
+        {
+            "id": "builtin.yard.paving",
+            "triangles": 396,
+            "vertices": 792,
+            "uniquePigments": 5,
+            "size": {
+                "x": 2.0,
+                "y": 0.10000000149011612,
+                "z": 2.0
+            }
+        },
+        {
+            "id": "builtin.yard.stepping-stone",
+            "triangles": 504,
+            "vertices": 1512,
+            "uniquePigments": 2,
+            "size": {
+                "x": 0.44268798828125,
+                "y": 0.07999999821186066,
+                "z": 0.1788507103919983
+            }
+        },
+        {
+            "id": "builtin.yard.bench",
+            "triangles": 108,
+            "vertices": 216,
+            "uniquePigments": 2,
+            "size": {
+                "x": 1.2319999933242798,
+                "y": 0.5060000419616699,
+                "z": 0.3240000009536743
+            }
+        },
+        {
+            "id": "builtin.yard.far-tower",
+            "triangles": 2640,
+            "vertices": 7060,
+            "uniquePigments": 7,
+            "size": {
+                "x": 1.6200000047683716,
+                "y": 4.997499942779541,
+                "z": 1.6200000047683716
+            }
+        },
+        {
+            "id": "builtin.industry.crate",
+            "triangles": 96,
+            "vertices": 192,
+            "uniquePigments": 2,
+            "size": {
+                "x": 0.800000011920929,
+                "y": 0.681999921798706,
+                "z": 0.6000000238418579
+            }
+        }
+    ],
+    "worstCaseAssetTrianglesAt60": 177840,
+    "towerRaysClearOfVisualGate": 9,
+    "chineseFontLoaded": true,
+    "overview": "D:\\VR_PICO\\Documents\\TestEvidence\\XrViewSmoke\\20261213T085041781Z-Overview.png",
+    "window": "D:\\VR_PICO\\Documents\\TestEvidence\\XrViewSmoke\\20261213T085041781Z-Window.png",
+    "boundary": "Staged Unity Windows Player renders and actual baked mesh checks; not Editor UI, headset pixels, PICO frame time or runtime collision acceptance."
+}

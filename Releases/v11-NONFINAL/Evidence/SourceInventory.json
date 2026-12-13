@@ -1,0 +1,2640 @@
+{
+  "capturedUtc": "2026-12-13T05:59:55.8239226Z",
+  "status": "NONFINAL_AUTHORED_SOURCE_CHECKPOINT",
+  "unity": "2022.3.34f1c1",
+  "sourceFiles": [
+    {
+      "archivePath": "Project/Assets/XR/Settings/XRGeneralSettingsPerBuildTarget.asset.meta",
+      "sourcePath": "Project/Assets/XR/Settings/XRGeneralSettingsPerBuildTarget.asset.meta",
+      "bytes": 189,
+      "sha256Before": "86E049195999E1E34A0EE5118543DC5230F1B940AA1D0B06530E86C8D343ACCE",
+      "sha256AfterCopy": "86E049195999E1E34A0EE5118543DC5230F1B940AA1D0B06530E86C8D343ACCE",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/ProjectSettings.asset",
+      "sourcePath": "Project/ProjectSettings/ProjectSettings.asset",
+      "bytes": 21394,
+      "sha256Before": "D9CBF77860ACAE307EB7429A45DD19EBE918BCBC33614FB8C4311C5AE13FE6F8",
+      "sha256AfterCopy": "D9CBF77860ACAE307EB7429A45DD19EBE918BCBC33614FB8C4311C5AE13FE6F8",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/XrAcceptanceTelemetry.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/XrAcceptanceTelemetry.cs.meta",
+      "bytes": 60,
+      "sha256Before": "965B826A929AFEF192992BC63E762E5EF713C59ADF1BE4857C08BE0536691256",
+      "sha256AfterCopy": "965B826A929AFEF192992BC63E762E5EF713C59ADF1BE4857C08BE0536691256",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/FramedTcpPeer.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/FramedTcpPeer.cs",
+      "bytes": 14254,
+      "sha256Before": "A4A351DE867053870377D02F7B44B8FAFD7C93CA181638ABAEF627DF24883DD8",
+      "sha256AfterCopy": "A4A351DE867053870377D02F7B44B8FAFD7C93CA181638ABAEF627DF24883DD8",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_pond.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_pond.asset",
+      "bytes": 439111,
+      "sha256Before": "23E7677E41943D302CF2B2751E0CBC9C49A1E1588C5374F0437F608F5543B4D2",
+      "sha256AfterCopy": "23E7677E41943D302CF2B2751E0CBC9C49A1E1588C5374F0437F608F5543B4D2",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261210T032005320Z.json.sha256",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261210T032005320Z.json.sha256",
+      "bytes": 92,
+      "sha256Before": "28C2AB4C34CA383DCFDF53CD4A3960B2786604DEA3E88EB3575A80C64525F1D7",
+      "sha256AfterCopy": "28C2AB4C34CA383DCFDF53CD4A3960B2786604DEA3E88EB3575A80C64525F1D7",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain.meta",
+      "bytes": 172,
+      "sha256Before": "AC5F0CF1A79F1A45DDD0E091B3A351A7B2504B62CA8DB08851E99F1FE34E7B69",
+      "sha256AfterCopy": "AC5F0CF1A79F1A45DDD0E091B3A351A7B2504B62CA8DB08851E99F1FE34E7B69",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Validation/OfflineTests.cs",
+      "sourcePath": "Validation/OfflineTests.cs",
+      "bytes": 1045,
+      "sha256Before": "0A521DFA2313115F0FBFF11FEDC1C48DB21D5D9AC816C967BDEA5CE72BC3D5B4",
+      "sha256AfterCopy": "0A521DFA2313115F0FBFF11FEDC1C48DB21D5D9AC816C967BDEA5CE72BC3D5B4",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/AssetCatalog.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/AssetCatalog.cs",
+      "bytes": 18015,
+      "sha256Before": "A348AD8874BD6C1565DF4794B246B96C011FD7F2932CB0CC5334538E3E01FED4",
+      "sha256AfterCopy": "A348AD8874BD6C1565DF4794B246B96C011FD7F2932CB0CC5334538E3E01FED4",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261212T170751197Z-MenuText.png",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261212T170751197Z-MenuText.png",
+      "bytes": 77161,
+      "sha256Before": "F2D0674200437C4F1551C3E3F236067723961D1DB3CBB84C2EFE6EC244B6B093",
+      "sha256AfterCopy": "F2D0674200437C4F1551C3E3F236067723961D1DB3CBB84C2EFE6EC244B6B093",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Tools/Decode-PhysicalPicoXrLog.ps1",
+      "sourcePath": "Tools/Decode-PhysicalPicoXrLog.ps1",
+      "bytes": 5383,
+      "sha256Before": "71281B0E9F222ED0D46E62F4654EBC05D9E09236E76E26A009807477509BC6CD",
+      "sha256AfterCopy": "71281B0E9F222ED0D46E62F4654EBC05D9E09236E76E26A009807477509BC6CD",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Persistence.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Persistence.meta",
+      "bytes": 172,
+      "sha256Before": "DEF24138279E99C8EBDA55787A523FAFC7E160EFADD2554DC5F6183DA174B522",
+      "sha256AfterCopy": "DEF24138279E99C8EBDA55787A523FAFC7E160EFADD2554DC5F6183DA174B522",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/GrayboxAssetSet.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/GrayboxAssetSet.cs.meta",
+      "bytes": 243,
+      "sha256Before": "D7A398F6D4D979DAADD436016D47B9304C90B8AFB755D64E606C8D12F370C5E8",
+      "sha256AfterCopy": "D7A398F6D4D979DAADD436016D47B9304C90B8AFB755D64E606C8D12F370C5E8",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Invoke-XrViewSmoke.ps1",
+      "sourcePath": "Tools/Invoke-XrViewSmoke.ps1",
+      "bytes": 20336,
+      "sha256Before": "7180AFC2AD03ABF431697D3BAF6D3F664F709E7EAD9B0962951C1091D1DF759F",
+      "sha256AfterCopy": "7180AFC2AD03ABF431697D3BAF6D3F664F709E7EAD9B0962951C1091D1DF759F",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PicoGardenRoomBuild-20261209T120457975Z.json",
+      "sourcePath": "Documents/TestEvidence/PicoGardenRoomBuild-20261209T120457975Z.json",
+      "bytes": 2103,
+      "sha256Before": "0A7ECEC83BB9BEDFA43DD07312472D996736668791E66DA98D3D904BF99B94AA",
+      "sha256AfterCopy": "0A7ECEC83BB9BEDFA43DD07312472D996736668791E66DA98D3D904BF99B94AA",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/XR/Settings/XRGeneralSettingsPerBuildTarget.asset",
+      "sourcePath": "Project/Assets/XR/Settings/XRGeneralSettingsPerBuildTarget.asset",
+      "bytes": 1482,
+      "sha256Before": "F67B8C3574542B32C123E022AE9831436A611CC24A82DD9D2264C603BDB60435",
+      "sha256AfterCopy": "F67B8C3574542B32C123E022AE9831436A611CC24A82DD9D2264C603BDB60435",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261209T154216574Z.json",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261209T154216574Z.json",
+      "bytes": 82406,
+      "sha256Before": "DF8CF2111DF0A2A8BC5958AA9E676898BD78E93F09A92E6CBFF3FB1E166E8E9A",
+      "sha256AfterCopy": "DF8CF2111DF0A2A8BC5958AA9E676898BD78E93F09A92E6CBFF3FB1E166E8E9A",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/AI_Use.md",
+      "sourcePath": "Documents/AI_Use.md",
+      "bytes": 2222,
+      "sha256Before": "E75984A672DC483D38761496FED51C1909F6653C7B75111AD6958C487B645943",
+      "sha256AfterCopy": "E75984A672DC483D38761496FED51C1909F6653C7B75111AD6958C487B645943",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261212T170751197Z-Window.png",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261212T170751197Z-Window.png",
+      "bytes": 289695,
+      "sha256Before": "FA09B02D888E0C26AF4B0E6AD8F71781110EF1FDDC091BA1714A584A80158FEB",
+      "sha256AfterCopy": "FA09B02D888E0C26AF4B0E6AD8F71781110EF1FDDC091BA1714A584A80158FEB",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_bamboo-dense.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_bamboo-dense.asset",
+      "bytes": 686773,
+      "sha256Before": "9FF23DF39A47ABCBA1E95E86B6ACCF1FBAB7F2CBFC89076D7DA80F1F859B8ADB",
+      "sha256AfterCopy": "9FF23DF39A47ABCBA1E95E86B6ACCF1FBAB7F2CBFC89076D7DA80F1F859B8ADB",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/GrayboxSmokeTest.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/GrayboxSmokeTest.cs.meta",
+      "bytes": 243,
+      "sha256Before": "B63B9E3EBE9F70A7FB81C428AA62C91C5C1991D3924E5C23CD803EC3C06DE39E",
+      "sha256AfterCopy": "B63B9E3EBE9F70A7FB81C428AA62C91C5C1991D3924E5C23CD803EC3C06DE39E",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Scenes/M2-RoomGraybox.unity",
+      "sourcePath": "Project/Assets/_Project/Scenes/M2-RoomGraybox.unity",
+      "bytes": 15363,
+      "sha256Before": "F87D9414D552B5F9CBB65BF49CBAA798F86DCC4EA8E1D7C8CADAA17045AEEF76",
+      "sha256AfterCopy": "F87D9414D552B5F9CBB65BF49CBAA798F86DCC4EA8E1D7C8CADAA17045AEEF76",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_stepping-stone.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_stepping-stone.asset",
+      "bytes": 63704,
+      "sha256Before": "81668DFBE6F592D3DA3CBADB150A1D0D82B80AF3F6AE98037EEAA5C58646BAF4",
+      "sha256AfterCopy": "81668DFBE6F592D3DA3CBADB150A1D0D82B80AF3F6AE98037EEAA5C58646BAF4",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PicoColdStartHarnessReview-20261210.md",
+      "sourcePath": "Documents/TestEvidence/PicoColdStartHarnessReview-20261210.md",
+      "bytes": 4584,
+      "sha256Before": "9A8D7ED2F71AD83475F3DA4FF006A9EFA84996E5D2A25D56D5273009EF53B080",
+      "sha256AfterCopy": "9A8D7ED2F71AD83475F3DA4FF006A9EFA84996E5D2A25D56D5273009EF53B080",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/GardenModelSources.csv",
+      "sourcePath": "Documents/GardenModelSources.csv",
+      "bytes": 2865,
+      "sha256Before": "037FC333043EC8EC44BBD891B43488E6CE8337CA8C6347191512B63693C1913B",
+      "sha256AfterCopy": "037FC333043EC8EC44BBD891B43488E6CE8337CA8C6347191512B63693C1913B",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Scenes/M1-OpenXR-Probe.unity.meta",
+      "sourcePath": "Project/Assets/_Project/Scenes/M1-OpenXR-Probe.unity.meta",
+      "bytes": 155,
+      "sha256Before": "42C933EA70F1E961066FE6FA77A7DA23E21B198C3773AD243147A10B28FF1A58",
+      "sha256AfterCopy": "42C933EA70F1E961066FE6FA77A7DA23E21B198C3773AD243147A10B28FF1A58",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/SpaceAuthority.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/SpaceAuthority.cs.meta",
+      "bytes": 243,
+      "sha256Before": "FB24100FC9CB3E55E25B197D37894A091313CADC82A3F2CF1025D29D0762D7CB",
+      "sha256AfterCopy": "FB24100FC9CB3E55E25B197D37894A091313CADC82A3F2CF1025D29D0762D7CB",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/RegisteredAssetPresentation.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/RegisteredAssetPresentation.cs.meta",
+      "bytes": 243,
+      "sha256Before": "1524153632B5CB077E96D6E25F3B7B8538AE518A7032AB7C8049217A5EA8BAB1",
+      "sha256AfterCopy": "1524153632B5CB077E96D6E25F3B7B8538AE518A7032AB7C8049217A5EA8BAB1",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/V1-Acceptance.csv",
+      "sourcePath": "Documents/TestEvidence/V1-Acceptance.csv",
+      "bytes": 14482,
+      "sha256Before": "A49E3FC1B8B860A18F7CF68ACE193EF49D1B606405B6A44446A0C7A9ED162926",
+      "sha256AfterCopy": "A49E3FC1B8B860A18F7CF68ACE193EF49D1B606405B6A44446A0C7A9ED162926",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Tools/Export-AuthoredSourceCheckpoint.ps1",
+      "sourcePath": "Tools/Export-AuthoredSourceCheckpoint.ps1",
+      "bytes": 33582,
+      "sha256Before": "E71462F363373E5DFB4FDA614F9F670C47BD13660CD9257494969596089BB778",
+      "sha256AfterCopy": "E71462F363373E5DFB4FDA614F9F670C47BD13660CD9257494969596089BB778",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project.meta",
+      "sourcePath": "Project/Assets/_Project.meta",
+      "bytes": 172,
+      "sha256Before": "04EE907DFC8F8871226CEC6B4B4298CBD54063FDBD9ACDD551CD8293F579319D",
+      "sha256AfterCopy": "04EE907DFC8F8871226CEC6B4B4298CBD54063FDBD9ACDD551CD8293F579319D",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/NotoSansCJKsc-Regular.otf",
+      "sourcePath": "Project/Assets/Resources/NotoSansCJKsc-Regular.otf",
+      "bytes": 16437364,
+      "sha256Before": "2C76254F6FC379FDDFCE0A7E84FB5385BB135D3E399294F6EEB6680D0365B74B",
+      "sha256AfterCopy": "2C76254F6FC379FDDFCE0A7E84FB5385BB135D3E399294F6EEB6680D0365B74B",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PhysicalPicoCleanProbe-20261211-Interpretation.md",
+      "sourcePath": "Documents/TestEvidence/PhysicalPicoCleanProbe-20261211-Interpretation.md",
+      "bytes": 13322,
+      "sha256Before": "66BCA7B605F6F5CA131ACD7E1DF5D9DBD125FA3271574778BDD81184C589D549",
+      "sha256AfterCopy": "66BCA7B605F6F5CA131ACD7E1DF5D9DBD125FA3271574778BDD81184C589D549",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Scenes/M2-RoomGraybox.unity.meta",
+      "sourcePath": "Project/Assets/_Project/Scenes/M2-RoomGraybox.unity.meta",
+      "bytes": 155,
+      "sha256Before": "14852D9BA8FA9E6DEA7C39CD4B473ACD4C8E5B1C2395EA2C73E26D0D75B14764",
+      "sha256AfterCopy": "14852D9BA8FA9E6DEA7C39CD4B473ACD4C8E5B1C2395EA2C73E26D0D75B14764",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261212T175659083Z-MenuText.png",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261212T175659083Z-MenuText.png",
+      "bytes": 77171,
+      "sha256Before": "3065CD7C7D8CABD7B4DF346EFEA197EA36BF27AA40892485436A4FACB4D62930",
+      "sha256AfterCopy": "3065CD7C7D8CABD7B4DF346EFEA197EA36BF27AA40892485436A4FACB4D62930",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/M4-VisitorSafety-FirstAttempt.json",
+      "sourcePath": "Documents/TestEvidence/M4-VisitorSafety-FirstAttempt.json",
+      "bytes": 6742,
+      "sha256Before": "BDD3ECD8EFC7B711DCA8AD4C00B560C4835CFEBC0214CD5B33EC9A1759CE1C26",
+      "sha256AfterCopy": "BDD3ECD8EFC7B711DCA8AD4C00B560C4835CFEBC0214CD5B33EC9A1759CE1C26",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/M2-Room-Contract.md",
+      "sourcePath": "Documents/M2-Room-Contract.md",
+      "bytes": 5011,
+      "sha256Before": "C6F5943D90DAE1507653B53645D44E0597C5DE29543FC1D67E48F7C2DF324C19",
+      "sha256AfterCopy": "C6F5943D90DAE1507653B53645D44E0597C5DE29543FC1D67E48F7C2DF324C19",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PhysicalPicoPowerState-20261211T123623502Z.json",
+      "sourcePath": "Documents/TestEvidence/PhysicalPicoPowerState-20261211T123623502Z.json",
+      "bytes": 1018,
+      "sha256Before": "048F718302E852D3089AD2846C2A4D89F1FC4CDA505D1FE280F1AE5F269A2374",
+      "sha256AfterCopy": "048F718302E852D3089AD2846C2A4D89F1FC4CDA505D1FE280F1AE5F269A2374",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/M5-PC-Observation-20261209.md",
+      "sourcePath": "Documents/TestEvidence/M5-PC-Observation-20261209.md",
+      "bytes": 3308,
+      "sha256Before": "809562B949A659F8AA09A79A77E5B5C60E6F20368256A7D8C2EB5A062B2326FC",
+      "sha256AfterCopy": "809562B949A659F8AA09A79A77E5B5C60E6F20368256A7D8C2EB5A062B2326FC",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/XrRuntimeProbe.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/XrRuntimeProbe.cs.meta",
+      "bytes": 243,
+      "sha256Before": "AB517D48D794B95DDA530C833A61DF36B7CAD6134276D859C9C7A3A45BA47458",
+      "sha256AfterCopy": "AB517D48D794B95DDA530C833A61DF36B7CAD6134276D859C9C7A3A45BA47458",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/M2-BuildManifest-Current.json",
+      "sourcePath": "Documents/TestEvidence/M2-BuildManifest-Current.json",
+      "bytes": 31619,
+      "sha256Before": "EB3CEDCDAB62FB2CAF56A022DCF1F220A21956856384C985F9532F99399CF675",
+      "sha256AfterCopy": "EB3CEDCDAB62FB2CAF56A022DCF1F220A21956856384C985F9532F99399CF675",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/XrHeadPoseDriver.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/XrHeadPoseDriver.cs",
+      "bytes": 2321,
+      "sha256Before": "BD4158770BDFEDAD1E135A620C90A7554855BA5A641184C189BC0635161A466E",
+      "sha256AfterCopy": "BD4158770BDFEDAD1E135A620C90A7554855BA5A641184C189BC0635161A466E",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/StreamingAssets/ThirdParty/NotoSansCJKsc-NOTICE.txt",
+      "sourcePath": "Project/Assets/StreamingAssets/ThirdParty/NotoSansCJKsc-NOTICE.txt",
+      "bytes": 4552,
+      "sha256Before": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D",
+      "sha256AfterCopy": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/GardenSpaceMapper.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/GardenSpaceMapper.cs.meta",
+      "bytes": 243,
+      "sha256Before": "78E9B64A9730DD224B01815C96936B9E8B34BBD98848AB8D59C120682AB61EF4",
+      "sha256AfterCopy": "78E9B64A9730DD224B01815C96936B9E8B34BBD98848AB8D59C120682AB61EF4",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/XrGardenMotor.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/XrGardenMotor.cs",
+      "bytes": 7141,
+      "sha256Before": "6FA937685C65F2934D6604DD2E1F0FF4226DFBA661571798AF4FFF08F9BB1006",
+      "sha256AfterCopy": "6FA937685C65F2934D6604DD2E1F0FF4226DFBA661571798AF4FFF08F9BB1006",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/Permissions.md",
+      "sourcePath": "Documents/Permissions.md",
+      "bytes": 40102,
+      "sha256Before": "E8CB6CD8A72A764468DC882773644D2615B769544999E28D476D5909BBDC3B9C",
+      "sha256AfterCopy": "E8CB6CD8A72A764468DC882773644D2615B769544999E28D476D5909BBDC3B9C",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/ThroughWindowChallenge.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/ThroughWindowChallenge.cs.meta",
+      "bytes": 243,
+      "sha256Before": "6C9DA007428C70DAB5FE7E6A2460F65183C5C890C67775FC1DC66EB9BC1C62B8",
+      "sha256AfterCopy": "6C9DA007428C70DAB5FE7E6A2460F65183C5C890C67775FC1DC66EB9BC1C62B8",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/VFXManager.asset",
+      "sourcePath": "Project/ProjectSettings/VFXManager.asset",
+      "bytes": 465,
+      "sha256Before": "3F31266C7C1910447586E71B041DABD58D8371715AC3142D3E38ACE46121F4AB",
+      "sha256AfterCopy": "3F31266C7C1910447586E71B041DABD58D8371715AC3142D3E38ACE46121F4AB",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/M5-Garden-Layout-20261210.json",
+      "sourcePath": "Documents/TestEvidence/M5-Garden-Layout-20261210.json",
+      "bytes": 14118,
+      "sha256Before": "49026BD21091FD839C270B7BD9658AA9D479CCFDB81BC481EFD31284B18A6D66",
+      "sha256AfterCopy": "49026BD21091FD839C270B7BD9658AA9D479CCFDB81BC481EFD31284B18A6D66",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/GardenTraversal.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/GardenTraversal.cs.meta",
+      "bytes": 60,
+      "sha256Before": "315CC83326AC976D5C03C48AA6BA329C8865B9884AAAF3479D150CCDC945542C",
+      "sha256AfterCopy": "315CC83326AC976D5C03C48AA6BA329C8865B9884AAAF3479D150CCDC945542C",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/EditCommand.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/EditCommand.cs.meta",
+      "bytes": 243,
+      "sha256Before": "1BC9DA22DE41F4A0E053DD9161AE88A44A21D6DFBB86DAB952125018E8E8E439",
+      "sha256AfterCopy": "1BC9DA22DE41F4A0E053DD9161AE88A44A21D6DFBB86DAB952125018E8E8E439",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/XrHeadPoseDriver.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/XrHeadPoseDriver.cs.meta",
+      "bytes": 243,
+      "sha256Before": "6C5290DE282704A8EE140E16E1CE3BA6A39328EBD7D8917FB612322BCD6AA337",
+      "sha256AfterCopy": "6C5290DE282704A8EE140E16E1CE3BA6A39328EBD7D8917FB612322BCD6AA337",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Invoke-PicoIntegrationCleanOpenXrBuild.ps1",
+      "sourcePath": "Tools/Invoke-PicoIntegrationCleanOpenXrBuild.ps1",
+      "bytes": 12765,
+      "sha256Before": "719871E2B712493F2C1516AFAD15A070EDB864AB92E0C35830D62B5A7C2AC9E9",
+      "sha256AfterCopy": "719871E2B712493F2C1516AFAD15A070EDB864AB92E0C35830D62B5A7C2AC9E9",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/StreamingAssets/ThirdParty.meta",
+      "sourcePath": "Project/Assets/StreamingAssets/ThirdParty.meta",
+      "bytes": 172,
+      "sha256Before": "3E4E678FB5F383B5466314DAF3B2C63B9C629F32B219F074F713BDD4C5EB5698",
+      "sha256AfterCopy": "3E4E678FB5F383B5466314DAF3B2C63B9C629F32B219F074F713BDD4C5EB5698",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/XRPackageSettings.asset",
+      "sourcePath": "Project/ProjectSettings/XRPackageSettings.asset",
+      "bytes": 73,
+      "sha256Before": "4CBC8F79D73D844F75EBE7C4D9DEAD01E72BD68E8ED901E926C7E58DD41D56E5",
+      "sha256AfterCopy": "4CBC8F79D73D844F75EBE7C4D9DEAD01E72BD68E8ED901E926C7E58DD41D56E5",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Tools/Verify-SourceCheckpointRebuild.ps1",
+      "sourcePath": "Tools/Verify-SourceCheckpointRebuild.ps1",
+      "bytes": 21898,
+      "sha256Before": "8F4086BA7D008BDECDD53A6B591329DD9C4144F5E840F6E67077628A87E7D35F",
+      "sha256AfterCopy": "8F4086BA7D008BDECDD53A6B591329DD9C4144F5E840F6E67077628A87E7D35F",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_pond.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_pond.asset.meta",
+      "bytes": 188,
+      "sha256Before": "D2F2D73DCFC8B0242B5EA8CBECA24B258AF61EEDB5E2164B63561C8A688FFD6D",
+      "sha256AfterCopy": "D2F2D73DCFC8B0242B5EA8CBECA24B258AF61EEDB5E2164B63561C8A688FFD6D",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PostV6-SourceStatus.md",
+      "sourcePath": "Documents/TestEvidence/PostV6-SourceStatus.md",
+      "bytes": 2675,
+      "sha256Before": "26BCED0211810B4C30FA303CC7B66CDFD631EF25A32DA4DC112920225406DA22",
+      "sha256AfterCopy": "26BCED0211810B4C30FA303CC7B66CDFD631EF25A32DA4DC112920225406DA22",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Tools/Invoke-M3UndoPlayerSmoke.ps1",
+      "sourcePath": "Tools/Invoke-M3UndoPlayerSmoke.ps1",
+      "bytes": 7205,
+      "sha256Before": "A4C6FF4D98E76E05EBE64FA31B184683B406FD0446B9D46DC7CF8C9419F679FF",
+      "sha256AfterCopy": "A4C6FF4D98E76E05EBE64FA31B184683B406FD0446B9D46DC7CF8C9419F679FF",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/GrayboxRoomAdapter.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/GrayboxRoomAdapter.cs.meta",
+      "bytes": 243,
+      "sha256Before": "4E1089028BBE5FE01CBFCC4D7E5D31D1A8C9233FC681AC22B2BE734DA464023F",
+      "sha256AfterCopy": "4E1089028BBE5FE01CBFCC4D7E5D31D1A8C9233FC681AC22B2BE734DA464023F",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Validation/RejectedEditLeaseTests.cs",
+      "sourcePath": "Validation/RejectedEditLeaseTests.cs",
+      "bytes": 12655,
+      "sha256Before": "490FA37BEE28F9235BA2369D969B6A2B73B05738C40AEF5EB874D11EF9222473",
+      "sha256AfterCopy": "490FA37BEE28F9235BA2369D969B6A2B73B05738C40AEF5EB874D11EF9222473",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/M4-RejectedLease-FirstAttempt.json",
+      "sourcePath": "Documents/TestEvidence/M4-RejectedLease-FirstAttempt.json",
+      "bytes": 6990,
+      "sha256Before": "D951650F7D087938EB63658B7E9A96603DC2ADF8CE4B1950B2A804445F71E955",
+      "sha256AfterCopy": "D951650F7D087938EB63658B7E9A96603DC2ADF8CE4B1950B2A804445F71E955",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/AndroidBuildLogValidationTests-20261211T093948216Z.json",
+      "sourcePath": "Documents/TestEvidence/AndroidBuildLogValidationTests-20261211T093948216Z.json",
+      "bytes": 2987,
+      "sha256Before": "47E5DD902CEB6388285CA23B06467BE32D32D5B3311E3C088E484B285F367380",
+      "sha256AfterCopy": "47E5DD902CEB6388285CA23B06467BE32D32D5B3311E3C088E484B285F367380",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/Decisions.md",
+      "sourcePath": "Documents/Decisions.md",
+      "bytes": 45254,
+      "sha256Before": "2533D416323E12B6FCF6C5CBA5D4D0BF5A9E5564A3178326477DCC15FE4B3465",
+      "sha256AfterCopy": "2533D416323E12B6FCF6C5CBA5D4D0BF5A9E5564A3178326477DCC15FE4B3465",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/XR/Loaders/OpenXRLoader.asset",
+      "sourcePath": "Project/Assets/XR/Loaders/OpenXRLoader.asset",
+      "bytes": 401,
+      "sha256Before": "6489CD5500C64A356888E57846A3B8580B288E18B5BBE7472BC13A10405D7915",
+      "sha256AfterCopy": "6489CD5500C64A356888E57846A3B8580B288E18B5BBE7472BC13A10405D7915",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PostV6-CoreTests-20261210T123000000Z.json",
+      "sourcePath": "Documents/TestEvidence/PostV6-CoreTests-20261210T123000000Z.json",
+      "bytes": 14597,
+      "sha256Before": "C5009DF117A4F424A68E16FF22EC9BD0862D5EFEABFC3A24390757092C5B7371",
+      "sha256AfterCopy": "C5009DF117A4F424A68E16FF22EC9BD0862D5EFEABFC3A24390757092C5B7371",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/DeviceInventory-20261212T161355258Z.json",
+      "sourcePath": "Documents/TestEvidence/DeviceInventory-20261212T161355258Z.json",
+      "bytes": 20743,
+      "sha256Before": "B918A6C3044B762DBC942AB1AB436A43B24CEDC137AAC27527AB8F268D1D82CA",
+      "sha256AfterCopy": "B918A6C3044B762DBC942AB1AB436A43B24CEDC137AAC27527AB8F268D1D82CA",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Tools/Install-PicoGardenCandidate.ps1",
+      "sourcePath": "Tools/Install-PicoGardenCandidate.ps1",
+      "bytes": 22233,
+      "sha256Before": "0A34D2102855DE1032E76FA83D3C89981F374BC72AE20E7D250A38537D6BD40E",
+      "sha256AfterCopy": "0A34D2102855DE1032E76FA83D3C89981F374BC72AE20E7D250A38537D6BD40E",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Validation/XrViewPlayModeSmoke.cs",
+      "sourcePath": "Validation/XrViewPlayModeSmoke.cs",
+      "bytes": 91035,
+      "sha256Before": "E6D1D700C7EA1B71886887C208348DDDDEB0093A9AE74301E584BF69C622D21C",
+      "sha256AfterCopy": "E6D1D700C7EA1B71886887C208348DDDDEB0093A9AE74301E584BF69C622D21C",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "ACTION_GUIDE.md",
+      "sourcePath": "ACTION_GUIDE.md",
+      "bytes": 65113,
+      "sha256Before": "44BBB412AE46AAF15CFE7911F06D2920C285A0AB517020E5C0EB2F3DC8593518",
+      "sha256AfterCopy": "44BBB412AE46AAF15CFE7911F06D2920C285A0AB517020E5C0EB2F3DC8593518",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261212T170751197Z-Garden.json",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261212T170751197Z-Garden.json",
+      "bytes": 5896,
+      "sha256Before": "2B9CA27B6128B666831C9EFBB42D5845A137ADEC09105375AECC5135BF9AB58D",
+      "sha256AfterCopy": "2B9CA27B6128B666831C9EFBB42D5845A137ADEC09105375AECC5135BF9AB58D",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/XR/Loaders/OpenXRLoader.asset.meta",
+      "sourcePath": "Project/Assets/XR/Loaders/OpenXRLoader.asset.meta",
+      "bytes": 189,
+      "sha256Before": "FC02F87A123CC269C537F222C894715916F9B0AF7E790D72461EF2889376A40B",
+      "sha256AfterCopy": "FC02F87A123CC269C537F222C894715916F9B0AF7E790D72461EF2889376A40B",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Stage-M1WindowsSmoke.ps1",
+      "sourcePath": "Tools/Stage-M1WindowsSmoke.ps1",
+      "bytes": 4670,
+      "sha256Before": "ED795982F6927DAE8B2E7FD6E602680B57F53D73CBE5161B27F0C0B3E072F3D0",
+      "sha256AfterCopy": "ED795982F6927DAE8B2E7FD6E602680B57F53D73CBE5161B27F0C0B3E072F3D0",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Documents/UserGuide.md",
+      "sourcePath": "Documents/UserGuide.md",
+      "bytes": 7454,
+      "sha256Before": "E60E0DDB71FBDAB4A6493BD66AF5A93CFBE5A0F9C15A119C913897613955571E",
+      "sha256AfterCopy": "E60E0DDB71FBDAB4A6493BD66AF5A93CFBE5A0F9C15A119C913897613955571E",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261212T175659083Z-Garden.json",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261212T175659083Z-Garden.json",
+      "bytes": 5896,
+      "sha256Before": "03FE826771291457DDE59D982C1A85EDD1EFE8C7FE8843955F0C3CCA1429DA6B",
+      "sha256AfterCopy": "03FE826771291457DDE59D982C1A85EDD1EFE8C7FE8843955F0C3CCA1429DA6B",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261210T032005320Z-Garden.json",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261210T032005320Z-Garden.json",
+      "bytes": 5901,
+      "sha256Before": "CA397ACC0668E9DC1CC19A983DA182F72BF3984FD0D23BDE26BFE3E9ECBAD358",
+      "sha256AfterCopy": "CA397ACC0668E9DC1CC19A983DA182F72BF3984FD0D23BDE26BFE3E9ECBAD358",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/RoomPlayerSmokeTest.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/RoomPlayerSmokeTest.cs.meta",
+      "bytes": 243,
+      "sha256Before": "753C8FCDF9D570EABF1C5C85D184B26E4F75FC8B37EA31E0CEF1FECC2145C21A",
+      "sha256AfterCopy": "753C8FCDF9D570EABF1C5C85D184B26E4F75FC8B37EA31E0CEF1FECC2145C21A",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/GrayboxRoomAdapter.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/GrayboxRoomAdapter.cs",
+      "bytes": 41566,
+      "sha256Before": "8B1049C7281E1A792848BB11A914E0F5EA668A088DA0B682E935DDF784FA1090",
+      "sha256AfterCopy": "8B1049C7281E1A792848BB11A914E0F5EA668A088DA0B682E935DDF784FA1090",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261210T032005320Z.json",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261210T032005320Z.json",
+      "bytes": 89611,
+      "sha256Before": "76BA5D6BC0840565BFB151538DF023E654C0B26F729345FB94B17EC7C014383E",
+      "sha256AfterCopy": "76BA5D6BC0840565BFB151538DF023E654C0B26F729345FB94B17EC7C014383E",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Scenes/M1-Graybox.unity",
+      "sourcePath": "Project/Assets/_Project/Scenes/M1-Graybox.unity",
+      "bytes": 14945,
+      "sha256Before": "5F467D2EB43BAEC6449A41B073CA6818C078540DE78B6FB0229F702FF6CFF9E2",
+      "sha256AfterCopy": "5F467D2EB43BAEC6449A41B073CA6818C078540DE78B6FB0229F702FF6CFF9E2",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "References/AssetLicenses/NotoSansCJKsc-NOTICE.txt",
+      "sourcePath": "References/AssetLicenses/NotoSansCJKsc-NOTICE.txt",
+      "bytes": 4552,
+      "sha256Before": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D",
+      "sha256AfterCopy": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Validation/VisitorSafetyTests.cs",
+      "sourcePath": "Validation/VisitorSafetyTests.cs",
+      "bytes": 16703,
+      "sha256Before": "3689EB0D5696BEFA6E76B9BEFEECB48EA8B9EE29A4F84AC05651AAC225F30D8B",
+      "sha256AfterCopy": "3689EB0D5696BEFA6E76B9BEFEECB48EA8B9EE29A4F84AC05651AAC225F30D8B",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Tools/New-M2BuildManifest.ps1",
+      "sourcePath": "Tools/New-M2BuildManifest.ps1",
+      "bytes": 7075,
+      "sha256Before": "10DC7B19847136CDB3DD85209F4CFD3B4E1ED697865C6B03ED757BFC9491A42D",
+      "sha256AfterCopy": "10DC7B19847136CDB3DD85209F4CFD3B4E1ED697865C6B03ED757BFC9491A42D",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/VisitCore-20261213.json",
+      "sourcePath": "Documents/TestEvidence/VisitCore-20261213.json",
+      "bytes": 14938,
+      "sha256Before": "2B9CB48F2853C9665E25AB63EAD534F9ECC11C89E3E060B040CE4C1E64A013CC",
+      "sha256AfterCopy": "2B9CB48F2853C9665E25AB63EAD534F9ECC11C89E3E060B040CE4C1E64A013CC",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/FramedTcpHost.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/FramedTcpHost.cs.meta",
+      "bytes": 243,
+      "sha256Before": "641FA8E140580D8A173FD06ED4CE5A1A4A94B9F88D9651F3987CC54A95AB5E85",
+      "sha256AfterCopy": "641FA8E140580D8A173FD06ED4CE5A1A4A94B9F88D9651F3987CC54A95AB5E85",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Invoke-OfflineCoreTests.ps1",
+      "sourcePath": "Tools/Invoke-OfflineCoreTests.ps1",
+      "bytes": 6947,
+      "sha256Before": "26540D29BB730FA81CA82831C280422BECBEEC8CAB4AB66E43777E1FCB4E3609",
+      "sha256AfterCopy": "26540D29BB730FA81CA82831C280422BECBEEC8CAB4AB66E43777E1FCB4E3609",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/XrStartupDiagnostics.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/XrStartupDiagnostics.cs",
+      "bytes": 1597,
+      "sha256Before": "D137BF2ECD7E6413C4515CDE0BECEB2CB001CB77885951EF8074854B511472CE",
+      "sha256AfterCopy": "D137BF2ECD7E6413C4515CDE0BECEB2CB001CB77885951EF8074854B511472CE",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/FramedTcpPeer.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/FramedTcpPeer.cs.meta",
+      "bytes": 243,
+      "sha256Before": "120ACF43E60DFB109FB9AD6165A2C2D6CDA3988EBEEA4610B959B92DB3C4E4B1",
+      "sha256AfterCopy": "120ACF43E60DFB109FB9AD6165A2C2D6CDA3988EBEEA4610B959B92DB3C4E4B1",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/Windows-v10-Visible-Editing-20261213.json",
+      "sourcePath": "Documents/TestEvidence/Windows-v10-Visible-Editing-20261213.json",
+      "bytes": 8660,
+      "sha256Before": "0DF4631507593024FA030B6CE81C7CAE08B61D66A11845805163D7C54D534C7F",
+      "sha256AfterCopy": "0DF4631507593024FA030B6CE81C7CAE08B61D66A11845805163D7C54D534C7F",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/XrGardenMotor.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/XrGardenMotor.cs.meta",
+      "bytes": 60,
+      "sha256Before": "4B60A0AD1621C7576A0CB1FBF5D72EBCFDACF1E4A620A6A6DB665CB3E3DA9BEF",
+      "sha256AfterCopy": "4B60A0AD1621C7576A0CB1FBF5D72EBCFDACF1E4A620A6A6DB665CB3E3DA9BEF",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_paving.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_paving.asset.meta",
+      "bytes": 188,
+      "sha256Before": "03A8CB3A8B21A5BE06EA097C431D1321ED13016F2E5A73FB48EECE2C609E03D5",
+      "sha256AfterCopy": "03A8CB3A8B21A5BE06EA097C431D1321ED13016F2E5A73FB48EECE2C609E03D5",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_low-wall.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_low-wall.asset",
+      "bytes": 12234,
+      "sha256Before": "277D0904FB9EC6C3B94E293DAEC8B03C61C2DFE942648A06B046BA412522D8E3",
+      "sha256AfterCopy": "277D0904FB9EC6C3B94E293DAEC8B03C61C2DFE942648A06B046BA412522D8E3",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Scenes/M4-PicoGardenRoom.unity",
+      "sourcePath": "Project/Assets/_Project/Scenes/M4-PicoGardenRoom.unity",
+      "bytes": 11635,
+      "sha256Before": "53FF6885D1EEC6E73DC10C67F59C776A143A5DB69D76B5BECFE02EE6529B9D5F",
+      "sha256AfterCopy": "53FF6885D1EEC6E73DC10C67F59C776A143A5DB69D76B5BECFE02EE6529B9D5F",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Packages/manifest.json",
+      "sourcePath": "Project/Packages/manifest.json",
+      "bytes": 790,
+      "sha256Before": "FE4B2197BF60CF4CCA533DDABA18E17ED52AA4554AEBF268A4D950CADD3C8BC4",
+      "sha256AfterCopy": "FE4B2197BF60CF4CCA533DDABA18E17ED52AA4554AEBF268A4D950CADD3C8BC4",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_stepping-stone.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_stepping-stone.asset.meta",
+      "bytes": 188,
+      "sha256Before": "9EC6728C68C3A8078F3AAA2A08B361DC6C30BE7E84ACB1346A6A26C8C9328873",
+      "sha256AfterCopy": "9EC6728C68C3A8078F3AAA2A08B361DC6C30BE7E84ACB1346A6A26C8C9328873",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/JiangnanCourtyardTemplate.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/JiangnanCourtyardTemplate.cs",
+      "bytes": 7264,
+      "sha256Before": "CA4EBB6729897339F20E5F1411E994B9EAAE45A2AFFEA8EB443D2475DCCC7F19",
+      "sha256AfterCopy": "CA4EBB6729897339F20E5F1411E994B9EAAE45A2AFFEA8EB443D2475DCCC7F19",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/RoomPlayerSmokeTest.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/RoomPlayerSmokeTest.cs",
+      "bytes": 52901,
+      "sha256Before": "A6135BBBA4E41A0BC8DC931905122010E3B7799712D993F7A74FF8DE9D06E1D0",
+      "sha256AfterCopy": "A6135BBBA4E41A0BC8DC931905122010E3B7799712D993F7A74FF8DE9D06E1D0",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/GrayboxBootstrap.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/GrayboxBootstrap.cs.meta",
+      "bytes": 243,
+      "sha256Before": "2FC39FAC04C32D5342712DDDD7459CF269101AB7D7BAC0665DFC85F33ACB4BA3",
+      "sha256AfterCopy": "2FC39FAC04C32D5342712DDDD7459CF269101AB7D7BAC0665DFC85F33ACB4BA3",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Validation/TcpTransportTests.cs",
+      "sourcePath": "Validation/TcpTransportTests.cs",
+      "bytes": 16700,
+      "sha256Before": "D4AD38ED4A99B9B84A9AE52D674A2CAF62121E6902FDF7B5EB0F90CD5CE50A81",
+      "sha256AfterCopy": "D4AD38ED4A99B9B84A9AE52D674A2CAF62121E6902FDF7B5EB0F90CD5CE50A81",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/MessageFrameCodec.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/MessageFrameCodec.cs.meta",
+      "bytes": 243,
+      "sha256Before": "87E569209FFBC94A386E062A5AFD44968B2386542F3D2E23AC91F7251F977F39",
+      "sha256AfterCopy": "87E569209FFBC94A386E062A5AFD44968B2386542F3D2E23AC91F7251F977F39",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenLines.shader.meta",
+      "sourcePath": "Project/Assets/Resources/GardenLines.shader.meta",
+      "bytes": 201,
+      "sha256Before": "740A11AE575C3F947BDB43BABC30DA2E6F85DB300F5EC4A040B3FD3A5275E701",
+      "sha256AfterCopy": "740A11AE575C3F947BDB43BABC30DA2E6F85DB300F5EC4A040B3FD3A5275E701",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/AndroidBuildLogValidation.ps1",
+      "sourcePath": "Tools/AndroidBuildLogValidation.ps1",
+      "bytes": 2677,
+      "sha256Before": "1611B6D82980BF8AB67F01D9652575963C77B257598F2FB12A76A4A289CD1DAA",
+      "sha256AfterCopy": "1611B6D82980BF8AB67F01D9652575963C77B257598F2FB12A76A4A289CD1DAA",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/EditCommand.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/EditCommand.cs",
+      "bytes": 2327,
+      "sha256Before": "D619CE019F6BDCC23E4FC465799AF33C18EACB652B1A4D67DC1EC15DB4FE571C",
+      "sha256AfterCopy": "D619CE019F6BDCC23E4FC465799AF33C18EACB652B1A4D67DC1EC15DB4FE571C",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Nonfinal-Garden-Release-README.md",
+      "sourcePath": "Tools/Nonfinal-Garden-Release-README.md",
+      "bytes": 2162,
+      "sha256Before": "EBD35518F1B38C5E39DF08C420442B4026DF795FCF8880BC06D5A530006ABC07",
+      "sha256AfterCopy": "EBD35518F1B38C5E39DF08C420442B4026DF795FCF8880BC06D5A530006ABC07",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PhysicalPicoCleanProbe-20261211T062029494Z.json",
+      "sourcePath": "Documents/TestEvidence/PhysicalPicoCleanProbe-20261211T062029494Z.json",
+      "bytes": 41079,
+      "sha256Before": "058210545C019BDF1C46A4CA06AB5E1214FEFBA6A79170C2371CDFDE63074F2D",
+      "sha256AfterCopy": "058210545C019BDF1C46A4CA06AB5E1214FEFBA6A79170C2371CDFDE63074F2D",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Validation/GardenSpaceMapperTests.cs",
+      "sourcePath": "Validation/GardenSpaceMapperTests.cs",
+      "bytes": 8000,
+      "sha256Before": "8A62F29F3EADCE5F8DA3C892DDEAF373AFF9A36BB0CC100C7866156FBF7BF37F",
+      "sha256AfterCopy": "8A62F29F3EADCE5F8DA3C892DDEAF373AFF9A36BB0CC100C7866156FBF7BF37F",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Tools/Package-NonfinalWindowsCheckpoint.ps1",
+      "sourcePath": "Tools/Package-NonfinalWindowsCheckpoint.ps1",
+      "bytes": 13835,
+      "sha256Before": "0A34501C17B32FC15ED3FC6B573B3E7D1CED12CEDE23D55D11B60E43A864D9B7",
+      "sha256AfterCopy": "0A34501C17B32FC15ED3FC6B573B3E7D1CED12CEDE23D55D11B60E43A864D9B7",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/BuildAutomationRoslyn-20261211T092111611Z.json",
+      "sourcePath": "Documents/TestEvidence/BuildAutomationRoslyn-20261211T092111611Z.json",
+      "bytes": 78612,
+      "sha256Before": "2B62297B778EF868B7CF9C8F8DB4B406BE2B211DF2F6DA9357F9B7D892063DC8",
+      "sha256AfterCopy": "2B62297B778EF868B7CF9C8F8DB4B406BE2B211DF2F6DA9357F9B7D892063DC8",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/JiangnanCourtyardTemplate.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/JiangnanCourtyardTemplate.cs.meta",
+      "bytes": 243,
+      "sha256Before": "EDE9BC279BA3B5193A7FC019059AF1EA6868CF6E3BEE27C10257D74A54A5D15C",
+      "sha256AfterCopy": "EDE9BC279BA3B5193A7FC019059AF1EA6868CF6E3BEE27C10257D74A54A5D15C",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Scenes/M4-PicoGardenRoom.unity.meta",
+      "sourcePath": "Project/Assets/_Project/Scenes/M4-PicoGardenRoom.unity.meta",
+      "bytes": 155,
+      "sha256Before": "E9EEBD9A5C934D59412DADE69D1977428193B2A324ADDD2CB53902BD78F4287C",
+      "sha256AfterCopy": "E9EEBD9A5C934D59412DADE69D1977428193B2A324ADDD2CB53902BD78F4287C",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PhysicalPicoGardenCandidate-20261211T102617162Z.json",
+      "sourcePath": "Documents/TestEvidence/PhysicalPicoGardenCandidate-20261211T102617162Z.json",
+      "bytes": 104108,
+      "sha256Before": "81E5EF8D43E304945CE4FEBEAB155996E0D4BB4BD03E67A23BB8125D90F8CAD8",
+      "sha256AfterCopy": "81E5EF8D43E304945CE4FEBEAB155996E0D4BB4BD03E67A23BB8125D90F8CAD8",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_low-wall.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_low-wall.asset.meta",
+      "bytes": 188,
+      "sha256Before": "FA5F864D0127AF3D9CEE228D0DCC885E8626D24044AF758EF9A8F6CB6D9E2F91",
+      "sha256AfterCopy": "FA5F864D0127AF3D9CEE228D0DCC885E8626D24044AF758EF9A8F6CB6D9E2F91",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/V1-Acceptance-v10.csv",
+      "sourcePath": "Documents/TestEvidence/V1-Acceptance-v10.csv",
+      "bytes": 20072,
+      "sha256Before": "56E98B665D8ED33A8D3E41E53FB52C343F0508D73545B05926C7799C6A35C755",
+      "sha256AfterCopy": "56E98B665D8ED33A8D3E41E53FB52C343F0508D73545B05926C7799C6A35C755",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Validation/PicoRoomPeerDiagnostic.cs",
+      "sourcePath": "Validation/PicoRoomPeerDiagnostic.cs",
+      "bytes": 23741,
+      "sha256Before": "BCDA9632A3CA4215DD1E48EECC90E1C633BA34AFC1BD57EC4F7128EE0C739917",
+      "sha256AfterCopy": "BCDA9632A3CA4215DD1E48EECC90E1C633BA34AFC1BD57EC4F7128EE0C739917",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Tools/Start-PicoEmulator.bat",
+      "sourcePath": "Tools/Start-PicoEmulator.bat",
+      "bytes": 2407,
+      "sha256Before": "33F151C32E2FC701E0D7A73E227BDB842D3C8B2990E48BC8D029845CD829D562",
+      "sha256AfterCopy": "33F151C32E2FC701E0D7A73E227BDB842D3C8B2990E48BC8D029845CD829D562",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Persistence/WorkStore.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Persistence/WorkStore.cs.meta",
+      "bytes": 243,
+      "sha256Before": "F50EC51EF94A52ADD2778B5F78BFA60121FB9514C533E63910D88BAC4FD38520",
+      "sha256AfterCopy": "F50EC51EF94A52ADD2778B5F78BFA60121FB9514C533E63910D88BAC4FD38520",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PicoGardenRoomBuild-20261209T152446496Z.json",
+      "sourcePath": "Documents/TestEvidence/PicoGardenRoomBuild-20261209T152446496Z.json",
+      "bytes": 2987,
+      "sha256Before": "91D4DC97367A587D45D2471E5C7059168CABC551EEF5A8AB0347575B66C7B199",
+      "sha256AfterCopy": "91D4DC97367A587D45D2471E5C7059168CABC551EEF5A8AB0347575B66C7B199",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Tools/Invoke-M3EditorPlayerSmoke.ps1",
+      "sourcePath": "Tools/Invoke-M3EditorPlayerSmoke.ps1",
+      "bytes": 5122,
+      "sha256Before": "0D07821AE033F0FB87E6D76B646BE3995578FB2CE4B2799B3F6752102FFBF450",
+      "sha256AfterCopy": "0D07821AE033F0FB87E6D76B646BE3995578FB2CE4B2799B3F6752102FFBF450",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Tools/Capture-PhysicalPicoGardenScreen.ps1",
+      "sourcePath": "Tools/Capture-PhysicalPicoGardenScreen.ps1",
+      "bytes": 12140,
+      "sha256Before": "0B492C80820411059A7404C4EDB482A9843C5D5206B81E6EF47400A0005128C9",
+      "sha256AfterCopy": "0B492C80820411059A7404C4EDB482A9843C5D5206B81E6EF47400A0005128C9",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Validation/WorkRootResolverTests.cs",
+      "sourcePath": "Validation/WorkRootResolverTests.cs",
+      "bytes": 2987,
+      "sha256Before": "CCF3E99D9E23C6FA7AE86ECABF7A47670DD5FD27576A16C8079481BAA0FCE037",
+      "sha256AfterCopy": "CCF3E99D9E23C6FA7AE86ECABF7A47670DD5FD27576A16C8079481BAA0FCE037",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/FramedTcpHost.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/FramedTcpHost.cs",
+      "bytes": 7766,
+      "sha256Before": "33BBE1E2503E8149384136CEB69DAFBD75FDC8241A86437313C6252D297AE2E8",
+      "sha256AfterCopy": "33BBE1E2503E8149384136CEB69DAFBD75FDC8241A86437313C6252D297AE2E8",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Validation/GardenPresentationAudit.cs",
+      "sourcePath": "Validation/GardenPresentationAudit.cs",
+      "bytes": 14311,
+      "sha256Before": "9107D555C7D9636CB7C397C48FAFC5A344C02FE5823A9B74752372A04ADD9261",
+      "sha256AfterCopy": "9107D555C7D9636CB7C397C48FAFC5A344C02FE5823A9B74752372A04ADD9261",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/WorkRootCore-20261213T050600Z.json",
+      "sourcePath": "Documents/TestEvidence/WorkRootCore-20261213T050600Z.json",
+      "bytes": 15501,
+      "sha256Before": "9CB136A819FB8DD821B8681A42C042E3869CDE297F62DF8E5523E7C235645872",
+      "sha256AfterCopy": "9CB136A819FB8DD821B8681A42C042E3869CDE297F62DF8E5523E7C235645872",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Validation/EditorAssetLibraryTests.cs",
+      "sourcePath": "Validation/EditorAssetLibraryTests.cs",
+      "bytes": 1842,
+      "sha256Before": "B8C3F1733178A2967A59D6B70085B347A047280C82F84203E1B72272F27502A1",
+      "sha256AfterCopy": "B8C3F1733178A2967A59D6B70085B347A047280C82F84203E1B72272F27502A1",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Tools/Invoke-PicoFreeWindowsBuild.ps1",
+      "sourcePath": "Tools/Invoke-PicoFreeWindowsBuild.ps1",
+      "bytes": 16712,
+      "sha256Before": "F566EC9F9CA358476E7EF8FE6F811C9118038E3E5D4A6056B0DAE884BBE1C460",
+      "sha256AfterCopy": "F566EC9F9CA358476E7EF8FE6F811C9118038E3E5D4A6056B0DAE884BBE1C460",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Tools/Get-PicoDeviceInfo.ps1",
+      "sourcePath": "Tools/Get-PicoDeviceInfo.ps1",
+      "bytes": 17915,
+      "sha256Before": "1F172441F8B643590A4C292C9700D73BA45E1B1E2DC24C780A4869D314785C69",
+      "sha256AfterCopy": "1F172441F8B643590A4C292C9700D73BA45E1B1E2DC24C780A4869D314785C69",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/NavMeshAreas.asset",
+      "sourcePath": "Project/ProjectSettings/NavMeshAreas.asset",
+      "bytes": 1361,
+      "sha256Before": "7EBBF8F53B8033104E1878B95CA07A28D0954092D81C220F14196A42F651E658",
+      "sha256AfterCopy": "7EBBF8F53B8033104E1878B95CA07A28D0954092D81C220F14196A42F651E658",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/RoomWireMessage.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/RoomWireMessage.cs.meta",
+      "bytes": 243,
+      "sha256Before": "AA21CDAC0C1CA3459A5FE1712458D265A484B40C1C219880217BD1527918970C",
+      "sha256AfterCopy": "AA21CDAC0C1CA3459A5FE1712458D265A484B40C1C219880217BD1527918970C",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/Pico4Acceptance.md",
+      "sourcePath": "Documents/Pico4Acceptance.md",
+      "bytes": 10423,
+      "sha256Before": "CAC9B166AC659028B140773424820E9C5E7793D526B4D670EB4646A5956B65CD",
+      "sha256AfterCopy": "CAC9B166AC659028B140773424820E9C5E7793D526B4D670EB4646A5956B65CD",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/ThirdPartyAssets.csv",
+      "sourcePath": "Documents/ThirdPartyAssets.csv",
+      "bytes": 648,
+      "sha256Before": "486327F301BF384B58983246D223EE6DBF91B8ABC045D19F14A5B7430C0410EE",
+      "sha256AfterCopy": "486327F301BF384B58983246D223EE6DBF91B8ABC045D19F14A5B7430C0410EE",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/RoomProtocolCoordinator.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/RoomProtocolCoordinator.cs",
+      "bytes": 28744,
+      "sha256Before": "8F8F4D6BF9C7E87783BF01767BC810F1F71FB1DCA735A80BC5AC0EAA7D4EDC93",
+      "sha256AfterCopy": "8F8F4D6BF9C7E87783BF01767BC810F1F71FB1DCA735A80BC5AC0EAA7D4EDC93",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/Physics2DSettings.asset",
+      "sourcePath": "Project/ProjectSettings/Physics2DSettings.asset",
+      "bytes": 1635,
+      "sha256Before": "531861618163B01648A075414F6E864506AD8FE0A0D4D0096AA1FBBFCD3937DC",
+      "sha256AfterCopy": "531861618163B01648A075414F6E864506AD8FE0A0D4D0096AA1FBBFCD3937DC",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Tools/Invoke-WindowsWorkRootSmoke.ps1",
+      "sourcePath": "Tools/Invoke-WindowsWorkRootSmoke.ps1",
+      "bytes": 11297,
+      "sha256Before": "8CDFA346D71DC4C5384C061D4A3C54AD74D329B64DD4B62C8D98184A79FC73E0",
+      "sha256AfterCopy": "8CDFA346D71DC4C5384C061D4A3C54AD74D329B64DD4B62C8D98184A79FC73E0",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/M1-PicoIntegrationEmulator-XR.md",
+      "sourcePath": "Documents/TestEvidence/M1-PicoIntegrationEmulator-XR.md",
+      "bytes": 4030,
+      "sha256Before": "10CF0D07B5E5B592BAA081490040647620ADE4709EB31D4D0C0E08873EFE2E1E",
+      "sha256AfterCopy": "10CF0D07B5E5B592BAA081490040647620ADE4709EB31D4D0C0E08873EFE2E1E",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_moon-wall.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_moon-wall.asset.meta",
+      "bytes": 188,
+      "sha256Before": "ADF978818876D7B43E68EE5FFD73725726E39B7F6782B04AD98F60E3EC7249F7",
+      "sha256AfterCopy": "ADF978818876D7B43E68EE5FFD73725726E39B7F6782B04AD98F60E3EC7249F7",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_bamboo-dense.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_bamboo-dense.asset.meta",
+      "bytes": 188,
+      "sha256Before": "AC717DF52EEFD04913AE33A6AD36723F1F215AECD5A9FB16D25519144C7CB540",
+      "sha256AfterCopy": "AC717DF52EEFD04913AE33A6AD36723F1F215AECD5A9FB16D25519144C7CB540",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/InputManager.asset",
+      "sourcePath": "Project/ProjectSettings/InputManager.asset",
+      "bytes": 5816,
+      "sha256Before": "D0F454DDB880912ABCAE92E3E12957A7446786BA89E24937E019FF3BBC0D4300",
+      "sha256AfterCopy": "D0F454DDB880912ABCAE92E3E12957A7446786BA89E24937E019FF3BBC0D4300",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/PresetManager.asset",
+      "sourcePath": "Project/ProjectSettings/PresetManager.asset",
+      "bytes": 146,
+      "sha256Before": "29C125923FE6E29F90190D4FCE1C82D660E7051546E2C9D02908D18C9CF2436C",
+      "sha256AfterCopy": "29C125923FE6E29F90190D4FCE1C82D660E7051546E2C9D02908D18C9CF2436C",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Scenes/M1-Graybox.unity.meta",
+      "sourcePath": "Project/Assets/_Project/Scenes/M1-Graybox.unity.meta",
+      "bytes": 155,
+      "sha256Before": "E0AF833C043C9FAE1F2F0B9A8E137762223ECB8CACDE3D520D4BE257864B085D",
+      "sha256AfterCopy": "E0AF833C043C9FAE1F2F0B9A8E137762223ECB8CACDE3D520D4BE257864B085D",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/WindowsCleanCandidate-VisibleSmoke-20261209.md",
+      "sourcePath": "Documents/TestEvidence/WindowsCleanCandidate-VisibleSmoke-20261209.md",
+      "bytes": 2398,
+      "sha256Before": "20BA42562FDD03693C2317D8F44BBB3597528BB18A4A6C0F1B9756A9A5B2A8D7",
+      "sha256AfterCopy": "20BA42562FDD03693C2317D8F44BBB3597528BB18A4A6C0F1B9756A9A5B2A8D7",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Scenes/M1-OpenXR-Probe.unity",
+      "sourcePath": "Project/Assets/_Project/Scenes/M1-OpenXR-Probe.unity",
+      "bytes": 15400,
+      "sha256Before": "229443282DF8760EB9BA5B313658D3665E917D3738DD4B8BAA07E1DEE25D9C49",
+      "sha256AfterCopy": "229443282DF8760EB9BA5B313658D3665E917D3738DD4B8BAA07E1DEE25D9C49",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_wall.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_wall.asset",
+      "bytes": 84791,
+      "sha256Before": "6D61879F6B52E721C0DA8006DCFD881941F4AF85159DE7A3DF9EC85DF683DF07",
+      "sha256AfterCopy": "6D61879F6B52E721C0DA8006DCFD881941F4AF85159DE7A3DF9EC85DF683DF07",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PicoGardenRoomColdStart-20261210.md",
+      "sourcePath": "Documents/TestEvidence/PicoGardenRoomColdStart-20261210.md",
+      "bytes": 6080,
+      "sha256Before": "F7CFE8454EE395E73C8274F478306F12F6C11BDB49445A303473A79B345F75B6",
+      "sha256AfterCopy": "F7CFE8454EE395E73C8274F478306F12F6C11BDB49445A303473A79B345F75B6",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels.meta",
+      "bytes": 172,
+      "sha256Before": "2C78A2DD4B8858980AC17D02A603697B523EBD286C8C387A2D567F195B8D1E6A",
+      "sha256AfterCopy": "2C78A2DD4B8858980AC17D02A603697B523EBD286C8C387A2D567F195B8D1E6A",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Test-AndroidBuildLogValidation.ps1",
+      "sourcePath": "Tools/Test-AndroidBuildLogValidation.ps1",
+      "bytes": 8363,
+      "sha256Before": "6DCBFB1CDF9D9CFC9823F0FDBC30DFD4899450ACB1BD5E6AC731B5A35BA5B785",
+      "sha256AfterCopy": "6DCBFB1CDF9D9CFC9823F0FDBC30DFD4899450ACB1BD5E6AC731B5A35BA5B785",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/GardenTraversal.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/GardenTraversal.cs",
+      "bytes": 5930,
+      "sha256Before": "113C2D38BD66C9C14A0A90AB376EEF531A11425FF2989F8BFA7192A3BF9BFBD9",
+      "sha256AfterCopy": "113C2D38BD66C9C14A0A90AB376EEF531A11425FF2989F8BFA7192A3BF9BFBD9",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_industry_crate.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_industry_crate.asset.meta",
+      "bytes": 188,
+      "sha256Before": "DC90BD7A1A1CF01C59B826317C5D050F70A7A5CC4147A60485E7DFF734BDE782",
+      "sha256AfterCopy": "DC90BD7A1A1CF01C59B826317C5D050F70A7A5CC4147A60485E7DFF734BDE782",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Invoke-PicoEmulatorApkSmoke.ps1",
+      "sourcePath": "Tools/Invoke-PicoEmulatorApkSmoke.ps1",
+      "bytes": 113207,
+      "sha256Before": "606D2D24E493E7BD2EBE29DF3D8981F9523A8A790B9BEFA0079615D913425EA9",
+      "sha256AfterCopy": "606D2D24E493E7BD2EBE29DF3D8981F9523A8A790B9BEFA0079615D913425EA9",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "References/AssetLicenses/NotoSansCJKsc-Provenance.md",
+      "sourcePath": "References/AssetLicenses/NotoSansCJKsc-Provenance.md",
+      "bytes": 3399,
+      "sha256Before": "A7C6773A24544E0F9C26D6F66F95778BBA99FE83C156537A9866063382583098",
+      "sha256AfterCopy": "A7C6773A24544E0F9C26D6F66F95778BBA99FE83C156537A9866063382583098",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Tools/Publish-NonfinalGardenCandidate.ps1",
+      "sourcePath": "Tools/Publish-NonfinalGardenCandidate.ps1",
+      "bytes": 52026,
+      "sha256Before": "5D9EBC0A6DEE4E293B6167EAC4EF24443E955BEA65A34264C20F100BAC6DDEEE",
+      "sha256AfterCopy": "5D9EBC0A6DEE4E293B6167EAC4EF24443E955BEA65A34264C20F100BAC6DDEEE",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/README.md",
+      "sourcePath": "Project/README.md",
+      "bytes": 5452,
+      "sha256Before": "0234C6686727E85F2E066A4051D326ED79D0C07B81CA12D1CA8D7322F290FF24",
+      "sha256AfterCopy": "0234C6686727E85F2E066A4051D326ED79D0C07B81CA12D1CA8D7322F290FF24",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PicoGardenRoomBuild-20261210T024026484Z.json",
+      "sourcePath": "Documents/TestEvidence/PicoGardenRoomBuild-20261210T024026484Z.json",
+      "bytes": 23902,
+      "sha256Before": "093460A93B4B29A1C3823BB76C93CD9A8D144ABAC444DFF116984D01F5400C17",
+      "sha256AfterCopy": "093460A93B4B29A1C3823BB76C93CD9A8D144ABAC444DFF116984D01F5400C17",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/MessageFrameCodec.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/MessageFrameCodec.cs",
+      "bytes": 3496,
+      "sha256Before": "12A60300587AF2ED968392483D70D9128E463725FD9D3984617D0F53089E93CB",
+      "sha256AfterCopy": "12A60300587AF2ED968392483D70D9128E463725FD9D3984617D0F53089E93CB",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/RoomUndoLedger.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/RoomUndoLedger.cs",
+      "bytes": 4357,
+      "sha256Before": "1295581F1DB06AFE716E9135833985FE58884D595306F2F9F19861B22B99C971",
+      "sha256AfterCopy": "1295581F1DB06AFE716E9135833985FE58884D595306F2F9F19861B22B99C971",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "References/AssetLicenses/NotoSansCJKsc-OFL-1.1.txt",
+      "sourcePath": "References/AssetLicenses/NotoSansCJKsc-OFL-1.1.txt",
+      "bytes": 4301,
+      "sha256Before": "6A73F9541C2DE74158C0E7CF6B0A58EF774F5A780BF191F2D7EC9CC53EFE2BF2",
+      "sha256AfterCopy": "6A73F9541C2DE74158C0E7CF6B0A58EF774F5A780BF191F2D7EC9CC53EFE2BF2",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Editor/BuildAutomation.cs",
+      "sourcePath": "Project/Assets/_Project/Editor/BuildAutomation.cs",
+      "bytes": 46256,
+      "sha256Before": "3931022B5B0551245FA003E3DE412A39ED48F10AFB6BE729D8C8B2E95E596FB6",
+      "sha256AfterCopy": "3931022B5B0551245FA003E3DE412A39ED48F10AFB6BE729D8C8B2E95E596FB6",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_lattice-wall.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_lattice-wall.asset",
+      "bytes": 42469,
+      "sha256Before": "DA110DBF2838F510138FA88C12EF4FF8C1A945D3BB2CD79BB12581DDCC33F651",
+      "sha256AfterCopy": "DA110DBF2838F510138FA88C12EF4FF8C1A945D3BB2CD79BB12581DDCC33F651",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_lattice-wall.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_lattice-wall.asset.meta",
+      "bytes": 188,
+      "sha256Before": "02E728C75134FAD82BDA96847DA58ACF9A01317258D4F61CEF4A15C124F86869",
+      "sha256AfterCopy": "02E728C75134FAD82BDA96847DA58ACF9A01317258D4F61CEF4A15C124F86869",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "GOAL_PROMPT.md",
+      "sourcePath": "GOAL_PROMPT.md",
+      "bytes": 6568,
+      "sha256Before": "6EC0CE282DFB86CD633557B470C08E3B234AA7AEF6C0CA7C5662A02E002070F5",
+      "sha256AfterCopy": "6EC0CE282DFB86CD633557B470C08E3B234AA7AEF6C0CA7C5662A02E002070F5",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/Progress.md",
+      "sourcePath": "Documents/Progress.md",
+      "bytes": 73403,
+      "sha256Before": "D762C0113FE4C955EECD57A1DA6F7CED543E43A7C478FFE044F8F83323DCEC32",
+      "sha256AfterCopy": "D762C0113FE4C955EECD57A1DA6F7CED543E43A7C478FFE044F8F83323DCEC32",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Editor.meta",
+      "sourcePath": "Project/Assets/_Project/Editor.meta",
+      "bytes": 172,
+      "sha256Before": "EE558CB33E4BF89DD5FF2189B29FBEBF389123C339238EB3983FC83DFA791A1D",
+      "sha256AfterCopy": "EE558CB33E4BF89DD5FF2189B29FBEBF389123C339238EB3983FC83DFA791A1D",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/SourceArchiveCoreTests-20261211T095400Z.json",
+      "sourcePath": "Documents/TestEvidence/SourceArchiveCoreTests-20261211T095400Z.json",
+      "bytes": 14664,
+      "sha256Before": "E93468E8C729184814C361A188F840D416DC920A4F4D33E8A076E4BBC939DF05",
+      "sha256AfterCopy": "E93468E8C729184814C361A188F840D416DC920A4F4D33E8A076E4BBC939DF05",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/GraphicsSettings.asset",
+      "sourcePath": "Project/ProjectSettings/GraphicsSettings.asset",
+      "bytes": 2392,
+      "sha256Before": "96FBEC3A726513347293FB201477836277ADE290A0BD7BD473CEA90FFE896820",
+      "sha256AfterCopy": "96FBEC3A726513347293FB201477836277ADE290A0BD7BD473CEA90FFE896820",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/M4-RejectedLeaseRelay-FirstAttempt.json",
+      "sourcePath": "Documents/TestEvidence/M4-RejectedLeaseRelay-FirstAttempt.json",
+      "bytes": 7075,
+      "sha256Before": "97BF47C6E505CBF67F530F309DA56694A6440320263C03619843F71DDA1F4807",
+      "sha256AfterCopy": "97BF47C6E505CBF67F530F309DA56694A6440320263C03619843F71DDA1F4807",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Tools/Invoke-PhysicalPicoCleanProbe.ps1",
+      "sourcePath": "Tools/Invoke-PhysicalPicoCleanProbe.ps1",
+      "bytes": 21645,
+      "sha256Before": "460BE82A1EBD639E382A124C13DD0D816B78C34B664D326EB37DCB34C7708AAF",
+      "sha256AfterCopy": "460BE82A1EBD639E382A124C13DD0D816B78C34B664D326EB37DCB34C7708AAF",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Tools/Source-Checkpoint-README.md",
+      "sourcePath": "Tools/Source-Checkpoint-README.md",
+      "bytes": 3300,
+      "sha256Before": "279AE16AF8695B6CA25135C381FD86B00448A74390549535B80FD7B96F877634",
+      "sha256AfterCopy": "279AE16AF8695B6CA25135C381FD86B00448A74390549535B80FD7B96F877634",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/M1-Runtime-Check.md",
+      "sourcePath": "Documents/M1-Runtime-Check.md",
+      "bytes": 3190,
+      "sha256Before": "962347B41937F3F8C3DCC3ADF157B50F020781826EB5674B816ABC3E684D4CDF",
+      "sha256AfterCopy": "962347B41937F3F8C3DCC3ADF157B50F020781826EB5674B816ABC3E684D4CDF",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/PicoGardenRoomView.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/PicoGardenRoomView.cs.meta",
+      "bytes": 243,
+      "sha256Before": "ACE586FBEDD8A8D4050455D77DC530A2C568DDC5BD3C922F2A298CBF95FF9CDA",
+      "sha256AfterCopy": "ACE586FBEDD8A8D4050455D77DC530A2C568DDC5BD3C922F2A298CBF95FF9CDA",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Capture-PhysicalPicoRuntimeState.ps1",
+      "sourcePath": "Tools/Capture-PhysicalPicoRuntimeState.ps1",
+      "bytes": 11604,
+      "sha256Before": "52C397E6CE6B6B77EB9AE75ECF2B425BBD0739BF4A42B57C0122CCFD95851AF5",
+      "sha256AfterCopy": "52C397E6CE6B6B77EB9AE75ECF2B425BBD0739BF4A42B57C0122CCFD95851AF5",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Persistence/WorkStore.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Persistence/WorkStore.cs",
+      "bytes": 23938,
+      "sha256Before": "4C271AD6F98E743903483BE7E9C461D9AE10F877C2BA4D89CE38EB45689D7302",
+      "sha256AfterCopy": "4C271AD6F98E743903483BE7E9C461D9AE10F877C2BA4D89CE38EB45689D7302",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Start-M2VisiblePlayer.ps1",
+      "sourcePath": "Tools/Start-M2VisiblePlayer.ps1",
+      "bytes": 2765,
+      "sha256Before": "CEE207B35CE7B669D75CA8ACBB26BB34AD81429152351F6CE6A5E49BEC562944",
+      "sha256AfterCopy": "CEE207B35CE7B669D75CA8ACBB26BB34AD81429152351F6CE6A5E49BEC562944",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/TagManager.asset",
+      "sourcePath": "Project/ProjectSettings/TagManager.asset",
+      "bytes": 378,
+      "sha256Before": "8E18B1C820E9C09E16BBD1F1B7842E9FB3B0158A0921B0964E0B8FA12C6E2C01",
+      "sha256AfterCopy": "8E18B1C820E9C09E16BBD1F1B7842E9FB3B0158A0921B0964E0B8FA12C6E2C01",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PhysicalPicoRelaunch-20261211T073201161Z.json",
+      "sourcePath": "Documents/TestEvidence/PhysicalPicoRelaunch-20261211T073201161Z.json",
+      "bytes": 367631,
+      "sha256Before": "010268D5808D51DA106BDCDF26F8B689B1A28845E036DCF3FB0B8C36BCBC6DCB",
+      "sha256AfterCopy": "010268D5808D51DA106BDCDF26F8B689B1A28845E036DCF3FB0B8C36BCBC6DCB",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PhysicalPicoGardenScreen-20261211T110647031Z.json",
+      "sourcePath": "Documents/TestEvidence/PhysicalPicoGardenScreen-20261211T110647031Z.json",
+      "bytes": 2314,
+      "sha256Before": "A4D477797CB6CEC131F2E4A81E3ECEDBC7011459169009DDDC3725EF0EA8C48C",
+      "sha256AfterCopy": "A4D477797CB6CEC131F2E4A81E3ECEDBC7011459169009DDDC3725EF0EA8C48C",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/ProjectVersion.txt",
+      "sourcePath": "Project/ProjectSettings/ProjectVersion.txt",
+      "bytes": 89,
+      "sha256Before": "531649495EB7AB75D1D0B927BBE1ACFE8038DF6F5DF8E3DD7B02ED584BE65936",
+      "sha256AfterCopy": "531649495EB7AB75D1D0B927BBE1ACFE8038DF6F5DF8E3DD7B02ED584BE65936",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/XR/Loaders.meta",
+      "sourcePath": "Project/Assets/XR/Loaders.meta",
+      "bytes": 172,
+      "sha256Before": "63E2CF60A3F941EAC84BBEA66CB2571BE3E3B2F5E2018AA8423445BF80FC791E",
+      "sha256AfterCopy": "63E2CF60A3F941EAC84BBEA66CB2571BE3E3B2F5E2018AA8423445BF80FC791E",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/XR/Settings/OpenXR Package Settings.asset.meta",
+      "sourcePath": "Project/Assets/XR/Settings/OpenXR Package Settings.asset.meta",
+      "bytes": 189,
+      "sha256Before": "E6BF04F4390479F5BACDAB1AFAB2E82E089B3B36C0A9E61D4583248BFCA8F611",
+      "sha256AfterCopy": "E6BF04F4390479F5BACDAB1AFAB2E82E089B3B36C0A9E61D4583248BFCA8F611",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/RoomGrayboxView.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/RoomGrayboxView.cs.meta",
+      "bytes": 243,
+      "sha256Before": "20D20356FE7499414FB596CEEACB71E764E4761C64227214B04F67ED3E85D87E",
+      "sha256AfterCopy": "20D20356FE7499414FB596CEEACB71E764E4761C64227214B04F67ED3E85D87E",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Start-NonfinalWindowsCheckpoint.ps1",
+      "sourcePath": "Tools/Start-NonfinalWindowsCheckpoint.ps1",
+      "bytes": 6891,
+      "sha256Before": "17D281BFFD010FE5DC386C98621F1E3A187CAEFBC448E3E307293F8C0E03F216",
+      "sha256AfterCopy": "17D281BFFD010FE5DC386C98621F1E3A187CAEFBC448E3E307293F8C0E03F216",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Documents/Environment.md",
+      "sourcePath": "Documents/Environment.md",
+      "bytes": 35896,
+      "sha256Before": "230B6D2D0D17A86E0AB4FFDE5044C8C85180E82686B7BCE6F7950AADBEF71E31",
+      "sha256AfterCopy": "230B6D2D0D17A86E0AB4FFDE5044C8C85180E82686B7BCE6F7950AADBEF71E31",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Validation/PicoRoomPeerDiagnosticBuild.cs",
+      "sourcePath": "Validation/PicoRoomPeerDiagnosticBuild.cs",
+      "bytes": 13498,
+      "sha256Before": "7458A415BC2262A714E00DDB5091FAB3CDEBF5C958DDFEEE26A86D693B21E262",
+      "sha256AfterCopy": "7458A415BC2262A714E00DDB5091FAB3CDEBF5C958DDFEEE26A86D693B21E262",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/NotoSansCJKsc-Regular.otf.meta",
+      "sourcePath": "Project/Assets/Resources/NotoSansCJKsc-Regular.otf.meta",
+      "bytes": 481,
+      "sha256Before": "D16D1585EE60C4308590C8E988F258B4D479752F520265693BFFF02944258065",
+      "sha256AfterCopy": "D16D1585EE60C4308590C8E988F258B4D479752F520265693BFFF02944258065",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/Pico-A8110-528-SdkCompatibility-20261210.md",
+      "sourcePath": "Documents/TestEvidence/Pico-A8110-528-SdkCompatibility-20261210.md",
+      "bytes": 8378,
+      "sha256Before": "07699CF9F4BE89E2C0F74DC346FD58AFF2F5878314634B09BDB1BF491DFE390A",
+      "sha256AfterCopy": "07699CF9F4BE89E2C0F74DC346FD58AFF2F5878314634B09BDB1BF491DFE390A",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/XR.meta",
+      "sourcePath": "Project/Assets/XR.meta",
+      "bytes": 172,
+      "sha256Before": "A6D25D967C8DD72FECECB33C6E8176299D96F74CC98F69BF1FA76FA76A2DCE79",
+      "sha256AfterCopy": "A6D25D967C8DD72FECECB33C6E8176299D96F74CC98F69BF1FA76FA76A2DCE79",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/RoomWireMessage.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/RoomWireMessage.cs",
+      "bytes": 8604,
+      "sha256Before": "BAB070EC30759F74BAEAE1A96E01CDA0C8A4D0D5758A2FA76BD86CBED6C29A12",
+      "sha256AfterCopy": "BAB070EC30759F74BAEAE1A96E01CDA0C8A4D0D5758A2FA76BD86CBED6C29A12",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/VisitorSafety.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/VisitorSafety.cs.meta",
+      "bytes": 240,
+      "sha256Before": "7ADC5EC0474B815CF0AC810F3A008635EAC3C85A4BF304C3BE4640953D5FB10E",
+      "sha256AfterCopy": "7ADC5EC0474B815CF0AC810F3A008635EAC3C85A4BF304C3BE4640953D5FB10E",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Start-M1WindowsPlayer.ps1",
+      "sourcePath": "Tools/Start-M1WindowsPlayer.ps1",
+      "bytes": 5167,
+      "sha256Before": "DF4BB5CB0B81792991FA593DC33B73D925CD7661AF3144C0B861EF3638BD76E2",
+      "sha256AfterCopy": "DF4BB5CB0B81792991FA593DC33B73D925CD7661AF3144C0B861EF3638BD76E2",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/M2-OfflineCoreTests.json",
+      "sourcePath": "Documents/TestEvidence/M2-OfflineCoreTests.json",
+      "bytes": 13646,
+      "sha256Before": "4246619977FEB6AF04DDD5A073B9A96B78DEC94913631115473B661046CB16B2",
+      "sha256AfterCopy": "4246619977FEB6AF04DDD5A073B9A96B78DEC94913631115473B661046CB16B2",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/VersionControlSettings.asset",
+      "sourcePath": "Project/ProjectSettings/VersionControlSettings.asset",
+      "bytes": 188,
+      "sha256Before": "E7BDA45BF7A394745FEE1316E6C71FA676004D591AD1F3AA247FD3E4CEB86071",
+      "sha256AfterCopy": "E7BDA45BF7A394745FEE1316E6C71FA676004D591AD1F3AA247FD3E4CEB86071",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Validation/AuthorityTests.cs",
+      "sourcePath": "Validation/AuthorityTests.cs",
+      "bytes": 53700,
+      "sha256Before": "52882946A5E160D4D46DCC3A3F17DFA0F0ADA6D7696EF4630FAED39709232944",
+      "sha256AfterCopy": "52882946A5E160D4D46DCC3A3F17DFA0F0ADA6D7696EF4630FAED39709232944",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking.meta",
+      "bytes": 172,
+      "sha256Before": "5F2A2994A512C8665143116E4EDC2B821DF4ACE260BF29A0BA0C3D7DDC6CC43C",
+      "sha256AfterCopy": "5F2A2994A512C8665143116E4EDC2B821DF4ACE260BF29A0BA0C3D7DDC6CC43C",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Persistence/UnityWorkStore.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Persistence/UnityWorkStore.cs",
+      "bytes": 8642,
+      "sha256Before": "64628B5CF4C0F12674E1B7A7F35311694535302AEB9BE6D9D43C569CB28B9E04",
+      "sha256AfterCopy": "64628B5CF4C0F12674E1B7A7F35311694535302AEB9BE6D9D43C569CB28B9E04",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/TimeManager.asset",
+      "sourcePath": "Project/ProjectSettings/TimeManager.asset",
+      "bytes": 202,
+      "sha256Before": "1A83E54ADBBDA7C9F4851103A0C6AB7F6448A3343D4EA5B7620452FA08416ECD",
+      "sha256AfterCopy": "1A83E54ADBBDA7C9F4851103A0C6AB7F6448A3343D4EA5B7620452FA08416ECD",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/StreamingAssets/ThirdParty/NotoSansCJKsc-NOTICE.txt.meta",
+      "sourcePath": "Project/Assets/StreamingAssets/ThirdParty/NotoSansCJKsc-NOTICE.txt.meta",
+      "bytes": 158,
+      "sha256Before": "81643EB40D97CBA5A92764F8DA8857EEED4A7A77C03F35C892CA33F25769C1D7",
+      "sha256AfterCopy": "81643EB40D97CBA5A92764F8DA8857EEED4A7A77C03F35C892CA33F25769C1D7",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/WindowsCleanSettingsExcluded-20261210T010102471Z.json",
+      "sourcePath": "Documents/TestEvidence/WindowsCleanSettingsExcluded-20261210T010102471Z.json",
+      "bytes": 28099,
+      "sha256Before": "3A681842EB32114D6B60A1D204621A8F26A23E258FF84BAAECF1598827CA307C",
+      "sha256AfterCopy": "3A681842EB32114D6B60A1D204621A8F26A23E258FF84BAAECF1598827CA307C",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_graybox_cube.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_graybox_cube.asset.meta",
+      "bytes": 188,
+      "sha256Before": "C8F1FE6788A55BA2B516359ED56B94602ABBEDA64C226560172C21E7C0CAF863",
+      "sha256AfterCopy": "C8F1FE6788A55BA2B516359ED56B94602ABBEDA64C226560172C21E7C0CAF863",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/ExistingPicoAdb-20261211T062951756Z.json",
+      "sourcePath": "Documents/TestEvidence/ExistingPicoAdb-20261211T062951756Z.json",
+      "bytes": 16646,
+      "sha256Before": "A2D1CD2A8828B4FB3E34E06EBAB105C9D2348277ACEE8BDFD4DF80B818881A07",
+      "sha256AfterCopy": "A2D1CD2A8828B4FB3E34E06EBAB105C9D2348277ACEE8BDFD4DF80B818881A07",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261212T163512406Z-Garden.json",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261212T163512406Z-Garden.json",
+      "bytes": 5901,
+      "sha256Before": "6B0A64045B5B12CC3645932798CB27899C0232B8DD31A9B6FD35546C5142ECF1",
+      "sha256AfterCopy": "6B0A64045B5B12CC3645932798CB27899C0232B8DD31A9B6FD35546C5142ECF1",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_moon-wall.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_moon-wall.asset",
+      "bytes": 157193,
+      "sha256Before": "8238BC2758EB47D39D04D658EFBD78DC5BFA20F59C3075A9D5176D3B0FD94EE4",
+      "sha256AfterCopy": "8238BC2758EB47D39D04D658EFBD78DC5BFA20F59C3075A9D5176D3B0FD94EE4",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PicoGardenRoomEmulator/Run-20261209T153017575Z.json",
+      "sourcePath": "Documents/TestEvidence/PicoGardenRoomEmulator/Run-20261209T153017575Z.json",
+      "bytes": 149146,
+      "sha256Before": "ACE477EF91A6F0354EED1A1B9FE1C92CDE55375C589CF209694B6F6A3D87BE3E",
+      "sha256AfterCopy": "ACE477EF91A6F0354EED1A1B9FE1C92CDE55375C589CF209694B6F6A3D87BE3E",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Validation/WorkStoreTests.cs",
+      "sourcePath": "Validation/WorkStoreTests.cs",
+      "bytes": 25915,
+      "sha256Before": "13FD11DC561B14A2284CD867B94DDBCD4E323CF1A4C43C079E197325674736B6",
+      "sha256AfterCopy": "13FD11DC561B14A2284CD867B94DDBCD4E323CF1A4C43C079E197325674736B6",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/EditorAssetLibrary.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/EditorAssetLibrary.cs.meta",
+      "bytes": 243,
+      "sha256Before": "80D72D86A0F82B7A96753DBBF2DAE3991F8C20E5056CE7937DBBA77C77E9C9FF",
+      "sha256AfterCopy": "80D72D86A0F82B7A96753DBBF2DAE3991F8C20E5056CE7937DBBA77C77E9C9FF",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources.meta",
+      "sourcePath": "Project/Assets/Resources.meta",
+      "bytes": 172,
+      "sha256Before": "A593A735A5A2589C9A53ABD1547CA08A9BA07680C0B8AB0CED1ED558375EC072",
+      "sha256AfterCopy": "A593A735A5A2589C9A53ABD1547CA08A9BA07680C0B8AB0CED1ED558375EC072",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/Windows-v10-Visible-Editing-20261213.md",
+      "sourcePath": "Documents/TestEvidence/Windows-v10-Visible-Editing-20261213.md",
+      "bytes": 1759,
+      "sha256Before": "5D4B4C198FEB6B09D6A7C5AE3116166F01ED4DFE7C975AFFE753617549DD6122",
+      "sha256AfterCopy": "5D4B4C198FEB6B09D6A7C5AE3116166F01ED4DFE7C975AFFE753617549DD6122",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Tools/Invoke-NonfinalCheckpointSmoke.ps1",
+      "sourcePath": "Tools/Invoke-NonfinalCheckpointSmoke.ps1",
+      "bytes": 12755,
+      "sha256Before": "7F637349C850D25FC4A48231E70FD106959BC4CB4760C3219897D36CB7809E5E",
+      "sha256AfterCopy": "7F637349C850D25FC4A48231E70FD106959BC4CB4760C3219897D36CB7809E5E",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Packages/packages-lock.json",
+      "sourcePath": "Project/Packages/packages-lock.json",
+      "bytes": 5900,
+      "sha256Before": "4D4A7ED12D3D8F06A455915FDA2A6292C5A73C11D693B24C7B36F5B70E8D2437",
+      "sha256AfterCopy": "4D4A7ED12D3D8F06A455915FDA2A6292C5A73C11D693B24C7B36F5B70E8D2437",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/SpaceDocument.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/SpaceDocument.cs",
+      "bytes": 2560,
+      "sha256Before": "C324438B4FC6CFB56241EF58119E710B8FB01F7F034B6EFA74CE82C60DFC0800",
+      "sha256AfterCopy": "C324438B4FC6CFB56241EF58119E710B8FB01F7F034B6EFA74CE82C60DFC0800",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenLines.shader",
+      "sourcePath": "Project/Assets/Resources/GardenLines.shader",
+      "bytes": 1454,
+      "sha256Before": "4CAC6F939C06F3F490591EF85CEB4E823142D5581212FD59B0294690EA864C4A",
+      "sha256AfterCopy": "4CAC6F939C06F3F490591EF85CEB4E823142D5581212FD59B0294690EA864C4A",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/EditorSettings.asset",
+      "sourcePath": "Project/ProjectSettings/EditorSettings.asset",
+      "bytes": 1502,
+      "sha256Before": "6F8761B516F06FF2F0373B6310571CF7951F63AFB86C56BFD7BE832E06A9987B",
+      "sha256AfterCopy": "6F8761B516F06FF2F0373B6310571CF7951F63AFB86C56BFD7BE832E06A9987B",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/XrRuntimeProbe.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/XrRuntimeProbe.cs",
+      "bytes": 14275,
+      "sha256Before": "AD41B43060927BFDEB0C9A07C086756E9D70CEA2D954112D1D8B7B0F324DE6E2",
+      "sha256AfterCopy": "AD41B43060927BFDEB0C9A07C086756E9D70CEA2D954112D1D8B7B0F324DE6E2",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_rock-a.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_rock-a.asset",
+      "bytes": 37785,
+      "sha256Before": "5621EF4C38A69E4650293D0C243B5BF7ACE52CA532EFB40BC9E6F3E91E4AA58E",
+      "sha256AfterCopy": "5621EF4C38A69E4650293D0C243B5BF7ACE52CA532EFB40BC9E6F3E91E4AA58E",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PicoGardenRoomInputPlans/V6-JoinAndCopy.json",
+      "sourcePath": "Documents/TestEvidence/PicoGardenRoomInputPlans/V6-JoinAndCopy.json",
+      "bytes": 921,
+      "sha256Before": "F4A854490CBFF8903DF6E1F480169EE2198BDFB30BAE6C815DE4D4CB9C9F1233",
+      "sha256AfterCopy": "F4A854490CBFF8903DF6E1F480169EE2198BDFB30BAE6C815DE4D4CB9C9F1233",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/QualitySettings.asset",
+      "sourcePath": "Project/ProjectSettings/QualitySettings.asset",
+      "bytes": 9183,
+      "sha256Before": "944B52D523BCB15B945BC80924B9289F59185AB19BCE8A00E99EEC345BDE6440",
+      "sha256AfterCopy": "944B52D523BCB15B945BC80924B9289F59185AB19BCE8A00E99EEC345BDE6440",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_bamboo-sparse.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_bamboo-sparse.asset.meta",
+      "bytes": 188,
+      "sha256Before": "E7ACAF6121BF5A8EE864B4BF06A7CFF98D0754422E8FE1D802B99ECFFE7B69E5",
+      "sha256AfterCopy": "E7ACAF6121BF5A8EE864B4BF06A7CFF98D0754422E8FE1D802B99ECFFE7B69E5",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261212T163512406Z.json",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261212T163512406Z.json",
+      "bytes": 106883,
+      "sha256Before": "4CD5E4A4849B205EED0D634837F139D971E144910BC7136DE9ACB8E2A25FCCC3",
+      "sha256AfterCopy": "4CD5E4A4849B205EED0D634837F139D971E144910BC7136DE9ACB8E2A25FCCC3",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/MemorySettings.asset",
+      "sourcePath": "Project/ProjectSettings/MemorySettings.asset",
+      "bytes": 1192,
+      "sha256Before": "1E8379A461B10AE09F3F696911088C16875D63E87ED5F2D95DF9E1892703F9FD",
+      "sha256AfterCopy": "1E8379A461B10AE09F3F696911088C16875D63E87ED5F2D95DF9E1892703F9FD",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Scenes.meta",
+      "sourcePath": "Project/Assets/_Project/Scenes.meta",
+      "bytes": 172,
+      "sha256Before": "08AC575DB68B380400524831C44B60D07E75AE3B21A9E19AD1DB99FCF2022F81",
+      "sha256AfterCopy": "08AC575DB68B380400524831C44B60D07E75AE3B21A9E19AD1DB99FCF2022F81",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Editor/BuildAutomation.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Editor/BuildAutomation.cs.meta",
+      "bytes": 243,
+      "sha256Before": "9F0D4C95808ECE87EB76BB3D24C029E3BCC0533191ADF69BFEA22375D8588B19",
+      "sha256AfterCopy": "9F0D4C95808ECE87EB76BB3D24C029E3BCC0533191ADF69BFEA22375D8588B19",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/VRTextFixDesign.md",
+      "sourcePath": "Documents/TestEvidence/VRTextFixDesign.md",
+      "bytes": 1458,
+      "sha256Before": "46BA71619FBF57E14C77630303A6B8C6FE4E409E9BAA058ADED8845B079A44D2",
+      "sha256AfterCopy": "46BA71619FBF57E14C77630303A6B8C6FE4E409E9BAA058ADED8845B079A44D2",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_rock-a.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_rock-a.asset.meta",
+      "bytes": 188,
+      "sha256Before": "1FC3D7A3A0DF888191D15FD81EC33106C95C542C6550E2E859D454E44C1F8F6A",
+      "sha256AfterCopy": "1FC3D7A3A0DF888191D15FD81EC33106C95C542C6550E2E859D454E44C1F8F6A",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Invoke-PicoGardenRoomBuild.ps1",
+      "sourcePath": "Tools/Invoke-PicoGardenRoomBuild.ps1",
+      "bytes": 20475,
+      "sha256Before": "EC443F22AEEEF73B509DA3BF83500FD897C0DD7747B5197083ABD234992291CF",
+      "sha256AfterCopy": "EC443F22AEEEF73B509DA3BF83500FD897C0DD7747B5197083ABD234992291CF",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/LocomotionCore-20261212T162400Z.json",
+      "sourcePath": "Documents/TestEvidence/LocomotionCore-20261212T162400Z.json",
+      "bytes": 14938,
+      "sha256Before": "6CDC0097A11A91BBF99FDFB2B5274D4CD5E4F82F868512C503D33B7DA9BE3EC8",
+      "sha256AfterCopy": "6CDC0097A11A91BBF99FDFB2B5274D4CD5E4F82F868512C503D33B7DA9BE3EC8",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/XR/Settings/OpenXR Editor Settings.asset.meta",
+      "sourcePath": "Project/Assets/XR/Settings/OpenXR Editor Settings.asset.meta",
+      "bytes": 189,
+      "sha256Before": "F5DF5B2650204B23D71217F510C6A87F2C570680E972E68B5C347E302944796B",
+      "sha256AfterCopy": "F5DF5B2650204B23D71217F510C6A87F2C570680E972E68B5C347E302944796B",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Validation/RoomCoordinatorTests.cs",
+      "sourcePath": "Validation/RoomCoordinatorTests.cs",
+      "bytes": 76937,
+      "sha256Before": "F3B18CD90E2095D1250E57D99199B7752EFABB66361A4BE376A72BB6C9486442",
+      "sha256AfterCopy": "F3B18CD90E2095D1250E57D99199B7752EFABB66361A4BE376A72BB6C9486442",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/AssetCatalog.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/AssetCatalog.cs.meta",
+      "bytes": 243,
+      "sha256Before": "3C562FF5AFC5A64AA7269BD2E5890879D69B82D90DF98596F337D8E420817A7D",
+      "sha256AfterCopy": "3C562FF5AFC5A64AA7269BD2E5890879D69B82D90DF98596F337D8E420817A7D",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/RoomUndoLedger.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/RoomUndoLedger.cs.meta",
+      "bytes": 243,
+      "sha256Before": "54FF2C6488AF82C0A2C17BEC642AB79419ED119318AF0C1D3072DC82D6386EBF",
+      "sha256AfterCopy": "54FF2C6488AF82C0A2C17BEC642AB79419ED119318AF0C1D3072DC82D6386EBF",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrMenuRoslynCompile-20261210T122603041Z.json",
+      "sourcePath": "Documents/TestEvidence/XrMenuRoslynCompile-20261210T122603041Z.json",
+      "bytes": 26412,
+      "sha256Before": "9DEB32BDFF7F6CBDAE548B5A9D2BE13CA4ECD7FBF721B6F805297F39A8C4B5A5",
+      "sha256AfterCopy": "9DEB32BDFF7F6CBDAE548B5A9D2BE13CA4ECD7FBF721B6F805297F39A8C4B5A5",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_wall.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_wall.asset.meta",
+      "bytes": 188,
+      "sha256Before": "C59FC16A63E9DB2526E5458DA828BB9DB09AE655E166CCDB67E0FCD8FDA68CE6",
+      "sha256AfterCopy": "C59FC16A63E9DB2526E5458DA828BB9DB09AE655E166CCDB67E0FCD8FDA68CE6",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Query-ExistingPicoAdb.ps1",
+      "sourcePath": "Tools/Query-ExistingPicoAdb.ps1",
+      "bytes": 11002,
+      "sha256Before": "3D4D737C7A3D07542D0E9BC691DE8089523BED032DB3880C06FDBD97DB7DB7F2",
+      "sha256AfterCopy": "3D4D737C7A3D07542D0E9BC691DE8089523BED032DB3880C06FDBD97DB7DB7F2",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Validation/RoomUndoLedgerTests.cs",
+      "sourcePath": "Validation/RoomUndoLedgerTests.cs",
+      "bytes": 15224,
+      "sha256Before": "80774D968FCC3CEA58287B445BE50121805D8A28B1D3F79FE33A438DD023ED78",
+      "sha256AfterCopy": "80774D968FCC3CEA58287B445BE50121805D8A28B1D3F79FE33A438DD023ED78",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_far-tower.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_far-tower.asset.meta",
+      "bytes": 188,
+      "sha256Before": "DFAD1D14D38F6444FF40938F895DEEA08B83CA25B279EDF655731AA4E5FD633B",
+      "sha256AfterCopy": "DFAD1D14D38F6444FF40938F895DEEA08B83CA25B279EDF655731AA4E5FD633B",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_rock-c.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_rock-c.asset",
+      "bytes": 37795,
+      "sha256Before": "B1F0F3E264EBE5979D5DF92B4245053379B1BDD924A2543048AEC2835ED6FF78",
+      "sha256AfterCopy": "B1F0F3E264EBE5979D5DF92B4245053379B1BDD924A2543048AEC2835ED6FF78",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PhysicalPicoGardenV8-20261212T165302321Z.json",
+      "sourcePath": "Documents/TestEvidence/PhysicalPicoGardenV8-20261212T165302321Z.json",
+      "bytes": 63778,
+      "sha256Before": "8B4D8B98CD5E8BA1A3A77962B8F1CE8610C4E77B925DB4F12E7E549F6E8A2EF7",
+      "sha256AfterCopy": "8B4D8B98CD5E8BA1A3A77962B8F1CE8610C4E77B925DB4F12E7E549F6E8A2EF7",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PhysicalPicoGardenV8-20261212T165031785Z.json",
+      "sourcePath": "Documents/TestEvidence/PhysicalPicoGardenV8-20261212T165031785Z.json",
+      "bytes": 34294,
+      "sha256Before": "2CDBAE48AEF98C33A633AD9C87B4F8F7439EEF569125BF277C378116669036AF",
+      "sha256AfterCopy": "2CDBAE48AEF98C33A633AD9C87B4F8F7439EEF569125BF277C378116669036AF",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Tools/Invoke-PicoIntegrationOpenXrBuild.ps1",
+      "sourcePath": "Tools/Invoke-PicoIntegrationOpenXrBuild.ps1",
+      "bytes": 9855,
+      "sha256Before": "0DDEEFE17966D0699B575CCB6DBEDAF9E3F9184D606F15352FEC780D57C4741E",
+      "sha256AfterCopy": "0DDEEFE17966D0699B575CCB6DBEDAF9E3F9184D606F15352FEC780D57C4741E",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Tools/Invoke-RoomPlayerSmoke.ps1",
+      "sourcePath": "Tools/Invoke-RoomPlayerSmoke.ps1",
+      "bytes": 6535,
+      "sha256Before": "F0110D1F03D9A5FE7DA985A3FB995D354A323D7CE0AD4EA23E472BCF5E4B99E1",
+      "sha256AfterCopy": "F0110D1F03D9A5FE7DA985A3FB995D354A323D7CE0AD4EA23E472BCF5E4B99E1",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Tools/Test-PicoXrProbeParsing.ps1",
+      "sourcePath": "Tools/Test-PicoXrProbeParsing.ps1",
+      "bytes": 9938,
+      "sha256Before": "58B5E6478F01212A5CDA4BB95FAB156E59879E090AE5851B5A4BEC01DC5502D7",
+      "sha256AfterCopy": "58B5E6478F01212A5CDA4BB95FAB156E59879E090AE5851B5A4BEC01DC5502D7",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/AudioManager.asset",
+      "sourcePath": "Project/ProjectSettings/AudioManager.asset",
+      "bytes": 443,
+      "sha256Before": "9A554916FE138EBCAD8443EE9B079363ECC72795C39D0E80F5F7CA99E2C6F5E7",
+      "sha256AfterCopy": "9A554916FE138EBCAD8443EE9B079363ECC72795C39D0E80F5F7CA99E2C6F5E7",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/XrAcceptanceTelemetry.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/XrAcceptanceTelemetry.cs",
+      "bytes": 6107,
+      "sha256Before": "AD7634BF6D90551FE0F0633378737BC5F571D373272D9FD451FCDB61CC67EA3F",
+      "sha256AfterCopy": "AD7634BF6D90551FE0F0633378737BC5F571D373272D9FD451FCDB61CC67EA3F",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261212T170751197Z-Overview.png",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261212T170751197Z-Overview.png",
+      "bytes": 94186,
+      "sha256Before": "DA979335888959EB35A26D1E44967C7D086961BFC3EE06464AE0C97398F64C1A",
+      "sha256AfterCopy": "DA979335888959EB35A26D1E44967C7D086961BFC3EE06464AE0C97398F64C1A",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/AndroidBuildLogValidationTests-20261211T091416329Z.json",
+      "sourcePath": "Documents/TestEvidence/AndroidBuildLogValidationTests-20261211T091416329Z.json",
+      "bytes": 3373,
+      "sha256Before": "A4104771E53B188C56606BE651BAABDFFBF9CF4F5D5631B1853B65CACB2F8540",
+      "sha256AfterCopy": "A4104771E53B188C56606BE651BAABDFFBF9CF4F5D5631B1853B65CACB2F8540",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/GrayboxAssetSet.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/GrayboxAssetSet.cs",
+      "bytes": 6384,
+      "sha256Before": "8EF1C6C49ECBAE3683F22392C98EB1AA8EBF64EF93A228C902D757899E0F6591",
+      "sha256AfterCopy": "8EF1C6C49ECBAE3683F22392C98EB1AA8EBF64EF93A228C902D757899E0F6591",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_rock-b.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_rock-b.asset",
+      "bytes": 37785,
+      "sha256Before": "EB96503BF70E637EDBEEEA5C8B8AAE0A784AB60A970DFF06F123CF6CC1848316",
+      "sha256AfterCopy": "EB96503BF70E637EDBEEEA5C8B8AAE0A784AB60A970DFF06F123CF6CC1848316",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Persistence/UnityWorkStore.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Persistence/UnityWorkStore.cs.meta",
+      "bytes": 243,
+      "sha256Before": "A84A2BE8D57BC2B07717A3FF1B2E974F0A739B9B164C7ACA8F676348A6223D10",
+      "sha256AfterCopy": "A84A2BE8D57BC2B07717A3FF1B2E974F0A739B9B164C7ACA8F676348A6223D10",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/ClusterInputManager.asset",
+      "sourcePath": "Project/ProjectSettings/ClusterInputManager.asset",
+      "bytes": 114,
+      "sha256Before": "40E65DD214BF254955D2C8829CA8CE2130FD3510485560CE012E9A1DDD93E623",
+      "sha256AfterCopy": "40E65DD214BF254955D2C8829CA8CE2130FD3510485560CE012E9A1DDD93E623",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Persistence/WorkRootResolver.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Persistence/WorkRootResolver.cs",
+      "bytes": 1449,
+      "sha256Before": "CBF5B470769379BE4922F0161C27D6BFEF89CE3232CE7C91DE1BC38C91858555",
+      "sha256AfterCopy": "CBF5B470769379BE4922F0161C27D6BFEF89CE3232CE7C91DE1BC38C91858555",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261212T175659083Z.json",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261212T175659083Z.json",
+      "bytes": 108319,
+      "sha256Before": "B04EA629920E4CF0937E0C84845F4D6097E7FCC50983439962D6522F8662931D",
+      "sha256AfterCopy": "B04EA629920E4CF0937E0C84845F4D6097E7FCC50983439962D6522F8662931D",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/M5-Garden-Authority-20261210.json",
+      "sourcePath": "Documents/TestEvidence/M5-Garden-Authority-20261210.json",
+      "bytes": 14522,
+      "sha256Before": "9FD25E72F81D4CD65F9D15B3D92417F77C28C65AB60B0300F71DD2E1320C792A",
+      "sha256AfterCopy": "9FD25E72F81D4CD65F9D15B3D92417F77C28C65AB60B0300F71DD2E1320C792A",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Tools/NONFINAL-Windows-Checkpoint-README.md",
+      "sourcePath": "Tools/NONFINAL-Windows-Checkpoint-README.md",
+      "bytes": 3187,
+      "sha256Before": "97827EAE1ED7EEEABF831463FB4431281F5A41DC911F5D7DF1390EC29CB82E33",
+      "sha256AfterCopy": "97827EAE1ED7EEEABF831463FB4431281F5A41DC911F5D7DF1390EC29CB82E33",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime.meta",
+      "bytes": 172,
+      "sha256Before": "D637989FFB9FEC22BD136237D17790715E4306E25ACE70935F248573D4EA5EE5",
+      "sha256AfterCopy": "D637989FFB9FEC22BD136237D17790715E4306E25ACE70935F248573D4EA5EE5",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_paving.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_paving.asset",
+      "bytes": 21314,
+      "sha256Before": "46A262CFDD1F42EE30E780A54DB18BE04FDA4633C0E015604B67AC33722E6F26",
+      "sha256AfterCopy": "46A262CFDD1F42EE30E780A54DB18BE04FDA4633C0E015604B67AC33722E6F26",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Validation/ThroughWindowChallengeTests.cs",
+      "sourcePath": "Validation/ThroughWindowChallengeTests.cs",
+      "bytes": 20637,
+      "sha256Before": "1D09F10D45811C52FF13133C81F1A32E9EAA95CAE8025913E2838A9612080EFA",
+      "sha256AfterCopy": "1D09F10D45811C52FF13133C81F1A32E9EAA95CAE8025913E2838A9612080EFA",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/RoomGrayboxView.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/RoomGrayboxView.cs",
+      "bytes": 73999,
+      "sha256Before": "D6787F11CE9415F405F85D24CB2A978AEB1B145A7AC029D5F9C68468955FD711",
+      "sha256AfterCopy": "D6787F11CE9415F405F85D24CB2A978AEB1B145A7AC029D5F9C68468955FD711",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/M2-Source-Contract.md",
+      "sourcePath": "Documents/M2-Source-Contract.md",
+      "bytes": 2954,
+      "sha256Before": "72A19146F5290D85F6936A0049479C058189FF804D705566A19C8F28175EE2C5",
+      "sha256AfterCopy": "72A19146F5290D85F6936A0049479C058189FF804D705566A19C8F28175EE2C5",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/XR/Settings/OpenXR Package Settings.asset",
+      "sourcePath": "Project/Assets/XR/Settings/OpenXR Package Settings.asset",
+      "bytes": 35894,
+      "sha256Before": "A7345583E402A477ACC93032732C345659078881C784E00A252D8AB65927F9A0",
+      "sha256AfterCopy": "A7345583E402A477ACC93032732C345659078881C784E00A252D8AB65927F9A0",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/XR/Settings.meta",
+      "sourcePath": "Project/Assets/XR/Settings.meta",
+      "bytes": 172,
+      "sha256Before": "CAE7515D9777A633D5915471A1FF4701A615FC33A5278221650A863094745334",
+      "sha256AfterCopy": "CAE7515D9777A633D5915471A1FF4701A615FC33A5278221650A863094745334",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/Pico4ControllerProfileFeature.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/Pico4ControllerProfileFeature.cs",
+      "bytes": 10077,
+      "sha256Before": "313E39EA80D7B069A6C0914CCACFBBD6227157728AF73908935AE7D1AA73F3B3",
+      "sha256AfterCopy": "313E39EA80D7B069A6C0914CCACFBBD6227157728AF73908935AE7D1AA73F3B3",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Package-GrayboxCheckpoint.ps1",
+      "sourcePath": "Tools/Package-GrayboxCheckpoint.ps1",
+      "bytes": 6527,
+      "sha256Before": "AC3647DF05E82821B18E09D9CE9D31C2DB0B1399EA70801272E320E755877B07",
+      "sha256AfterCopy": "AC3647DF05E82821B18E09D9CE9D31C2DB0B1399EA70801272E320E755877B07",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/GrayboxSmokeTest.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/GrayboxSmokeTest.cs",
+      "bytes": 6712,
+      "sha256Before": "0E46DBD9154880CB3E834341201614F5AA69AB944A997DE816B28FE699F7B721",
+      "sha256AfterCopy": "0E46DBD9154880CB3E834341201614F5AA69AB944A997DE816B28FE699F7B721",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261212T175659083Z-Window.png",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261212T175659083Z-Window.png",
+      "bytes": 289695,
+      "sha256Before": "FA09B02D888E0C26AF4B0E6AD8F71781110EF1FDDC091BA1714A584A80158FEB",
+      "sha256AfterCopy": "FA09B02D888E0C26AF4B0E6AD8F71781110EF1FDDC091BA1714A584A80158FEB",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "README_源码检查点.md",
+      "sourcePath": "generated in this export from reviewed scoped notes",
+      "bytes": 4554,
+      "sha256Before": "1655FCDD760604EBC91D1D716FD9F458D11C80299425E3B2FC9DC2229A06E1C3",
+      "sha256AfterCopy": "1655FCDD760604EBC91D1D716FD9F458D11C80299425E3B2FC9DC2229A06E1C3",
+      "reason": "Authored NONFINAL export README, SDK terms/reproducibility boundary and rebuild instructions."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_rock-b.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_rock-b.asset.meta",
+      "bytes": 188,
+      "sha256Before": "C5162D494CCB642F59013CAA001649AD9770E5A58B0A7C948FB19A35BD894231",
+      "sha256AfterCopy": "C5162D494CCB642F59013CAA001649AD9770E5A58B0A7C948FB19A35BD894231",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/V1-Acceptance-v10.md",
+      "sourcePath": "Documents/TestEvidence/V1-Acceptance-v10.md",
+      "bytes": 1448,
+      "sha256Before": "62E66ED352A82FB7D8F34228236BB27741ED09C00ADFC9812E8D5A280AC57C11",
+      "sha256AfterCopy": "62E66ED352A82FB7D8F34228236BB27741ED09C00ADFC9812E8D5A280AC57C11",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PhysicalPicoRuntimeState-20261211T074319649Z.json",
+      "sourcePath": "Documents/TestEvidence/PhysicalPicoRuntimeState-20261211T074319649Z.json",
+      "bytes": 14203078,
+      "sha256Before": "6214BC15FBAA3A1F1A59E38E5C9B0F579F5341E89C1CB3C23DB40F6D53CAEA20",
+      "sha256AfterCopy": "6214BC15FBAA3A1F1A59E38E5C9B0F579F5341E89C1CB3C23DB40F6D53CAEA20",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/ThroughWindowChallenge.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/ThroughWindowChallenge.cs",
+      "bytes": 25286,
+      "sha256Before": "1D07D40DF6B6322CA51BCD7B9C477C6C8289734545E61C6FDE22C87D56F81F66",
+      "sha256AfterCopy": "1D07D40DF6B6322CA51BCD7B9C477C6C8289734545E61C6FDE22C87D56F81F66",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/PicoGardenRoomView.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/PicoGardenRoomView.cs",
+      "bytes": 130382,
+      "sha256Before": "BEB5D1060472FE710F44555E5376A952D1FEF314FB62D5FE6BC8AE17F04A85E0",
+      "sha256AfterCopy": "BEB5D1060472FE710F44555E5376A952D1FEF314FB62D5FE6BC8AE17F04A85E0",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PicoGardenRoomEmulator/Run-20261210T025807573Z.json",
+      "sourcePath": "Documents/TestEvidence/PicoGardenRoomEmulator/Run-20261210T025807573Z.json",
+      "bytes": 17751,
+      "sha256Before": "6172BAEA8FACFB43607C81B557899F0F935B50FCB9AE69531632136DD85EB37A",
+      "sha256AfterCopy": "6172BAEA8FACFB43607C81B557899F0F935B50FCB9AE69531632136DD85EB37A",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PhysicalPicoGardenScreen-20261211T111202973Z.png",
+      "sourcePath": "Documents/TestEvidence/PhysicalPicoGardenScreen-20261211T111202973Z.png",
+      "bytes": 36428,
+      "sha256Before": "E28DEFB517A4E7C3EAA0E03B12840D0B8A06EFCBED658EB348B53955DF52DF93",
+      "sha256AfterCopy": "E28DEFB517A4E7C3EAA0E03B12840D0B8A06EFCBED658EB348B53955DF52DF93",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/CulturalNotes.md",
+      "sourcePath": "Documents/CulturalNotes.md",
+      "bytes": 1895,
+      "sha256Before": "39A6BD3964B21A84598A7D102EF4D2A9043B188EF37C0A053827A473B066D91B",
+      "sha256AfterCopy": "39A6BD3964B21A84598A7D102EF4D2A9043B188EF37C0A053827A473B066D91B",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenSurface.shader.meta",
+      "sourcePath": "Project/Assets/Resources/GardenSurface.shader.meta",
+      "bytes": 201,
+      "sha256Before": "02B99FC603590B16BB9FE1D38300474D18E8E94CF2EF6D940021757F929687C7",
+      "sha256AfterCopy": "02B99FC603590B16BB9FE1D38300474D18E8E94CF2EF6D940021757F929687C7",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Invoke-ExistingCleanProbeRelaunch.ps1",
+      "sourcePath": "Tools/Invoke-ExistingCleanProbeRelaunch.ps1",
+      "bytes": 8891,
+      "sha256Before": "2F11183E9C6CA853694BC469440D074384128F3D2BFA41CFB4C55823FF78E2E0",
+      "sha256AfterCopy": "2F11183E9C6CA853694BC469440D074384128F3D2BFA41CFB4C55823FF78E2E0",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Persistence/WorkRootResolver.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Persistence/WorkRootResolver.cs.meta",
+      "bytes": 60,
+      "sha256Before": "121C35268BE2DD4FC9169293A596D62EA96AB95DF99771C1C047EB08622E4467",
+      "sha256AfterCopy": "121C35268BE2DD4FC9169293A596D62EA96AB95DF99771C1C047EB08622E4467",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Validation/XrViewSmokeBuild.cs",
+      "sourcePath": "Validation/XrViewSmokeBuild.cs",
+      "bytes": 5062,
+      "sha256Before": "BC9B843C079CB2E97F1A9E99E59904A38EDA1AD53E09281963275F1BE03EE586",
+      "sha256AfterCopy": "BC9B843C079CB2E97F1A9E99E59904A38EDA1AD53E09281963275F1BE03EE586",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/GardenSpaceMapper.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/GardenSpaceMapper.cs",
+      "bytes": 8840,
+      "sha256Before": "1857C6C05EDE9CE8185A3D507436B75620EF2065FC0F900D83924509A8E961DB",
+      "sha256AfterCopy": "1857C6C05EDE9CE8185A3D507436B75620EF2065FC0F900D83924509A8E961DB",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_gazebo.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_gazebo.asset",
+      "bytes": 686045,
+      "sha256Before": "8AC9C70194240C677D91AAF61E74D5442B8E61128AB8076CBFC731384B4C4F1B",
+      "sha256AfterCopy": "8AC9C70194240C677D91AAF61E74D5442B8E61128AB8076CBFC731384B4C4F1B",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_gazebo.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_gazebo.asset.meta",
+      "bytes": 188,
+      "sha256Before": "DF89D19D53BCCF9757C1A9218FC04D8D1EEB4AC5CDE5366B80AA669AFC0320FE",
+      "sha256AfterCopy": "DF89D19D53BCCF9757C1A9218FC04D8D1EEB4AC5CDE5366B80AA669AFC0320FE",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/RoomProtocolCoordinator.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/RoomProtocolCoordinator.cs.meta",
+      "bytes": 243,
+      "sha256Before": "9EAF4ADD274C7A4C2DA8A54AC20EC1523157491C2A3104C59FC6EE4DBB8F0933",
+      "sha256AfterCopy": "9EAF4ADD274C7A4C2DA8A54AC20EC1523157491C2A3104C59FC6EE4DBB8F0933",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/WindowsCleanSettingsExcluded-20261209T080714934Z.json",
+      "sourcePath": "Documents/TestEvidence/WindowsCleanSettingsExcluded-20261209T080714934Z.json",
+      "bytes": 28468,
+      "sha256Before": "A479EB0169B0DC4EAFBCD5F9F73BDC5CDA44B12CBD722C76A0C134BBCC93908E",
+      "sha256AfterCopy": "A479EB0169B0DC4EAFBCD5F9F73BDC5CDA44B12CBD722C76A0C134BBCC93908E",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Validation/FrameCodecTests.cs",
+      "sourcePath": "Validation/FrameCodecTests.cs",
+      "bytes": 12444,
+      "sha256Before": "3A56BFB615EA3B73E74D691CA3C71110401159F352F291E8CA78F657AEC21B08",
+      "sha256AfterCopy": "3A56BFB615EA3B73E74D691CA3C71110401159F352F291E8CA78F657AEC21B08",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_bench.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_bench.asset.meta",
+      "bytes": 188,
+      "sha256Before": "1479D5ADEF3B41B545643D00D31684BAF0D5B2AC651824E214E579F7EC9A38A3",
+      "sha256AfterCopy": "1479D5ADEF3B41B545643D00D31684BAF0D5B2AC651824E214E579F7EC9A38A3",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_industry_crate.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_industry_crate.asset",
+      "bytes": 27370,
+      "sha256Before": "551C5A7CDF4EF24316D33D236119C78768740E67AFA73D11030C2E0A1BA4C281",
+      "sha256AfterCopy": "551C5A7CDF4EF24316D33D236119C78768740E67AFA73D11030C2E0A1BA4C281",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/PicoEmulatorRoomTapApproval.md",
+      "sourcePath": "Tools/PicoEmulatorRoomTapApproval.md",
+      "bytes": 1342,
+      "sha256Before": "3E9663534947EEEA6083CC917FAD34EAE612DB3E6036F4CE14B15103DD8CB4CC",
+      "sha256AfterCopy": "3E9663534947EEEA6083CC917FAD34EAE612DB3E6036F4CE14B15103DD8CB4CC",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/Next-Iteration-Plan.md",
+      "sourcePath": "Documents/Next-Iteration-Plan.md",
+      "bytes": 12443,
+      "sha256Before": "ADC555BC80F7D75FE9BD5A09B8F76944C542AFEDADF1FFA6CA7119CB2E8B9273",
+      "sha256AfterCopy": "ADC555BC80F7D75FE9BD5A09B8F76944C542AFEDADF1FFA6CA7119CB2E8B9273",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_bench.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_bench.asset",
+      "bytes": 30422,
+      "sha256Before": "87274D161174D2AFE1E89E623CAC6624CD936CB75869B874D7037CACA3FEE802",
+      "sha256AfterCopy": "87274D161174D2AFE1E89E623CAC6624CD936CB75869B874D7037CACA3FEE802",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PhysicalPicoGardenScreen-20261211T111202973Z.json",
+      "sourcePath": "Documents/TestEvidence/PhysicalPicoGardenScreen-20261211T111202973Z.json",
+      "bytes": 6017,
+      "sha256Before": "89A903789D82786102551A903659EE67C6402D4ABA516BC1E82C702990E6C726",
+      "sha256AfterCopy": "89A903789D82786102551A903659EE67C6402D4ABA516BC1E82C702990E6C726",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261212T170751197Z.json",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261212T170751197Z.json",
+      "bytes": 117241,
+      "sha256Before": "9C785D943D8223235D8409A29A9EE729538EB4BFF5C1FD962C2E78D21DDA97ED",
+      "sha256AfterCopy": "9C785D943D8223235D8409A29A9EE729538EB4BFF5C1FD962C2E78D21DDA97ED",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/GrayboxBootstrap.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/GrayboxBootstrap.cs",
+      "bytes": 6391,
+      "sha256Before": "4896F0BEC28A1D538B2FFE0C6F178FBF97AE01103F1F7B790AC96DF6C5E0AA53",
+      "sha256AfterCopy": "4896F0BEC28A1D538B2FFE0C6F178FBF97AE01103F1F7B790AC96DF6C5E0AA53",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_graybox_cube.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_graybox_cube.asset",
+      "bytes": 6168,
+      "sha256Before": "CE5AB8FA09AEA01FFEBDE744FF1315DD8DB7C43BF32D369E05966B137471D0AB",
+      "sha256AfterCopy": "CE5AB8FA09AEA01FFEBDE744FF1315DD8DB7C43BF32D369E05966B137471D0AB",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/EditorBuildSettings.asset",
+      "sourcePath": "Project/ProjectSettings/EditorBuildSettings.asset",
+      "bytes": 468,
+      "sha256Before": "A2D4A64C8F1A057DA12FD2DFFC113E3F6863654505CA65382560A002A49F1C1B",
+      "sha256AfterCopy": "A2D4A64C8F1A057DA12FD2DFFC113E3F6863654505CA65382560A002A49F1C1B",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261212T175659083Z-Overview.png",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261212T175659083Z-Overview.png",
+      "bytes": 94186,
+      "sha256Before": "DA979335888959EB35A26D1E44967C7D086961BFC3EE06464AE0C97398F64C1A",
+      "sha256AfterCopy": "DA979335888959EB35A26D1E44967C7D086961BFC3EE06464AE0C97398F64C1A",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_bamboo-sparse.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_bamboo-sparse.asset",
+      "bytes": 413362,
+      "sha256Before": "DB2228800CFD81A8D5C7EEC8B83423C602BF2E8C8C708544256926100659DB5B",
+      "sha256AfterCopy": "DB2228800CFD81A8D5C7EEC8B83423C602BF2E8C8C708544256926100659DB5B",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/DynamicsManager.asset",
+      "sourcePath": "Project/ProjectSettings/DynamicsManager.asset",
+      "bytes": 1394,
+      "sha256Before": "62FD35DA36080A098D3E9F90CF4AF6C655FE582091C33E505B812CF9AA36FEE1",
+      "sha256AfterCopy": "62FD35DA36080A098D3E9F90CF4AF6C655FE582091C33E505B812CF9AA36FEE1",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PhysicalPicoXrDecode-20261211T083214110Z.json",
+      "sourcePath": "Documents/TestEvidence/PhysicalPicoXrDecode-20261211T083214110Z.json",
+      "bytes": 3652,
+      "sha256Before": "9A487E11A0B4D448E68B38E1D13A94BFF9FAFB336871FD86F34783A6222A4FF9",
+      "sha256AfterCopy": "9A487E11A0B4D448E68B38E1D13A94BFF9FAFB336871FD86F34783A6222A4FF9",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PhysicalPicoGardenV8-20261212T165526247Z.json",
+      "sourcePath": "Documents/TestEvidence/PhysicalPicoGardenV8-20261212T165526247Z.json",
+      "bytes": 157992,
+      "sha256Before": "336DB9F6333043F455C315A381E9328F60EAD3566B525B280299B367CA16410A",
+      "sha256AfterCopy": "336DB9F6333043F455C315A381E9328F60EAD3566B525B280299B367CA16410A",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PicoXrProbeParserTests.json",
+      "sourcePath": "Documents/TestEvidence/PicoXrProbeParserTests.json",
+      "bytes": 2147,
+      "sha256Before": "BB10B9E2CD1132660D9E32932ABB785CD7F6DA56BF64F7FBF739C8C4979B703B",
+      "sha256AfterCopy": "BB10B9E2CD1132660D9E32932ABB785CD7F6DA56BF64F7FBF739C8C4979B703B",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/XR/Settings/OpenXR Editor Settings.asset",
+      "sourcePath": "Project/Assets/XR/Settings/OpenXR Editor Settings.asset",
+      "bytes": 470,
+      "sha256Before": "625F67BD9748B0C2D1C801FECAB16938701FE2CB026AB28F6353E5DB6D58D922",
+      "sha256AfterCopy": "625F67BD9748B0C2D1C801FECAB16938701FE2CB026AB28F6353E5DB6D58D922",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/PicoGardenRoomBuild-20261209T145107432Z.json",
+      "sourcePath": "Documents/TestEvidence/PicoGardenRoomBuild-20261209T145107432Z.json",
+      "bytes": 2102,
+      "sha256Before": "EE77F7D8F6D9671859F76FE69CBC170EFF72C1C92D0902917309872058212AB2",
+      "sha256AfterCopy": "EE77F7D8F6D9671859F76FE69CBC170EFF72C1C92D0902917309872058212AB2",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Tools/Capture-PhysicalPicoStartupState.ps1",
+      "sourcePath": "Tools/Capture-PhysicalPicoStartupState.ps1",
+      "bytes": 8328,
+      "sha256Before": "DA4F8D1E4AB85FFE9829CE51344B2973588DC8161ABCA0CA4BF1CE2CBC07FE5A",
+      "sha256AfterCopy": "DA4F8D1E4AB85FFE9829CE51344B2973588DC8161ABCA0CA4BF1CE2CBC07FE5A",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/SpaceDocument.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/SpaceDocument.cs.meta",
+      "bytes": 243,
+      "sha256Before": "CA18845FE25105532B9A3C9E6A37A709C13A05D1C25BEA28B38F63A4C922211B",
+      "sha256AfterCopy": "CA18845FE25105532B9A3C9E6A37A709C13A05D1C25BEA28B38F63A4C922211B",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_rock-c.asset.meta",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_rock-c.asset.meta",
+      "bytes": 188,
+      "sha256Before": "8C921F7FCDE40CD950EC255185AFB6E730509FC06D6F5727566E3F24D53CB157",
+      "sha256AfterCopy": "8C921F7FCDE40CD950EC255185AFB6E730509FC06D6F5727566E3F24D53CB157",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/Pico4ControllerProfileFeature.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/Pico4ControllerProfileFeature.cs.meta",
+      "bytes": 243,
+      "sha256Before": "17F17E67AE258059513E84161B01B9C6F6A37B97CB83EFFC02D22DE30EB861F2",
+      "sha256AfterCopy": "17F17E67AE258059513E84161B01B9C6F6A37B97CB83EFFC02D22DE30EB861F2",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261209T154216574Z.json.sha256",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261209T154216574Z.json.sha256",
+      "bytes": 92,
+      "sha256Before": "925DD375A2D4B8AF4B447BCAE5B73700B163DD825B057EEA2C2B3A90228BAC97",
+      "sha256AfterCopy": "925DD375A2D4B8AF4B447BCAE5B73700B163DD825B057EEA2C2B3A90228BAC97",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/.gitignore",
+      "sourcePath": "Project/.gitignore",
+      "bytes": 260,
+      "sha256Before": "953AABEDD418A1AFD249DB29E46994A7A7AB5E9128F8E78221FFA8BD9416595E",
+      "sha256AfterCopy": "953AABEDD418A1AFD249DB29E46994A7A7AB5E9128F8E78221FFA8BD9416595E",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Validation/JiangnanCourtyardTemplateTests.cs",
+      "sourcePath": "Validation/JiangnanCourtyardTemplateTests.cs",
+      "bytes": 9413,
+      "sha256Before": "51E39834E98C81F96F350BBE550209DC5F5F7E3B0FAE8AF5C387283DC07226C0",
+      "sha256AfterCopy": "51E39834E98C81F96F350BBE550209DC5F5F7E3B0FAE8AF5C387283DC07226C0",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/SourceAndroidRebuild-20261210.md",
+      "sourcePath": "Documents/TestEvidence/SourceAndroidRebuild-20261210.md",
+      "bytes": 5408,
+      "sha256Before": "CFCD47BB0D49241D8F84D5DB0263D788D86D933D4C4D9CFC4BF640830DE7E14F",
+      "sha256AfterCopy": "CFCD47BB0D49241D8F84D5DB0263D788D86D933D4C4D9CFC4BF640830DE7E14F",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenModels/builtin_yard_far-tower.asset",
+      "sourcePath": "Project/Assets/Resources/GardenModels/builtin_yard_far-tower.asset",
+      "bytes": 879750,
+      "sha256Before": "5995696F1561AA6C226C7DC941942D6227F0C02540C8CA737F7FFFB4A08DF327",
+      "sha256AfterCopy": "5995696F1561AA6C226C7DC941942D6227F0C02540C8CA737F7FFFB4A08DF327",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/UnityConnectSettings.asset",
+      "sourcePath": "Project/ProjectSettings/UnityConnectSettings.asset",
+      "bytes": 1044,
+      "sha256Before": "5AF4C69BB69F1D9DFBBC47B01EB6522E3EA41E672791E080A003C8DEACAE9AB5",
+      "sha256AfterCopy": "5AF4C69BB69F1D9DFBBC47B01EB6522E3EA41E672791E080A003C8DEACAE9AB5",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Project/ProjectSettings/SceneTemplateSettings.json",
+      "sourcePath": "Project/ProjectSettings/SceneTemplateSettings.json",
+      "bytes": 3534,
+      "sha256Before": "5BAF593374AD67246277A435D8D0DED7167696EEF6E05D2D245670E490625D8C",
+      "sha256AfterCopy": "5BAF593374AD67246277A435D8D0DED7167696EEF6E05D2D245670E490625D8C",
+      "reason": "Unity project dependency/configuration or authored validation source."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/AndroidStartupReview-20261210.md",
+      "sourcePath": "Documents/TestEvidence/AndroidStartupReview-20261210.md",
+      "bytes": 6948,
+      "sha256Before": "9888700713757597B34726D6865063FE47D979A6B9BB792032333BCCB791E01D",
+      "sha256AfterCopy": "9888700713757597B34726D6865063FE47D979A6B9BB792032333BCCB791E01D",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/VisitorSafety.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/VisitorSafety.cs",
+      "bytes": 2984,
+      "sha256Before": "C9D05D0703E58A2ECA29EC707C0636DCF960303470EB8427B6A018C45AEABB43",
+      "sha256AfterCopy": "C9D05D0703E58A2ECA29EC707C0636DCF960303470EB8427B6A018C45AEABB43",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR/XrStartupDiagnostics.cs.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR/XrStartupDiagnostics.cs.meta",
+      "bytes": 60,
+      "sha256Before": "DC497D9AFCA05FC9BB2CB122927E0B5277542FEB8FF5B12071F5D3B512785E61",
+      "sha256AfterCopy": "DC497D9AFCA05FC9BB2CB122927E0B5277542FEB8FF5B12071F5D3B512785E61",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Start-WindowsCleanCandidate.ps1",
+      "sourcePath": "Tools/Start-WindowsCleanCandidate.ps1",
+      "bytes": 4223,
+      "sha256Before": "4165C7E2C1454716485E89711E0322AA268A7FFE41AB2E53D35CE81491F5BB6A",
+      "sha256AfterCopy": "4165C7E2C1454716485E89711E0322AA268A7FFE41AB2E53D35CE81491F5BB6A",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/SpaceAuthority.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/SpaceAuthority.cs",
+      "bytes": 30329,
+      "sha256Before": "EAEFE327509E8731319B360A8CBB2B27E0EA8778A25436B24B77B7434AD928DE",
+      "sha256AfterCopy": "EAEFE327509E8731319B360A8CBB2B27E0EA8778A25436B24B77B7434AD928DE",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/KnownIssues.md",
+      "sourcePath": "Documents/KnownIssues.md",
+      "bytes": 11219,
+      "sha256Before": "530DE9CAF3C6B48691809CE57256DAB21D34F433B7A6CAFBF050C27648D87DE4",
+      "sha256AfterCopy": "530DE9CAF3C6B48691809CE57256DAB21D34F433B7A6CAFBF050C27648D87DE4",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Domain/EditorAssetLibrary.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Domain/EditorAssetLibrary.cs",
+      "bytes": 3391,
+      "sha256Before": "A51534694F9C58AD4BD271DA1C018AFE22431EAD30CCE98CD982BCD005099E47",
+      "sha256AfterCopy": "A51534694F9C58AD4BD271DA1C018AFE22431EAD30CCE98CD982BCD005099E47",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/Resources/GardenSurface.shader",
+      "sourcePath": "Project/Assets/Resources/GardenSurface.shader",
+      "bytes": 4171,
+      "sha256Before": "7ACBDA7AF1ADEB7ACA4F16B0E7FA0C780598965F14478C21E682496CF813D97D",
+      "sha256AfterCopy": "7ACBDA7AF1ADEB7ACA4F16B0E7FA0C780598965F14478C21E682496CF813D97D",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/XR.meta",
+      "sourcePath": "Project/Assets/_Project/Runtime/XR.meta",
+      "bytes": 172,
+      "sha256Before": "0DC5238387E26AC45FEC32021395D9818B929C61F9AC4974C575E6639A9833A9",
+      "sha256AfterCopy": "0DC5238387E26AC45FEC32021395D9818B929C61F9AC4974C575E6639A9833A9",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Invoke-PhysicalPicoGardenCandidate.ps1",
+      "sourcePath": "Tools/Invoke-PhysicalPicoGardenCandidate.ps1",
+      "bytes": 25274,
+      "sha256Before": "D08A1C27EB2052042B58E569EE79BB1A806888EB438A58D4CE1D707D7B7F7B43",
+      "sha256AfterCopy": "D08A1C27EB2052042B58E569EE79BB1A806888EB438A58D4CE1D707D7B7F7B43",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/StreamingAssets.meta",
+      "sourcePath": "Project/Assets/StreamingAssets.meta",
+      "bytes": 172,
+      "sha256Before": "F0CB2A7A43416405818D4916B20F29D21317F76F075BA0AAFCBA45BEB5D5CB6D",
+      "sha256AfterCopy": "F0CB2A7A43416405818D4916B20F29D21317F76F075BA0AAFCBA45BEB5D5CB6D",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Tools/Test-BuildAutomationRoslynCompile.ps1",
+      "sourcePath": "Tools/Test-BuildAutomationRoslynCompile.ps1",
+      "bytes": 8758,
+      "sha256Before": "F09F9EEA3A1D59D737E6E795D15F7F701D8F1E8FBD89C6C797D553F179B2AD0D",
+      "sha256AfterCopy": "F09F9EEA3A1D59D737E6E795D15F7F701D8F1E8FBD89C6C797D553F179B2AD0D",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Tools/Invoke-M1WindowsBuild.ps1",
+      "sourcePath": "Tools/Invoke-M1WindowsBuild.ps1",
+      "bytes": 6434,
+      "sha256Before": "0E7875FE3EB52E65529C3D20CF67590A0FD428A2EB0EA251901765092A7465A0",
+      "sha256AfterCopy": "0E7875FE3EB52E65529C3D20CF67590A0FD428A2EB0EA251901765092A7465A0",
+      "reason": "Selected authored build/validation utility; emulator binaries and launcher excluded."
+    },
+    {
+      "archivePath": "Project/Assets/_Project/Runtime/Networking/RegisteredAssetPresentation.cs",
+      "sourcePath": "Project/Assets/_Project/Runtime/Networking/RegisteredAssetPresentation.cs",
+      "bytes": 52892,
+      "sha256Before": "B5024C0055512B4D443E1DE93B9EF45B600B4D27A76A9EE6C82DDCFB38AC12D7",
+      "sha256AfterCopy": "B5024C0055512B4D443E1DE93B9EF45B600B4D27A76A9EE6C82DDCFB38AC12D7",
+      "reason": "Authored Unity assets/scripts/scenes; non-vendor content."
+    },
+    {
+      "archivePath": "Documents/TestEvidence/XrViewSmoke/20261212T163512406Z-MenuText.png",
+      "sourcePath": "Documents/TestEvidence/XrViewSmoke/20261212T163512406Z-MenuText.png",
+      "bytes": 77108,
+      "sha256Before": "F445D061D5B23CCD5B786E03771AC1A34067669A4F03B83D15C4217C5FD00775",
+      "sha256AfterCopy": "F445D061D5B23CCD5B786E03771AC1A34067669A4F03B83D15C4217C5FD00775",
+      "reason": "Selected current project guide, source, build evidence or disclosure."
+    }
+  ],
+  "excludedRoots": [
+    "Project/Library/",
+    "Project/Temp/",
+    "Project/Logs/",
+    "Project/UserSettings/",
+    "Builds/",
+    "Releases/",
+    "Logs/",
+    ".agent_cache/",
+    ".private/",
+    "Imports/",
+    "UserData/",
+    "swan_rls_spaceos_K_pico_emulator_win64/",
+    "Project/Library/PackageCache/com.unity.xr.picoxr@*",
+    "SDK-copy archives and vendor source clones",
+    "Generated/retained vendor settings assets listed below",
+    "Generated Windows Players, APKs and other binaries"
+  ],
+  "excludedVendorAssets": [
+    "Resources/PICOProjectSetting.asset",
+    "Resources/PICOProjectSetting.asset.meta",
+    "Resources/PXR_PlatformSetting.asset",
+    "Resources/PXR_PlatformSetting.asset.meta",
+    "Resources/PXR_ProjectSetting.asset",
+    "Resources/PXR_ProjectSetting.asset.meta",
+    "XR/Loaders/PXR_Loader.asset",
+    "XR/Loaders/PXR_Loader.asset.meta",
+    "XR/Settings/PXR_Settings.asset",
+    "XR/Settings/PXR_Settings.asset.meta"
+  ],
+  "vendorBinaryOrSourceArchiveCount": 0,
+  "sourceStableBeforeArchive": true,
+  "selectedTreeFileCount": 183,
+  "selectedTreeStableAcrossCollection": true,
+  "packageCoordinate": {
+    "package": "com.unity.xr.picoxr",
+    "version": "https://github.com/Pico-Developer/PICO-Unity-Integration-SDK.git#e0740bf309b26a0b9adae33c506514569bfe5d38",
+    "immutableCommit": "e0740bf309b26a0b9adae33c506514569bfe5d38",
+    "sourceCodeIncluded": false,
+    "userTermsAcceptedUtc": "2026-12-09 (user explicitly accepted; every archive recipient must independently review applicable terms)"
+  },
+  "buildRelation": {
+    "relatedHistoricalWindowsBuildGuid": "ab3f20674a5e412f98199907b2317edb",
+    "historicalWindowsBuildManifest": "Documents/TestEvidence/WindowsCleanSettingsExcluded-20261209T080714934Z.json",
+    "claimsVersionMatchToHistoricalWindowsBuild": false,
+    "independentlyRebuiltFromThisArchive": false,
+    "verifiedReproducible": false,
+    "note": "These sources are a new active-project checkpoint. They may contain newer edits than the historical Windows build; no version match or extracted-archive rebuild is claimed."
+  }
+}

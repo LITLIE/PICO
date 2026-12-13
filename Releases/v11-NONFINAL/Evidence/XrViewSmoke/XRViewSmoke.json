@@ -1,0 +1,2304 @@
+{
+  "status": "PASSED",
+  "role": "xr-view-synthetic-runtime",
+  "evidenceKind": "Actual Windows Unity Player with synthetic camera/rig, offscreen menu render and reflection UI intents. Not PICO runtime, tracked controllers, visible GUI, real LAN, performance, or V1 acceptance.",
+  "buildGuid": "27282d4f9363485baf5e5be483bb2d0a",
+  "unityVersion": "2022.3.34f1c1",
+  "menuPreviewPng": "D:\\VR_PICO\\Documents\\TestEvidence\\XrViewSmoke\\20261213T085041781Z-MenuText.png",
+  "menuPreviewSha256": "704A00CE13FB5DF312C228339B4955F2A1C6D85AD71993F5C1ADDD3C1C53F4D8",
+  "startedUtc": "2026-12-13T08:51:24.2851209Z",
+  "finishedUtc": "2026-12-13T08:51:24.6014352Z",
+  "sources": {
+    "capturedUtc": "2026-12-13T08:50:43.5756117Z",
+    "runId": "20261213T085041781Z",
+    "boundary": "Source hashes cover the selected source-base files copied before sanitizing the clone. Build input hashes cover every sanitized clone file except this self-referential manifest and its Unity metadata. Clone is under D:, SDK-free, and isolated from the main Library.",
+    "sourceHashes": [
+      {
+        "path": "Project/Assets/_Project.meta",
+        "sha256": "04EE907DFC8F8871226CEC6B4B4298CBD54063FDBD9ACDD551CD8293F579319D"
+      },
+      {
+        "path": "Project/Assets/_Project/Editor.meta",
+        "sha256": "EE558CB33E4BF89DD5FF2189B29FBEBF389123C339238EB3983FC83DFA791A1D"
+      },
+      {
+        "path": "Project/Assets/_Project/Editor/BuildAutomation.cs",
+        "sha256": "3931022B5B0551245FA003E3DE412A39ED48F10AFB6BE729D8C8B2E95E596FB6"
+      },
+      {
+        "path": "Project/Assets/_Project/Editor/BuildAutomation.cs.meta",
+        "sha256": "9F0D4C95808ECE87EB76BB3D24C029E3BCC0533191ADF69BFEA22375D8588B19"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime.meta",
+        "sha256": "D637989FFB9FEC22BD136237D17790715E4306E25ACE70935F248573D4EA5EE5"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain.meta",
+        "sha256": "AC5F0CF1A79F1A45DDD0E091B3A351A7B2504B62CA8DB08851E99F1FE34E7B69"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/AssetCatalog.cs",
+        "sha256": "A348AD8874BD6C1565DF4794B246B96C011FD7F2932CB0CC5334538E3E01FED4"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/AssetCatalog.cs.meta",
+        "sha256": "3C562FF5AFC5A64AA7269BD2E5890879D69B82D90DF98596F337D8E420817A7D"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/EditCommand.cs",
+        "sha256": "D619CE019F6BDCC23E4FC465799AF33C18EACB652B1A4D67DC1EC15DB4FE571C"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/EditCommand.cs.meta",
+        "sha256": "1BC9DA22DE41F4A0E053DD9161AE88A44A21D6DFBB86DAB952125018E8E8E439"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/EditorAssetLibrary.cs",
+        "sha256": "A51534694F9C58AD4BD271DA1C018AFE22431EAD30CCE98CD982BCD005099E47"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/EditorAssetLibrary.cs.meta",
+        "sha256": "80D72D86A0F82B7A96753DBBF2DAE3991F8C20E5056CE7937DBBA77C77E9C9FF"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/GardenSpaceMapper.cs",
+        "sha256": "1857C6C05EDE9CE8185A3D507436B75620EF2065FC0F900D83924509A8E961DB"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/GardenSpaceMapper.cs.meta",
+        "sha256": "78E9B64A9730DD224B01815C96936B9E8B34BBD98848AB8D59C120682AB61EF4"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/GardenTraversal.cs",
+        "sha256": "113C2D38BD66C9C14A0A90AB376EEF531A11425FF2989F8BFA7192A3BF9BFBD9"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/GardenTraversal.cs.meta",
+        "sha256": "315CC83326AC976D5C03C48AA6BA329C8865B9884AAAF3479D150CCDC945542C"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/GrayboxAssetSet.cs",
+        "sha256": "8EF1C6C49ECBAE3683F22392C98EB1AA8EBF64EF93A228C902D757899E0F6591"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/GrayboxAssetSet.cs.meta",
+        "sha256": "D7A398F6D4D979DAADD436016D47B9304C90B8AFB755D64E606C8D12F370C5E8"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/JiangnanCourtyardTemplate.cs",
+        "sha256": "CA4EBB6729897339F20E5F1411E994B9EAAE45A2AFFEA8EB443D2475DCCC7F19"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/JiangnanCourtyardTemplate.cs.meta",
+        "sha256": "EDE9BC279BA3B5193A7FC019059AF1EA6868CF6E3BEE27C10257D74A54A5D15C"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/SpaceAuthority.cs",
+        "sha256": "EAEFE327509E8731319B360A8CBB2B27E0EA8778A25436B24B77B7434AD928DE"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/SpaceAuthority.cs.meta",
+        "sha256": "FB24100FC9CB3E55E25B197D37894A091313CADC82A3F2CF1025D29D0762D7CB"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/SpaceDocument.cs",
+        "sha256": "C324438B4FC6CFB56241EF58119E710B8FB01F7F034B6EFA74CE82C60DFC0800"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/SpaceDocument.cs.meta",
+        "sha256": "CA18845FE25105532B9A3C9E6A37A709C13A05D1C25BEA28B38F63A4C922211B"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/ThroughWindowChallenge.cs",
+        "sha256": "1D07D40DF6B6322CA51BCD7B9C477C6C8289734545E61C6FDE22C87D56F81F66"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/ThroughWindowChallenge.cs.meta",
+        "sha256": "6C9DA007428C70DAB5FE7E6A2460F65183C5C890C67775FC1DC66EB9BC1C62B8"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/VisitorSafety.cs",
+        "sha256": "C9D05D0703E58A2ECA29EC707C0636DCF960303470EB8427B6A018C45AEABB43"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Domain/VisitorSafety.cs.meta",
+        "sha256": "7ADC5EC0474B815CF0AC810F3A008635EAC3C85A4BF304C3BE4640953D5FB10E"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/GrayboxBootstrap.cs",
+        "sha256": "4896F0BEC28A1D538B2FFE0C6F178FBF97AE01103F1F7B790AC96DF6C5E0AA53"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/GrayboxBootstrap.cs.meta",
+        "sha256": "2FC39FAC04C32D5342712DDDD7459CF269101AB7D7BAC0665DFC85F33ACB4BA3"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/GrayboxSmokeTest.cs",
+        "sha256": "0E46DBD9154880CB3E834341201614F5AA69AB944A997DE816B28FE699F7B721"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/GrayboxSmokeTest.cs.meta",
+        "sha256": "B63B9E3EBE9F70A7FB81C428AA62C91C5C1991D3924E5C23CD803EC3C06DE39E"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking.meta",
+        "sha256": "5F2A2994A512C8665143116E4EDC2B821DF4ACE260BF29A0BA0C3D7DDC6CC43C"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/FramedTcpHost.cs",
+        "sha256": "33BBE1E2503E8149384136CEB69DAFBD75FDC8241A86437313C6252D297AE2E8"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/FramedTcpHost.cs.meta",
+        "sha256": "641FA8E140580D8A173FD06ED4CE5A1A4A94B9F88D9651F3987CC54A95AB5E85"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/FramedTcpPeer.cs",
+        "sha256": "A4A351DE867053870377D02F7B44B8FAFD7C93CA181638ABAEF627DF24883DD8"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/FramedTcpPeer.cs.meta",
+        "sha256": "120ACF43E60DFB109FB9AD6165A2C2D6CDA3988EBEEA4610B959B92DB3C4E4B1"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/GrayboxRoomAdapter.cs",
+        "sha256": "8B1049C7281E1A792848BB11A914E0F5EA668A088DA0B682E935DDF784FA1090"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/GrayboxRoomAdapter.cs.meta",
+        "sha256": "4E1089028BBE5FE01CBFCC4D7E5D31D1A8C9233FC681AC22B2BE734DA464023F"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/MessageFrameCodec.cs",
+        "sha256": "12A60300587AF2ED968392483D70D9128E463725FD9D3984617D0F53089E93CB"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/MessageFrameCodec.cs.meta",
+        "sha256": "87E569209FFBC94A386E062A5AFD44968B2386542F3D2E23AC91F7251F977F39"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/RegisteredAssetPresentation.cs",
+        "sha256": "B5024C0055512B4D443E1DE93B9EF45B600B4D27A76A9EE6C82DDCFB38AC12D7"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/RegisteredAssetPresentation.cs.meta",
+        "sha256": "1524153632B5CB077E96D6E25F3B7B8538AE518A7032AB7C8049217A5EA8BAB1"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/RoomGrayboxView.cs",
+        "sha256": "D6787F11CE9415F405F85D24CB2A978AEB1B145A7AC029D5F9C68468955FD711"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/RoomGrayboxView.cs.meta",
+        "sha256": "20D20356FE7499414FB596CEEACB71E764E4761C64227214B04F67ED3E85D87E"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/RoomPlayerSmokeTest.cs",
+        "sha256": "A6135BBBA4E41A0BC8DC931905122010E3B7799712D993F7A74FF8DE9D06E1D0"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/RoomPlayerSmokeTest.cs.meta",
+        "sha256": "753C8FCDF9D570EABF1C5C85D184B26E4F75FC8B37EA31E0CEF1FECC2145C21A"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/RoomProtocolCoordinator.cs",
+        "sha256": "8F8F4D6BF9C7E87783BF01767BC810F1F71FB1DCA735A80BC5AC0EAA7D4EDC93"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/RoomProtocolCoordinator.cs.meta",
+        "sha256": "9EAF4ADD274C7A4C2DA8A54AC20EC1523157491C2A3104C59FC6EE4DBB8F0933"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/RoomUndoLedger.cs",
+        "sha256": "1295581F1DB06AFE716E9135833985FE58884D595306F2F9F19861B22B99C971"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/RoomUndoLedger.cs.meta",
+        "sha256": "54FF2C6488AF82C0A2C17BEC642AB79419ED119318AF0C1D3072DC82D6386EBF"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/RoomWireMessage.cs",
+        "sha256": "BAB070EC30759F74BAEAE1A96E01CDA0C8A4D0D5758A2FA76BD86CBED6C29A12"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Networking/RoomWireMessage.cs.meta",
+        "sha256": "AA21CDAC0C1CA3459A5FE1712458D265A484B40C1C219880217BD1527918970C"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Persistence.meta",
+        "sha256": "DEF24138279E99C8EBDA55787A523FAFC7E160EFADD2554DC5F6183DA174B522"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Persistence/UnityWorkStore.cs",
+        "sha256": "64628B5CF4C0F12674E1B7A7F35311694535302AEB9BE6D9D43C569CB28B9E04"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Persistence/UnityWorkStore.cs.meta",
+        "sha256": "A84A2BE8D57BC2B07717A3FF1B2E974F0A739B9B164C7ACA8F676348A6223D10"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Persistence/WorkRootResolver.cs",
+        "sha256": "CBF5B470769379BE4922F0161C27D6BFEF89CE3232CE7C91DE1BC38C91858555"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Persistence/WorkRootResolver.cs.meta",
+        "sha256": "121C35268BE2DD4FC9169293A596D62EA96AB95DF99771C1C047EB08622E4467"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Persistence/WorkStore.cs",
+        "sha256": "4C271AD6F98E743903483BE7E9C461D9AE10F877C2BA4D89CE38EB45689D7302"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/Persistence/WorkStore.cs.meta",
+        "sha256": "F50EC51EF94A52ADD2778B5F78BFA60121FB9514C533E63910D88BAC4FD38520"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR.meta",
+        "sha256": "0DC5238387E26AC45FEC32021395D9818B929C61F9AC4974C575E6639A9833A9"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/Pico4ControllerProfileFeature.cs",
+        "sha256": "313E39EA80D7B069A6C0914CCACFBBD6227157728AF73908935AE7D1AA73F3B3"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/Pico4ControllerProfileFeature.cs.meta",
+        "sha256": "17F17E67AE258059513E84161B01B9C6F6A37B97CB83EFFC02D22DE30EB861F2"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/PicoGardenRoomView.cs",
+        "sha256": "BEB5D1060472FE710F44555E5376A952D1FEF314FB62D5FE6BC8AE17F04A85E0"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/PicoGardenRoomView.cs.meta",
+        "sha256": "ACE586FBEDD8A8D4050455D77DC530A2C568DDC5BD3C922F2A298CBF95FF9CDA"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/XrAcceptanceTelemetry.cs",
+        "sha256": "AD7634BF6D90551FE0F0633378737BC5F571D373272D9FD451FCDB61CC67EA3F"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/XrAcceptanceTelemetry.cs.meta",
+        "sha256": "965B826A929AFEF192992BC63E762E5EF713C59ADF1BE4857C08BE0536691256"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/XrGardenMotor.cs",
+        "sha256": "6FA937685C65F2934D6604DD2E1F0FF4226DFBA661571798AF4FFF08F9BB1006"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/XrGardenMotor.cs.meta",
+        "sha256": "4B60A0AD1621C7576A0CB1FBF5D72EBCFDACF1E4A620A6A6DB665CB3E3DA9BEF"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/XrHeadPoseDriver.cs",
+        "sha256": "BD4158770BDFEDAD1E135A620C90A7554855BA5A641184C189BC0635161A466E"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/XrHeadPoseDriver.cs.meta",
+        "sha256": "6C5290DE282704A8EE140E16E1CE3BA6A39328EBD7D8917FB612322BCD6AA337"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/XrRuntimeProbe.cs",
+        "sha256": "AD41B43060927BFDEB0C9A07C086756E9D70CEA2D954112D1D8B7B0F324DE6E2"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/XrRuntimeProbe.cs.meta",
+        "sha256": "AB517D48D794B95DDA530C833A61DF36B7CAD6134276D859C9C7A3A45BA47458"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/XrStartupDiagnostics.cs",
+        "sha256": "D137BF2ECD7E6413C4515CDE0BECEB2CB001CB77885951EF8074854B511472CE"
+      },
+      {
+        "path": "Project/Assets/_Project/Runtime/XR/XrStartupDiagnostics.cs.meta",
+        "sha256": "DC497D9AFCA05FC9BB2CB122927E0B5277542FEB8FF5B12071F5D3B512785E61"
+      },
+      {
+        "path": "Project/Assets/_Project/Scenes.meta",
+        "sha256": "08AC575DB68B380400524831C44B60D07E75AE3B21A9E19AD1DB99FCF2022F81"
+      },
+      {
+        "path": "Project/Assets/_Project/Scenes/M1-Graybox.unity",
+        "sha256": "5F467D2EB43BAEC6449A41B073CA6818C078540DE78B6FB0229F702FF6CFF9E2"
+      },
+      {
+        "path": "Project/Assets/_Project/Scenes/M1-Graybox.unity.meta",
+        "sha256": "E0AF833C043C9FAE1F2F0B9A8E137762223ECB8CACDE3D520D4BE257864B085D"
+      },
+      {
+        "path": "Project/Assets/_Project/Scenes/M1-OpenXR-Probe.unity",
+        "sha256": "229443282DF8760EB9BA5B313658D3665E917D3738DD4B8BAA07E1DEE25D9C49"
+      },
+      {
+        "path": "Project/Assets/_Project/Scenes/M1-OpenXR-Probe.unity.meta",
+        "sha256": "42C933EA70F1E961066FE6FA77A7DA23E21B198C3773AD243147A10B28FF1A58"
+      },
+      {
+        "path": "Project/Assets/_Project/Scenes/M2-RoomGraybox.unity",
+        "sha256": "F87D9414D552B5F9CBB65BF49CBAA798F86DCC4EA8E1D7C8CADAA17045AEEF76"
+      },
+      {
+        "path": "Project/Assets/_Project/Scenes/M2-RoomGraybox.unity.meta",
+        "sha256": "14852D9BA8FA9E6DEA7C39CD4B473ACD4C8E5B1C2395EA2C73E26D0D75B14764"
+      },
+      {
+        "path": "Project/Assets/_Project/Scenes/M4-PicoGardenRoom.unity",
+        "sha256": "53FF6885D1EEC6E73DC10C67F59C776A143A5DB69D76B5BECFE02EE6529B9D5F"
+      },
+      {
+        "path": "Project/Assets/_Project/Scenes/M4-PicoGardenRoom.unity.meta",
+        "sha256": "E9EEBD9A5C934D59412DADE69D1977428193B2A324ADDD2CB53902BD78F4287C"
+      },
+      {
+        "path": "Project/Assets/Resources.meta",
+        "sha256": "A593A735A5A2589C9A53ABD1547CA08A9BA07680C0B8AB0CED1ED558375EC072"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenLines.shader",
+        "sha256": "4CAC6F939C06F3F490591EF85CEB4E823142D5581212FD59B0294690EA864C4A"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenLines.shader.meta",
+        "sha256": "740A11AE575C3F947BDB43BABC30DA2E6F85DB300F5EC4A040B3FD3A5275E701"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels.meta",
+        "sha256": "2C78A2DD4B8858980AC17D02A603697B523EBD286C8C387A2D567F195B8D1E6A"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_graybox_cube.asset",
+        "sha256": "CE5AB8FA09AEA01FFEBDE744FF1315DD8DB7C43BF32D369E05966B137471D0AB"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_graybox_cube.asset.meta",
+        "sha256": "C8F1FE6788A55BA2B516359ED56B94602ABBEDA64C226560172C21E7C0CAF863"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_industry_crate.asset",
+        "sha256": "551C5A7CDF4EF24316D33D236119C78768740E67AFA73D11030C2E0A1BA4C281"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_industry_crate.asset.meta",
+        "sha256": "DC90BD7A1A1CF01C59B826317C5D050F70A7A5CC4147A60485E7DFF734BDE782"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_bamboo-dense.asset",
+        "sha256": "9FF23DF39A47ABCBA1E95E86B6ACCF1FBAB7F2CBFC89076D7DA80F1F859B8ADB"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_bamboo-dense.asset.meta",
+        "sha256": "AC717DF52EEFD04913AE33A6AD36723F1F215AECD5A9FB16D25519144C7CB540"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_bamboo-sparse.asset",
+        "sha256": "DB2228800CFD81A8D5C7EEC8B83423C602BF2E8C8C708544256926100659DB5B"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_bamboo-sparse.asset.meta",
+        "sha256": "E7ACAF6121BF5A8EE864B4BF06A7CFF98D0754422E8FE1D802B99ECFFE7B69E5"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_bench.asset",
+        "sha256": "87274D161174D2AFE1E89E623CAC6624CD936CB75869B874D7037CACA3FEE802"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_bench.asset.meta",
+        "sha256": "1479D5ADEF3B41B545643D00D31684BAF0D5B2AC651824E214E579F7EC9A38A3"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_far-tower.asset",
+        "sha256": "5995696F1561AA6C226C7DC941942D6227F0C02540C8CA737F7FFFB4A08DF327"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_far-tower.asset.meta",
+        "sha256": "DFAD1D14D38F6444FF40938F895DEEA08B83CA25B279EDF655731AA4E5FD633B"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_gazebo.asset",
+        "sha256": "8AC9C70194240C677D91AAF61E74D5442B8E61128AB8076CBFC731384B4C4F1B"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_gazebo.asset.meta",
+        "sha256": "DF89D19D53BCCF9757C1A9218FC04D8D1EEB4AC5CDE5366B80AA669AFC0320FE"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_lattice-wall.asset",
+        "sha256": "DA110DBF2838F510138FA88C12EF4FF8C1A945D3BB2CD79BB12581DDCC33F651"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_lattice-wall.asset.meta",
+        "sha256": "02E728C75134FAD82BDA96847DA58ACF9A01317258D4F61CEF4A15C124F86869"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_low-wall.asset",
+        "sha256": "277D0904FB9EC6C3B94E293DAEC8B03C61C2DFE942648A06B046BA412522D8E3"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_low-wall.asset.meta",
+        "sha256": "FA5F864D0127AF3D9CEE228D0DCC885E8626D24044AF758EF9A8F6CB6D9E2F91"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_moon-wall.asset",
+        "sha256": "8238BC2758EB47D39D04D658EFBD78DC5BFA20F59C3075A9D5176D3B0FD94EE4"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_moon-wall.asset.meta",
+        "sha256": "ADF978818876D7B43E68EE5FFD73725726E39B7F6782B04AD98F60E3EC7249F7"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_paving.asset",
+        "sha256": "46A262CFDD1F42EE30E780A54DB18BE04FDA4633C0E015604B67AC33722E6F26"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_paving.asset.meta",
+        "sha256": "03A8CB3A8B21A5BE06EA097C431D1321ED13016F2E5A73FB48EECE2C609E03D5"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_pond.asset",
+        "sha256": "23E7677E41943D302CF2B2751E0CBC9C49A1E1588C5374F0437F608F5543B4D2"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_pond.asset.meta",
+        "sha256": "D2F2D73DCFC8B0242B5EA8CBECA24B258AF61EEDB5E2164B63561C8A688FFD6D"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_rock-a.asset",
+        "sha256": "5621EF4C38A69E4650293D0C243B5BF7ACE52CA532EFB40BC9E6F3E91E4AA58E"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_rock-a.asset.meta",
+        "sha256": "1FC3D7A3A0DF888191D15FD81EC33106C95C542C6550E2E859D454E44C1F8F6A"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_rock-b.asset",
+        "sha256": "EB96503BF70E637EDBEEEA5C8B8AAE0A784AB60A970DFF06F123CF6CC1848316"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_rock-b.asset.meta",
+        "sha256": "C5162D494CCB642F59013CAA001649AD9770E5A58B0A7C948FB19A35BD894231"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_rock-c.asset",
+        "sha256": "B1F0F3E264EBE5979D5DF92B4245053379B1BDD924A2543048AEC2835ED6FF78"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_rock-c.asset.meta",
+        "sha256": "8C921F7FCDE40CD950EC255185AFB6E730509FC06D6F5727566E3F24D53CB157"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_stepping-stone.asset",
+        "sha256": "81668DFBE6F592D3DA3CBADB150A1D0D82B80AF3F6AE98037EEAA5C58646BAF4"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_stepping-stone.asset.meta",
+        "sha256": "9EC6728C68C3A8078F3AAA2A08B361DC6C30BE7E84ACB1346A6A26C8C9328873"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_wall.asset",
+        "sha256": "6D61879F6B52E721C0DA8006DCFD881941F4AF85159DE7A3DF9EC85DF683DF07"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenModels/builtin_yard_wall.asset.meta",
+        "sha256": "C59FC16A63E9DB2526E5458DA828BB9DB09AE655E166CCDB67E0FCD8FDA68CE6"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenSurface.shader",
+        "sha256": "7ACBDA7AF1ADEB7ACA4F16B0E7FA0C780598965F14478C21E682496CF813D97D"
+      },
+      {
+        "path": "Project/Assets/Resources/GardenSurface.shader.meta",
+        "sha256": "02B99FC603590B16BB9FE1D38300474D18E8E94CF2EF6D940021757F929687C7"
+      },
+      {
+        "path": "Project/Assets/Resources/NotoSansCJKsc-Regular.otf",
+        "sha256": "2C76254F6FC379FDDFCE0A7E84FB5385BB135D3E399294F6EEB6680D0365B74B"
+      },
+      {
+        "path": "Project/Assets/Resources/NotoSansCJKsc-Regular.otf.meta",
+        "sha256": "D16D1585EE60C4308590C8E988F258B4D479752F520265693BFFF02944258065"
+      },
+      {
+        "path": "Project/Assets/StreamingAssets.meta",
+        "sha256": "F0CB2A7A43416405818D4916B20F29D21317F76F075BA0AAFCBA45BEB5D5CB6D"
+      },
+      {
+        "path": "Project/Assets/StreamingAssets/ThirdParty.meta",
+        "sha256": "3E4E678FB5F383B5466314DAF3B2C63B9C629F32B219F074F713BDD4C5EB5698"
+      },
+      {
+        "path": "Project/Assets/StreamingAssets/ThirdParty/NotoSansCJKsc-NOTICE.txt",
+        "sha256": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D"
+      },
+      {
+        "path": "Project/Assets/StreamingAssets/ThirdParty/NotoSansCJKsc-NOTICE.txt.meta",
+        "sha256": "81643EB40D97CBA5A92764F8DA8857EEED4A7A77C03F35C892CA33F25769C1D7"
+      },
+      {
+        "path": "Project/Assets/XR.meta",
+        "sha256": "A6D25D967C8DD72FECECB33C6E8176299D96F74CC98F69BF1FA76FA76A2DCE79"
+      },
+      {
+        "path": "Project/Assets/XR/Loaders.meta",
+        "sha256": "63E2CF60A3F941EAC84BBEA66CB2571BE3E3B2F5E2018AA8423445BF80FC791E"
+      },
+      {
+        "path": "Project/Assets/XR/Loaders/OpenXRLoader.asset",
+        "sha256": "6489CD5500C64A356888E57846A3B8580B288E18B5BBE7472BC13A10405D7915"
+      },
+      {
+        "path": "Project/Assets/XR/Loaders/OpenXRLoader.asset.meta",
+        "sha256": "FC02F87A123CC269C537F222C894715916F9B0AF7E790D72461EF2889376A40B"
+      },
+      {
+        "path": "Project/Assets/XR/Settings.meta",
+        "sha256": "CAE7515D9777A633D5915471A1FF4701A615FC33A5278221650A863094745334"
+      },
+      {
+        "path": "Project/Assets/XR/Settings/OpenXR Editor Settings.asset",
+        "sha256": "625F67BD9748B0C2D1C801FECAB16938701FE2CB026AB28F6353E5DB6D58D922"
+      },
+      {
+        "path": "Project/Assets/XR/Settings/OpenXR Editor Settings.asset.meta",
+        "sha256": "F5DF5B2650204B23D71217F510C6A87F2C570680E972E68B5C347E302944796B"
+      },
+      {
+        "path": "Project/Assets/XR/Settings/OpenXR Package Settings.asset",
+        "sha256": "A7345583E402A477ACC93032732C345659078881C784E00A252D8AB65927F9A0"
+      },
+      {
+        "path": "Project/Assets/XR/Settings/OpenXR Package Settings.asset.meta",
+        "sha256": "E6BF04F4390479F5BACDAB1AFAB2E82E089B3B36C0A9E61D4583248BFCA8F611"
+      },
+      {
+        "path": "Project/Assets/XR/Settings/XRGeneralSettingsPerBuildTarget.asset",
+        "sha256": "F67B8C3574542B32C123E022AE9831436A611CC24A82DD9D2264C603BDB60435"
+      },
+      {
+        "path": "Project/Assets/XR/Settings/XRGeneralSettingsPerBuildTarget.asset.meta",
+        "sha256": "86E049195999E1E34A0EE5118543DC5230F1B940AA1D0B06530E86C8D343ACCE"
+      },
+      {
+        "path": "Project/Packages/manifest.json",
+        "sha256": "FE4B2197BF60CF4CCA533DDABA18E17ED52AA4554AEBF268A4D950CADD3C8BC4"
+      },
+      {
+        "path": "Project/Packages/packages-lock.json",
+        "sha256": "4D4A7ED12D3D8F06A455915FDA2A6292C5A73C11D693B24C7B36F5B70E8D2437"
+      },
+      {
+        "path": "Project/ProjectSettings/AudioManager.asset",
+        "sha256": "9A554916FE138EBCAD8443EE9B079363ECC72795C39D0E80F5F7CA99E2C6F5E7"
+      },
+      {
+        "path": "Project/ProjectSettings/ClusterInputManager.asset",
+        "sha256": "40E65DD214BF254955D2C8829CA8CE2130FD3510485560CE012E9A1DDD93E623"
+      },
+      {
+        "path": "Project/ProjectSettings/DynamicsManager.asset",
+        "sha256": "62FD35DA36080A098D3E9F90CF4AF6C655FE582091C33E505B812CF9AA36FEE1"
+      },
+      {
+        "path": "Project/ProjectSettings/EditorBuildSettings.asset",
+        "sha256": "A2D4A64C8F1A057DA12FD2DFFC113E3F6863654505CA65382560A002A49F1C1B"
+      },
+      {
+        "path": "Project/ProjectSettings/EditorSettings.asset",
+        "sha256": "6F8761B516F06FF2F0373B6310571CF7951F63AFB86C56BFD7BE832E06A9987B"
+      },
+      {
+        "path": "Project/ProjectSettings/GraphicsSettings.asset",
+        "sha256": "96FBEC3A726513347293FB201477836277ADE290A0BD7BD473CEA90FFE896820"
+      },
+      {
+        "path": "Project/ProjectSettings/InputManager.asset",
+        "sha256": "D0F454DDB880912ABCAE92E3E12957A7446786BA89E24937E019FF3BBC0D4300"
+      },
+      {
+        "path": "Project/ProjectSettings/MemorySettings.asset",
+        "sha256": "1E8379A461B10AE09F3F696911088C16875D63E87ED5F2D95DF9E1892703F9FD"
+      },
+      {
+        "path": "Project/ProjectSettings/NavMeshAreas.asset",
+        "sha256": "7EBBF8F53B8033104E1878B95CA07A28D0954092D81C220F14196A42F651E658"
+      },
+      {
+        "path": "Project/ProjectSettings/Physics2DSettings.asset",
+        "sha256": "531861618163B01648A075414F6E864506AD8FE0A0D4D0096AA1FBBFCD3937DC"
+      },
+      {
+        "path": "Project/ProjectSettings/PresetManager.asset",
+        "sha256": "29C125923FE6E29F90190D4FCE1C82D660E7051546E2C9D02908D18C9CF2436C"
+      },
+      {
+        "path": "Project/ProjectSettings/ProjectSettings.asset",
+        "sha256": "D9CBF77860ACAE307EB7429A45DD19EBE918BCBC33614FB8C4311C5AE13FE6F8"
+      },
+      {
+        "path": "Project/ProjectSettings/ProjectVersion.txt",
+        "sha256": "531649495EB7AB75D1D0B927BBE1ACFE8038DF6F5DF8E3DD7B02ED584BE65936"
+      },
+      {
+        "path": "Project/ProjectSettings/QualitySettings.asset",
+        "sha256": "944B52D523BCB15B945BC80924B9289F59185AB19BCE8A00E99EEC345BDE6440"
+      },
+      {
+        "path": "Project/ProjectSettings/SceneTemplateSettings.json",
+        "sha256": "5BAF593374AD67246277A435D8D0DED7167696EEF6E05D2D245670E490625D8C"
+      },
+      {
+        "path": "Project/ProjectSettings/TagManager.asset",
+        "sha256": "8E18B1C820E9C09E16BBD1F1B7842E9FB3B0158A0921B0964E0B8FA12C6E2C01"
+      },
+      {
+        "path": "Project/ProjectSettings/TimeManager.asset",
+        "sha256": "1A83E54ADBBDA7C9F4851103A0C6AB7F6448A3343D4EA5B7620452FA08416ECD"
+      },
+      {
+        "path": "Project/ProjectSettings/UnityConnectSettings.asset",
+        "sha256": "5AF4C69BB69F1D9DFBBC47B01EB6522E3EA41E672791E080A003C8DEACAE9AB5"
+      },
+      {
+        "path": "Project/ProjectSettings/VersionControlSettings.asset",
+        "sha256": "E7BDA45BF7A394745FEE1316E6C71FA676004D591AD1F3AA247FD3E4CEB86071"
+      },
+      {
+        "path": "Project/ProjectSettings/VFXManager.asset",
+        "sha256": "3F31266C7C1910447586E71B041DABD58D8371715AC3142D3E38ACE46121F4AB"
+      },
+      {
+        "path": "Project/ProjectSettings/XRPackageSettings.asset",
+        "sha256": "4CBC8F79D73D844F75EBE7C4D9DEAD01E72BD68E8ED901E926C7E58DD41D56E5"
+      },
+      {
+        "path": "Tools/Invoke-XrViewSmoke.ps1",
+        "sha256": "7180AFC2AD03ABF431697D3BAF6D3F664F709E7EAD9B0962951C1091D1DF759F"
+      },
+      {
+        "path": "Validation/GardenPresentationAudit.cs",
+        "sha256": "9107D555C7D9636CB7C397C48FAFC5A344C02FE5823A9B74752372A04ADD9261"
+      },
+      {
+        "path": "Validation/XrViewPlayModeSmoke.cs",
+        "sha256": "E6D1D700C7EA1B71886887C208348DDDDEB0093A9AE74301E584BF69C622D21C"
+      },
+      {
+        "path": "Validation/XrViewSmokeBuild.cs",
+        "sha256": "BC9B843C079CB2E97F1A9E99E59904A38EDA1AD53E09281963275F1BE03EE586"
+      }
+    ],
+    "buildInputHashes": [
+      {
+        "path": "Assets/_Project.meta",
+        "sha256": "04EE907DFC8F8871226CEC6B4B4298CBD54063FDBD9ACDD551CD8293F579319D"
+      },
+      {
+        "path": "Assets/_Project/Editor.meta",
+        "sha256": "EE558CB33E4BF89DD5FF2189B29FBEBF389123C339238EB3983FC83DFA791A1D"
+      },
+      {
+        "path": "Assets/_Project/Editor/BuildAutomation.cs",
+        "sha256": "3931022B5B0551245FA003E3DE412A39ED48F10AFB6BE729D8C8B2E95E596FB6"
+      },
+      {
+        "path": "Assets/_Project/Editor/BuildAutomation.cs.meta",
+        "sha256": "9F0D4C95808ECE87EB76BB3D24C029E3BCC0533191ADF69BFEA22375D8588B19"
+      },
+      {
+        "path": "Assets/_Project/Editor/XrViewSmokeBuild.cs",
+        "sha256": "BC9B843C079CB2E97F1A9E99E59904A38EDA1AD53E09281963275F1BE03EE586"
+      },
+      {
+        "path": "Assets/_Project/Editor/XrViewSmokeBuild.cs.meta",
+        "sha256": "088798ABB3608A390C89B6A8E5D8A84AE007C78B636DE21FA3C73F0A284C23BF"
+      },
+      {
+        "path": "Assets/_Project/Runtime.meta",
+        "sha256": "D637989FFB9FEC22BD136237D17790715E4306E25ACE70935F248573D4EA5EE5"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain.meta",
+        "sha256": "AC5F0CF1A79F1A45DDD0E091B3A351A7B2504B62CA8DB08851E99F1FE34E7B69"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/AssetCatalog.cs",
+        "sha256": "A348AD8874BD6C1565DF4794B246B96C011FD7F2932CB0CC5334538E3E01FED4"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/AssetCatalog.cs.meta",
+        "sha256": "3C562FF5AFC5A64AA7269BD2E5890879D69B82D90DF98596F337D8E420817A7D"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/EditCommand.cs",
+        "sha256": "D619CE019F6BDCC23E4FC465799AF33C18EACB652B1A4D67DC1EC15DB4FE571C"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/EditCommand.cs.meta",
+        "sha256": "1BC9DA22DE41F4A0E053DD9161AE88A44A21D6DFBB86DAB952125018E8E8E439"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/EditorAssetLibrary.cs",
+        "sha256": "A51534694F9C58AD4BD271DA1C018AFE22431EAD30CCE98CD982BCD005099E47"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/EditorAssetLibrary.cs.meta",
+        "sha256": "80D72D86A0F82B7A96753DBBF2DAE3991F8C20E5056CE7937DBBA77C77E9C9FF"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/GardenSpaceMapper.cs",
+        "sha256": "1857C6C05EDE9CE8185A3D507436B75620EF2065FC0F900D83924509A8E961DB"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/GardenSpaceMapper.cs.meta",
+        "sha256": "78E9B64A9730DD224B01815C96936B9E8B34BBD98848AB8D59C120682AB61EF4"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/GardenTraversal.cs",
+        "sha256": "113C2D38BD66C9C14A0A90AB376EEF531A11425FF2989F8BFA7192A3BF9BFBD9"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/GardenTraversal.cs.meta",
+        "sha256": "315CC83326AC976D5C03C48AA6BA329C8865B9884AAAF3479D150CCDC945542C"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/GrayboxAssetSet.cs",
+        "sha256": "8EF1C6C49ECBAE3683F22392C98EB1AA8EBF64EF93A228C902D757899E0F6591"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/GrayboxAssetSet.cs.meta",
+        "sha256": "D7A398F6D4D979DAADD436016D47B9304C90B8AFB755D64E606C8D12F370C5E8"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/JiangnanCourtyardTemplate.cs",
+        "sha256": "CA4EBB6729897339F20E5F1411E994B9EAAE45A2AFFEA8EB443D2475DCCC7F19"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/JiangnanCourtyardTemplate.cs.meta",
+        "sha256": "EDE9BC279BA3B5193A7FC019059AF1EA6868CF6E3BEE27C10257D74A54A5D15C"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/SpaceAuthority.cs",
+        "sha256": "EAEFE327509E8731319B360A8CBB2B27E0EA8778A25436B24B77B7434AD928DE"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/SpaceAuthority.cs.meta",
+        "sha256": "FB24100FC9CB3E55E25B197D37894A091313CADC82A3F2CF1025D29D0762D7CB"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/SpaceDocument.cs",
+        "sha256": "C324438B4FC6CFB56241EF58119E710B8FB01F7F034B6EFA74CE82C60DFC0800"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/SpaceDocument.cs.meta",
+        "sha256": "CA18845FE25105532B9A3C9E6A37A709C13A05D1C25BEA28B38F63A4C922211B"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/ThroughWindowChallenge.cs",
+        "sha256": "1D07D40DF6B6322CA51BCD7B9C477C6C8289734545E61C6FDE22C87D56F81F66"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/ThroughWindowChallenge.cs.meta",
+        "sha256": "6C9DA007428C70DAB5FE7E6A2460F65183C5C890C67775FC1DC66EB9BC1C62B8"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/VisitorSafety.cs",
+        "sha256": "C9D05D0703E58A2ECA29EC707C0636DCF960303470EB8427B6A018C45AEABB43"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Domain/VisitorSafety.cs.meta",
+        "sha256": "7ADC5EC0474B815CF0AC810F3A008635EAC3C85A4BF304C3BE4640953D5FB10E"
+      },
+      {
+        "path": "Assets/_Project/Runtime/GrayboxBootstrap.cs",
+        "sha256": "4896F0BEC28A1D538B2FFE0C6F178FBF97AE01103F1F7B790AC96DF6C5E0AA53"
+      },
+      {
+        "path": "Assets/_Project/Runtime/GrayboxBootstrap.cs.meta",
+        "sha256": "2FC39FAC04C32D5342712DDDD7459CF269101AB7D7BAC0665DFC85F33ACB4BA3"
+      },
+      {
+        "path": "Assets/_Project/Runtime/GrayboxSmokeTest.cs",
+        "sha256": "0E46DBD9154880CB3E834341201614F5AA69AB944A997DE816B28FE699F7B721"
+      },
+      {
+        "path": "Assets/_Project/Runtime/GrayboxSmokeTest.cs.meta",
+        "sha256": "B63B9E3EBE9F70A7FB81C428AA62C91C5C1991D3924E5C23CD803EC3C06DE39E"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking.meta",
+        "sha256": "5F2A2994A512C8665143116E4EDC2B821DF4ACE260BF29A0BA0C3D7DDC6CC43C"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/FramedTcpHost.cs",
+        "sha256": "33BBE1E2503E8149384136CEB69DAFBD75FDC8241A86437313C6252D297AE2E8"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/FramedTcpHost.cs.meta",
+        "sha256": "641FA8E140580D8A173FD06ED4CE5A1A4A94B9F88D9651F3987CC54A95AB5E85"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/FramedTcpPeer.cs",
+        "sha256": "A4A351DE867053870377D02F7B44B8FAFD7C93CA181638ABAEF627DF24883DD8"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/FramedTcpPeer.cs.meta",
+        "sha256": "120ACF43E60DFB109FB9AD6165A2C2D6CDA3988EBEEA4610B959B92DB3C4E4B1"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/GrayboxRoomAdapter.cs",
+        "sha256": "8B1049C7281E1A792848BB11A914E0F5EA668A088DA0B682E935DDF784FA1090"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/GrayboxRoomAdapter.cs.meta",
+        "sha256": "4E1089028BBE5FE01CBFCC4D7E5D31D1A8C9233FC681AC22B2BE734DA464023F"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/MessageFrameCodec.cs",
+        "sha256": "12A60300587AF2ED968392483D70D9128E463725FD9D3984617D0F53089E93CB"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/MessageFrameCodec.cs.meta",
+        "sha256": "87E569209FFBC94A386E062A5AFD44968B2386542F3D2E23AC91F7251F977F39"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/RegisteredAssetPresentation.cs",
+        "sha256": "B5024C0055512B4D443E1DE93B9EF45B600B4D27A76A9EE6C82DDCFB38AC12D7"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/RegisteredAssetPresentation.cs.meta",
+        "sha256": "1524153632B5CB077E96D6E25F3B7B8538AE518A7032AB7C8049217A5EA8BAB1"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/RoomGrayboxView.cs",
+        "sha256": "D6787F11CE9415F405F85D24CB2A978AEB1B145A7AC029D5F9C68468955FD711"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/RoomGrayboxView.cs.meta",
+        "sha256": "20D20356FE7499414FB596CEEACB71E764E4761C64227214B04F67ED3E85D87E"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/RoomPlayerSmokeTest.cs",
+        "sha256": "A6135BBBA4E41A0BC8DC931905122010E3B7799712D993F7A74FF8DE9D06E1D0"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/RoomPlayerSmokeTest.cs.meta",
+        "sha256": "753C8FCDF9D570EABF1C5C85D184B26E4F75FC8B37EA31E0CEF1FECC2145C21A"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/RoomProtocolCoordinator.cs",
+        "sha256": "8F8F4D6BF9C7E87783BF01767BC810F1F71FB1DCA735A80BC5AC0EAA7D4EDC93"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/RoomProtocolCoordinator.cs.meta",
+        "sha256": "9EAF4ADD274C7A4C2DA8A54AC20EC1523157491C2A3104C59FC6EE4DBB8F0933"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/RoomUndoLedger.cs",
+        "sha256": "1295581F1DB06AFE716E9135833985FE58884D595306F2F9F19861B22B99C971"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/RoomUndoLedger.cs.meta",
+        "sha256": "54FF2C6488AF82C0A2C17BEC642AB79419ED119318AF0C1D3072DC82D6386EBF"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/RoomWireMessage.cs",
+        "sha256": "BAB070EC30759F74BAEAE1A96E01CDA0C8A4D0D5758A2FA76BD86CBED6C29A12"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Networking/RoomWireMessage.cs.meta",
+        "sha256": "AA21CDAC0C1CA3459A5FE1712458D265A484B40C1C219880217BD1527918970C"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Persistence.meta",
+        "sha256": "DEF24138279E99C8EBDA55787A523FAFC7E160EFADD2554DC5F6183DA174B522"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Persistence/UnityWorkStore.cs",
+        "sha256": "64628B5CF4C0F12674E1B7A7F35311694535302AEB9BE6D9D43C569CB28B9E04"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Persistence/UnityWorkStore.cs.meta",
+        "sha256": "A84A2BE8D57BC2B07717A3FF1B2E974F0A739B9B164C7ACA8F676348A6223D10"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Persistence/WorkRootResolver.cs",
+        "sha256": "CBF5B470769379BE4922F0161C27D6BFEF89CE3232CE7C91DE1BC38C91858555"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Persistence/WorkRootResolver.cs.meta",
+        "sha256": "121C35268BE2DD4FC9169293A596D62EA96AB95DF99771C1C047EB08622E4467"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Persistence/WorkStore.cs",
+        "sha256": "4C271AD6F98E743903483BE7E9C461D9AE10F877C2BA4D89CE38EB45689D7302"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Persistence/WorkStore.cs.meta",
+        "sha256": "F50EC51EF94A52ADD2778B5F78BFA60121FB9514C533E63910D88BAC4FD38520"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Validation/GardenPresentationAudit.cs",
+        "sha256": "9107D555C7D9636CB7C397C48FAFC5A344C02FE5823A9B74752372A04ADD9261"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Validation/GardenPresentationAudit.cs.meta",
+        "sha256": "A2D1699E6F2FE3C3D2450B7F2AE5D039FB02751CA8E9A8FC0F383B60E7384225"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Validation/XrViewPlayModeSmoke.cs",
+        "sha256": "E6D1D700C7EA1B71886887C208348DDDDEB0093A9AE74301E584BF69C622D21C"
+      },
+      {
+        "path": "Assets/_Project/Runtime/Validation/XrViewPlayModeSmoke.cs.meta",
+        "sha256": "11E2887E714E8EDC054930D767F73AB8AC54AA224EDBDC644B880FE1F2A78FF7"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR.meta",
+        "sha256": "0DC5238387E26AC45FEC32021395D9818B929C61F9AC4974C575E6639A9833A9"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/Pico4ControllerProfileFeature.cs",
+        "sha256": "313E39EA80D7B069A6C0914CCACFBBD6227157728AF73908935AE7D1AA73F3B3"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/Pico4ControllerProfileFeature.cs.meta",
+        "sha256": "17F17E67AE258059513E84161B01B9C6F6A37B97CB83EFFC02D22DE30EB861F2"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/PicoGardenRoomView.cs",
+        "sha256": "BEB5D1060472FE710F44555E5376A952D1FEF314FB62D5FE6BC8AE17F04A85E0"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/PicoGardenRoomView.cs.meta",
+        "sha256": "ACE586FBEDD8A8D4050455D77DC530A2C568DDC5BD3C922F2A298CBF95FF9CDA"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/XrAcceptanceTelemetry.cs",
+        "sha256": "AD7634BF6D90551FE0F0633378737BC5F571D373272D9FD451FCDB61CC67EA3F"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/XrAcceptanceTelemetry.cs.meta",
+        "sha256": "965B826A929AFEF192992BC63E762E5EF713C59ADF1BE4857C08BE0536691256"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/XrGardenMotor.cs",
+        "sha256": "6FA937685C65F2934D6604DD2E1F0FF4226DFBA661571798AF4FFF08F9BB1006"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/XrGardenMotor.cs.meta",
+        "sha256": "4B60A0AD1621C7576A0CB1FBF5D72EBCFDACF1E4A620A6A6DB665CB3E3DA9BEF"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/XrHeadPoseDriver.cs",
+        "sha256": "BD4158770BDFEDAD1E135A620C90A7554855BA5A641184C189BC0635161A466E"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/XrHeadPoseDriver.cs.meta",
+        "sha256": "6C5290DE282704A8EE140E16E1CE3BA6A39328EBD7D8917FB612322BCD6AA337"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/XrRuntimeProbe.cs",
+        "sha256": "AD41B43060927BFDEB0C9A07C086756E9D70CEA2D954112D1D8B7B0F324DE6E2"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/XrRuntimeProbe.cs.meta",
+        "sha256": "AB517D48D794B95DDA530C833A61DF36B7CAD6134276D859C9C7A3A45BA47458"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/XrStartupDiagnostics.cs",
+        "sha256": "D137BF2ECD7E6413C4515CDE0BECEB2CB001CB77885951EF8074854B511472CE"
+      },
+      {
+        "path": "Assets/_Project/Runtime/XR/XrStartupDiagnostics.cs.meta",
+        "sha256": "DC497D9AFCA05FC9BB2CB122927E0B5277542FEB8FF5B12071F5D3B512785E61"
+      },
+      {
+        "path": "Assets/_Project/Scenes.meta",
+        "sha256": "08AC575DB68B380400524831C44B60D07E75AE3B21A9E19AD1DB99FCF2022F81"
+      },
+      {
+        "path": "Assets/_Project/Scenes/M1-Graybox.unity",
+        "sha256": "5F467D2EB43BAEC6449A41B073CA6818C078540DE78B6FB0229F702FF6CFF9E2"
+      },
+      {
+        "path": "Assets/_Project/Scenes/M1-Graybox.unity.meta",
+        "sha256": "E0AF833C043C9FAE1F2F0B9A8E137762223ECB8CACDE3D520D4BE257864B085D"
+      },
+      {
+        "path": "Assets/_Project/Scenes/M1-OpenXR-Probe.unity",
+        "sha256": "229443282DF8760EB9BA5B313658D3665E917D3738DD4B8BAA07E1DEE25D9C49"
+      },
+      {
+        "path": "Assets/_Project/Scenes/M1-OpenXR-Probe.unity.meta",
+        "sha256": "42C933EA70F1E961066FE6FA77A7DA23E21B198C3773AD243147A10B28FF1A58"
+      },
+      {
+        "path": "Assets/_Project/Scenes/M2-RoomGraybox.unity",
+        "sha256": "F87D9414D552B5F9CBB65BF49CBAA798F86DCC4EA8E1D7C8CADAA17045AEEF76"
+      },
+      {
+        "path": "Assets/_Project/Scenes/M2-RoomGraybox.unity.meta",
+        "sha256": "14852D9BA8FA9E6DEA7C39CD4B473ACD4C8E5B1C2395EA2C73E26D0D75B14764"
+      },
+      {
+        "path": "Assets/_Project/Scenes/M4-PicoGardenRoom.unity",
+        "sha256": "53FF6885D1EEC6E73DC10C67F59C776A143A5DB69D76B5BECFE02EE6529B9D5F"
+      },
+      {
+        "path": "Assets/_Project/Scenes/M4-PicoGardenRoom.unity.meta",
+        "sha256": "E9EEBD9A5C934D59412DADE69D1977428193B2A324ADDD2CB53902BD78F4287C"
+      },
+      {
+        "path": "Assets/Resources.meta",
+        "sha256": "A593A735A5A2589C9A53ABD1547CA08A9BA07680C0B8AB0CED1ED558375EC072"
+      },
+      {
+        "path": "Assets/Resources/GardenLines.shader",
+        "sha256": "4CAC6F939C06F3F490591EF85CEB4E823142D5581212FD59B0294690EA864C4A"
+      },
+      {
+        "path": "Assets/Resources/GardenLines.shader.meta",
+        "sha256": "740A11AE575C3F947BDB43BABC30DA2E6F85DB300F5EC4A040B3FD3A5275E701"
+      },
+      {
+        "path": "Assets/Resources/GardenModels.meta",
+        "sha256": "2C78A2DD4B8858980AC17D02A603697B523EBD286C8C387A2D567F195B8D1E6A"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_graybox_cube.asset",
+        "sha256": "CE5AB8FA09AEA01FFEBDE744FF1315DD8DB7C43BF32D369E05966B137471D0AB"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_graybox_cube.asset.meta",
+        "sha256": "C8F1FE6788A55BA2B516359ED56B94602ABBEDA64C226560172C21E7C0CAF863"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_industry_crate.asset",
+        "sha256": "551C5A7CDF4EF24316D33D236119C78768740E67AFA73D11030C2E0A1BA4C281"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_industry_crate.asset.meta",
+        "sha256": "DC90BD7A1A1CF01C59B826317C5D050F70A7A5CC4147A60485E7DFF734BDE782"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_bamboo-dense.asset",
+        "sha256": "9FF23DF39A47ABCBA1E95E86B6ACCF1FBAB7F2CBFC89076D7DA80F1F859B8ADB"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_bamboo-dense.asset.meta",
+        "sha256": "AC717DF52EEFD04913AE33A6AD36723F1F215AECD5A9FB16D25519144C7CB540"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_bamboo-sparse.asset",
+        "sha256": "DB2228800CFD81A8D5C7EEC8B83423C602BF2E8C8C708544256926100659DB5B"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_bamboo-sparse.asset.meta",
+        "sha256": "E7ACAF6121BF5A8EE864B4BF06A7CFF98D0754422E8FE1D802B99ECFFE7B69E5"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_bench.asset",
+        "sha256": "87274D161174D2AFE1E89E623CAC6624CD936CB75869B874D7037CACA3FEE802"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_bench.asset.meta",
+        "sha256": "1479D5ADEF3B41B545643D00D31684BAF0D5B2AC651824E214E579F7EC9A38A3"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_far-tower.asset",
+        "sha256": "5995696F1561AA6C226C7DC941942D6227F0C02540C8CA737F7FFFB4A08DF327"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_far-tower.asset.meta",
+        "sha256": "DFAD1D14D38F6444FF40938F895DEEA08B83CA25B279EDF655731AA4E5FD633B"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_gazebo.asset",
+        "sha256": "8AC9C70194240C677D91AAF61E74D5442B8E61128AB8076CBFC731384B4C4F1B"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_gazebo.asset.meta",
+        "sha256": "DF89D19D53BCCF9757C1A9218FC04D8D1EEB4AC5CDE5366B80AA669AFC0320FE"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_lattice-wall.asset",
+        "sha256": "DA110DBF2838F510138FA88C12EF4FF8C1A945D3BB2CD79BB12581DDCC33F651"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_lattice-wall.asset.meta",
+        "sha256": "02E728C75134FAD82BDA96847DA58ACF9A01317258D4F61CEF4A15C124F86869"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_low-wall.asset",
+        "sha256": "277D0904FB9EC6C3B94E293DAEC8B03C61C2DFE942648A06B046BA412522D8E3"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_low-wall.asset.meta",
+        "sha256": "FA5F864D0127AF3D9CEE228D0DCC885E8626D24044AF758EF9A8F6CB6D9E2F91"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_moon-wall.asset",
+        "sha256": "8238BC2758EB47D39D04D658EFBD78DC5BFA20F59C3075A9D5176D3B0FD94EE4"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_moon-wall.asset.meta",
+        "sha256": "ADF978818876D7B43E68EE5FFD73725726E39B7F6782B04AD98F60E3EC7249F7"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_paving.asset",
+        "sha256": "46A262CFDD1F42EE30E780A54DB18BE04FDA4633C0E015604B67AC33722E6F26"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_paving.asset.meta",
+        "sha256": "03A8CB3A8B21A5BE06EA097C431D1321ED13016F2E5A73FB48EECE2C609E03D5"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_pond.asset",
+        "sha256": "23E7677E41943D302CF2B2751E0CBC9C49A1E1588C5374F0437F608F5543B4D2"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_pond.asset.meta",
+        "sha256": "D2F2D73DCFC8B0242B5EA8CBECA24B258AF61EEDB5E2164B63561C8A688FFD6D"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_rock-a.asset",
+        "sha256": "5621EF4C38A69E4650293D0C243B5BF7ACE52CA532EFB40BC9E6F3E91E4AA58E"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_rock-a.asset.meta",
+        "sha256": "1FC3D7A3A0DF888191D15FD81EC33106C95C542C6550E2E859D454E44C1F8F6A"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_rock-b.asset",
+        "sha256": "EB96503BF70E637EDBEEEA5C8B8AAE0A784AB60A970DFF06F123CF6CC1848316"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_rock-b.asset.meta",
+        "sha256": "C5162D494CCB642F59013CAA001649AD9770E5A58B0A7C948FB19A35BD894231"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_rock-c.asset",
+        "sha256": "B1F0F3E264EBE5979D5DF92B4245053379B1BDD924A2543048AEC2835ED6FF78"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_rock-c.asset.meta",
+        "sha256": "8C921F7FCDE40CD950EC255185AFB6E730509FC06D6F5727566E3F24D53CB157"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_stepping-stone.asset",
+        "sha256": "81668DFBE6F592D3DA3CBADB150A1D0D82B80AF3F6AE98037EEAA5C58646BAF4"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_stepping-stone.asset.meta",
+        "sha256": "9EC6728C68C3A8078F3AAA2A08B361DC6C30BE7E84ACB1346A6A26C8C9328873"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_wall.asset",
+        "sha256": "6D61879F6B52E721C0DA8006DCFD881941F4AF85159DE7A3DF9EC85DF683DF07"
+      },
+      {
+        "path": "Assets/Resources/GardenModels/builtin_yard_wall.asset.meta",
+        "sha256": "C59FC16A63E9DB2526E5458DA828BB9DB09AE655E166CCDB67E0FCD8FDA68CE6"
+      },
+      {
+        "path": "Assets/Resources/GardenSurface.shader",
+        "sha256": "7ACBDA7AF1ADEB7ACA4F16B0E7FA0C780598965F14478C21E682496CF813D97D"
+      },
+      {
+        "path": "Assets/Resources/GardenSurface.shader.meta",
+        "sha256": "02B99FC603590B16BB9FE1D38300474D18E8E94CF2EF6D940021757F929687C7"
+      },
+      {
+        "path": "Assets/Resources/NotoSansCJKsc-Regular.otf",
+        "sha256": "2C76254F6FC379FDDFCE0A7E84FB5385BB135D3E399294F6EEB6680D0365B74B"
+      },
+      {
+        "path": "Assets/Resources/NotoSansCJKsc-Regular.otf.meta",
+        "sha256": "D16D1585EE60C4308590C8E988F258B4D479752F520265693BFFF02944258065"
+      },
+      {
+        "path": "Assets/StreamingAssets.meta",
+        "sha256": "F0CB2A7A43416405818D4916B20F29D21317F76F075BA0AAFCBA45BEB5D5CB6D"
+      },
+      {
+        "path": "Assets/StreamingAssets/ThirdParty.meta",
+        "sha256": "3E4E678FB5F383B5466314DAF3B2C63B9C629F32B219F074F713BDD4C5EB5698"
+      },
+      {
+        "path": "Assets/StreamingAssets/ThirdParty/NotoSansCJKsc-NOTICE.txt",
+        "sha256": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D"
+      },
+      {
+        "path": "Assets/StreamingAssets/ThirdParty/NotoSansCJKsc-NOTICE.txt.meta",
+        "sha256": "81643EB40D97CBA5A92764F8DA8857EEED4A7A77C03F35C892CA33F25769C1D7"
+      },
+      {
+        "path": "Assets/XR.meta",
+        "sha256": "A6D25D967C8DD72FECECB33C6E8176299D96F74CC98F69BF1FA76FA76A2DCE79"
+      },
+      {
+        "path": "Assets/XR/Loaders.meta",
+        "sha256": "63E2CF60A3F941EAC84BBEA66CB2571BE3E3B2F5E2018AA8423445BF80FC791E"
+      },
+      {
+        "path": "Assets/XR/Loaders/OpenXRLoader.asset",
+        "sha256": "6489CD5500C64A356888E57846A3B8580B288E18B5BBE7472BC13A10405D7915"
+      },
+      {
+        "path": "Assets/XR/Loaders/OpenXRLoader.asset.meta",
+        "sha256": "FC02F87A123CC269C537F222C894715916F9B0AF7E790D72461EF2889376A40B"
+      },
+      {
+        "path": "Assets/XR/Settings.meta",
+        "sha256": "CAE7515D9777A633D5915471A1FF4701A615FC33A5278221650A863094745334"
+      },
+      {
+        "path": "Assets/XR/Settings/OpenXR Editor Settings.asset",
+        "sha256": "625F67BD9748B0C2D1C801FECAB16938701FE2CB026AB28F6353E5DB6D58D922"
+      },
+      {
+        "path": "Assets/XR/Settings/OpenXR Editor Settings.asset.meta",
+        "sha256": "F5DF5B2650204B23D71217F510C6A87F2C570680E972E68B5C347E302944796B"
+      },
+      {
+        "path": "Assets/XR/Settings/OpenXR Package Settings.asset",
+        "sha256": "A7345583E402A477ACC93032732C345659078881C784E00A252D8AB65927F9A0"
+      },
+      {
+        "path": "Assets/XR/Settings/OpenXR Package Settings.asset.meta",
+        "sha256": "E6BF04F4390479F5BACDAB1AFAB2E82E089B3B36C0A9E61D4583248BFCA8F611"
+      },
+      {
+        "path": "Assets/XR/Settings/XRGeneralSettingsPerBuildTarget.asset",
+        "sha256": "F67B8C3574542B32C123E022AE9831436A611CC24A82DD9D2264C603BDB60435"
+      },
+      {
+        "path": "Assets/XR/Settings/XRGeneralSettingsPerBuildTarget.asset.meta",
+        "sha256": "86E049195999E1E34A0EE5118543DC5230F1B940AA1D0B06530E86C8D343ACCE"
+      },
+      {
+        "path": "Packages/manifest.json",
+        "sha256": "897FB037A4EABD5C97E64241896C1DD5FB2ACE1EF73765B837F71389EFC4409F"
+      },
+      {
+        "path": "Packages/packages-lock.json",
+        "sha256": "EBA946956563EB2EA2593CFC8035AB6A69BCD681D7F649A3FE71A6F3FFC3E08F"
+      },
+      {
+        "path": "ProjectSettings/AudioManager.asset",
+        "sha256": "9A554916FE138EBCAD8443EE9B079363ECC72795C39D0E80F5F7CA99E2C6F5E7"
+      },
+      {
+        "path": "ProjectSettings/ClusterInputManager.asset",
+        "sha256": "40E65DD214BF254955D2C8829CA8CE2130FD3510485560CE012E9A1DDD93E623"
+      },
+      {
+        "path": "ProjectSettings/DynamicsManager.asset",
+        "sha256": "62FD35DA36080A098D3E9F90CF4AF6C655FE582091C33E505B812CF9AA36FEE1"
+      },
+      {
+        "path": "ProjectSettings/EditorBuildSettings.asset",
+        "sha256": "A2D4A64C8F1A057DA12FD2DFFC113E3F6863654505CA65382560A002A49F1C1B"
+      },
+      {
+        "path": "ProjectSettings/EditorSettings.asset",
+        "sha256": "6F8761B516F06FF2F0373B6310571CF7951F63AFB86C56BFD7BE832E06A9987B"
+      },
+      {
+        "path": "ProjectSettings/GraphicsSettings.asset",
+        "sha256": "96FBEC3A726513347293FB201477836277ADE290A0BD7BD473CEA90FFE896820"
+      },
+      {
+        "path": "ProjectSettings/InputManager.asset",
+        "sha256": "D0F454DDB880912ABCAE92E3E12957A7446786BA89E24937E019FF3BBC0D4300"
+      },
+      {
+        "path": "ProjectSettings/MemorySettings.asset",
+        "sha256": "1E8379A461B10AE09F3F696911088C16875D63E87ED5F2D95DF9E1892703F9FD"
+      },
+      {
+        "path": "ProjectSettings/NavMeshAreas.asset",
+        "sha256": "7EBBF8F53B8033104E1878B95CA07A28D0954092D81C220F14196A42F651E658"
+      },
+      {
+        "path": "ProjectSettings/Physics2DSettings.asset",
+        "sha256": "531861618163B01648A075414F6E864506AD8FE0A0D4D0096AA1FBBFCD3937DC"
+      },
+      {
+        "path": "ProjectSettings/PresetManager.asset",
+        "sha256": "29C125923FE6E29F90190D4FCE1C82D660E7051546E2C9D02908D18C9CF2436C"
+      },
+      {
+        "path": "ProjectSettings/ProjectSettings.asset",
+        "sha256": "D9CBF77860ACAE307EB7429A45DD19EBE918BCBC33614FB8C4311C5AE13FE6F8"
+      },
+      {
+        "path": "ProjectSettings/ProjectVersion.txt",
+        "sha256": "531649495EB7AB75D1D0B927BBE1ACFE8038DF6F5DF8E3DD7B02ED584BE65936"
+      },
+      {
+        "path": "ProjectSettings/QualitySettings.asset",
+        "sha256": "944B52D523BCB15B945BC80924B9289F59185AB19BCE8A00E99EEC345BDE6440"
+      },
+      {
+        "path": "ProjectSettings/SceneTemplateSettings.json",
+        "sha256": "5BAF593374AD67246277A435D8D0DED7167696EEF6E05D2D245670E490625D8C"
+      },
+      {
+        "path": "ProjectSettings/TagManager.asset",
+        "sha256": "8E18B1C820E9C09E16BBD1F1B7842E9FB3B0158A0921B0964E0B8FA12C6E2C01"
+      },
+      {
+        "path": "ProjectSettings/TimeManager.asset",
+        "sha256": "1A83E54ADBBDA7C9F4851103A0C6AB7F6448A3343D4EA5B7620452FA08416ECD"
+      },
+      {
+        "path": "ProjectSettings/UnityConnectSettings.asset",
+        "sha256": "5AF4C69BB69F1D9DFBBC47B01EB6522E3EA41E672791E080A003C8DEACAE9AB5"
+      },
+      {
+        "path": "ProjectSettings/VersionControlSettings.asset",
+        "sha256": "E7BDA45BF7A394745FEE1316E6C71FA676004D591AD1F3AA247FD3E4CEB86071"
+      },
+      {
+        "path": "ProjectSettings/VFXManager.asset",
+        "sha256": "3F31266C7C1910447586E71B041DABD58D8371715AC3142D3E38ACE46121F4AB"
+      },
+      {
+        "path": "ProjectSettings/XRPackageSettings.asset",
+        "sha256": "4CBC8F79D73D844F75EBE7C4D9DEAD01E72BD68E8ED901E926C7E58DD41D56E5"
+      }
+    ],
+    "cloneSanitizations": [
+      "Resources\\PICOProjectSetting.asset",
+      "Resources\\PICOProjectSetting.asset.meta",
+      "Resources\\PXR_PlatformSetting.asset",
+      "Resources\\PXR_PlatformSetting.asset.meta",
+      "Resources\\PXR_ProjectSetting.asset",
+      "Resources\\PXR_ProjectSetting.asset.meta",
+      "Packages/manifest.json and packages-lock.json: removed com.unity.xr.picoxr entries only"
+    ]
+  },
+  "cases": [
+    {
+      "name": "synthetic rig setup with disabled tracking driver",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.2870718Z",
+      "finishedUtc": "2026-12-13T08:51:24.3984234Z",
+      "error": ""
+    },
+    {
+      "name": "offline lease callbacks rotate scale and delete",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.4113363Z",
+      "finishedUtc": "2026-12-13T08:51:24.4191741Z",
+      "error": ""
+    },
+    {
+      "name": "drag ghost preserves committed transform collider and document",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.4201536Z",
+      "finishedUtc": "2026-12-13T08:51:24.4221066Z",
+      "error": ""
+    },
+    {
+      "name": "ten WIM round trips preserve normal tracking scale and origin pose",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.4230843Z",
+      "finishedUtc": "2026-12-13T08:51:24.4294692Z",
+      "error": ""
+    },
+    {
+      "name": "same-template epoch replacement clears preview and exits observation",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.4294692Z",
+      "finishedUtc": "2026-12-13T08:51:24.4304487Z",
+      "error": ""
+    },
+    {
+      "name": "work reload reuses entity ID with another asset and retires collider",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.4304487Z",
+      "finishedUtc": "2026-12-13T08:51:24.4515814Z",
+      "error": ""
+    },
+    {
+      "name": "host adapter rejects edits into registered observer volume",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.4525695Z",
+      "finishedUtc": "2026-12-13T08:51:24.5077028Z",
+      "error": ""
+    },
+    {
+      "name": "paged menu recall, active collider isolation and label depth",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.5092227Z",
+      "finishedUtc": "2026-12-13T08:51:24.5121561Z",
+      "error": ""
+    },
+    {
+      "name": "local authority acknowledgements clear rejected create selection",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.5121561Z",
+      "finishedUtc": "2026-12-13T08:51:24.5121561Z",
+      "error": ""
+    },
+    {
+      "name": "remote occupancy and preview feedback clear on expiry and commit",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.5131331Z",
+      "finishedUtc": "2026-12-13T08:51:24.515086Z",
+      "error": ""
+    },
+    {
+      "name": "real yard-root translation elevation yaw and recall preserve WIM mapping",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.515086Z",
+      "finishedUtc": "2026-12-13T08:51:24.5195175Z",
+      "error": ""
+    },
+    {
+      "name": "grid ray placement and angle edit modes use distinct snap settings",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.5204974Z",
+      "finishedUtc": "2026-12-13T08:51:24.5224548Z",
+      "error": ""
+    },
+    {
+      "name": "previous and next list selection can target a small entity without a ray hit",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.5224548Z",
+      "finishedUtc": "2026-12-13T08:51:24.523431Z",
+      "error": ""
+    },
+    {
+      "name": "disconnected recovery page and numeric port and IPv4 keypad validate and cancel",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.523431Z",
+      "finishedUtc": "2026-12-13T08:51:24.5263592Z",
+      "error": ""
+    },
+    {
+      "name": "VR menu checks through local authority and marks prior geometry results historical",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.5273466Z",
+      "finishedUtc": "2026-12-13T08:51:24.5361662Z",
+      "error": ""
+    },
+    {
+      "name": "standalone VR confirms or cancels replacing a work before changing its epoch",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.5371425Z",
+      "finishedUtc": "2026-12-13T08:51:24.5371425Z",
+      "error": ""
+    },
+    {
+      "name": "menu text reads left-to-right, fits its panels and renders a PNG preview",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.5381311Z",
+      "finishedUtc": "2026-12-13T08:51:24.5881417Z",
+      "error": ""
+    },
+    {
+      "name": "continuous walking moves only unit-scale origin and preserves collision and mode boundaries",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.5891454Z",
+      "finishedUtc": "2026-12-13T08:51:24.5946Z",
+      "error": ""
+    },
+    {
+      "name": "single-player visit route explains occlusion, preserves edits and resets repeatably",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.5946Z",
+      "finishedUtc": "2026-12-13T08:51:24.5979254Z",
+      "error": ""
+    },
+    {
+      "name": "left and right controller tracking recovery require independent stick release",
+      "status": "PASS",
+      "startedUtc": "2026-12-13T08:51:24.5979254Z",
+      "finishedUtc": "2026-12-13T08:51:24.6014352Z",
+      "error": ""
+    }
+  ],
+  "observations": [
+    "Actual Unity MonoBehaviours, MeshRenderers, Transforms, Physics colliders and adapter notifications; known synthetic head height 1.65m; tracking driver disabled.",
+    "Drag preview at garden(3,0,2) left committed cube at garden(2,0,1), with byte-identical serialized snapshot and unchanged actual collider bounds.",
+    "Ten actual view transitions with changing synthetic head X/yaw restored the original origin position/rotation each time; world head Y stayed 1.65m.",
+    "A real isolated UnityWorkStore save/load reused the cube entity ID for builtin.yard.wall in a new epoch; the new view/mesh uses wall dimensions and the disabled old collider cannot be raycast. The store is under .agent_tmp.",
+    "Actual host adapter rejected create and committed transform at the observation anchor, then accepted creation there after the view returned to miniature; no peer or LAN claim.",
+    "Four pages share one panel with 15 targets on editing pages and 9 on locomotion, and only the current page plus navigation can intercept a ray. Direct hide/recall toggles colliders and hint. This does not verify hardware mapping, Chinese glyph pixels or human reachability.",
+    "Synthetic PC LeaseResult/PreviewTransform/commit/release notifications updated the XR occupancy label and collider-free blue preview; expiry, commit and disconnect cleared transient view state. No network connection or peer was used.",
+    "Actual ray/menu input moved the yard root laterally, forward, vertically and 15 degrees about world up; a known entity remained at garden (2,0,1), WIM returned to the moved miniature, and seated head recall used eye height without changing XR Origin scale or serialized state.",
+    "An actual floor hit at garden (3.13,0,2.12) produced (3.25,0,2) with grid enabled and kept its coordinates with grid disabled. Angle fine adjustment confirmed 5 degrees before the re-enabled snap aligned the view and document to 30 degrees.",
+    "While the synthetic adapter was unready, actual menu rays reached a 15-target numeric keypad, rejected port zero, accepted port 65535, preserved it on cancel, and saved a dotted IPv4 address without contacting a host.",
+    "The actual VR menu received 9/9 offline and 6/9 blocked in host mode at a synthetic reference pose; movement and a formal edit invalidated old results, recheck passed, and reset cleared the record. A typed reply with non-round pose floats survived Unity JSON. No remote socket or headset was used for this case.",
+    "The synthetic tracking camera rendered distinct menu surfaces and text pixels on page 1. Four pages fit their surfaces and remain left-to-right; a long connection hint truncates without hiding connection, occupancy, task or host endpoint rows. The PNG is a synthetic Windows render, not PICO output.",
+    "Synthetic Unity capsule movement: forward/strafe, wall, courtyard boundary, menu and miniature suppression; origin unit scale and head-local pose preserved; no edit revision. Physical tracking/controllers/comfort are NOT covered.",
+    "Synthetic single-player route visited three safe anchors, got the named rock obstruction, returned to a selected blocker without editing, used a formal edit, rechecked Visible, and reset only guide state. It is not a headset usability pass.",
+    "Actual production locomotion-input path exercised with synthetic tracking booleans: left disconnect/reconnect, right turn recovery, held snap, head loss and nonfinite axes. Each resumed input waits for its own neutral sample. This is not physical tracking or controller evidence."
+  ],
+  "finalState": {
+    "schemaVersion": 1,
+    "documentId": "c87e9141aa654e018485747cba1dc963",
+    "documentEpoch": "69c744dbc50f4c179070d055b13030ab",
+    "revision": 0,
+    "templateId": "template.jiangnan.courtyard",
+    "templateVersion": 1,
+    "environmentPreset": "neutral",
+    "entities": []
+  },
+  "error": "",
+  "cleanupError": "",
+  "buildLog": "Logs/XrViewSmoke/Build-20261213T085041781Z.log",
+  "buildLogSha256": "07D2B7B7A88E258FDECADB41212BD25E127D02F6BD19A9827E6D6109612A8162",
+  "playerLog": "Logs/XrViewSmoke/Player-20261213T085041781Z.log",
+  "playerLogSha256": "5D48D942FB50F6D76FD2EFD0AD7969994E9927A5570C0689E7A00F2F0E11C3D3",
+  "playerPath": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan.exe",
+  "playerSha256": "9833CED143716DA20C76D90AB0E14F3416506EE7726C7EAEAB7DEA6DA030E41F",
+  "expectedBuildGuid": "27282d4f9363485baf5e5be483bb2d0a",
+  "files": [
+    {
+      "path": "Logs/XrViewSmoke/Build-20261213T085041781Z.log",
+      "bytes": 1106984,
+      "sha256": "07D2B7B7A88E258FDECADB41212BD25E127D02F6BD19A9827E6D6109612A8162"
+    },
+    {
+      "path": "Logs/XrViewSmoke/Player-20261213T085041781Z.log",
+      "bytes": 14095,
+      "sha256": "5D48D942FB50F6D76FD2EFD0AD7969994E9927A5570C0689E7A00F2F0E11C3D3"
+    },
+    {
+      "path": "Documents/TestEvidence/XrViewSmoke/20261213T085041781Z-Garden.json",
+      "bytes": 5896,
+      "sha256": "ACB2573EDD368509B675720A8D07EB36D80E9BD551CD6B43DDEA33BEB6F1F0EC"
+    },
+    {
+      "path": "Documents/TestEvidence/XrViewSmoke/20261213T085041781Z-MenuText.png",
+      "bytes": 77154,
+      "sha256": "704A00CE13FB5DF312C228339B4955F2A1C6D85AD71993F5C1ADDD3C1C53F4D8"
+    },
+    {
+      "path": "Documents/TestEvidence/XrViewSmoke/20261213T085041781Z-Overview.png",
+      "bytes": 94186,
+      "sha256": "DA979335888959EB35A26D1E44967C7D086961BFC3EE06464AE0C97398F64C1A"
+    },
+    {
+      "path": "Documents/TestEvidence/XrViewSmoke/20261213T085041781Z-Window.png",
+      "bytes": 289695,
+      "sha256": "FA09B02D888E0C26AF4B0E6AD8F71781110EF1FDDC091BA1714A584A80158FEB"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan.exe",
+      "bytes": 666624,
+      "sha256": "9833CED143716DA20C76D90AB0E14F3416506EE7726C7EAEAB7DEA6DA030E41F"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/UnityCrashHandler64.exe",
+      "bytes": 1113880,
+      "sha256": "5DB44DD9761ACDB5ADEBFBB1D3DFE07784B8C1E611E0CD1AE823BBF8BFB7959B"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/UnityPlayer.dll",
+      "bytes": 31066904,
+      "sha256": "05EF5273E8D6059240380A99AD8D6F42EB1C19D6BFA1026AD270CF1FE57C2C2A"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/app.info",
+      "bytes": 39,
+      "sha256": "7851EDB63F92C0AB50A78ECB255539E34E97E8F28351788E4B7FC02D8057862E"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/boot.config",
+      "bytes": 164,
+      "sha256": "6B143D27F5D7F258EF89F4D62858722BCA8B5098B85097712E7913CB4729FCD2"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/globalgamemanagers",
+      "bytes": 59340,
+      "sha256": "1A479B469D66ADCAB5EF3E26AE1A47AE622AC78007C336B5F27DC0DB9011E08C"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/globalgamemanagers.assets",
+      "bytes": 140964,
+      "sha256": "6DEB2863A03D9B8D3BCC27A3B4EB00FA89ECD836EC29459A8E1FBFDF50A5DC3E"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/globalgamemanagers.assets.resS",
+      "bytes": 2796240,
+      "sha256": "39DD38FCD8DD95D41D6D55FE16A448D29FE2C31D9A162C825C24C6D99A893D7A"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/level0",
+      "bytes": 1272,
+      "sha256": "92206807DC4FA69F8801340C013A100EF6ABA8984BF4313BCF0F026EFA31B3B1"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/resources.assets",
+      "bytes": 18580370,
+      "sha256": "C6F33870916B01523C9E8F8263C69E85A78043D0536DDAE93AC1F20FFFFABFB0"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/RuntimeInitializeOnLoads.json",
+      "bytes": 3032,
+      "sha256": "BC3D6A68197E60AD362389A4AA9EA9DC68C2E90223CEBD8E82B627AE08757DF3"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/ScriptingAssemblies.json",
+      "bytes": 3159,
+      "sha256": "50829513A78930DF16677160AD34E835BECBD9349484888C1503768CEE2211FE"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/sharedassets0.assets",
+      "bytes": 9512,
+      "sha256": "77014F2C321749E3836005019A5CF2F8A7D6374D1F5552ECDA87E0948528994D"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Assembly-CSharp.dll",
+      "bytes": 387584,
+      "sha256": "724AC9E362699927FE71D8B9EB6649FA049DD45D23C156E58DD5D4DF9C62DD1B"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Mono.Security.dll",
+      "bytes": 241152,
+      "sha256": "D29150BCD02BA843F99EEDFBD13938E0F2E6B7D5457547EFAFA485D4D64B4B9C"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/mscorlib.dll",
+      "bytes": 4631552,
+      "sha256": "62EA68DAF78ED2CC20CF34921DE70CE6DEBF33CF3B59FFA79F4DED29EF5FCFE9"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/netstandard.dll",
+      "bytes": 90112,
+      "sha256": "6AE62E082DC494A2433984177F60CA4DB5FAE69B1F360A8B33754172B310B8C5"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.ComponentModel.Composition.dll",
+      "bytes": 257024,
+      "sha256": "B8EDAFF96831E557B1C9B6BD74596255E787EF8B99A67F10BF69838D9A40884D"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.Configuration.dll",
+      "bytes": 124928,
+      "sha256": "405E095BFDA98FB2D3C86016EC14A0BE6B67012943B656406E626D9954B87E93"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.Core.dll",
+      "bytes": 1113088,
+      "sha256": "E0912BD91FB1836723E7C838ED666E070B98FCE3D40AAA0C1F1AAF409F2FCEB4"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.Data.DataSetExtensions.dll",
+      "bytes": 29696,
+      "sha256": "226D97289E858BE298EABB9291FFD662796A984D900F70DBE9B46920C6313139"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.Data.dll",
+      "bytes": 2125312,
+      "sha256": "35AECD3E8F9C4DE96224C708FC3F56FDFF99DEF96D49AF36E10FE1CF0066BB42"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.dll",
+      "bytes": 2637824,
+      "sha256": "56D108DECC8EBAD0B982BC3CCA3E72A607AA0D05FC634D39EBFE137F3C124F5C"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.Drawing.dll",
+      "bytes": 489984,
+      "sha256": "315982FC208B931161DC46D6858A8B781A51BCFF4B757B1913B826F4F4564864"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.EnterpriseServices.dll",
+      "bytes": 44544,
+      "sha256": "E9DBB0199185EF6B71D4AAAF5348F9B1A03E3221F416AE687323DC1C68E385F3"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.IO.Compression.dll",
+      "bytes": 114688,
+      "sha256": "0F854E84B4BD17FE13B1DDE50A77546F2290ED605569579CBF91CB13D835CB0C"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.IO.Compression.FileSystem.dll",
+      "bytes": 18432,
+      "sha256": "8FDC47965051B85F32BD105DFCC307140529F6E9EC38E840262AFC5EAA5605BC"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.Net.Http.dll",
+      "bytes": 122880,
+      "sha256": "60DA13AB2971C03405295B78C29E0F09D2486A6E981E187206B0C5FE8ECDDD81"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.Numerics.dll",
+      "bytes": 119296,
+      "sha256": "A2B3A4B5EC5DFD976FDE2868CB46695A1DEF73230B1DA5CC670BE9F173DD3734"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.Runtime.Serialization.dll",
+      "bytes": 934400,
+      "sha256": "A15D8B43D0E05EBC425E5CD712D1D5CDCF43873E2A2F2D2DA6B63EC8324EDC74"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.Security.dll",
+      "bytes": 320000,
+      "sha256": "208E832491B4C7AD706EFA79222FF07A01B136B213D0FDF1DA09C6C11AC7B937"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.ServiceModel.Internals.dll",
+      "bytes": 215040,
+      "sha256": "D16F83B6FEFFF1034336F2F6EF699AF6E8C280748F6EDF6422F45B4EB4B77999"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.Transactions.dll",
+      "bytes": 35328,
+      "sha256": "E65A5350756EE8B0AFD66917B9C0891A0B325476C4BD65AB5401D4987C22889C"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.Xml.dll",
+      "bytes": 3160064,
+      "sha256": "4F26013A653D66B1DF99AA2F003DD9B6C629D82F5401F1B630AA3FF61771B01D"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/System.Xml.Linq.dll",
+      "bytes": 136704,
+      "sha256": "F66A58563FB9409FB45C427498AFE7775CA62266810018F12832EDA48A4832AB"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Unity.InputSystem.dll",
+      "bytes": 1101824,
+      "sha256": "E78577B94FF1DA675A44EAF3E8840098EE5C5C1D9AB7A91EABF861D7A7AA31A7"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Unity.InputSystem.ForUI.dll",
+      "bytes": 4096,
+      "sha256": "9048DD14B5103B60B5E47E7248A588E3EAA5508D745E85F4320FBB22ABD89F3A"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Unity.Mathematics.dll",
+      "bytes": 741376,
+      "sha256": "DAB3C9E885178ED3181861FC3C4CCF02A4EB0488591A0C1DB227A7DD557A4C4A"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Unity.XR.CoreUtils.dll",
+      "bytes": 86016,
+      "sha256": "3BE0A645EC2A5C3B7CA7668EA7B903E10C9E5DCCC9D80B9E63075BCDB70F4E15"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Unity.XR.Interaction.Toolkit.dll",
+      "bytes": 823296,
+      "sha256": "E53F1CE34BEB9ACE5A322EE8361FDD617B9EFE6408688B1D90FC739A544DFA52"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Unity.XR.Management.dll",
+      "bytes": 17408,
+      "sha256": "FA9E656A94E4EE06A3F205EF60556A5B716593906F704467019146C0861F2CE9"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Unity.XR.OpenXR.dll",
+      "bytes": 175104,
+      "sha256": "864B1E49C7BE1B3C1A1B6B6353B98A50CCFA3B2F77DD2F591CAF3ECC15F15E9D"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Unity.XR.OpenXR.Features.ConformanceAutomation.dll",
+      "bytes": 7680,
+      "sha256": "200645C476C4913C58DBB122B963EFBDC7541A7FCC2C5BF9079B0C2559B74BEB"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Unity.XR.OpenXR.Features.MetaQuestSupport.dll",
+      "bytes": 5120,
+      "sha256": "3E0B9E1F204F192CEB54EEA34BFDEBA4BFD6AB2264F299E23A6E35E596A5D1B6"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Unity.XR.OpenXR.Features.MockRuntime.dll",
+      "bytes": 10240,
+      "sha256": "0E4B2C94059291EB314FD20F9BD371A76CA45231FCBB092535584E8BE5D83A85"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Unity.XR.OpenXR.Features.OculusQuestSupport.dll",
+      "bytes": 5120,
+      "sha256": "D1101F3BAF0C7E56D38709793D4016253DDB56324F53FDA1D566A600227DD45E"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/Unity.XR.OpenXR.Features.RuntimeDebugger.dll",
+      "bytes": 6144,
+      "sha256": "9B2F2A89B123B437D6C2C44DC4DF0A2D8AC8C36E1CA8D880EB3DCC1889E0A02B"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.AccessibilityModule.dll",
+      "bytes": 22808,
+      "sha256": "C06888B6C92031C7E4FF6CFE58B4AC08A673D16246233A4C8A20C39009DE6309"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.AIModule.dll",
+      "bytes": 57624,
+      "sha256": "C02CBFBD4F241F0805214397FF0085F4C71CC0D706C5FB7BB5F44DCCFC0AF8EF"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.AndroidJNIModule.dll",
+      "bytes": 93976,
+      "sha256": "7CC6E557558EAED8ACDB68DEEA39F1BFFBE55661BEFCAFC7BFEC36CD980F305B"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.AnimationModule.dll",
+      "bytes": 163096,
+      "sha256": "3EBB68F5D048D612853132A1A891EE35E8AE0A46307B3C77F2E0FF97499396DC"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.ARModule.dll",
+      "bytes": 20760,
+      "sha256": "7E6054EBD477EDAE02C3916C28F3F27FD55ABEC00905AF85D639026CB17AB9FF"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.AssetBundleModule.dll",
+      "bytes": 32536,
+      "sha256": "479AB437A08B7EE98CAAAB9DC54D48D626180AF8766C88549631185DF362342F"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.AudioModule.dll",
+      "bytes": 70424,
+      "sha256": "D14334BBBD286BB89175512550E7B34DF3C60990F7BBFB462825C7C42083532F"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.ClothModule.dll",
+      "bytes": 25368,
+      "sha256": "2CC7932C439BCD36C76235D6870801D6AF09A6CC70FB38EE1464FBFAE527E6CD"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.ClusterInputModule.dll",
+      "bytes": 20760,
+      "sha256": "4B8CF2CA542DA5831AA70FCCAC65E059DF1EE9674A4E2885D236613483C9B913"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.ClusterRendererModule.dll",
+      "bytes": 21784,
+      "sha256": "5E191309169B6E1E9A2B4FC9516287855C95AAEF81E28B693F29519A78BEC79B"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.ContentLoadModule.dll",
+      "bytes": 26392,
+      "sha256": "E1476C0531F9B968DC21A4636A4CB922C818142BDFB6F6FA582AD62874085FB6"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.CoreModule.dll",
+      "bytes": 1388312,
+      "sha256": "518FAF49E60686E551857236DB11D98D5E2C796D219EB7A7AFE91DF6F2EB4612"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.CrashReportingModule.dll",
+      "bytes": 20248,
+      "sha256": "5528B30B40971850EE68B2FBC9139F96C4A63949482C3F44134752FC96B97312"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.DirectorModule.dll",
+      "bytes": 24344,
+      "sha256": "7CA59AE9C1082D7104DBB8CF3C30C78C5E8AE8714317FE677A2FA004585F77BB"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.dll",
+      "bytes": 126232,
+      "sha256": "E152B9BDE5E9271EE088BF482A81490906D5F0B0C143AE1E6299EAD0483BD2D8"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.DSPGraphModule.dll",
+      "bytes": 28952,
+      "sha256": "2E1EF5761CB474388DB77D4AB9635E0E55082CECB87A51001DD92A7CB374F875"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.GameCenterModule.dll",
+      "bytes": 39192,
+      "sha256": "ABADFC8EE78A4B68FFAFDCC19DBAB444A7F91747E692C31AB4F982ADD64AE171"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.GIModule.dll",
+      "bytes": 19224,
+      "sha256": "BCA1EEC63AA3AFA94BB315B82165A37FA87263BB0A0E3E55A2ADCAF80E8CCA61"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.GridModule.dll",
+      "bytes": 24344,
+      "sha256": "019B0C612972F76C47C32168010F4682B37FF496C36DF13F9FCD11032C302783"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.HotReloadModule.dll",
+      "bytes": 19736,
+      "sha256": "57241B88BC3B40940211E0D2ACF52156773FB5F092271A8776B970F5E1FA6981"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.ImageConversionModule.dll",
+      "bytes": 23832,
+      "sha256": "1FBE7B56A07CB094CF57FEB49461668C95894DB48DB16CDB62E978751C1DB512"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.IMGUIModule.dll",
+      "bytes": 189720,
+      "sha256": "870BF298289DC78CC4FE2FB285301714159BD7BD6F8419A3D0B8947AFCF8AD23"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.InputLegacyModule.dll",
+      "bytes": 38168,
+      "sha256": "0E759F106671F67367460789779C41E9DB0231D574E9E63004281665C45DCF7A"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.InputModule.dll",
+      "bytes": 23320,
+      "sha256": "EA6AFE4D050AA856E1B81278835794E550CDAC75655DC4E5265AEAB9ADD8BD74"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.JSONSerializeModule.dll",
+      "bytes": 21272,
+      "sha256": "A869E78B632F88515CEAD4EF5A686515910CEADC3D74495EA6262478B95CCE7E"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.LocalizationModule.dll",
+      "bytes": 20760,
+      "sha256": "44D3FBDD1ABC8CFE384B134AEE26F049C8CD49C7C474A075B6BF5BAA58A74758"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.NVIDIAModule.dll",
+      "bytes": 33560,
+      "sha256": "57C5280088D3D8415BC8967E72CDF2612C6B10A88CDC1A87334B48EDE1917A75"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.ParticleSystemModule.dll",
+      "bytes": 160536,
+      "sha256": "3DD6E42B6EFCBC1FDE89C45722771A243B6776C9D97E88B2E7921C130BD20E5C"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.PerformanceReportingModule.dll",
+      "bytes": 20248,
+      "sha256": "46246A2D0119A199790DB8414C0B9EF9904D0E99EA77E8C2A9A9BD7C389D6712"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.Physics2DModule.dll",
+      "bytes": 141080,
+      "sha256": "170685F90F879C3C9A6F75DEB0610C5127292F6DA078FC03FF66D1910445FD59"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.PhysicsModule.dll",
+      "bytes": 137496,
+      "sha256": "015B2A1FEEA4F93DC3F5BC1A8BA388A6872F31622CA930778262030090DB87DB"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.ProfilerModule.dll",
+      "bytes": 19224,
+      "sha256": "71D2C6F411A6CED1F98BC97AB3E0AB6ADB94540A227E5DC48EFBDA2F7C6620CB"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.PropertiesModule.dll",
+      "bytes": 154392,
+      "sha256": "3D6EC909AAE0931484BF34ABB4D5067B93E0E8BE8D4EE135137651AA42598654"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll",
+      "bytes": 19736,
+      "sha256": "1EBC77DB284FF6A88E059630946CD527B2BBAADFFEC2E3395F9E5E8463F39351"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.ScreenCaptureModule.dll",
+      "bytes": 20760,
+      "sha256": "74484AB28F26BB85097BCFB500C1D99539E9CC2DAA921E0A5C8FCE81F78F0E4F"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.SharedInternalsModule.dll",
+      "bytes": 32024,
+      "sha256": "E3861F75BDDBD11DE689B28FCED7C6349310E0B8C859B72395C1FC3774F12E65"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.SpatialTracking.dll",
+      "bytes": 11776,
+      "sha256": "6B995DFDA20FACF391E48608DC6B3584E565103499FD8FA3C83F026534FF0101"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.SpriteMaskModule.dll",
+      "bytes": 21272,
+      "sha256": "4FCE74872299B95A7D656D95FE08B01CAB99BC0B2B2134E52B280875D2D51D5F"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.SpriteShapeModule.dll",
+      "bytes": 25368,
+      "sha256": "36C259EB274CDFC510B3E771C363B65FE961FFCE9A22408CF2F3E00131DE74F5"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.StreamingModule.dll",
+      "bytes": 20248,
+      "sha256": "0602A258D0410701BFC4DDBADDB0AF3C31307282E9DFD5A61850418E0F183B4C"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.SubstanceModule.dll",
+      "bytes": 24344,
+      "sha256": "D93256BB9679B85A31B547CEF3EEFB45650AD909EBCFB1F3DDB8CF5F79E9520C"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.SubsystemsModule.dll",
+      "bytes": 34072,
+      "sha256": "FC4EC1666C931C5713B31AA93DB6A883750EB49583820C7DAE504A293C1A4933"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.TerrainModule.dll",
+      "bytes": 100120,
+      "sha256": "75E021F2EF56E42168809DCCA13D470ADB6DC5E0045A1234FA3BC6A5A84FB5FB"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.TerrainPhysicsModule.dll",
+      "bytes": 20248,
+      "sha256": "C01A040394698ED87F8FF35E4EA9CA4D0240AA9A6B7179AA7BBD1933E0B1152E"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.TextCoreFontEngineModule.dll",
+      "bytes": 71960,
+      "sha256": "8B52560CD61E8D2D9E764261E07727B8EAB3E62D2EB2DB4B44F81F50FA547370"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.TextCoreTextEngineModule.dll",
+      "bytes": 248600,
+      "sha256": "2A5C12F84998433A0E1E2D5EBBFD49097D65BB70126A1D0D36ECBB5B8D93BAC6"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.TextRenderingModule.dll",
+      "bytes": 38168,
+      "sha256": "6177FBE2A5218AE522D2942F20B75EDA3289CB327F8030A7DAC99B15F019822E"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.TilemapModule.dll",
+      "bytes": 46360,
+      "sha256": "8829A538CA0C83D855F1439315642F5FFF2D2968DE4921493A62EC3A7E7DB463"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.TLSModule.dll",
+      "bytes": 26392,
+      "sha256": "0322661ABA24E2EFF55E5A91F30882BCB2821DF233E055ECD7B1E2268F815953"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UI.dll",
+      "bytes": 261632,
+      "sha256": "774D674301A84E5F0A0A343D21FB3F0C4317D5EC8F01AE12D56EB7CE981CF375"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UIElementsModule.dll",
+      "bytes": 1527064,
+      "sha256": "838FD656549597B8CFBE6DC74FB5D0C04B14A70348FE17FDC86605497518FCD1"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UIModule.dll",
+      "bytes": 36120,
+      "sha256": "AF5EEE3010819A1192FAE359780AFCB34F337138128AB7211DC947F9DD749E7F"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UmbraModule.dll",
+      "bytes": 19224,
+      "sha256": "AF8847419DDE5D7A7A9168C413F20C0B0A19B8D8CE256373802D5ADFF46343BC"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UnityAnalyticsCommonModule.dll",
+      "bytes": 20248,
+      "sha256": "D34E676D0ECF0E03DD7A3379AEDDEAD6FB58DC77AA75F44EA0CB2211A4B7D4BB"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UnityAnalyticsModule.dll",
+      "bytes": 43800,
+      "sha256": "ED4D6B4F4D3F739E4C221CB4BA5892804463A7F6DCEB51F5F64507FB8A3CE97D"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UnityConnectModule.dll",
+      "bytes": 21272,
+      "sha256": "BB3BE230A34288874B23500B8613DE18951DC543DB3801306D5BAB83772C84B1"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UnityCurlModule.dll",
+      "bytes": 21272,
+      "sha256": "DE760568A7081E5A0F3E3A7F6B5985D20DC06A51EAFBC3321B70E16216342B7D"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UnityTestProtocolModule.dll",
+      "bytes": 19736,
+      "sha256": "2FAA353F2E3302A303160E400F266BE0E466EFFF146D7EC98DA7A91655BB1E49"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll",
+      "bytes": 22296,
+      "sha256": "97E4D499CF1207B78D1AF969BDB6287ABE4EC8B9495F3AE7631513A63CC11B80"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll",
+      "bytes": 22296,
+      "sha256": "A4CEC58363D1869C1439560997AF686DAAE756DD3FF5FDAF5F06E6761CDFD70C"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UnityWebRequestModule.dll",
+      "bytes": 57624,
+      "sha256": "5B61A79916BF05EB63BF2E39833C142FEE8B57A73F2DF75E1EEF2B5FBE048663"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UnityWebRequestTextureModule.dll",
+      "bytes": 21272,
+      "sha256": "22EAF07590925ADAED3099D7196C41C198D04FE8FF9102AD028C04F2EB8C4C0D"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.UnityWebRequestWWWModule.dll",
+      "bytes": 31000,
+      "sha256": "D280BF5614D6FBD73450DB3EFA7AFB7EC5F812D4C9FC7B053F087DD2C8E9FE88"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.VehiclesModule.dll",
+      "bytes": 23320,
+      "sha256": "479B986102A3B1900C4E321C4AC8FAA9307F755B46C95B398273A6E159A9AD66"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.VFXModule.dll",
+      "bytes": 57624,
+      "sha256": "5DCE492C028B7253DAD401E1B123B3F7F60397C8E3427D02B679397323760A71"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.VideoModule.dll",
+      "bytes": 40728,
+      "sha256": "8C05B253A2E93A6F04F8C65B01662102262F92ABA03A375ECB32DF5398CF5EF1"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.VirtualTexturingModule.dll",
+      "bytes": 35096,
+      "sha256": "B0F518667D7AE1E8CB1A6B0CBFEC9DA33199CD41BF62DD839CE5A1B76B10F66E"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.VRModule.dll",
+      "bytes": 26392,
+      "sha256": "F11B0752F51A922A24D0527A820772F7E6DDFBE3403D9C20161F0E3B225CD2CE"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.WindModule.dll",
+      "bytes": 20248,
+      "sha256": "7C5F1AEA21897AEA3E862A7136C28DA796BE0880C9B4ED0B259834B062B2AFB0"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.XR.LegacyInputHelpers.dll",
+      "bytes": 23552,
+      "sha256": "5141B06580B92AA9DD7E8AC9E5BDBA6A2CBEE26457C91E17786E4691B04A57A3"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Managed/UnityEngine.XRModule.dll",
+      "bytes": 70424,
+      "sha256": "1383C1CCAE7E23A7C9DE9DAB69DA1E5216C69592152773F9541750B51A0426D2"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Resources/unity default resources",
+      "bytes": 1564256,
+      "sha256": "CFEC053F11E7933532225C8CFCA6989DAB5895D5F3A76A3CB1FEC61057D4CC22"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/Resources/unity_builtin_extra",
+      "bytes": 422904,
+      "sha256": "9CFC21953677332426BFAACB3575BF276F842151BEF38E95D2636722F1C93AFF"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/StreamingAssets/ThirdParty/NotoSansCJKsc-NOTICE.txt",
+      "bytes": 4552,
+      "sha256": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/Jiangnan_Data/UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json",
+      "bytes": 334,
+      "sha256": "9D4E0DECDE352EADAFAFDCE1CE4F3BE76AB4461B9DBEA6723E56C26A9115E18E"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll",
+      "bytes": 7896856,
+      "sha256": "5A15A65C458FE4939F7E3D422BAB7CF7CB79A73B3C12CDD31768B3A951B22808"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/EmbedRuntime/MonoPosixHelper.dll",
+      "bytes": 610584,
+      "sha256": "109C9976AB8A347BF1737155B183C585CCF61F536BDA2AC4A1536D927FED1C6A"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/browscap.ini",
+      "bytes": 311984,
+      "sha256": "4DDD50F31FB968F30BEDEFC253A46DC3F2890192D05CDAA9E0A64A056EEE807E"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/config",
+      "bytes": 3815,
+      "sha256": "5776169973A26A387B8B3E5C0F2301A7AB9A6DD7C7D3EFA22A96ABC47FBF8662"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/2.0/DefaultWsdlHelpGenerator.aspx",
+      "bytes": 60575,
+      "sha256": "751861040B69EA63A3827507B7C8DA9C7F549DC181C1C8AF4B7CA78CC97D710A"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/2.0/machine.config",
+      "bytes": 29066,
+      "sha256": "E91782A27FA39FC6C1D6EE8B08529F5D35052310D0006034B878EB04B8F2AF30"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/2.0/settings.map",
+      "bytes": 2622,
+      "sha256": "49C6160F9D54AF4270A3B4E997FC4A8301F79B9E2070118FA46DDBCBBC44F9A2"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/2.0/web.config",
+      "bytes": 11635,
+      "sha256": "CF2B54339E069B9E42F7D6795EECBF562C50C1011F4CA8F65F578FE52D97FF92"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/2.0/Browsers/Compat.browser",
+      "bytes": 1605,
+      "sha256": "8A1082057AC5681DCD4E9C227ED7FB8EB42AC1618963B5DE3B65739DD77E2741"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/4.0/DefaultWsdlHelpGenerator.aspx",
+      "bytes": 60575,
+      "sha256": "751861040B69EA63A3827507B7C8DA9C7F549DC181C1C8AF4B7CA78CC97D710A"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/4.0/machine.config",
+      "bytes": 33598,
+      "sha256": "E60AEC2C5115D65B3ACB3C55EA21576DBD770F579166C017125571E46AE560ED"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/4.0/settings.map",
+      "bytes": 2622,
+      "sha256": "CE1DB1AD8A9512073164E3ECCDC193F7EDA036E1A9733CAEC4635DE21B2865C8"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/4.0/web.config",
+      "bytes": 18802,
+      "sha256": "E38BB8CC68FE5B4EDECDFD288D094B9E8CED7629039B2A347682ABA0D8BD7492"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/4.0/Browsers/Compat.browser",
+      "bytes": 1605,
+      "sha256": "8A1082057AC5681DCD4E9C227ED7FB8EB42AC1618963B5DE3B65739DD77E2741"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx",
+      "bytes": 60575,
+      "sha256": "751861040B69EA63A3827507B7C8DA9C7F549DC181C1C8AF4B7CA78CC97D710A"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/4.5/machine.config",
+      "bytes": 34056,
+      "sha256": "EE950004B576FB28DC85F4B0435ED04BF96612DE2E8B53BE84D07AFE85A0DE6C"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/4.5/settings.map",
+      "bytes": 2622,
+      "sha256": "CE1DB1AD8A9512073164E3ECCDC193F7EDA036E1A9733CAEC4635DE21B2865C8"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/4.5/web.config",
+      "bytes": 18811,
+      "sha256": "C4CBDDD4FD9347B58CC5A72B36DC4BA1AD2BB699E65869D05CD3FB9865F0D824"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/4.5/Browsers/Compat.browser",
+      "bytes": 1605,
+      "sha256": "8A1082057AC5681DCD4E9C227ED7FB8EB42AC1618963B5DE3B65739DD77E2741"
+    },
+    {
+      "path": "Builds/Windows/XrViewSmoke/20261213T085041781Z/MonoBleedingEdge/etc/mono/mconfig/config.xml",
+      "bytes": 25817,
+      "sha256": "0C56E34C69124510FA8C19E7B4C2CA6C1C4FF460AE19F798DD0CA035809E396D"
+    }
+  ],
+  "failure": null,
+  "cleanupVerified": true,
+  "reportSha256File": "Documents/TestEvidence/XrViewSmoke/20261213T085041781Z.json.sha256"
+}

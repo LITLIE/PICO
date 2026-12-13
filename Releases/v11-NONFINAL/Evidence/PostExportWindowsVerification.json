@@ -1,0 +1,148 @@
+{
+  "verifiedUtc": "2026-12-13T09:04:05.4290654Z",
+  "status": "PASSED_POST_EXPORT_WINDOWS_REBUILD_AND_SCRIPTED_RUNTIME_LINKAGE_NONFINAL",
+  "boundary": "Post-export verification of an extracted-source Windows-only rebuild and scripted Windows runtime evidence. Historical source metadata and ZIP remain unchanged. Not bit-identical builds, Android reproducibility, visible GUI, real LAN, PICO 4, XR, comfort, performance, original-art or final V1 acceptance.",
+  "sourceCheckpoint": "Releases/Checkpoints/Source-NONFINAL-20261213T055946977Z",
+  "extractedSourceDirectory": ".agent_tmp/source-export/20261213T055946977Z/Extracted",
+  "windowsCheckpoint": "Releases/Checkpoints/Windows-NONFINAL-20261213T060237881Z",
+  "preservedHistoricalInputs": [
+    {
+      "path": "SOURCE_BUILD_INFO.json",
+      "sha256": "4FD000168C5B88B0744576D2774DDB066106BFBE9BDED37ECA97A553B601F5A7",
+      "bytes": 2066
+    },
+    {
+      "path": "SOURCE_INVENTORY.json",
+      "sha256": "A5EF7D0EC66F99D8708AF89D9E48DB9CD11BA23CF69DA0AC3C9519365502ABFC",
+      "bytes": 151896
+    },
+    {
+      "path": "SourceExtractionCheck.json",
+      "sha256": "EC2584B589137D1526B839E688F2357EDB357E26CDDB4EFA740A2FD87CB105BD",
+      "bytes": 70476
+    },
+    {
+      "path": "SourceProject-NONFINAL.zip",
+      "sha256": "1FF8CF6F065A665ECABAD15F525ABF7B373C8D2A87398BB9B00FB0F80B1D5802",
+      "bytes": 16975167
+    },
+    {
+      "path": "README_源码检查点.md",
+      "sha256": "1655FCDD760604EBC91D1D716FD9F458D11C80299425E3B2FC9DC2229A06E1C3",
+      "bytes": 4554
+    }
+  ],
+  "sourceChecksumFileBeforeSupplementSha256": "70489FDB1B48383ACE68FA8AA27A1F940FEBEA37BEEEA9A17A3ADECC02C10015",
+  "androidRebuildFromArchive": "NOT_EXECUTED",
+  "physicalPico4": "NOT_EXECUTED_NO_DEVICE",
+  "fullReproducibilityEstablished": false,
+  "bitIdenticalBuildClaim": false,
+  "finalV1Release": false,
+  "failure": null,
+  "sourceArchive": {
+    "name": "SourceProject-NONFINAL.zip",
+    "bytes": 16975167,
+    "sha256": "1FF8CF6F065A665ECABAD15F525ABF7B373C8D2A87398BB9B00FB0F80B1D5802",
+    "selectedFiles": 323,
+    "zipEntries": 324,
+    "allZipAndExtractedHashesVerified": true
+  },
+  "coreTests": {
+    "timestampUtc": "2026-12-13T06:02:03.5690388Z",
+    "reportSha256": "ED9A92FA8912CDBB339BE3CC58652F9E563E1502968E418C89033D5C60534530",
+    "sourceInputs": 33,
+    "passedChecks": 148,
+    "diagnostics": 0,
+    "allInputsMatchArchive": true
+  },
+  "windowsBuild": {
+    "capturedUtc": "2026-12-13T06:01:01.6191615Z",
+    "reportSha256": "6D91F0E5C4BD47D48C3774CB46CAD51FD1759CB2C0AEB4EDA0CABE0875E42DBA",
+    "sourceInputs": 164,
+    "allProjectInputsMatchArchive": true,
+    "unity": "2022.3.34f1c1",
+    "buildGuid": "5626b28815da4507b680c483f3fb7cf0",
+    "files": 142,
+    "bytes": 92293152,
+    "managedAssemblySha256": "FB40BC463C9A064D5E42ADBE550978E86D7A1ED9E97DA16D31A4CBA0C3DA6E76",
+    "buildStrategy": "Extracted authored Project copied to a new isolated clone; PICO Integration dependency and named vendor Resources settings excluded for the Windows build."
+  },
+  "windowsPackage": {
+    "zip": "Releases/Checkpoints/Windows-NONFINAL-20261213T060237881Z/Jiangnan-Windows-NONFINAL.zip",
+    "bytes": 42592549,
+    "sha256": "68B7EF225FC3C29BF3404B095D6B4BA5EFD4E5FD4BB261CD760D3807E8DCE36F",
+    "packageFiles": 144,
+    "allZipStagedAndFreshExtractionHashesVerified": true,
+    "freshDirectoryRuntimeDataFiles": [
+      {
+        "path": "UserData/Works/00000000000000000000000000000001/manifest.json",
+        "bytes": 167,
+        "sha256": "7DF5178D5788411982817057E2FA9731C657A6E3435DD203B2F7216DC1730466"
+      },
+      {
+        "path": "UserData/Works/00000000000000000000000000000001/scene.json",
+        "bytes": 11641,
+        "sha256": "25151B9E49414AB1B9403EE1162F9992442E6121BB884ACB69031AAF63F9D618"
+      }
+    ],
+    "runtimeDataAllowance": "Only manifest.json, scene.json and scene.previous.json under package-local UserData/Works/<32-hex-slot-id> may be added by a Windows Player smoke; packaged files remain individually hash-verified.",
+    "existingChecksumRecordsVerified": 164
+  },
+  "runtime": {
+    "cases": [
+      {
+        "label": "offline-editor",
+        "role": "offline-editor",
+        "buildGuid": "5626b28815da4507b680c483f3fb7cf0",
+        "revision": 0,
+        "checks": 11,
+        "reportSha256": "030FCCD960A907A2FAC86DDB733D4AC87DF295B4D9F670E98479A9A256A449D8",
+        "logSha256": "258E89E231495637D095A66DAE254774FB8D97A8A1313EE3EAEB3E012D0A3C82"
+      },
+      {
+        "label": "sync-host",
+        "role": "host",
+        "buildGuid": "5626b28815da4507b680c483f3fb7cf0",
+        "revision": 40,
+        "checks": 6,
+        "reportSha256": "68C64EE3BA7A3BA4238C40712A59DDC140071D4CBEA5E0F6E8CFC9EB66DA5A19",
+        "logSha256": "2CE808EE81120DEB9D3CABFD1ACFF1DCD70C66DB6F424F53AB1C040FD3B33711"
+      },
+      {
+        "label": "sync-client",
+        "role": "client",
+        "buildGuid": "5626b28815da4507b680c483f3fb7cf0",
+        "revision": 40,
+        "checks": 5,
+        "reportSha256": "48962CE9DFF5644C39340FB2EF9CABCF836C37C7EC7B6DAECEB74F39534E611B",
+        "logSha256": "7CA0826CDAD6AD8724BB383A4601BEA97AC40AEE390557FE424C49159AFBAA49"
+      },
+      {
+        "label": "undo-host",
+        "role": "undo-host",
+        "buildGuid": "5626b28815da4507b680c483f3fb7cf0",
+        "revision": 3,
+        "checks": 6,
+        "reportSha256": "5D5BA4BB3CF153A3AD658EABDAB8F5DAE18114CE71141A6BF1EC39928C2C7101",
+        "logSha256": "6DE3FD2CDF8833640EA4C67FC2866D468459A901A550364985ED9AEEEB91148E"
+      },
+      {
+        "label": "undo-client",
+        "role": "undo-client",
+        "buildGuid": "5626b28815da4507b680c483f3fb7cf0",
+        "revision": 3,
+        "checks": 11,
+        "reportSha256": "7400F7D40735661B6D69C1EC534549E951E129E0646462E2277E0965F87ED014",
+        "logSha256": "D5A58C02717FB79DC4470A41CC972E2FDB4778DF691749D09CF098B41E18ADC4"
+      }
+    ],
+    "controlledLauncherPassed": true,
+    "mainWorkSlotUnchanged": true,
+    "ownedPlayersRemaining": 0,
+    "transport": "Two actual Windows Unity Players using localhost TCP; no physical LAN or PICO peer",
+    "visibleGui": "NOT_EXECUTED",
+    "performance": "NOT_EXECUTED"
+  },
+  "historicalSourceChecksumRecordsVerified": 5,
+  "completedUtc": "2026-12-13T09:04:21.7144637Z"
+}

@@ -1,0 +1,41 @@
+{
+  "capturedUtc": "2026-12-13T09:23:04.8909574Z",
+  "status": "PASSED_APK_BADGING_AND_V2_SIGNATURE",
+  "apk": "Builds/PICO/Candidate/Jiangnan-PICO-GardenRoom-v11-20261213T084347050Z-ARM64.apk",
+  "sha256": "A394440A7CE84E29D1B8D4826524909F148627D2CA57925E20BFDDB874F41400",
+  "versionCode": 11,
+  "package": "com.jiangnan.zhichijiangnan",
+  "signatureV2Verified": true,
+  "records": [
+    {
+      "label": "aapt-badging",
+      "exitCode": 0,
+      "tool": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\SDK\\build-tools\\32.0.0\\aapt.exe",
+      "arguments": [
+        "dump",
+        "badging",
+        "D:\\VR_PICO\\Builds\\PICO\\Candidate\\Jiangnan-PICO-GardenRoom-v11-20261213T084347050Z-ARM64.apk"
+      ],
+      "stdout": "package: name='com.jiangnan.zhichijiangnan' versionCode='11' versionName='1.0' compileSdkVersion='32' compileSdkVersionCodename='12'\r\ninstall-location:'preferExternal'\r\nsdkVersion:'29'\r\ntargetSdkVersion:'32'\r\nuses-permission: name='android.permission.INTERNET'\r\nuses-permission: name='com.pvr.tobactivate.permission.AUTH_CHECK'\r\napplication-label:'咫尺江南'\r\napplication-icon-160:'res/K1.xml'\r\napplication-icon-65534:'res/K1.xml'\r\napplication: label='咫尺江南' icon='res/K1.xml'\r\nlaunchable-activity: name='com.unity3d.player.UnityPlayerActivity'  label='' icon=''\r\nfeature-group: label=''\r\n  uses-feature-not-required: name='android.hardware.touchscreen'\r\n  uses-feature-not-required: name='android.hardware.touchscreen.multitouch'\r\n  uses-feature-not-required: name='android.hardware.touchscreen.multitouch.distinct'\r\n  uses-feature: name='android.hardware.vulkan.version'\r\nmain\r\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\r\nsupports-any-density: 'true'\r\nlocales: '--_--'\r\ndensities: '160' '65534'\r\nnative-code: 'arm64-v8a'",
+      "stderr": ""
+    },
+    {
+      "label": "apksigner",
+      "exitCode": 0,
+      "tool": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\OpenJDK\\bin\\java.exe",
+      "arguments": [
+        "-XX:-UsePerfData",
+        "-Djava.io.tmpdir=D:\\VR_PICO\\.agent_tmp\\apk-integrity-v11-20261213T084347050Z",
+        "-jar",
+        "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\SDK\\build-tools\\32.0.0\\lib\\apksigner.jar",
+        "verify",
+        "--verbose",
+        "--print-certs",
+        "D:\\VR_PICO\\Builds\\PICO\\Candidate\\Jiangnan-PICO-GardenRoom-v11-20261213T084347050Z-ARM64.apk"
+      ],
+      "stdout": "Verifies\r\nVerified using v1 scheme (JAR signing): false\r\nVerified using v2 scheme (APK Signature Scheme v2): true\r\nVerified using v3 scheme (APK Signature Scheme v3): false\r\nVerified using v4 scheme (APK Signature Scheme v4): false\r\nVerified for SourceStamp: false\r\nNumber of signers: 1\r\nSigner #1 certificate DN: C=US, O=Android, CN=Android Debug\r\nSigner #1 certificate SHA-256 digest: ae37f2ff5ce65b56ec7aefb06ba03b0342538cfef296675dd0d53fd16ee9a861\r\nSigner #1 certificate SHA-1 digest: dddd8fb2447d8ddb7c3f363b9aba37e28918f1b8\r\nSigner #1 certificate MD5 digest: ccdd6e123a9a613bfa5b0defa3657d08\r\nSigner #1 key algorithm: RSA\r\nSigner #1 key size (bits): 2048\r\nSigner #1 public key SHA-256 digest: e4adf6a15b1fde9aba6a01755390c4b438a8b1e3ac3cc088a24c41061c64e304\r\nSigner #1 public key SHA-1 digest: 68b1ba0968b7117a6264105e135862dfde62f113\r\nSigner #1 public key MD5 digest: 3bfbfe904e2bea9598ae89d7a2358471",
+      "stderr": ""
+    }
+  ],
+  "scope": "Read package and signature bytes only; no ADB, installation or app launch."
+}

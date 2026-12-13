@@ -1,0 +1,47 @@
+{
+  "capturedUtc": null,
+  "status": "VISIBLE_WINDOWS_PLAYER_STARTED_SECURITY_PROMPT_BLOCKED_GUI_ACCEPTANCE",
+  "scope": "Windows GUI only; prompt was observed and no action was taken. No PICO, LAN, or performance claim.",
+  "candidate": {
+    "directory": "Releases/Checkpoints/Windows-NONFINAL-20261213T060237881Z",
+    "zip": "Releases/Checkpoints/Windows-NONFINAL-20261213T060237881Z/Jiangnan-Windows-NONFINAL.zip",
+    "zipSha256": "68B7EF225FC3C29BF3404B095D6B4BA5EFD4E5FD4BB261CD760D3807E8DCE36F",
+    "buildGuid": "5626b28815da4507b680c483f3fb7cf0",
+    "executableSha256": "9833CED143716DA20C76D90AB0E14F3416506EE7726C7EAEAB7DEA6DA030E41F",
+    "managedAssemblySha256": "FB40BC463C9A064D5E42ADBE550978E86D7A1ED9E97DA16D31A4CBA0C3DA6E76"
+  },
+  "launch": {
+    "mode": "Direct explicit-executable launch through Windows Computer Use",
+    "pidAtReview": 19000,
+    "executable": "D:\\VR_PICO\\.agent_tmp\\checkpoint-fresh\\Windows-NONFINAL-20261213T060237881Z\\Jiangnan.exe",
+    "visibleState": "Offline graybox editor visible behind a Windows Defender Firewall network-access prompt.",
+    "promptAction": "None; Allow and Cancel were not clicked; no firewall setting was changed.",
+    "exitCodeCaptured": false,
+    "processStartUtc": "2026-12-13T06:07:24.0206986Z",
+    "aliveVerifiedUtc": "2026-12-13T09:06:57.7111737Z"
+  },
+  "externalWriteObserved": {
+    "path": "C:\\Users\\<USER>\\AppData\\LocalLow\\DefaultCompany\\Jiangnan M2 Room Graybox\\Player.log",
+    "currentBytes": 1581,
+    "currentLastWriteUtc": "2026-12-13T06:07:26Z",
+    "previouslyRecordedBytes": 13816,
+    "previouslyRecordedLastWriteUtc": "2026-12-10T07:12:28.4697803Z",
+    "contentRead": false,
+    "sha256Read": false,
+    "restoredOrDeleted": false,
+    "causeAssessment": "The timestamp matches this unwrapped Unity Player launch; this is a direct-launch side effect. No content was read and no further action was taken on the external file."
+  },
+  "separateWorkspaceStorageEvidence": {
+    "report": "Documents/TestEvidence/WindowsWorkRootSmoke/20261213T060347840Z/Acceptance.json",
+    "status": "PASSED_WINDOWS_PACKAGE_LOCAL_SAVE_EXIT_AND_FRESH_PROCESS_LOAD",
+    "formalWorkSlotUnchanged": true,
+    "sameBuildGuidAcrossProcesses": "5626b28815da4507b680c483f3fb7cf0"
+  },
+  "limitations": [
+    "The firewall prompt obscured the Player and prevented visible editing acceptance.",
+    "No screenshot file was saved for this prompt observation; the transient screenshot was viewed directly through Computer Use.",
+    "No PICO, actual Wi-Fi LAN, comfort, or performance test was performed."
+  ],
+  "recordedUtc": "2026-12-13T09:06:57.6967088Z",
+  "captureTimeNote": "The original capturedUtc equaled the external Player.log LastWriteUtc and was not an independently recorded screenshot time; it has been cleared. This record is retained from the prior live observation, with no screenshot file."
+}

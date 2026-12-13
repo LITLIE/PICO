@@ -1,20 +1,22 @@
 # 咫尺江南 · PICO 小组工程
 
-Unity 工程与 v11 非最终候选交付包的协作仓库。当前主线包含可编辑的 Unity 源工程、资源来源/AI 使用披露、依赖许可，以及与源码对应的 Android APK 和 Windows 完整包。
+此仓库保存当前 Unity 源码、测试和构建工具、开发计划、操作说明、资源来源及已有 v11 非最终候选，供小组协作。
 
 ## 开始使用
 
-- 使用 Unity **2022.3.34f1c1** 打开 `Project`。
-- 项目依赖版本见 `Project/Packages/manifest.json` 与 `packages-lock.json`；PICO Integration SDK 和 OpenXR 的版本及构建绑定记录见 `Releases/v11-NONFINAL/BUILD_INFO.json`。
-- 源码和资源说明：`Documents/AI_Use.md`、`Documents/GardenModelSources.csv`、`Documents/ThirdPartyAssets.csv`、`References/AssetLicenses/`。
-- 课程文化说明：`Documents/CulturalNotes.md`。
+- Unity 版本：**2022.3.34f1c1**。在 Unity Hub 中打开 Project；园林场景为 Project/Assets/_Project/Scenes/M4-PicoGardenRoom.unity。
+- 依赖锁定文件：Project/Packages/manifest.json 和 packages-lock.json。
+- 当前源码散列：Project/SOURCE-SHA256SUMS.txt。
+- 构建与验证：Tools/、Validation/；脚本保留原 D:\VR_PICO 路径假设，其他位置使用前需调整守卫和工具路径。
+- 使用说明和开发状态：Documents/UserGuide.md、Progress.md、KnownIssues.md、Next-Iteration-Plan.md。
+- 资源来源、字体许可与 AI 使用披露：Documents/ 和 References/AssetLicenses/。
 
-## 当前候选
+## 版本边界
 
-`Releases/v11-NONFINAL/` 保存 2026-12-13 的 v11 候选 APK、Windows ZIP、SHA-256 和验收范围。它**不是最终发布版**：头显候选安装后没有启动验收，实际头显交互、漫游/碰撞、WIM、舒适性和性能、真实 PC↔PICO 局域网仍待完成；Windows 可见人工交互也只完成部分检查。详见 [`Documents/v11-acceptance-handoff.md`](Documents/v11-acceptance-handoff.md)。
+**当前 Project 已在 v11 构建后更新，Releases/v11-NONFINAL 中 APK/Windows 包属于较早冻结源码。** 请从当前源码重新构建并重新记录输入及产物散列。首个 Git 提交保留了冻结 v11 的 Unity 输入，当前提交保留最新工作区源文件。
 
-当前记录范围内的源码核心回归为 148/148，Windows 合成 XR 检查为 20/20，园林网格审计 17 项通过，Windows 新目录脚本及跨进程存档检查通过。这些结果不能替代尚未完成的真实头显与真实局域网验收。
+v11 仍是非最终候选。头显安装后没有启动本次验收，真实交互、漫游/碰撞/WIM、舒适性/性能、离线使用与真实 PC↔PICO 局域网仍待完成；Windows 人工可见操作也只完成部分。详见 [协作交接](Documents/v11-acceptance-handoff.md) 和 [候选说明](Releases/v11-NONFINAL/README.md)。
 
 ## 协作约定
 
-提交前请核对版本与验收状态，并保留 Unity `.meta` 文件。不要提交签名密钥、许可证凭据、设备标识、本机运行日志、个人存档、Unity `Library` 或缓存。根目录 `.gitignore` 已排除常见本地生成内容和历史候选。
+保留 Unity .meta 文件。个人签名密钥、许可证凭据、设备标识、用户数据、原始运行日志和 Unity Library 不进入公开提交。公开证据与文档已遮蔽设备序列号及个人用户目录，历史记录中的旧散列仅指原始本地文件。

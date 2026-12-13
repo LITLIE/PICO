@@ -1,0 +1,43 @@
+{
+  "verifiedUtc": "2026-12-13T08:59:53.2414070Z",
+  "status": "FAILED_POST_EXPORT_VERIFICATION",
+  "boundary": "Post-export verification of an extracted-source Windows-only rebuild and scripted Windows runtime evidence. Historical source metadata and ZIP remain unchanged. Not bit-identical builds, Android reproducibility, visible GUI, real LAN, PICO 4, XR, comfort, performance, original-art or final V1 acceptance.",
+  "sourceCheckpoint": "Releases/Checkpoints/Source-NONFINAL-20261213T055946977Z",
+  "extractedSourceDirectory": ".agent_tmp/source-export/20261213T055946977Z/Extracted",
+  "windowsCheckpoint": "Releases/Checkpoints/Windows-NONFINAL-20261213T060237881Z",
+  "preservedHistoricalInputs": [
+    {
+      "path": "SOURCE_BUILD_INFO.json",
+      "sha256": "4FD000168C5B88B0744576D2774DDB066106BFBE9BDED37ECA97A553B601F5A7",
+      "bytes": 2066
+    },
+    {
+      "path": "SOURCE_INVENTORY.json",
+      "sha256": "A5EF7D0EC66F99D8708AF89D9E48DB9CD11BA23CF69DA0AC3C9519365502ABFC",
+      "bytes": 151896
+    },
+    {
+      "path": "SourceExtractionCheck.json",
+      "sha256": "EC2584B589137D1526B839E688F2357EDB357E26CDDB4EFA740A2FD87CB105BD",
+      "bytes": 70476
+    },
+    {
+      "path": "SourceProject-NONFINAL.zip",
+      "sha256": "1FF8CF6F065A665ECABAD15F525ABF7B373C8D2A87398BB9B00FB0F80B1D5802",
+      "bytes": 16975167
+    },
+    {
+      "path": "README_源码检查点.md",
+      "sha256": "1655FCDD760604EBC91D1D716FD9F458D11C80299425E3B2FC9DC2229A06E1C3",
+      "bytes": 4554
+    }
+  ],
+  "sourceChecksumFileBeforeSupplementSha256": "70489FDB1B48383ACE68FA8AA27A1F940FEBEA37BEEEA9A17A3ADECC02C10015",
+  "androidRebuildFromArchive": "NOT_EXECUTED",
+  "physicalPico4": "NOT_EXECUTED_NO_DEVICE",
+  "fullReproducibilityEstablished": false,
+  "bitIdenticalBuildClaim": false,
+  "finalV1Release": false,
+  "failure": "System.Management.Automation.RuntimeException: Unexpected file count under D:\\VR_PICO\\.agent_tmp\\checkpoint-fresh\\Windows-NONFINAL-20261213T060237881Z",
+  "completedUtc": "2026-12-13T09:00:07.8340843Z"
+}

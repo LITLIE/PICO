@@ -1,0 +1,6 @@
+* text=auto eol=lf
+Project/** -text
+*.otf binary
+*.apk binary
+*.zip binary
+*.png binary

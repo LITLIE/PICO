@@ -1,27 +1,23 @@
-# Unity-generated content
-Project/Library/
-Project/Temp/
-Project/Obj/
-Project/Build/
-Project/Builds/
-Project/Logs/
-Project/UserSettings/
-Project/MemoryCaptures/
-Project/*.csproj
-Project/*.sln
-Project/*.suo
-Project/*.user
-Project/*.userprefs
-Project/*.pidb
-Project/*.booproj
-Project/*.svd
-Project/*.pdb
-Project/*.mdb
-Project/*.opendb
-Project/*.VC.db
-Project/.vs/
-
-# Local data, credentials, caches, and diagnostics
+# Unity and editor generated files
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Uu]ser[Ss]ettings/
+**/MemoryCaptures/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vs/
+# Private files and local runtime data
 .agent_tmp/
 .agent_cache/
 .private/
@@ -31,16 +27,11 @@ Builds/
 *.keystore
 *.jks
 *.env
-*.log
-
-# Keep only this checked v11 candidate under Releases
-Releases/*
-!Releases/v11-NONFINAL/
-Releases/v11-NONFINAL/*
-!Releases/v11-NONFINAL/Artifacts/
-Releases/v11-NONFINAL/Artifacts/*
-!Releases/v11-NONFINAL/Artifacts/Jiangnan-PICO-v11-NONFINAL-ARM64.apk
-!Releases/v11-NONFINAL/Artifacts/Jiangnan-Windows-v11-NONFINAL.zip
-!Releases/v11-NONFINAL/README.md
-!Releases/v11-NONFINAL/BUILD_INFO.json
-!Releases/v11-NONFINAL/SHA256SUMS.txt
+# Machine-specific environment and personal permission records
+Documents/Environment.md
+Documents/Permissions.md
+Documents/ADB-Query-Request.md
+Documents/Unity-Config-Request.md
+Documents/Unity-Execution-Request.md
+Documents/Unity-LocalLow-Request.md
+Documents/Windows-Player-Request.md
