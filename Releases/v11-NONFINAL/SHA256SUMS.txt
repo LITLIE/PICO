@@ -1,0 +1,4 @@
+a394440a7ce84e29d1b8d4826524909f148627d2ca57925e20bfddb874f41400  Artifacts\Jiangnan-PICO-v11-NONFINAL-ARM64.apk
+68b7ef225fc3c29bf3404b095d6b4ba5efd4e5fd4bb261cd760d3807e8dce36f  Artifacts\Jiangnan-Windows-v11-NONFINAL.zip
+# Original frozen Unity source archive SHA-256 (source files are committed under Project/):
+1ff8cf6f065a665ecabad15f525abf7b373c8d2a87398bb9b00fb0f80b1d5802  original SourceProject-v11-NONFINAL.zip (not included)

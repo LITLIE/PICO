@@ -1,0 +1,80 @@
+using System;
+using System.Collections.Generic;
+
+namespace Jiangnan.Domain
+{
+    public static class EditorAssetLibrary
+    {
+        public const string Version = "asset-library-3";
+        public const string IndustrialCrateId = "builtin.industry.crate";
+
+        private static readonly GrayboxAssetSpec IndustrialCrate =
+            new GrayboxAssetSpec(IndustrialCrateId, "通用货箱示例", 0.8f, 0.6f, 0.7f, 0.8f, 1.2f);
+
+        private static readonly GrayboxAssetSpec[] AllItems = CreateItems();
+        private static readonly Dictionary<string, GrayboxAssetSpec> SpecsById = CreateSpecIndex(AllItems);
+        private static readonly AssetCatalog CatalogValue = CreateCatalog(AllItems);
+        private static readonly IReadOnlyList<GrayboxAssetSpec> ReadOnlyItems = Array.AsReadOnly(AllItems);
+
+        public static AssetCatalog Catalog => CatalogValue;
+        public static IReadOnlyList<GrayboxAssetSpec> Items => ReadOnlyItems;
+
+        public static bool TryGet(string assetId, out GrayboxAssetSpec spec)
+        {
+            if (assetId == null)
+            {
+                spec = null;
+                return false;
+            }
+
+            return SpecsById.TryGetValue(assetId, out spec);
+        }
+
+        private static GrayboxAssetSpec[] CreateItems()
+        {
+            IReadOnlyList<GrayboxAssetSpec> gardenItems = GrayboxAssetSet.Items;
+            GrayboxAssetSpec[] items = new GrayboxAssetSpec[gardenItems.Count + 1];
+            for (int index = 0; index < gardenItems.Count; index++) items[index] = gardenItems[index];
+            items[items.Length - 1] = IndustrialCrate;
+            return items;
+        }
+
+        private static Dictionary<string, GrayboxAssetSpec> CreateSpecIndex(IEnumerable<GrayboxAssetSpec> items)
+        {
+            Dictionary<string, GrayboxAssetSpec> index = new Dictionary<string, GrayboxAssetSpec>(StringComparer.Ordinal);
+            foreach (GrayboxAssetSpec spec in items)
+            {
+                if (spec == null || index.ContainsKey(spec.Id))
+                    throw new InvalidOperationException("Editor asset IDs must be unique and their descriptions cannot be null.");
+                index.Add(spec.Id, spec);
+            }
+            return index;
+        }
+
+        private static AssetCatalog CreateCatalog(IEnumerable<GrayboxAssetSpec> items)
+        {
+            List<AssetDefinition> definitions = new List<AssetDefinition>();
+            foreach (GrayboxAssetSpec spec in items)
+            {
+                if (GrayboxAssetSet.Catalog.TryGet(spec.Id, out AssetDefinition gardenDefinition))
+                {
+                    definitions.Add(gardenDefinition);
+                    continue;
+                }
+
+                if (spec.Id == IndustrialCrateId)
+                {
+                    definitions.Add(new AssetDefinition(spec.Id, spec.WidthMeters * 0.5f, spec.DepthMeters * 0.5f,
+                        spec.HeightMeters, spec.MinimumScale, spec.MaximumScale,
+                        PlacementSurfaceMask.Ground | PlacementSurfaceMask.Stone,
+                        PlacementSurfaceMask.Timber));
+                    continue;
+                }
+
+                throw new InvalidOperationException("Every displayable asset must have a physical domain definition: " + spec.Id);
+            }
+
+            return new AssetCatalog(Version, definitions);
+        }
+    }
+}
