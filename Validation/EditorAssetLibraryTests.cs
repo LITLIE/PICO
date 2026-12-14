@@ -8,9 +8,9 @@ namespace Jiangnan.Validation
         public static List<string> RunAll()
         {
             List<string> passed = new List<string>();
-            Require(GrayboxAssetSet.Items.Count == 16, "Adding a second-topic example must not mutate the garden template's module list.");
-            Require(EditorAssetLibrary.Items.Count == 17 && EditorAssetLibrary.Version == "asset-library-3",
-                "The shared library must version and aggregate both the unchanged garden pack and generic example.");
+            Require(GrayboxAssetSet.Items.Count == 23, "The complete garden module list must be available.");
+            Require(EditorAssetLibrary.Items.Count == 24 && EditorAssetLibrary.Version == "asset-library-4",
+                "The shared library must version and aggregate both the garden pack and generic example.");
             if (!EditorAssetLibrary.TryGet(EditorAssetLibrary.IndustrialCrateId, out GrayboxAssetSpec spec) ||
                 !EditorAssetLibrary.Catalog.TryGet(EditorAssetLibrary.IndustrialCrateId, out AssetDefinition definition))
                 throw new System.InvalidOperationException("The generic asset must expose both a display description and an authoritative domain definition.");

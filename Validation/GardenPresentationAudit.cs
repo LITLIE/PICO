@@ -58,11 +58,12 @@ namespace Jiangnan.Validation
             try
             {
                 CheckTexturedFixture(stage.transform, presentation, cube, defaultMaterial, report, reportPath);
-                report.assets = new ModelInfo[EditorAssetLibrary.Items.Count];
+                var builtins = EditorAssetLibrary.Items.Where(asset => !StaticModel.ValidId(asset.Id)).ToArray();
+                report.assets = new ModelInfo[builtins.Length];
                 int maximumTriangles = 0;
                 for (int index = 0; index < report.assets.Length; index++)
                 {
-                    GrayboxAssetSpec spec = EditorAssetLibrary.Items[index];
+                    GrayboxAssetSpec spec = builtins[index];
                     GameObject first = new GameObject(spec.Id);
                     first.transform.SetParent(stage.transform, false);
                     first.SetActive(false);
@@ -125,12 +126,19 @@ namespace Jiangnan.Validation
                 BuildSceneAsset(stage.transform, tower, new EntityTransform { positionMeters = new PositionMeters(0f, 0f, 8f), uniformScale = 1f },
                     presentation, cube, defaultMaterial);
                 AddDisplayGround(stage.transform, cube, floorMaterial);
-                report.overview = Render(stage.transform, reportPath, "-Overview.png", new Vector3(10.6f, 11.5f, -14.2f), new Vector3(0f, 0.25f, 1.0f), true);
+                presentation.UpdateGroundShade(floorMaterial, layout);
+                report.overview = Render(stage.transform, reportPath, "-Overview.png", new Vector3(8.2f, 16.5f, -14.2f), new Vector3(0f, 0.65f, 0.85f), true);
                 report.window = Render(stage.transform, reportPath, "-Window.png", new Vector3(0f, 1.6f, 0f), new Vector3(0f, 1.76f, 6f), false);
                 report.pavilion = Render(stage.transform, reportPath, "-Pavilion.png", new Vector3(-2.45f, 1.55f, -2.55f), new Vector3(-3.42f, 1.2f, 0.7f), false);
                 report.shore = Render(stage.transform, reportPath, "-Shore.png", new Vector3(1.12f, 1.35f, -0.92f), new Vector3(2.5f, 0.18f, -2.58f), false);
                 report.bamboo = Render(stage.transform, reportPath, "-Bamboo.png", new Vector3(0.88f, 1.54f, -1.2f), new Vector3(3.42f, 1.05f, 1.45f), false);
                 report.paving = Render(stage.transform, reportPath, "-Paving.png", new Vector3(-2.65f, 1.5f, -2.63f), new Vector3(-3.4f, 0.05f, -1.35f), false);
+                report.tea = Render(stage.transform, reportPath, "-Tea.png", new Vector3(1.42f, 1.4f, 0.13f), new Vector3(1.93f, 0.65f, 1.13f), false);
+                report.plum = Render(stage.transform, reportPath, "-Plum.png", new Vector3(0.05f, 1.58f, -0.4f), new Vector3(-1.12f, 1.65f, -3.44f), false);
+                report.pine = Render(stage.transform, reportPath, "-Pine.png", new Vector3(-0.34f, 1.51f, 1.23f), new Vector3(-3.14f, 1.76f, 3.9f), false);
+                report.ceramics = Render(stage.transform, reportPath, "-Ceramics.png", new Vector3(1.53f, 1.37f, -3.13f), new Vector3(2.14f, 0.61f, -4.33f), false);
+                report.lantern = Render(stage.transform, reportPath, "-Lantern.png", new Vector3(-0.24f, 1.5f, -0.04f), new Vector3(-1.48f, 0.85f, 2.48f), false);
+                report.taihu = Render(stage.transform, reportPath, "-Taihu.png", new Vector3(-2.65f, 1.29f, 1.7f), new Vector3(-2.52f, 0.80f, 3.7f), false);
                 SpaceDocument obstructed = JiangnanCourtyardTemplate.CreateReference(true);
                 SceneEntity blocker = obstructed.entities.Find(e => e.entityId == JiangnanCourtyardTemplate.BlockedRockEntityId);
                 EditorAssetLibrary.TryGet(blocker.assetId, out GrayboxAssetSpec rockSpec);
@@ -146,8 +154,10 @@ namespace Jiangnan.Validation
                     Vector3 delta = stage.transform.TransformPoint(new Vector3(sample.x, sample.y, sample.z)) - eye;
                     if (!rockSurface.Raycast(new Ray(eye, delta.normalized), out _, delta.magnitude)) report.meshVisibleWithRock++;
                 }
+                presentation.UpdateGroundShade(floorMaterial, obstructed);
                 report.blockedWindow = Render(stage.transform, reportPath, "-BlockedWindow.png", new Vector3(0f, 1.6f, 0f), new Vector3(0f, 1.76f, 6f), false);
                 rock.gameObject.SetActive(false);
+                presentation.UpdateGroundShade(floorMaterial, layout);
                 stage.transform.localScale = Vector3.one * GardenSpaceMapper.MiniatureScale;
                 report.miniatureWidthMeters = 12f * stage.transform.lossyScale.x;
                 report.miniature = Render(stage.transform, reportPath, "-Miniature.png", new Vector3(3f, 10.8f, -9.7f), new Vector3(0f, 0.65f, 0f), false);
@@ -517,6 +527,7 @@ namespace Jiangnan.Validation
             public int projectingTrimSamples, meshVisibleWithRock, proxyVisibleWithRock;
             public float miniatureWidthMeters;
             public string pavilion, shore, bamboo, paving, blockedWindow, miniature;
+            public string tea, plum, pine, ceramics, lantern, taihu;
             public bool chineseFontLoaded;
             public string overview;
             public string window;

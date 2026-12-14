@@ -67,6 +67,8 @@ $explicitFiles = @(
     'Documents\M2-Room-Contract.md',
     'Documents\M2-Source-Contract.md',
     'Documents\UserGuide.md',
+    'Documents\CustomModels.md',
+    'Import-Models.cmd',
     'Documents\TestEvidence\V1-Acceptance.csv',
     'Documents\TestEvidence\PhysicalPicoCleanProbe-20261211-Interpretation.md',
     'Documents\TestEvidence\ExistingPicoAdb-20261211T062951756Z.json',
@@ -125,6 +127,7 @@ $explicitFiles = @(
 )
 
 $toolFiles = @(
+    'Import-Model.cjs',
     'Get-PicoDeviceInfo.ps1',
     'Query-ExistingPicoAdb.ps1',
     'Invoke-PhysicalPicoCleanProbe.ps1',

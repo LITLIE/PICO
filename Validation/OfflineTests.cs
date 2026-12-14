@@ -8,6 +8,7 @@ namespace Jiangnan.Validation
         {
             List<string> passed = new List<string>();
             passed.AddRange(EditorAssetLibraryTests.RunAll());
+            passed.AddRange(StaticModelTests.RunAll());
             passed.AddRange(GardenSpaceMapperTests.RunAll());
             passed.AddRange(ThroughWindowChallengeTests.RunAll());
             passed.AddRange(JiangnanCourtyardTemplateTests.RunAll());

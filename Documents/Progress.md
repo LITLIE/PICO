@@ -1,5 +1,11 @@
 # Progress
 
+## 自由场景编辑器与双端模型库 — 2026-12-14
+
+- 当前源码的 `asset-library-4` 提供 23 个园林构件和 1 个通用货箱。成功与遮挡参考布局分别为 42 和 43 件。PC 可批量转换自制静态模型、刷新和放置，加入端按完整包 SHA-256 获取缺少的模型。操作见[导入指引](CustomModels.md)。
+- 155 项离线核心回归通过。Windows 与 Android 运行时及 Editor 四组条件编译通过。8 种格式的 9 个样例通过转换和 C# 解码，另验证截断 GLB 与缺图 OBJ 的拒绝行为。两个独立进程通过 TCP 回环验证加入、联机追加、访客放置、保存、重新连接、载入及离线重开，两件模型首轮共 8 个块，重连发送 0 块。该回环使用替代的 Unity 显示与 JSON 接口。
+- 新版两端构建、头显自制模型显示、真实局域网同步与性能仍待验证。下方 v11 的证据只对应原冻结包。双人修园和 50 米分区模板见[扩展计划](Next-Iteration-Plan.md)。
+
 ## v11 同源候选构建、安装与绑定 — 2026-12-13
 
 - 从同一冻结源码 ZIP `Source-NONFINAL-20261213T055946977Z` 提取的 323 项代码构建 Windows 与 Android。Android v11 Build GUID `9c787fd1c8a3471194867b723e68f932`，versionCode 11，Unity exit 0、日志门禁接受、0 C# 错误/异常/验证错误且有 BuildPipeline 成功标记；APK SHA-256 `A394440A7CE84E29D1B8D4826524909F148627D2CA57925E20BFDDB874F41400`。Windows GUID `5626b28815da4507b680c483f3fb7cf0`，完整 ZIP SHA-256 `68B7EF225FC3C29BF3404B095D6B4BA5EFD4E5FD4BB261CD760D3807E8DCE36F`。两端各 164 项 Unity 输入逐项匹配源码 ZIP，绑定见 `TestEvidence/V11-Source-Build-Binding-20261213.json`。

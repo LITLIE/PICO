@@ -1,5 +1,11 @@
 # 《咫尺江南》使用与连接说明
 
+## 自制模型与双端编辑
+
+当前源码可在 PC 上添加自制物件，并在 PICO 沙盘和 1:1 场景中查看。请先用当前源码构建并更新两端，已有 v11 包早于这项功能。把 GLB、FBX 或其他支持的静态模型和配套贴图放入 `Imports/模型名/`，双击 `Import-Models.cmd`，在 PC 端点“刷新模型库”及“预览放置”。PC 主持时会把整个已加载模型库共享给加入者。PICO 接收后即可在编辑页选择。详见[导入指引](CustomModels.md)。
+
+## 既有候选说明
+
 这是非最终候选说明。以候选目录内 `BUILD_INFO.json` 和 `SHA256SUMS.txt` 确定所用版本；不将旧模拟器、桌面合成测试或构建成功当成 PICO 4 真机已验收。
 
 ## Windows 启动
@@ -46,6 +52,6 @@ Windows新目录实际启动遇到系统网络访问安全提示时，需要用�
 ## 保存位置与资源
 
 - Windows Player 默认在 EXE 旁的 `UserData/Works/00000000000000000000000000000001/` 保存，互相独立的解压目录不会共用作品槽。受控启动器可通过 `-WorkRoot D:\VR_PICO\UserData\Works` 显式打开已有工作区作品；两实例不要同时保存同一作品。Android 使用应用私有数据路径；卸载可能删除作品。程序保留上次成功保存，损坏时可提示使用备份。加入端不能写主机磁盘。
-- 不支持构建后导入 GLB；也没有流体、完整天气、实时雕刻或任意开洞。
+- 备份含自制物件的作品时，将 `Works` 与同级 `Models` 一起复制，保留 `.pmodel` 原文件名。缺少模型时先补齐文件并刷新，再载入作品。
 - `GardenModelSources.csv` 和 `AI_Use.md` 说明 AI 辅助的 Unity 程序化模型。带贴图园凳示例使用 `Project/Assets/Art/GardenBench/` 中记录为 CC0 的两张贴图，每张不超过 1,048,576 字节。Noto Sans CJK SC Regular 按 OFL 1.1 使用；版权与许可在 `ThirdPartyAssets.csv`、`References/AssetLicenses/` 及应用 `StreamingAssets/ThirdParty/`（APK 是 `assets/ThirdParty/`）中。
 - 待验收项见 `KnownIssues.md`、`Pico4Acceptance.md` 和 `V1-Acceptance.csv`。只有实际执行并匹配该包的证据才计为通过。

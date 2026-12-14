@@ -537,7 +537,7 @@ $knownIssues = @'
 - Windows 已验证新目录脚本，未完成本版本键鼠逐项可见验收；本机 TCP 不代替 PC↔PICO LAN。真实断线、双向各二十操作、保存、恢复及 1:1 游园需要在真机按矩阵复核。
 - 园林几何为 AI 辅助程序化制作，未证明课程要求的主要模型人工原创。审美与历史复原均不在几何任务提示的能力范围。
 - Windows 受控数据根仍在 `D:\VR_PICO`；文件、运行依赖与说明需成套保留。源码不含 PICO SDK，本机固定工具链与经许可的匹配依赖仍是重建前提。
-- 运行时模型导入、天气、流体、实时雕石和任意开洞不在本版本范围。
+- 自制静态模型功能需使用包含转换工具与模型同步协议的双端构建。具体支持范围见对应 Windows 包的说明。
 '@
 [IO.File]::WriteAllText((Resolve-ChildPath $stage 'KnownIssues.md'), $knownIssues, [Text.UTF8Encoding]::new($false))
 $thirdPartyNotices = @'

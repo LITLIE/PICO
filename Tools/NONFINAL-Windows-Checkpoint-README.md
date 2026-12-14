@@ -4,6 +4,8 @@
 
 ## 启动与文件
 
+自制模型请放到解压目录的 `Imports` 子目录，双击同目录的 `Import-Models.cmd`，再在编辑器中点“刷新模型库”。转换器需要 Node.js 18 或更高版本。首次下载解析器后即可离线转换。详细步骤和限制见 [自制模型](Documents/CustomModels.md)。
+
 1. 在 `D:\VR_PICO` 内新建一个目录并完整解压，保留 `Jiangnan.exe`、`Jiangnan_Data`、`UnityPlayer.dll`、`MonoBleedingEdge` 等全部配套文件，不要只复制 EXE。
 2. 在 PowerShell 中运行解压目录里的 `Start-NonfinalWindowsCheckpoint.ps1`。该脚本只接受工作区内的路径，不设置全局环境，不修改防火墙。
 3. 默认作品路径是解压目录内 `UserData\Works`，适合独立启动和测试。正常启动时传入 `-WorkRoot D:\VR_PICO\UserData\Works` 可显式打开既有工作区作品；仅传入位于 `D:\VR_PICO` 内的绝对路径。需要保存同一作品时不要同时启动多个实例。
@@ -27,4 +29,4 @@
 
 保存/读取使用一个主作品槽和上次成功保存备份。主机/离线端可保存；加入端的共享作品由主持端管理。读取/新建会更换 epoch，取消未提交状态。先保留已有存档，再自行做破坏性实验。
 
-外层 `BUILD_INFO.json`、`SHA256SUMS.txt` 和 `Evidence` 绑定此 ZIP 的确切构建、散列与已执行测试。新目录解压、脚本烟测、构建成功、可见 GUI 与真机验证是分开的证据类型；未执行项不算通过。运行时外部 GLB 导入不在此版本实现。
+外层 `BUILD_INFO.json`、`SHA256SUMS.txt` 和 `Evidence` 记录此 ZIP 的构建、散列与已执行测试。新目录解压、脚本烟测、构建成功、可见 GUI 与真机验证各有独立记录。自制模型通过电脑工具转换为 `.pmodel`，主持时会向加入者共享整个已加载模型库。

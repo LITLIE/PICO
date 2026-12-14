@@ -144,6 +144,7 @@ namespace Jiangnan.XR
         private Vector3 savedOriginPosition;
         private GardenViewTransitionState viewTransition;
         private int selectedAssetIndex;
+        private int modelRevision;
         private PositionMeters entryAnchorMeters;
         private bool hasEntryAnchor;
         private bool lastRoomConnected;
@@ -242,10 +243,7 @@ namespace Jiangnan.XR
             RememberMiniaturePose();
 
             workStore = UnityWorkStoreFactory.Create(EditorAssetLibrary.Catalog, placementRules);
-            foreach (GrayboxAssetSpec asset in EditorAssetLibrary.Items)
-                if (asset.Id != JiangnanCourtyardTemplate.FarTowerBackdropAssetId) assets.Add(asset);
-            selectedAssetIndex = Math.Max(0, assets.FindIndex(asset => asset.Id == selectedAssetId));
-            selectedAssetId = assets[selectedAssetIndex].Id;
+            RefreshAssetChoices();
             stageMaterial = RegisteredAssetPresentation.CreateSolidMaterial();
             CreateFloor();
             CreateWorldPanel();
@@ -264,6 +262,19 @@ namespace Jiangnan.XR
             message = "XR 沙盘已就绪；选择资产后使用右手扳机确认摆放。";
         }
 
+        private void RefreshAssetChoices()
+        {
+            modelRevision = adapter.ModelRevision;
+            assets.Clear();
+            foreach (GrayboxAssetSpec asset in EditorAssetLibrary.Items)
+                if (asset.Id != JiangnanCourtyardTemplate.FarTowerBackdropAssetId && adapter.CanUseAsset(asset.Id)) assets.Add(asset);
+            selectedAssetIndex = Math.Max(0, assets.FindIndex(asset => asset.Id == selectedAssetId));
+            string next = assets[selectedAssetIndex].Id;
+            if (selectedAssetId == next) return;
+            selectedAssetId = next;
+            if (initialized) BuildPreviewForAsset();
+        }
+
         private void Update()
         {
             if (!initialized)
@@ -272,6 +283,7 @@ namespace Jiangnan.XR
                     message = "等待配置 XR 相机、XR Origin、庭院根与共享网格材质。";
                 return;
             }
+            if (modelRevision != adapter.ModelRevision) RefreshAssetChoices();
             ProcessSnapshotTransitions();
             if (visitorInactivePending) UpdateVisitorRegistration(true);
             if (lastRoomConnected && !adapter.IsConnected)
@@ -1510,6 +1522,7 @@ namespace Jiangnan.XR
             foreach (string entityId in new List<string>(remotePreviews.Keys))
                 if (!retained.Contains(entityId)) ClearRemotePreview(entityId);
             UpdateBackdrop(document);
+            presentation.UpdateGroundShade(stageMaterial, document);
             walkMotor?.Rebuild(currentDocument, yardRoot);
             if (!placementMode && previewObject != null) SetPreviewVisible(false, false);
         }

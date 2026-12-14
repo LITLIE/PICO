@@ -22,6 +22,8 @@
 .agent_cache/
 .private/
 UserData/
+Imports/
+*.pmodel
 Logs/
 Builds/
 *.keystore

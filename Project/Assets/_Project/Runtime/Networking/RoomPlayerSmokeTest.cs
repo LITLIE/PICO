@@ -56,7 +56,7 @@ namespace Jiangnan.Networking
                 report.finalState = adapter.CurrentSnapshot;
                 Require(report.finalState.templateId == JiangnanCourtyardTemplate.TemplateId &&
                     report.finalState.templateVersion == JiangnanCourtyardTemplate.TemplateVersion &&
-                    report.finalState.entities.Count == 26 &&
+                    report.finalState.entities.Count == 42 &&
                     Find(report.finalState, JiangnanCourtyardTemplate.WindowHostEntityId) != null,
                     "The package-local test work did not preserve its 12m reference template and stable window ID.");
                 report.status = "PASSED";
@@ -107,10 +107,10 @@ namespace Jiangnan.Networking
             {
                 SpaceDocument initial = adapter.CurrentSnapshot;
                 Require(initial.entities.Count == 1 && initial.revision == 0, "Offline graybox starter document differs.");
-                Require(GrayboxAssetSet.Items.Count == 16, "The built-in geometry catalog does not contain the expected starter module set.");
-                Require(EditorAssetLibrary.Items.Count == 17 && EditorAssetLibrary.Version == "asset-library-3",
-                    "The shared editor library must expose the 16 garden assets and one additional-topic example.");
-                report.checks.Add("offline room starts with one entity, retains 16 garden modules, and exposes the generic shared asset library");
+                Require(GrayboxAssetSet.Items.Count == 23, "The built-in geometry catalog is incomplete.");
+                Require(EditorAssetLibrary.Items.Count == 24 + RuntimeModels.Count && EditorAssetLibrary.Version == "asset-library-4",
+                    "The shared editor library must expose 23 garden assets and one additional-topic example.");
+                report.checks.Add("offline room starts with one entity and exposes 23 garden modules plus the generic crate");
 
                 string rockId = adapter.Create("builtin.yard.rock-a", new EntityTransform
                 {
@@ -245,7 +245,7 @@ namespace Jiangnan.Networking
                 ThroughWindowEvaluation visibleTask = ThroughWindowChallengeEvaluator.Evaluate(task,
                     new PositionMeters(0f, 1.6f, 0f), 0f, 0f,
                     JiangnanCourtyardTemplate.CreateOcclusionProxies(successLayout));
-                Require(successLayout.templateId == JiangnanCourtyardTemplate.TemplateId && successLayout.entities.Count == 26 &&
+                Require(successLayout.templateId == JiangnanCourtyardTemplate.TemplateId && successLayout.entities.Count == 42 &&
                     successLayout.documentEpoch != previousEpoch && visibleTask.Kind == ThroughWindowResultKind.Visible &&
                     visibleTask.VisibleSampleCount == 9,
                     "The Unity Player did not load the courtyard reference template with a passing task view.");
@@ -255,7 +255,7 @@ namespace Jiangnan.Networking
                 ThroughWindowEvaluation blockedTask = ThroughWindowChallengeEvaluator.Evaluate(task,
                     new PositionMeters(0f, 1.6f, 0f), 0f, 0f,
                     JiangnanCourtyardTemplate.CreateOcclusionProxies(blockedLayout));
-                Require(blockedLayout.entities.Count == 27 && blockedTask.Kind == ThroughWindowResultKind.Occluded &&
+                Require(blockedLayout.entities.Count == 43 && blockedTask.Kind == ThroughWindowResultKind.Occluded &&
                     blockedTask.VisibleSampleCount == 6 && blockedTask.MainOccluderEntityId == JiangnanCourtyardTemplate.BlockedRockEntityId,
                     "The Unity Player did not report the designated rock in the blocked task reference.");
                 ThroughWindowChallengeState taskState = new ThroughWindowChallengeState();

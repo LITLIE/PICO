@@ -372,10 +372,10 @@ function Assert-ApkBuildManifest {
     }
     if ($Kind -eq 'Garden') {
         $pair = [string]$Manifest.applicationProtocolVersion + '/' + [string]$Manifest.assetCatalogVersion
-        if ($pair -notin @('m4-editor-2/asset-library-2', 'm5-editor-3/asset-library-3') -or [int]$Manifest.versionCode -lt 1) {
+        if ($pair -notin @('m4-editor-2/asset-library-2', 'm5-editor-3/asset-library-3', 'm6-visit-1/asset-library-3', 'm6-visit-1/asset-library-4') -or [int]$Manifest.versionCode -lt 1) {
             throw 'The PICO garden manifest protocol, asset catalog or Android version metadata is inconsistent.'
         }
-        if ($pair -eq 'm5-editor-3/asset-library-3' -and [string]$Manifest.buildGuid -notmatch '^[0-9a-fA-F]{32}$') {
+        if ($pair -ne 'm4-editor-2/asset-library-2' -and [string]$Manifest.buildGuid -notmatch '^[0-9a-fA-F]{32}$') {
             throw 'The current PICO garden manifest lacks the exact APK build GUID for Guest evidence.'
         }
     }

@@ -5,11 +5,15 @@ using UnityEngine;
 
 namespace Jiangnan.Networking
 {
-    public sealed class RegisteredAssetPresentation : IDisposable
+    public sealed partial class RegisteredAssetPresentation : IDisposable
     {
         public const string ExampleIndustrialCrateAssetId = EditorAssetLibrary.IndustrialCrateId;
 
-        internal enum MeshShape { Box, Cylinder, LowPolyRock, Limestone, MoonGate, GateStones, HipRoof, Leaf, Pool, Pad, Flagstone }
+        internal enum MeshShape
+        {
+            Box, Cylinder, LowPolyRock, Limestone, MoonGate, GateStones, HipRoof, Leaf, Pool, Pad, Flagstone, GardenMoss,
+            Bough, PineCluster, Blossom, LotusPetal, PiercedStone, LanternFoot, Finial, Vase, RoundTable, Stool, Teapot, Cup
+        }
 
         private readonly Dictionary<string, Func<GrayboxAssetSpec, IList<PresentationBlock>>> builders =
             new Dictionary<string, Func<GrayboxAssetSpec, IList<PresentationBlock>>>(StringComparer.Ordinal);
@@ -46,7 +50,6 @@ namespace Jiangnan.Networking
             Color bamboo = Hex("436447");
             Color bambooLight = Hex("839365");
             Color pond = Hex("508d91");
-            Color pondLight = Hex("a9c2ae");
             Color stone = Hex("b4aa94");
             Color stoneLight = Hex("d2c7ad");
             Color tower = Hex("80634b");
@@ -62,10 +65,17 @@ namespace Jiangnan.Networking
             presentation.Register("builtin.yard.rock-c", spec => Rock(spec, rock, rockLight, rockShadow, 2));
             presentation.Register("builtin.yard.bamboo-sparse", spec => Bamboo(spec, bamboo, bambooLight, 6));
             presentation.Register("builtin.yard.bamboo-dense", spec => Bamboo(spec, bamboo, bambooLight, 10));
-            presentation.Register("builtin.yard.pond", spec => Pond(spec, pond, pondLight, stone));
+            presentation.Register("builtin.yard.pond", spec => Pond(spec, pond, stone));
             presentation.Register("builtin.yard.paving", spec => Paving(spec, stone, stoneLight));
             presentation.Register("builtin.yard.stepping-stone", spec => SteppingStones(spec, stone, stoneLight));
             presentation.Register("builtin.yard.bench", spec => Bench(spec, timber, timberLight));
+            presentation.Register("builtin.yard.stone-lantern", spec => StoneLantern());
+            presentation.Register("builtin.yard.pine", spec => Pine());
+            presentation.Register("builtin.yard.plum", spec => Plum());
+            presentation.Register("builtin.yard.lotus", spec => Lotus());
+            presentation.Register("builtin.yard.vase", spec => GlazedVase());
+            presentation.Register("builtin.yard.tea-table", spec => TeaTable());
+            presentation.Register("builtin.yard.taihu-rock", spec => TaihuRock());
             presentation.Register("builtin.yard.far-tower", spec => FarTower(spec, tower, roof, roofLight));
             presentation.Register(ExampleIndustrialCrateAssetId, spec => Crate(spec, timber, timberLight));
             return presentation;
@@ -89,6 +99,7 @@ namespace Jiangnan.Networking
             if (sharedMesh == null) throw new ArgumentNullException(nameof(sharedMesh));
             if (sharedMaterial == null) throw new ArgumentNullException(nameof(sharedMaterial));
 
+            if (RuntimeModels.TryBuild(parent, assetId)) return;
             if (useResourceOverrides && TryBuildPrefab(parent, spec)) return;
 
             if (!combinedPartsByAsset.TryGetValue(assetId, out List<PresentationPart> parts))
@@ -149,6 +160,8 @@ namespace Jiangnan.Networking
                     if (part.Owned) Release(part.Mesh);
             foreach (Mesh mesh in shapeMeshes.Values) Release(mesh);
             Release(pigmentMaterial);
+            Release(groundShade);
+            groundShade = null;
             shapeMeshes.Clear();
             combinedPartsByAsset.Clear();
             prefabsByAsset.Clear();
@@ -177,7 +190,7 @@ namespace Jiangnan.Networking
 
         public static void ApplyGroundTint(Renderer renderer)
         {
-            ApplyTint(renderer, Hex("b5ae99"), true);
+            ApplyTint(renderer, Hex("adb0a2"), true);
         }
 
         private static void ApplyTint(Renderer renderer, Color color, bool ground)
@@ -244,6 +257,10 @@ namespace Jiangnan.Networking
 
         private static byte SurfaceFamily(Color color, string assetId)
         {
+            if (assetId == "builtin.yard.vase") return 7;
+            if (assetId == "builtin.yard.stone-lantern" && color.r > 0.95f) return 8;
+            if (assetId == "builtin.yard.taihu-rock" || assetId == "builtin.yard.stone-lantern") return 3;
+            if (assetId == "builtin.yard.lotus" || (assetId == "builtin.yard.plum" && color.r > 0.6f)) return 4;
             if (assetId.StartsWith("builtin.yard.rock-", StringComparison.Ordinal) ||
                 assetId == "builtin.yard.paving" || assetId == "builtin.yard.stepping-stone") return 3;
             if (assetId.StartsWith("builtin.yard.bamboo-", StringComparison.Ordinal)) return 4;
@@ -314,9 +331,14 @@ namespace Jiangnan.Networking
                 case MeshShape.Pool: mesh = CreatePoolMesh(); break;
                 case MeshShape.Pad: mesh = CreatePadMesh(); break;
                 case MeshShape.Flagstone: mesh = CreateFlagstoneMesh(); break;
+                case MeshShape.GardenMoss: mesh = CreateGardenMossMesh(); break;
                 case MeshShape.LowPolyRock: mesh = CreateLowPolyRockMesh(); break;
                 case MeshShape.Limestone: mesh = CreateLimestoneMesh(); break;
-                default: throw new ArgumentOutOfRangeException(nameof(shape));
+                case MeshShape.PineCluster: mesh = CreatePineCluster(); break;
+                case MeshShape.Blossom: mesh = CreateBlossom(); break;
+                case MeshShape.LotusPetal: mesh = CreateLotusPetal(); break;
+                case MeshShape.PiercedStone: mesh = CreatePiercedStone(); break;
+                default: mesh = CreateTurnedMesh(shape); break;
             }
             mesh.hideFlags = HideFlags.DontSave;
             shapeMeshes.Add(shape, mesh);
@@ -394,16 +416,38 @@ namespace Jiangnan.Networking
 
         private static IList<PresentationBlock> LatticeWall(GrayboxAssetSpec spec, Color timber, Color light)
         {
-            List<PresentationBlock> blocks = new List<PresentationBlock>();
-            for (int index = 0; index < 7; index++)
+            float w = spec.WidthMeters;
+            float h = spec.HeightMeters;
+            var blocks = new List<PresentationBlock>
             {
-                float x = -spec.WidthMeters * 0.43f + index * spec.WidthMeters * 0.143f;
-                blocks.Add(B(new Vector3(x, spec.HeightMeters * 0.5f, 0f), new Vector3(0.065f, spec.HeightMeters, spec.DepthMeters), timber));
+                B(new Vector3(0f, 0.19f, 0f), new Vector3(w, 0.38f, 0.34f), Hex("ccc6ae")),
+                B(new Vector3(0f, 0.055f, 0f), new Vector3(w, 0.11f, 0.4f), Hex("808076")),
+                B(new Vector3(0f, h - 0.06f, 0f), new Vector3(w, 0.12f, 0.36f), Hex("354b51"))
+            };
+            foreach (float y in new[] { 0.41f, 2.34f })
+                blocks.Add(B(new Vector3(0f, y, 0f), new Vector3(w, 0.1f, 0.27f), timber));
+            for (int column = -2; column <= 2; column++)
+                blocks.Add(B(new Vector3(column * 0.76f, 1.375f, 0f), new Vector3(0.085f, 1.83f, 0.18f), timber));
+            // Four continuous panels of interlocking lozenges, with recessed muntins and brass joints.
+            for (int panel = 0; panel < 4; panel++)
+            {
+                float x = (panel - 1.5f) * 0.76f;
+                for (int row = 0; row < 3; row++)
+                {
+                    float y = 0.765f + row * 0.61f;
+                    for (int sx = -1; sx <= 1; sx += 2)
+                        for (int sy = -1; sy <= 1; sy += 2)
+                        {
+                            Vector3 end = new Vector3(x + sx * 0.35f, y, 0f);
+                            blocks.Add(Beam(end, new Vector3(x, y + sy * 0.305f, 0f), 0.046f, timber));
+                            blocks.Add(Beam(new Vector3(x + sx * 0.15f, y, 0f),
+                                new Vector3(x, y + sy * 0.13f, 0f), 0.027f, light));
+                        }
+                    blocks.Add(B(new Vector3(x, y, 0f), new Vector3(0.69f, 0.032f, 0.038f), light));
+                    blocks.Add(B(new Vector3(x, y, 0f), new Vector3(0.033f, 0.61f, 0.04f), light));
+                    blocks.Add(B(new Vector3(x, y, 0f), new Vector3(0.072f, 0.072f, 0.065f), Hex("b38b50"), 0f, 0f, 45f));
+                }
             }
-            for (int row = 0; row < 4; row++)
-                blocks.Add(B(new Vector3(0f, spec.HeightMeters * (0.12f + row * 0.25f), 0f), new Vector3(spec.WidthMeters, 0.065f, spec.DepthMeters * 1.12f), light));
-            blocks.Add(B(new Vector3(0f, spec.HeightMeters * 0.985f, 0f), new Vector3(spec.WidthMeters * 1.08f, 0.08f, spec.DepthMeters * 1.2f), timber));
-            blocks.Add(B(new Vector3(0f, 0.025f, 0f), new Vector3(spec.WidthMeters * 1.04f, 0.06f, spec.DepthMeters * 1.12f), timber));
             return blocks;
         }
 
@@ -498,6 +542,7 @@ namespace Jiangnan.Networking
         private static IList<PresentationBlock> Bamboo(GrayboxAssetSpec spec, Color stalkColor, Color leafColor, int stalkCount)
         {
             List<PresentationBlock> blocks = new List<PresentationBlock>();
+            AddMossBed(blocks, spec.WidthMeters * 0.94f, 0.92f * spec.DepthMeters);
             Color mid = Color.Lerp(stalkColor, leafColor, 0.47f);
             for (int index = 0; index < stalkCount; index++)
             {
@@ -548,15 +593,15 @@ namespace Jiangnan.Networking
             return blocks;
         }
 
-        private static IList<PresentationBlock> Pond(GrayboxAssetSpec spec, Color water, Color reflection, Color rim)
+        private static IList<PresentationBlock> Pond(GrayboxAssetSpec spec, Color water, Color rim)
         {
             List<PresentationBlock> blocks = new List<PresentationBlock>
             {
-                new PresentationBlock(Vector3.up * 0.021f, new Vector3(spec.WidthMeters * 0.96f, 0.042f, spec.DepthMeters * 0.96f),
+                new PresentationBlock(Vector3.up * 0.044f, new Vector3(spec.WidthMeters * 0.96f, 0.088f, spec.DepthMeters * 0.96f),
                     Hex("8b9580"), MeshShape.Pool, Quaternion.identity),
-                new PresentationBlock(Vector3.up * 0.032f, new Vector3(spec.WidthMeters * 0.92f, 0.064f, spec.DepthMeters * 0.92f),
+                new PresentationBlock(Vector3.up * 0.10f, new Vector3(spec.WidthMeters * 0.92f, 0.052f, spec.DepthMeters * 0.92f),
                     rim, MeshShape.Pool, Quaternion.identity),
-                new PresentationBlock(Vector3.up * 0.072f, new Vector3(spec.WidthMeters * 0.84f, 0.026f, spec.DepthMeters * 0.84f),
+                new PresentationBlock(Vector3.up * (spec.HeightMeters - 0.013f), new Vector3(spec.WidthMeters * 0.84f, 0.026f, spec.DepthMeters * 0.84f),
                     water, MeshShape.Pool, Quaternion.identity)
             };
             Color moss = Hex("7d8065");
@@ -565,21 +610,12 @@ namespace Jiangnan.Networking
                 float angle = index * Mathf.PI * 2f / 18f;
                 Vector3 ring = PoolPoint(angle);
                 Vector3 position = Vector3.Scale(ring, new Vector3(spec.WidthMeters * 0.89f, 0f, spec.DepthMeters * 0.88f));
-                position.y = 0.05f + (index % 3) * 0.006f;
+                position.y = 0.095f + (index % 3) * 0.004f;
                 float stoneScale = 0.88f + (index % 4) * 0.08f;
                 blocks.Add(RockBlock(position, new Vector3((0.31f + (index % 3) * 0.035f) * stoneScale,
-                    0.15f * stoneScale, (0.22f + (index % 2) * 0.035f) * stoneScale), index % 4 == 0 ? moss : rim,
-                    (index % 3 - 1) * 6f,
+                    0.07f * stoneScale, (0.22f + (index % 2) * 0.035f) * stoneScale), index % 4 == 0 ? moss : rim,
+                    0f,
                     90f - angle * Mathf.Rad2Deg));
-            }
-            for (int pad = 0; pad < 7; pad++)
-            {
-                float spread = 0.13f * Mathf.Sqrt(pad);
-                float diameter = 0.13f + 0.033f * ((pad * 3) % 4);
-                Vector3 center = new Vector3(0.46f + spread * Mathf.Cos(pad * 2.4f), 0.089f + pad * 0.0009f,
-                    0.21f + spread * Mathf.Sin(pad * 2.4f));
-                blocks.Add(new PresentationBlock(center, new Vector3(diameter, 0.012f, diameter * 0.92f),
-                    Color.Lerp(Hex("4c7152"), reflection, (pad % 3) * 0.16f), MeshShape.Pad, Quaternion.Euler(0f, pad * 137f, 0f)));
             }
             return blocks;
         }

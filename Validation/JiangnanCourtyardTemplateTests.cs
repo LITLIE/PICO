@@ -11,6 +11,8 @@ namespace Jiangnan.Validation
             List<string> passed = new List<string>();
             ReferenceAndBlockedLayoutsHaveValidEntities();
             passed.Add("JiangnanCourtyardTemplate: success and blocked layouts produce bounded, versioned edit documents");
+            GardenDetailsAndWaterSupport();
+            passed.Add("JiangnanCourtyardTemplate: seven garden details, supported lotus and walkable tour stops");
             ReferenceAndBlockedLayoutsDriveTheDocumentIndependentTaskGeometry();
             passed.Add("JiangnanCourtyardTemplate: success and obstacle layouts feed window task evaluation");
             OpeningTracksWindowTransform();
@@ -30,7 +32,7 @@ namespace Jiangnan.Validation
             SpaceDocument success = JiangnanCourtyardTemplate.CreateReference(false);
             SpaceDocument blocked = JiangnanCourtyardTemplate.CreateReference(true);
             Require(success.templateId == JiangnanCourtyardTemplate.TemplateId && success.templateVersion == 1 &&
-                success.entities.Count == 26 && blocked.entities.Count == 27,
+                success.entities.Count == 42 && blocked.entities.Count == 43,
                 "Both sample templates must expose the versioned courtyard and the blocked variant's additional rock.");
             Require(success.entities.Exists(entity => entity.entityId == JiangnanCourtyardTemplate.WindowHostEntityId) &&
                 blocked.entities.Exists(entity => entity.entityId == JiangnanCourtyardTemplate.BlockedRockEntityId),
@@ -41,6 +43,25 @@ namespace Jiangnan.Validation
                 Require(rules.ValidateTransform(asset, entity.transform, success.entities, entity.entityId) == null,
                     "The positive courtyard template contains an invalid bounded or unsupported object.");
             }
+        }
+
+        private static void GardenDetailsAndWaterSupport()
+        {
+            var catalog = EditorAssetLibrary.Catalog;
+            var rules = new SpaceRules(-6f, 6f, -6f, 6f, 60, catalog);
+            var entities = JiangnanCourtyardTemplate.CreateReference(true).entities;
+            foreach (string id in new[] { "stone-lantern", "pine", "plum", "lotus", "vase", "tea-table", "taihu-rock" })
+                Require(entities.Exists(e => e.assetId == "builtin.yard." + id), "Missing garden detail: " + id);
+            SceneEntity pond = entities.Find(e => e.assetId == "builtin.yard.pond");
+            SceneEntity lotus = entities.Find(e => e.assetId == "builtin.yard.lotus");
+            catalog.TryGet(pond.assetId, out AssetDefinition pool);
+            catalog.TryGet(lotus.assetId, out AssetDefinition flower);
+            Require(rules.HasSupportedObjects(pool, pond.transform, entities, pond.entityId) &&
+                rules.ValidateTransform(flower, lotus.transform, entities, lotus.entityId) == null &&
+                rules.ValidateTransform(flower, lotus.transform, null, null) != null,
+                "The lotus must be supported by the pond, with no floating placements.");
+            foreach (PositionMeters stop in new[] { new PositionMeters(-3.5f, 0f, -2.6f), new PositionMeters(-3.5f, 0f, 0.8f), new PositionMeters() })
+                Require(VisitorSafety.ValidateStandingPosition(catalog, entities, stop) == null, "A tour stop has been obstructed.");
         }
 
         private static void ReferenceAndBlockedLayoutsDriveTheDocumentIndependentTaskGeometry()

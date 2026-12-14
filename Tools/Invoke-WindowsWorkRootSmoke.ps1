@@ -87,7 +87,7 @@ function Invoke-StorageProcess {
     if ($runtime.status -ne 'PASSED' -or $runtime.action -ne $Action -or
         -not [string]::Equals($runtime.root, $expectedRoot, [StringComparison]::OrdinalIgnoreCase) -or
         $runtime.finalState.templateId -ne 'template.jiangnan.courtyard' -or
-        $runtime.finalState.templateVersion -ne 1 -or $runtime.finalState.entities.Count -ne 26) {
+        $runtime.finalState.templateVersion -ne 1 -or $runtime.finalState.entities.Count -notin @(26, 42)) {
         throw "The isolated Windows $Action runtime report does not prove the expected package-local work state."
     }
     return [ordered]@{

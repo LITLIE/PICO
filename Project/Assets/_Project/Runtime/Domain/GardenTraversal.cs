@@ -38,6 +38,14 @@ namespace Jiangnan.Domain
                                 z * depth * 0.34f, width * 0.1f, height * 0.86f, depth * 0.1f));
                     boxes.Add(new TraversalBox(0f, height * 0.92f, 0f, width, height * 0.16f, depth));
                 }
+                else if (asset.AssetId == "builtin.yard.pine" || asset.AssetId == "builtin.yard.plum")
+                {
+                    // Protect the bent trunk and low branches without turning the entire crown into a wall.
+                    boxes.Add(new TraversalBox(0f, 0.75f, 0f, 0.72f, 1.5f, 0.6f));
+                    boxes.Add(new TraversalBox(0f, 1.75f, 0f, 1.45f, 0.65f, 1.45f));
+                    const float canopyBase = 2.05f;
+                    boxes.Add(new TraversalBox(0f, (canopyBase + height) * 0.5f, 0f, width, height - canopyBase, depth));
+                }
                 else if (asset.AssetId == "builtin.yard.moon-wall")
                 {
                     // Conservative clear central corridor; upper arch remains solid to the visitor capsule.

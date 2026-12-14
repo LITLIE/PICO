@@ -262,22 +262,6 @@ try {
     $artReport = Get-Content -LiteralPath $artEvidence -Raw | ConvertFrom-Json
     if ($artReport.status -ne 'PASSED' -or $artReport.buildGuid -ne $buildGuid) { throw "The staged garden mesh audit did not pass for this exact build: $artEvidence" }
 
-    $gardenImageSuffixes = @(
-        '-Overview.png', '-Window.png', '-Pavilion.png', '-Shore.png', '-Bamboo.png', '-Paving.png',
-        '-BlockedWindow.png', '-Miniature.png', '-TexturedPrefab.png', '-TexturedPrefab-Unlit.png',
-        '-TexturedPrefab-Standard.png', '-TexturedBench.png'
-    )
-    $gardenImagePaths = @($gardenImageSuffixes | ForEach-Object { Join-Path $evidenceRoot ($runId + $_) })
-    $gardenImageNames = @($gardenImagePaths | ForEach-Object { [IO.Path]::GetFileName($_) })
-    $actualGardenImages = @($gardenImageNames | ForEach-Object {
-        $path = Join-Path $evidenceRoot $_
-        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "The garden audit image is missing: $path" }
-        Get-Item -LiteralPath $path
-    })
-    if ($actualGardenImages.Count -ne $gardenImagePaths.Count -or
-        (Compare-Object -ReferenceObject $gardenImageNames -DifferenceObject @($actualGardenImages.Name))) {
-        throw 'The garden audit did not produce exactly the expected PNG evidence set.'
-    }
     $propertyToImage = [ordered]@{
         overview = '-Overview.png'
         window = '-Window.png'
@@ -285,6 +269,12 @@ try {
         shore = '-Shore.png'
         bamboo = '-Bamboo.png'
         paving = '-Paving.png'
+        tea = '-Tea.png'
+        plum = '-Plum.png'
+        pine = '-Pine.png'
+        ceramics = '-Ceramics.png'
+        lantern = '-Lantern.png'
+        taihu = '-Taihu.png'
         blockedWindow = '-BlockedWindow.png'
         miniature = '-Miniature.png'
         texturedPrefab = '-TexturedPrefab.png'
@@ -292,11 +282,12 @@ try {
         texturedPrefabStandard = '-TexturedPrefab-Standard.png'
         texturedBench = '-TexturedBench.png'
     }
-    foreach ($property in $propertyToImage.Keys) {
+    $actualGardenImages = foreach ($property in $propertyToImage.Keys) {
         $expectedPath = Join-Path $evidenceRoot ($runId + $propertyToImage[$property])
         if ([IO.Path]::GetFullPath([string]$artReport.$property) -cne [IO.Path]::GetFullPath($expectedPath)) {
             throw "The garden audit reported an unexpected image path for $property."
         }
+        Get-Item -LiteralPath $expectedPath -ErrorAction Stop
     }
     $imageEntries = @((Get-Item -LiteralPath $menuEvidence)) + @($actualGardenImages)
     foreach ($image in $imageEntries) {

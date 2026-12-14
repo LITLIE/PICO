@@ -86,6 +86,14 @@ if ($sourceFiles.Count -ne $expected.Count) { throw 'The Player has extra or mis
 [IO.Directory]::CreateDirectory($evidence) | Out-Null
 Copy-Item -LiteralPath $buildRoot -Destination $stagedPlayer -Recurse
 Copy-Item -LiteralPath $launcherSource -Destination (Join-Path $stagedPlayer 'Start-NonfinalWindowsCheckpoint.ps1')
+foreach ($relative in @('Import-Models.cmd', 'Tools\Import-Model.cjs', 'Documents\CustomModels.md')) {
+    $sourceModelTool = Join-Path (Split-Path -Parent $PSScriptRoot) $relative
+    $targetModelTool = Join-Path $stagedPlayer $relative
+    Assert-WorkspacePath $sourceModelTool
+    Assert-WorkspacePath $targetModelTool
+    [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($targetModelTool)) | Out-Null
+    Copy-Item -LiteralPath $sourceModelTool -Destination $targetModelTool
+}
 Copy-Item -LiteralPath $readmeSource -Destination (Join-Path $stagedPlayer 'README_使用说明.md')
 Copy-Item -LiteralPath $readmeSource -Destination (Join-Path $destination 'README_使用说明.md')
 Copy-Item -LiteralPath $buildManifest -Destination (Join-Path $evidence 'InputBuildManifest.json')

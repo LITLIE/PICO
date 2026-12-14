@@ -3,7 +3,7 @@ param(
     [ValidateRange(5, 120)][int]$TimeoutMinutes = 90,
     [ValidateRange(1, 2100000000)][int]$VersionCode = 2,
     [string]$SourceProjectPath = (Join-Path (Split-Path -Parent $PSScriptRoot) 'Project'),
-    [string]$CachedPicoPackagePath = 'D:\VR_PICO\.agent_tmp\pico-garden-room-20261209T120457975Z\Project\Library\PackageCache\com.unity.xr.picoxr@e0740bf309'
+    [string]$CachedPicoPackagePath = 'D:\VR_PICO\Project\Library\PackageCache\com.unity.xr.picoxr@e0740bf309'
 )
 
 $ErrorActionPreference = 'Stop'

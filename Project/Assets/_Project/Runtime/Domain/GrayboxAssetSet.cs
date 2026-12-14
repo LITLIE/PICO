@@ -36,6 +36,8 @@ namespace Jiangnan.Domain
 
     public static class GrayboxAssetSet
     {
+        public const float PondHeightMeters = 0.15f;
+
         private static readonly GrayboxAssetSpec[] Specs =
         {
             new GrayboxAssetSpec("builtin.graybox.cube", "方石", 1f, 1f, 1f, 0.5f, 2f),
@@ -49,15 +51,22 @@ namespace Jiangnan.Domain
             new GrayboxAssetSpec("builtin.yard.rock-c", "景石丙", 0.9f, 0.75f, 0.7f, 0.75f, 1.5f),
             new GrayboxAssetSpec("builtin.yard.bamboo-sparse", "疏竹", 1.2f, 1.2f, 3f, 0.75f, 1.5f),
             new GrayboxAssetSpec("builtin.yard.bamboo-dense", "密竹", 1.5f, 1.4f, 3.2f, 0.75f, 1.5f),
-            new GrayboxAssetSpec("builtin.yard.pond", "池塘", 3f, 2f, 0.15f, 0.8f, 1.2f),
+            new GrayboxAssetSpec("builtin.yard.pond", "池塘", 3f, 2f, PondHeightMeters, 0.8f, 1.2f),
             new GrayboxAssetSpec("builtin.yard.paving", "铺地", 2f, 2f, 0.1f, 0.75f, 1.5f),
             new GrayboxAssetSpec("builtin.yard.stepping-stone", "汀步", 0.5f, 0.35f, 0.08f, 0.75f, 1.5f),
             new GrayboxAssetSpec("builtin.yard.bench", "园凳", 1.4f, 0.45f, 0.55f, 0.8f, 1.2f),
+            new GrayboxAssetSpec("builtin.yard.stone-lantern", "石灯笼", 0.9f, 0.9f, 1.65f, 0.8f, 1.25f),
+            new GrayboxAssetSpec("builtin.yard.pine", "松树", 2.8f, 2.8f, 3.6f, 0.8f, 1.2f),
+            new GrayboxAssetSpec("builtin.yard.plum", "梅树", 2.8f, 2.8f, 3.35f, 0.8f, 1.2f),
+            new GrayboxAssetSpec("builtin.yard.lotus", "荷花组", 1.6f, 1.4f, 0.95f, 0.8f, 1.2f),
+            new GrayboxAssetSpec("builtin.yard.vase", "釉陶花瓶", 0.8f, 0.8f, 1.15f, 0.8f, 1.25f),
+            new GrayboxAssetSpec("builtin.yard.tea-table", "石桌茶具", 1.8f, 1.55f, 1f, 0.8f, 1.2f),
+            new GrayboxAssetSpec("builtin.yard.taihu-rock", "太湖石", 1.5f, 1.35f, 1.45f, 0.8f, 1.25f),
             new GrayboxAssetSpec("builtin.yard.far-tower", "远塔", 1.62f, 1.62f, 5f, 0.9f, 1.1f)
         };
 
         private static readonly AssetDefinition[] Definitions = CreateDefinitions();
-        private static readonly AssetCatalog CatalogValue = new AssetCatalog("graybox-1", Definitions);
+        private static readonly AssetCatalog CatalogValue = new AssetCatalog("graybox-2", Definitions);
 
         public static AssetCatalog Catalog => CatalogValue;
         public static IReadOnlyList<GrayboxAssetSpec> Items => Specs;
@@ -107,6 +116,8 @@ namespace Jiangnan.Domain
                     return PlacementSurfaceMask.Stone;
                 case "builtin.yard.bench":
                     return PlacementSurfaceMask.Timber;
+                case "builtin.yard.pond":
+                    return PlacementSurfaceMask.Water;
                 default:
                     return PlacementSurfaceMask.None;
             }
@@ -124,10 +135,15 @@ namespace Jiangnan.Domain
                 case "builtin.yard.rock-c":
                 case "builtin.yard.bamboo-sparse":
                 case "builtin.yard.bamboo-dense":
+                case "builtin.yard.pine":
+                case "builtin.yard.plum":
+                case "builtin.yard.taihu-rock":
                 case "builtin.yard.stepping-stone":
                 case "builtin.yard.bench":
                 case "builtin.yard.far-tower":
                     return PlacementSurfaceMask.Ground | PlacementSurfaceMask.Stone;
+                case "builtin.yard.lotus":
+                    return PlacementSurfaceMask.Ground | PlacementSurfaceMask.Water;
                 default:
                     return PlacementSurfaceMask.Ground;
             }

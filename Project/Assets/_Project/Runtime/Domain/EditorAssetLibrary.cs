@@ -5,7 +5,7 @@ namespace Jiangnan.Domain
 {
     public static class EditorAssetLibrary
     {
-        public const string Version = "asset-library-3";
+        public const string Version = "asset-library-4";
         public const string IndustrialCrateId = "builtin.industry.crate";
 
         private static readonly GrayboxAssetSpec IndustrialCrate =
@@ -14,10 +14,33 @@ namespace Jiangnan.Domain
         private static readonly GrayboxAssetSpec[] AllItems = CreateItems();
         private static readonly Dictionary<string, GrayboxAssetSpec> SpecsById = CreateSpecIndex(AllItems);
         private static readonly AssetCatalog CatalogValue = CreateCatalog(AllItems);
-        private static readonly IReadOnlyList<GrayboxAssetSpec> ReadOnlyItems = Array.AsReadOnly(AllItems);
+        private static readonly List<GrayboxAssetSpec> Registered = new List<GrayboxAssetSpec>(AllItems);
+        private static readonly IReadOnlyList<GrayboxAssetSpec> ReadOnlyItems = Registered.AsReadOnly();
 
         public static AssetCatalog Catalog => CatalogValue;
         public static IReadOnlyList<GrayboxAssetSpec> Items => ReadOnlyItems;
+
+        // Existing SpaceRules, work slots and the room authority all hold this same catalog.
+        internal static void RegisterModel(StaticModel model)
+        {
+            GrayboxAssetSpec spec = model.Spec;
+            if (SpecsById.ContainsKey(spec.Id)) return;
+            CatalogValue.AddModel(new AssetDefinition(spec.Id, spec.WidthMeters * 0.5f, spec.DepthMeters * 0.5f,
+                spec.HeightMeters, spec.MinimumScale, spec.MaximumScale,
+                PlacementSurfaceMask.Ground | PlacementSurfaceMask.Stone | PlacementSurfaceMask.Timber));
+            SpecsById.Add(spec.Id, spec);
+            Registered.Add(spec);
+        }
+
+        internal static void ClearModels()
+        {
+            for (int i = Registered.Count - 1; i >= AllItems.Length; i--)
+            {
+                CatalogValue.RemoveModel(Registered[i].Id);
+                SpecsById.Remove(Registered[i].Id);
+                Registered.RemoveAt(i);
+            }
+        }
 
         public static bool TryGet(string assetId, out GrayboxAssetSpec spec)
         {

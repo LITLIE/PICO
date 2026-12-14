@@ -16,6 +16,7 @@ $sourcePaths = @(
     'Project\Assets\_Project\Runtime\Domain\ThroughWindowChallenge.cs',
     'Project\Assets\_Project\Runtime\Domain\JiangnanCourtyardTemplate.cs',
     'Project\Assets\_Project\Runtime\Domain\EditorAssetLibrary.cs',
+    'Project\Assets\_Project\Runtime\Domain\StaticModel.cs',
     'Project\Assets\_Project\Runtime\Domain\AssetCatalog.cs',
     'Project\Assets\_Project\Runtime\Domain\VisitorSafety.cs',
     'Project\Assets\_Project\Runtime\Domain\GardenTraversal.cs',
@@ -24,6 +25,7 @@ $sourcePaths = @(
     'Project\Assets\_Project\Runtime\Domain\SpaceAuthority.cs',
     'Project\Assets\_Project\Runtime\Networking\MessageFrameCodec.cs',
     'Project\Assets\_Project\Runtime\Networking\RoomWireMessage.cs',
+    'Project\Assets\_Project\Runtime\Networking\RoomModelSync.cs',
     'Project\Assets\_Project\Runtime\Networking\RoomUndoLedger.cs',
     'Project\Assets\_Project\Runtime\Networking\RoomProtocolCoordinator.cs',
     'Project\Assets\_Project\Runtime\Persistence\WorkStore.cs',
@@ -43,7 +45,8 @@ $sourcePaths = @(
     'Validation\GardenSpaceMapperTests.cs',
     'Validation\ThroughWindowChallengeTests.cs',
     'Validation\JiangnanCourtyardTemplateTests.cs',
-    'Validation\EditorAssetLibraryTests.cs'
+    'Validation\EditorAssetLibraryTests.cs',
+    'Validation\StaticModelTests.cs'
 )
 
 $rootWithSeparator = $workspaceRoot.TrimEnd('\') + '\'

@@ -1,6 +1,5 @@
 using System;
 using System.Diagnostics;
-using System.Collections.Generic;
 using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
@@ -40,6 +39,28 @@ namespace Jiangnan.Networking
         private double nextHeartbeat;
         private RoomWireMessage pendingChallengeRequest;
         private RoomWireMessage completedChallengeReply;
+        private RoomModelSync modelSync;
+        private RoomWireMessage pendingWelcome;
+        private double lastModelActivity;
+        public int ModelRevision { get; private set; }
+        public string ModelStatus { get; private set; }
+        public bool CanRefreshModels => CanControlWork && (peer == null || (peerWelcomed && modelSync != null && !modelSync.Busy));
+
+        public bool CanUseAsset(string id)
+        {
+            if (!StaticModel.ValidId(id)) return true;
+            if (mode == SessionMode.Client || (mode == SessionMode.Host && peerWelcomed)) return modelSync != null && modelSync.Shared(id);
+            return RuntimeModels.Has(id);
+        }
+
+        public void RefreshModels()
+        {
+            EnsureOperation();
+            if (!CanRefreshModels) throw new InvalidOperationException("等待模型同步完成，或用新版客户端重新连接。");
+            ModelStatus = RuntimeModels.Refresh() ?? "请先使用 Import-Models.cmd 转换模型";
+            ModelRevision++;
+            if (peerWelcomed) OfferModels();
+        }
 
         public event Action<SpaceDocument> SnapshotChanged;
         public event Action<RoomWireMessage> MessageReceived;
@@ -57,6 +78,8 @@ namespace Jiangnan.Networking
         private void Awake()
         {
             ownerThreadId = Thread.CurrentThread.ManagedThreadId;
+            try { ModelStatus = RuntimeModels.Open(); }
+            catch (Exception error) { ModelStatus = "模型库读取失败。" + error.Message; }
             catalog = EditorAssetLibrary.Catalog;
             authority = NewAuthority();
             SpaceDocument initial = authority.Snapshot();
@@ -112,6 +135,7 @@ namespace Jiangnan.Networking
         {
             EnsureOperation();
             RequireReady();
+            if (type == EditCommandType.Create && !CanUseAsset(assetId)) throw new InvalidOperationException("该模型尚未在双方就绪。");
             SceneEntity entity = FindEntity(entityId);
             EditCommand command = new EditCommand
             {
@@ -324,6 +348,8 @@ namespace Jiangnan.Networking
             if (store == null) throw new ArgumentNullException(nameof(store));
             WorkLoadResult result = store.Load(workId);
             if (!result.Succeeded) return result;
+            foreach (SceneEntity entity in result.Document.entities)
+                if (!CanUseAsset(entity.assetId)) throw new InvalidOperationException("等待模型传输完成后再载入作品。");
 
             undoLedger.Clear();
 
@@ -438,7 +464,9 @@ namespace Jiangnan.Networking
                     if (rejectingPeer) break;
                     RoomWireMessage message = JsonUtility.FromJson<RoomWireMessage>(json);
                     if (message == null) throw new InvalidOperationException("The room sent an empty message.");
-                    if (mode == SessionMode.Host) HandleHost(message); else HandleClient(message);
+                    if (RoomModelSync.IsModelMessage(message.kind)) HandleModelMessage(message);
+                    else if (mode == SessionMode.Host) HandleHost(message);
+                    else HandleClient(message);
                 }
                 if (peer != null && peer.IsClosed) { HandlePeerClosed(); return; }
                 if (rejectingPeer)
@@ -446,7 +474,9 @@ namespace Jiangnan.Networking
                     if (clock.Seconds >= rejectionCloseAt) peer.Close(status);
                     return;
                 }
-                if (peer != null && !peerWelcomed && clock.Seconds - peerAcceptedAt > 5d)
+                if (modelSync != null && modelSync.Busy && clock.Seconds - lastModelActivity > 20d)
+                { peer.Close("模型传输超时，请重新加入。"); return; }
+                if (peer != null && !peerWelcomed && !(modelSync?.Busy ?? false) && clock.Seconds - peerAcceptedAt > 5d)
                 { peer.Close("The room handshake timed out."); return; }
                 if (peerWelcomed && clock.Seconds >= nextHeartbeat)
                 {
@@ -486,6 +516,7 @@ namespace Jiangnan.Networking
             peerAcceptedAt = clock.Seconds;
             RoomWireMessage hello = Envelope(RoomMessageKind.Hello, null);
             hello.sessionId = null;
+            hello.modelProtocol = RoomModelSync.Protocol;
             hello.documentEpoch = null;
             hello.templateId = snapshot.templateId;
             hello.templateVersion = snapshot.templateVersion;
@@ -497,24 +528,32 @@ namespace Jiangnan.Networking
         {
             if (!peerWelcomed)
             {
+                if (pendingWelcome != null) throw new InvalidOperationException("模型就绪后才能提交编辑。");
                 RoomJoinResult joined = coordinator.TryJoin(message);
-                if (!joined.Accepted)
+                if (joined.Accepted) remoteClientId = message.clientId;
+                if (!joined.Accepted || (RuntimeModels.Count > 0 && message.modelProtocol != RoomModelSync.Protocol))
                 {
+                    string rejection = joined.Accepted ? "该房间含自定义模型，请在两端安装支持模型同步的版本。" : joined.Reason;
                     Send(new RoomWireMessage { kind = RoomMessageKind.Error, sessionId = sessionId,
                         documentEpoch = snapshot.documentEpoch, clientId = "pc", sourceClientId = message.clientId,
-                        applicationVersion = ApplicationVersion, catalogVersion = CatalogVersion, reason = joined.Reason });
+                        applicationVersion = ApplicationVersion, catalogVersion = CatalogVersion, reason = rejection });
                     rejectingPeer = true;
                     rejectionCloseAt = clock.Seconds + 0.5d;
-                    status = joined.Reason;
+                    status = rejection;
                     return;
                 }
-                remoteClientId = message.clientId;
-                Send(joined.Welcome);
-                peerWelcomed = true;
-                status = "PC host and one remote ready";
+                pendingWelcome = joined.Welcome;
+                if (message.modelProtocol == RoomModelSync.Protocol)
+                {
+                    modelSync = new RoomModelSync(sessionId, "pc", RuntimeModels.GetBytes, null);
+                    OfferModels();
+                }
+                if (modelSync == null || !modelSync.Busy) WelcomePeer();
                 return;
             }
             if (message.clientId != remoteClientId) throw new InvalidOperationException("The transport participant identity changed.");
+            if (message.command?.type == EditCommandType.Create && !CanUseAsset(message.command.assetId))
+                throw new InvalidOperationException("不能创建尚未同步的模型。");
             System.Collections.Generic.IReadOnlyList<RoomWireMessage> responses = coordinator.HandleRemote(message);
             foreach (RoomWireMessage response in responses)
             {
@@ -531,6 +570,48 @@ namespace Jiangnan.Networking
             }
         }
 
+        private void OfferModels()
+        {
+            RoomWireMessage offer = modelSync.Offer(RuntimeModels.Ids);
+            if (offer == null) return;
+            lastModelActivity = clock.Seconds;
+            status = "正在同步自定义模型";
+            Send(offer);
+        }
+
+        private void HandleModelMessage(RoomWireMessage message)
+        {
+            bool hostSide = mode == SessionMode.Host;
+            if (modelSync == null && !hostSide && !peerWelcomed && message.kind == RoomMessageKind.ModelOffer)
+                modelSync = CreateReceiver(message.sessionId);
+            if (modelSync == null) throw new InvalidOperationException("当前连接未启用模型同步。");
+            int previousCount = modelSync.SharedCount;
+            var response = modelSync.Handle(message, hostSide ? remoteClientId : "pc");
+            if (response != null) Send(response);
+            if (previousCount != modelSync.SharedCount) ModelRevision++;
+            lastModelActivity = peerAcceptedAt = clock.Seconds;
+            status = modelSync.Busy ? "正在同步自定义模型" : $"已同步 {modelSync.SharedCount} 件模型";
+            if (hostSide && pendingWelcome != null && !modelSync.Busy) WelcomePeer();
+        }
+
+        private RoomModelSync CreateReceiver(string roomId) => new RoomModelSync(roomId, clientId,
+            id => RuntimeModels.Has(id) ? RuntimeModels.GetBytes(id) : null, RuntimeModels.Receive);
+
+        private void WelcomePeer()
+        {
+            // Local edits may have committed while the client was receiving the model library.
+            pendingWelcome.snapshot = snapshot.Clone();
+            pendingWelcome.documentEpoch = snapshot.documentEpoch;
+            pendingWelcome.revision = snapshot.revision;
+            pendingWelcome.templateId = snapshot.templateId;
+            pendingWelcome.templateVersion = snapshot.templateVersion;
+            pendingWelcome.modelProtocol = modelSync == null ? 0 : RoomModelSync.Protocol;
+            Send(pendingWelcome);
+            pendingWelcome = null;
+            peerWelcomed = true;
+            status = "PC host and one remote ready";
+        }
+
         private void HandleClient(RoomWireMessage message)
         {
             if (!peerWelcomed)
@@ -538,12 +619,16 @@ namespace Jiangnan.Networking
                 if (message.kind == RoomMessageKind.Error) throw new InvalidOperationException(message.reason);
                 if (message.kind != RoomMessageKind.Welcome || message.clientId != "pc")
                     throw new InvalidOperationException("A valid Welcome must precede room changes.");
+                if (modelSync != null && (modelSync.Busy || modelSync.Session != message.sessionId || message.modelProtocol != RoomModelSync.Protocol))
+                    throw new InvalidOperationException("房间或模型同步状态发生变化，请重新加入。");
+                if (modelSync == null && message.modelProtocol == RoomModelSync.Protocol) modelSync = CreateReceiver(message.sessionId);
                 ValidateSnapshotMessage(message);
                 undoLedger.Clear();
                 LastCommandResult = null;
                 sessionId = message.sessionId;
                 peerWelcomed = true;
                 ready = true;
+                ModelRevision++;
                 Publish(message.snapshot);
                 status = "Joined PC authority";
                 NotifyMessage(message);
@@ -724,7 +809,7 @@ namespace Jiangnan.Networking
                     (message.templateId != incoming.templateId || message.templateVersion != incoming.templateVersion)) || incoming.entities == null)
                 throw new InvalidOperationException("The received snapshot metadata is invalid or incompatible.");
             foreach (SceneEntity entity in incoming.entities)
-                if (entity == null || entity.entityVersion < 1 || entity.transform == null ||
+                if (entity == null || !CanUseAsset(entity.assetId) || entity.entityVersion < 1 || entity.transform == null ||
                     entity.transform.yawDegrees < 0f || entity.transform.yawDegrees >= 360f)
                     throw new InvalidOperationException("The snapshot contains an invalid version or noncanonical transform.");
             NewAuthority().ReplaceDocument(incoming);
@@ -733,6 +818,7 @@ namespace Jiangnan.Networking
         private void HandlePeerClosed()
         {
             if (peer == null) return;
+            ResetModelSync();
             string reason = peer.CloseReason ?? "The peer disconnected.";
             if (mode == SessionMode.Host)
             {
@@ -747,6 +833,7 @@ namespace Jiangnan.Networking
 
         private void CloseTransport()
         {
+            ResetModelSync();
             ClearChallengeRequest();
             if (connecting != null)
             {
@@ -827,7 +914,14 @@ namespace Jiangnan.Networking
                 templateId == JiangnanCourtyardTemplate.TemplateId && templateVersion == JiangnanCourtyardTemplate.TemplateVersion;
         }
         private void OnApplicationQuit() { CloseTransport(); }
-        private void OnDestroy() { CloseTransport(); }
+        private void ResetModelSync()
+        {
+            pendingWelcome = null;
+            modelSync = null;
+            ModelRevision++;
+        }
+
+        private void OnDestroy() { CloseTransport(); RuntimeModels.Close(); }
 
         private sealed class StopwatchClock : IMonotonicClock
         {

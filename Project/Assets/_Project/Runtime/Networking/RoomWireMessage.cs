@@ -21,7 +21,11 @@ namespace Jiangnan.Networking
         WorkReplaced = 14,
         RoomClosed = 15,
         ChallengeRequest = 16,
-        ChallengeResult = 17
+        ChallengeResult = 17,
+        ModelOffer = 18,
+        ModelRequest = 19,
+        ModelChunk = 20,
+        ModelReady = 21
     }
 
     [Serializable]
@@ -31,6 +35,11 @@ namespace Jiangnan.Networking
         public RoomMessageKind kind;
         public string applicationVersion;
         public string catalogVersion;
+        public int modelProtocol;
+        public string modelId;
+        public int modelBytes;
+        public int modelOffset;
+        public string modelData;
         public string sessionId;
         public string documentEpoch;
         public string clientId;
@@ -63,6 +72,11 @@ namespace Jiangnan.Networking
                 kind = kind,
                 applicationVersion = applicationVersion,
                 catalogVersion = catalogVersion,
+                modelProtocol = modelProtocol,
+                modelId = modelId,
+                modelBytes = modelBytes,
+                modelOffset = modelOffset,
+                modelData = modelData,
                 sessionId = sessionId,
                 documentEpoch = documentEpoch,
                 clientId = clientId,

@@ -208,9 +208,11 @@ namespace Jiangnan.Networking
         {
             GUILayout.BeginArea(panel, GUI.skin.box);
             panelScroll = GUILayout.BeginScrollView(panelScroll, GUILayout.ExpandHeight(true));
-            GUILayout.Label("咫尺江南 · 江南小院空间编辑器", GUI.skin.box);
+            GUILayout.Label("自由场景编辑器 · 咫尺江南", GUI.skin.box);
             GUILayout.Label("12m × 12m 院落  |  1:15 沙盘映射  |  对象上限 60");
             GUILayout.Label("状态：" + adapter.Status);
+            if (RuntimeModels.Count > 0 && adapter.CanControlWork)
+                GUILayout.Label($"主持时将向加入者共享模型库中的 {RuntimeModels.Count} 件自制模型");
             GUILayout.BeginHorizontal();
             GUI.SetNextControlName("RoomHostAddress");
             hostAddress = GUILayout.TextField(hostAddress);
@@ -278,12 +280,32 @@ namespace Jiangnan.Networking
             }
 
             GUI.enabled = !taskObservationMode;
-            GUILayout.Label("资产库 · 粉墙黛瓦 / 亭石竹池 / 通用示例");
-            assetScroll = GUILayout.BeginScrollView(assetScroll, GUILayout.Height(158f));
-            foreach (GrayboxAssetSpec asset in EditorAssetLibrary.Items)
+            GUILayout.BeginHorizontal();
+            GUILayout.Label("资产库 · 自制模型与内置物件");
+            GUI.enabled = !taskObservationMode && adapter.CanRefreshModels;
+            if (GUILayout.Button("刷新模型库", GUILayout.Width(100f)))
             {
+                TryRun(adapter.RefreshModels);
+                assetScroll = Vector2.zero;
+            }
+            GUILayout.EndHorizontal();
+            GUI.enabled = !taskObservationMode;
+            if (adapter.CanControlWork)
+            {
+                GUILayout.Label("模型包目录  " + RuntimeModels.Folder);
+                if (!string.IsNullOrEmpty(adapter.ModelStatus)) GUILayout.Label(adapter.ModelStatus);
+            }
+            assetScroll = GUILayout.BeginScrollView(assetScroll, GUILayout.Height(158f));
+            var allAssets = EditorAssetLibrary.Items;
+            int builtinCount = allAssets.Count - RuntimeModels.Count;
+            for (int row = 0; row < allAssets.Count; row++)
+            {
+                int index = row < RuntimeModels.Count ? builtinCount + row : row - RuntimeModels.Count;
+                GrayboxAssetSpec asset = allAssets[index];
+                if (!adapter.CanUseAsset(asset.Id)) continue;
                 GUILayout.BeginHorizontal();
-                GUILayout.Label(asset.DisplayName + " · " + asset.WidthMeters.ToString("0.##") + "×" + asset.DepthMeters.ToString("0.##") + "m");
+                string label = StaticModel.ValidId(asset.Id) ? asset.DisplayName + " · " + asset.Id.Substring(StaticModel.Prefix.Length, 5) : asset.DisplayName;
+                GUILayout.Label(label + " · " + asset.WidthMeters.ToString("0.##") + "×" + asset.DepthMeters.ToString("0.##") + "m");
                 if (GUILayout.Toggle(selectedAssetId == asset.Id, "当前", "Button", GUILayout.Width(55f))) selectedAssetId = asset.Id;
                 if (GUILayout.Button("预览放置", GUILayout.Width(72f))) BeginAssetPlacement(asset);
                 GUILayout.EndHorizontal();
@@ -303,7 +325,9 @@ namespace Jiangnan.Networking
             if (selectedEntity != null)
             {
                 EntityTransform selectedPose = selectedEntity.transform;
-                GUILayout.Label("选中：" + selectedEntity.assetId + " · ID " + selectedEntity.entityId);
+                string selectedLabel = EditorAssetLibrary.TryGet(selectedEntity.assetId, out GrayboxAssetSpec selectedSpec)
+                    ? selectedSpec.DisplayName : selectedEntity.assetId;
+                GUILayout.Label("选中：" + selectedLabel + " · ID " + ShortId(selectedEntity.entityId));
                 GUILayout.Label("位置 X/Y/Z " + selectedPose.positionMeters.x.ToString("0.00") + " / " + selectedPose.positionMeters.y.ToString("0.00") + " / " + selectedPose.positionMeters.z.ToString("0.00") + "m  |  朝向 " + selectedPose.yawDegrees.ToString("0") + "°  |  等比 " + selectedPose.uniformScale.ToString("0.00"));
                 string selectedOverlapWarning = GetOverlapWarning(selectedEntity.assetId, selectedPose, selectedEntity.entityId);
                 if (!string.IsNullOrEmpty(selectedOverlapWarning)) GUILayout.Label(selectedOverlapWarning);
@@ -1107,6 +1131,7 @@ namespace Jiangnan.Networking
             currentDocumentEpoch = document.documentEpoch;
             if (challengeState.CurrentResult != null) challengeState.OnDocumentChanged(document.documentEpoch, document.revision);
             UpdateTemplateBackdrop(document);
+            presentation.UpdateGroundShade(stageMaterial, document);
             HashSet<string> retained = new HashSet<string>(StringComparer.Ordinal);
             foreach (SceneEntity entity in document.entities)
             {

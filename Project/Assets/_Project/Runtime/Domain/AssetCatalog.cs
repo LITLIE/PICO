@@ -111,6 +111,9 @@ namespace Jiangnan.Domain
 
             return definitions.TryGetValue(assetId, out definition);
         }
+
+        internal void AddModel(AssetDefinition definition) => definitions.Add(definition.AssetId, definition);
+        internal void RemoveModel(string id) => definitions.Remove(id);
     }
 
     public sealed class SpaceRules
