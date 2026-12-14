@@ -269,13 +269,15 @@ namespace Jiangnan.Validation
                 }
                 Renderer[] previews = (Renderer[])Call("PreparePreviewRenderers", ghost);
                 Require(previews.Length == 2 && previews[0].sharedMaterial == Field<Material>("stageMaterial") &&
-                    previews[1].sharedMaterials[1].shader.name == "Standard", "Preview did not handle mixed shader slots.");
+                    previews[1].sharedMaterials.Length == 2 && previews[1].sharedMaterials[0] == Field<Material>("stageMaterial") &&
+                    previews[1].sharedMaterials[1] == Field<Material>("stageMaterial"), "Preview did not replace all textured status slots.");
                 MaterialPropertyBlock block = new MaterialPropertyBlock();
                 foreach (Renderer part in previews)
                 {
                     Call("ApplyRendererColor", part, Color.green);
                     part.GetPropertyBlock(block);
-                    Require(block.GetColor("_Color") == Color.green && block.GetColor("_BaseColor") == Color.green,
+                    Require(block.GetColor("_Color") == new Color(0f, 1f, 0f, 0f) && block.GetColor("_BaseColor") == Color.green &&
+                        block.GetFloat("_SurfaceDetail") == 0f,
                         "A textured child did not receive placement feedback.");
                 }
                 foreach (Renderer part in formal.GetComponentsInChildren<Renderer>())
@@ -508,21 +510,44 @@ namespace Jiangnan.Validation
             adapter.LoadCourtyardReference(true);
             Call("ProcessSnapshotTransitions");
             string before = JsonUtility.ToJson(adapter.CurrentSnapshot);
+            var state = Field<ThroughWindowChallengeState>("challengeState");
             Call("InvokePanelAction", "guide_start");
-            Require(Field<bool>("guideActive") && Field<int>("guidePointIndex") == 0,
+            Require(Field<bool>("guideActive") && Field<int>("guidePointIndex") == 0 && Field<int>("visitedGuideStops") == 0,
                 "The visit guide did not start on the current courtyard.");
+            Call("InvokePanelAction", "guide_check");
+            Require(!Field<bool>("fullScaleMode") && Field<int>("guidePointIndex") == 0 &&
+                Field<int>("visitedGuideStops") == 0 && state.CurrentResult == null && !Field<bool>("guideCompleted"),
+                "A direct endpoint check bypassed the unvisited route stops.");
+            Call("EnterFullScale");
+            Require(Field<bool>("fullScaleMode"), "The route could not enter the courtyard at its safe default anchor.");
+            Call("InvokePanelAction", "guide_next");
+            Require(Field<int>("guidePointIndex") == 0 && Field<int>("visitedGuideStops") == 0,
+                "The guide advanced before the observer reached the first stop.");
             Call("InvokePanelAction", "guide_spot");
             Require(Field<bool>("fullScaleMode") && Mathf.Abs(head.position.x + 3.5f) < 0.001f && Mathf.Abs(head.position.z + 2.6f) < 0.001f,
                 "The first observation position did not preserve tracked eye height.");
             Call("InvokePanelAction", "guide_next");
+            Require(Field<int>("guidePointIndex") == 1 && Field<int>("visitedGuideStops") == 0b01,
+                "Arriving at the first stop did not record exactly that route visit.");
+            Call("InvokePanelAction", "guide_next");
+            Require(Field<int>("guidePointIndex") == 1 && Field<int>("visitedGuideStops") == 0b01,
+                "The guide advanced before the observer reached the pavilion stop.");
+            Vector3 firstStop = head.position;
+            Call("InvokePanelAction", "guide_check");
+            Require(Field<int>("guidePointIndex") == 1 && Field<int>("visitedGuideStops") == 0b01 &&
+                Near(head.position, firstStop) && state.CurrentResult == null && !Field<bool>("guideCompleted"),
+                "The endpoint check bypassed the unvisited pavilion stop.");
             Call("InvokePanelAction", "guide_spot");
             Require(Field<int>("guidePointIndex") == 1 && Mathf.Abs(head.position.z - 0.8f) < 0.001f,
                 "The pavilion interior observation point is not accessible.");
             Call("InvokePanelAction", "guide_next");
+            Require(Field<int>("guidePointIndex") == 2 && Field<int>("visitedGuideStops") == 0b11 &&
+                before == JsonUtility.ToJson(adapter.CurrentSnapshot),
+                "The ordered route did not record both stops without editing the courtyard.");
             Call("InvokePanelAction", "guide_check");
-            var state = Field<ThroughWindowChallengeState>("challengeState");
             Require(state.CurrentResult?.Kind == ThroughWindowResultKind.Occluded &&
-                state.CurrentResult.MainOccluderEntityId == JiangnanCourtyardTemplate.BlockedRockEntityId,
+                state.CurrentResult.MainOccluderEntityId == JiangnanCourtyardTemplate.BlockedRockEntityId &&
+                !Field<bool>("guideCompleted"),
                 "The guide failed to explain the current rock obstruction.");
             Call("InvokePanelAction", "guide_adjust");
             Require(!Field<bool>("fullScaleMode") && Field<string>("selectedEntityId") == JiangnanCourtyardTemplate.BlockedRockEntityId &&
@@ -534,14 +559,22 @@ namespace Jiangnan.Validation
             Require(adapter.Submit(EditCommandType.SetTransform, rockId, moved, rock.assetId).accepted,
                 "Guide adjustment could not use the existing formal edit path.");
             Call("InvokePanelAction", "guide_check");
-            Require(state.CurrentResult?.Kind == ThroughWindowResultKind.Visible && Field<bool>("guideCompleted"),
+            Require(state.CurrentResult?.Kind == ThroughWindowResultKind.Visible && Field<bool>("guideCompleted") &&
+                Field<int>("guidePointIndex") == 2 && Field<int>("visitedGuideStops") == 0b11,
                 "The guide failed to recheck the adjusted layout.");
+            Call("InvokePanelAction", "challenge_reset");
+            Require(!Field<bool>("guideCompleted") && state.CurrentResult == null && Field<int>("visitedGuideStops") == 0b11,
+                "Resetting the final challenge left a completed-guide marker or erased completed route visits.");
+            Call("InvokePanelAction", "guide_check");
+            Require(state.CurrentResult?.Kind == ThroughWindowResultKind.Visible && Field<bool>("guideCompleted"),
+                "The completed route could not be checked again after a challenge reset.");
             string after = JsonUtility.ToJson(adapter.CurrentSnapshot);
             Call("InvokePanelAction", "guide_reset");
-            Require(!Field<bool>("guideCompleted") && state.CurrentResult == null &&
+            Require(!Field<bool>("guideCompleted") && state.CurrentResult == null && Field<int>("guidePointIndex") == 0 &&
+                Field<int>("visitedGuideStops") == 0 &&
                 after == JsonUtility.ToJson(adapter.CurrentSnapshot), "Guide reset replaced or changed the layout.");
             Call("ReturnToMiniature");
-            report.observations.Add("Synthetic single-player route visited three safe anchors, got the named rock obstruction, returned to a selected blocker without editing, used a formal edit, rechecked Visible, and reset only guide state. It is not a headset usability pass.");
+            report.observations.Add("Synthetic single-player route rejected skipped and unreached stops, recorded the two visits in order, got the named rock obstruction, returned to a selected blocker without editing, used a formal edit, rechecked Visible, and reset route visits and task state without changing the work. It is not a headset usability pass.");
         }
 
         private void CheckTrackedLocomotionRecovery()
@@ -807,8 +840,7 @@ namespace Jiangnan.Validation
             string directory = Path.GetDirectoryName(reportPath);
             string previewPath = Path.Combine(directory, Path.GetFileNameWithoutExtension(reportPath) + "-MenuText.png");
             Directory.CreateDirectory(directory);
-            byte[] png = capture.EncodeToPNG();
-            Require(png != null && png.Length > 0, "The tracking-camera preview could not be encoded as PNG.");
+            byte[] png = GardenPresentationAudit.EncodePngWithinLimit(capture);
             using (FileStream stream = new FileStream(previewPath, FileMode.CreateNew, FileAccess.Write)) stream.Write(png, 0, png.Length);
             using (System.Security.Cryptography.SHA256 digest = System.Security.Cryptography.SHA256.Create())
                 report.menuPreviewSha256 = BitConverter.ToString(digest.ComputeHash(png)).Replace("-", "");

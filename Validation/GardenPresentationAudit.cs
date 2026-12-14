@@ -15,6 +15,7 @@ namespace Jiangnan.Validation
         private const string ReportArgument = "--garden-audit-report";
         private const int Width = 1200;
         private const int Height = 800;
+        private const int MaximumPngBytes = 1024 * 1024;
 
         private void Start()
         {
@@ -37,6 +38,7 @@ namespace Jiangnan.Validation
 
         private static void Audit(Report report, string reportPath)
         {
+            CheckPngSizeLimit(report);
             RegisteredAssetPresentation presentation = RegisteredAssetPresentation.CreateDefault();
             GameObject source = GameObject.CreatePrimitive(PrimitiveType.Cube);
             source.SetActive(false);
@@ -46,6 +48,13 @@ namespace Jiangnan.Validation
             Require(floorMaterial != null, "The compatible courtyard surface shader is unavailable.");
             GameObject stage = new GameObject("Isolated Garden Presentation Audit Stage");
             stage.transform.position = new Vector3(0f, -60f, 0f);
+            GameObject auditLightObject = new GameObject("Isolated Garden Presentation Audit Light");
+            auditLightObject.transform.SetParent(stage.transform, false);
+            auditLightObject.transform.localRotation = Quaternion.Euler(35f, -25f, 0f);
+            Light auditLight = auditLightObject.AddComponent<Light>();
+            auditLight.type = LightType.Directional;
+            auditLight.color = Color.white;
+            auditLight.intensity = 1.25f;
             try
             {
                 CheckTexturedFixture(stage.transform, presentation, cube, defaultMaterial, report, reportPath);
@@ -176,8 +185,56 @@ namespace Jiangnan.Validation
                 parts[1].sharedMaterials[1].mainTexture == parts[0].sharedMaterial.mainTexture &&
                 parts[1].sharedMaterials[1].shader.name == "Standard", "Lost the textured material or PBR slot.");
             report.texturedPrefab = Render(stage, reportPath, "-TexturedPrefab.png", new Vector3(0f, 0.5f, -2f),
-                new Vector3(0f, 0.5f, 0f), false, true);
+                new Vector3(0f, 0.5f, 0f), false);
+            MeshRenderer unlitRenderer = null;
+            MeshRenderer splitRenderer = null;
+            foreach (MeshRenderer renderer in parts.Cast<MeshRenderer>())
+            {
+                Material[] materials = renderer.sharedMaterials;
+                if (materials.Length == 1 && materials[0].shader.name == "Unlit/Texture") unlitRenderer = renderer;
+                if (materials.Length == 2 && materials[0].shader.name == "Unlit/Texture" &&
+                    materials[1].shader.name == "Standard") splitRenderer = renderer;
+            }
+            Require(unlitRenderer != null && splitRenderer != null,
+                "The UV fixture did not provide separate Unlit and Standard renderers.");
+            bool unlitWasEnabled = unlitRenderer.enabled;
+            bool splitWasEnabled = splitRenderer.enabled;
+            Material[] originalSplitMaterials = splitRenderer.sharedMaterials;
+            try
+            {
+                splitRenderer.enabled = false;
+                report.texturedPrefabUnlit = Render(stage, reportPath, "-TexturedPrefab-Unlit.png",
+                    new Vector3(0f, 0.5f, -2f), new Vector3(0f, 0.5f, 0f), false);
+
+                unlitRenderer.enabled = false;
+                splitRenderer.enabled = splitWasEnabled;
+                splitRenderer.sharedMaterials = new[] { originalSplitMaterials[1], originalSplitMaterials[1] };
+                report.texturedPrefabStandard = Render(stage, reportPath, "-TexturedPrefab-Standard.png",
+                    new Vector3(0f, 0.5f, -2f), new Vector3(0f, 0.5f, 0f), false);
+            }
+            finally
+            {
+                unlitRenderer.enabled = unlitWasEnabled;
+                splitRenderer.enabled = splitWasEnabled;
+                splitRenderer.sharedMaterials = originalSplitMaterials;
+            }
             model.SetActive(false);
+
+            GrayboxAssetSpec benchSpec = EditorAssetLibrary.Items.First(asset => asset.Id == "builtin.yard.bench");
+            GameObject bench = new GameObject("Registered textured garden bench");
+            bench.transform.SetParent(stage, false);
+            bench.transform.localPosition = new Vector3(0f, 0f, 10f);
+            presentation.Build(bench.transform, benchSpec.Id, benchSpec, cube, defaultMaterial);
+            ModelInfo benchInfo = CheckVisuals(bench.transform, benchSpec);
+            MeshRenderer benchRenderer = bench.GetComponentInChildren<MeshRenderer>(true);
+            Material[] benchMaterials = benchRenderer != null ? benchRenderer.sharedMaterials : Array.Empty<Material>();
+            Require(benchInfo.prefab && benchInfo.renderers == 1 && benchInfo.triangles == 704 &&
+                benchMaterials.Length == 2 && benchMaterials[0] != null && benchMaterials[1] != null &&
+                benchMaterials.All(material => material.shader.name == "Standard" && material.mainTexture != null),
+                "The registered garden bench did not retain its textured wood and stone slots.");
+            report.texturedBench = Render(stage, reportPath, "-TexturedBench.png", new Vector3(0f, 0.68f, 8.2f),
+                new Vector3(0f, 0.34f, 10f), false);
+            bench.SetActive(false);
 
             GrayboxAssetSpec empty = new GrayboxAssetSpec(FixtureId + ".empty", "Empty fixture", 1f, 1f, 1f, 1f, 1f);
             Require(GardenPrefab.LoadSource(empty.Id) != null, "Missing the invalid model fixture.");
@@ -331,7 +388,7 @@ namespace Jiangnan.Validation
         }
 
         private static string Render(Transform stage, string reportPath, string suffix, Vector3 position, Vector3 target,
-            bool orthographic, bool checkUv = false)
+            bool orthographic)
         {
             GameObject cameraObject = new GameObject("Garden Model Evidence Camera");
             cameraObject.transform.SetParent(stage, false);
@@ -358,15 +415,11 @@ namespace Jiangnan.Validation
                 capture.Apply(false);
                 Color32[] pixels = capture.GetPixels32();
                 HashSet<Color32> colors = new HashSet<Color32>(pixels);
-                if (checkUv)
-                    Require(pixels.Count(p => p.r > 200 && p.g < 100 && p.b < 30) > 100 &&
-                        pixels.Count(p => p.g > 200 && p.r < 100 && p.b < 30) > 100,
-                        "The UV test image did not show both colors of the texture.");
                 Require(colors.Count > 18, "The staged camera returned a blank/non-detailed render.");
                 foreach (Color32 color in colors)
                     Require(color.r < 245 || color.g > 25 || color.b < 245, "A staged surface rendered with the unsupported-shader pink sentinel.");
                 string path = reportPath.Substring(0, reportPath.Length - "-Garden.json".Length) + suffix;
-                File.WriteAllBytes(path, capture.EncodeToPNG());
+                File.WriteAllBytes(path, EncodePngWithinLimit(capture));
                 return path;
             }
             finally
@@ -378,6 +431,71 @@ namespace Jiangnan.Validation
                 Destroy(capture);
                 Destroy(cameraObject);
             }
+        }
+
+        private static void CheckPngSizeLimit(Report report)
+        {
+            Texture2D source = new Texture2D(1024, 1024, TextureFormat.RGB24, false);
+            try
+            {
+                Color32[] pixels = new Color32[source.width * source.height];
+                uint noise = 0x9e3779b9u;
+                for (int index = 0; index < pixels.Length; index++)
+                {
+                    noise ^= noise << 13;
+                    noise ^= noise >> 17;
+                    noise ^= noise << 5;
+                    byte red = (byte)noise;
+                    noise ^= noise << 13;
+                    noise ^= noise >> 17;
+                    noise ^= noise << 5;
+                    byte green = (byte)noise;
+                    noise ^= noise << 13;
+                    noise ^= noise >> 17;
+                    noise ^= noise << 5;
+                    byte blue = (byte)noise;
+                    pixels[index] = new Color32(red, green, blue, 255);
+                }
+                source.SetPixels32(pixels);
+                source.Apply(false, false);
+                byte[] originalPng = source.EncodeToPNG();
+                report.pngLimitSourceBytes = originalPng.Length;
+                Require(originalPng.Length > MaximumPngBytes,
+                    "The high-entropy PNG fixture did not exceed the byte limit and therefore did not exercise resizing.");
+                byte[] png = EncodePngWithinLimit(source);
+                report.pngLimitBytes = png.Length;
+                Require(png.Length <= MaximumPngBytes, "The PNG encoder test exceeded the 1,048,576-byte limit.");
+            }
+            finally { Destroy(source); }
+        }
+
+        internal static byte[] EncodePngWithinLimit(Texture2D source)
+        {
+            byte[] png = source.EncodeToPNG();
+            Require(png != null && png.Length > 0, "The captured image could not be encoded as PNG.");
+            int width = source.width;
+            int height = source.height;
+            while (png.Length > MaximumPngBytes && (width > 1 || height > 1))
+            {
+                width = Math.Max(1, width / 2);
+                height = Math.Max(1, height / 2);
+                Texture2D reduced = new Texture2D(width, height, TextureFormat.RGB24, false);
+                try
+                {
+                    Color32[] pixels = new Color32[width * height];
+                    for (int row = 0; row < height; row++)
+                        for (int column = 0; column < width; column++)
+                            pixels[row * width + column] = source.GetPixelBilinear(
+                                (column + 0.5f) / width, (row + 0.5f) / height);
+                    reduced.SetPixels32(pixels);
+                    reduced.Apply(false, false);
+                    png = reduced.EncodeToPNG();
+                    Require(png != null && png.Length > 0, "The reduced image could not be encoded as PNG.");
+                }
+                finally { Destroy(reduced); }
+            }
+            Require(png.Length <= MaximumPngBytes, "The PNG exceeds the 1,048,576-byte image limit.");
+            return png;
         }
 
         private static void Require(bool condition, string error)
@@ -403,6 +521,11 @@ namespace Jiangnan.Validation
             public string overview;
             public string window;
             public string texturedPrefab;
+            public string texturedPrefabUnlit;
+            public string texturedPrefabStandard;
+            public string texturedBench;
+            public int pngLimitSourceBytes;
+            public int pngLimitBytes;
             public string boundary = "Staged Unity Windows Player renders, model geometry, shared materials and interaction proxy isolation.";
         }
 

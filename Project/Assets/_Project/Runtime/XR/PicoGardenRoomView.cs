@@ -97,6 +97,7 @@ namespace Jiangnan.XR
         private double nextWalkHintAt;
         private bool guideActive;
         private int guidePointIndex;
+        private int visitedGuideStops;
         private bool guideCompleted;
         private GameObject guideMarker;
         private static readonly Vector3[] GuidePoints =
@@ -278,6 +279,7 @@ namespace Jiangnan.XR
                 ClearRemoteRoomState();
                 CancelChallengeCheck();
                 challengeState.MarkHistorical();
+                guideCompleted = false;
                 message = "PC 连接已断开；联机透窗结果仅供回顾，请重连后检查。";
             }
             lastRoomConnected = adapter.IsConnected;
@@ -813,17 +815,11 @@ namespace Jiangnan.XR
             Renderer[] renderers = preview.GetComponentsInChildren<Renderer>(true);
             foreach (Renderer renderer in renderers)
             {
-                // Texture-only shaders cannot display red/green placement feedback. Swap only those ghost slots.
+                // A texture can absorb the feedback tint. Give every ghost slot a shared solid status material.
                 Material[] slots = renderer.sharedMaterials;
-                bool changed = false;
                 for (int index = 0; index < slots.Length; index++)
-                {
-                    Material material = slots[index];
-                    if (material != null && (material.HasProperty("_Color") || material.HasProperty("_BaseColor"))) continue;
                     slots[index] = stageMaterial != null ? stageMaterial : sharedCubeMaterial;
-                    changed = true;
-                }
-                if (changed) renderer.sharedMaterials = slots;
+                renderer.sharedMaterials = slots;
             }
             return renderers;
         }
@@ -917,8 +913,10 @@ namespace Jiangnan.XR
             if (renderer == null) return;
             if (previewProperties == null) previewProperties = new MaterialPropertyBlock();
             renderer.GetPropertyBlock(previewProperties);
-            previewProperties.SetColor("_Color", color);
+            bool gardenSurface = renderer.sharedMaterial != null && renderer.sharedMaterial.shader.name == "Jiangnan/Garden Surface";
+            previewProperties.SetColor("_Color", gardenSurface ? new Color(color.r, color.g, color.b, 0f) : color);
             previewProperties.SetColor("_BaseColor", color);
+            previewProperties.SetFloat("_SurfaceDetail", 0f);
             renderer.SetPropertyBlock(previewProperties);
         }
 
@@ -1453,6 +1451,7 @@ namespace Jiangnan.XR
             if (epochChanged || templateChanged)
             {
                 guideActive = false;
+                visitedGuideStops = 0;
                 guideCompleted = false;
                 RefreshGuideMarker();
                 ClearRemoteRoomState();
@@ -1697,7 +1696,7 @@ namespace Jiangnan.XR
                 case "load": BeginWorkReplacement(action); break;
                 case "view_toggle": if (fullScaleMode) ReturnToMiniature(); else EnterFullScale(); break;
                 case "challenge": EvaluateChallenge(); break;
-                case "challenge_reset": CancelChallengeCheck(); challengeState.Reset(); message = "透窗任务结果已重置。"; break;
+                case "challenge_reset": CancelChallengeCheck(); challengeState.Reset(); guideCompleted = false; message = "透窗任务结果已重置。"; break;
                 case "copy": CopySelected(); break;
                 case "delete": BeginDelete(); break;
                 case "rotate": BeginOneShotTransform(angleSnapping ? ObjectAngleStep : 5f, 0f); break;
@@ -1734,13 +1733,21 @@ namespace Jiangnan.XR
                 case "guide_next": NextGuidePoint(); break;
                 case "guide_adjust": SelectGuideOccluder(); break;
                 case "guide_check":
-                    if (!guideActive) StartVisitGuide();
-                    if (!guideActive) break;
+                    if (!guideActive)
+                    {
+                        StartVisitGuide();
+                        break;
+                    }
+                    if (visitedGuideStops != 0b11)
+                    {
+                        message = "先依次到达铺地与水岸、亭内与竹石两站，再检查中央透窗。";
+                        break;
+                    }
                     guidePointIndex = 2;
                     if (MoveToGuidePoint()) EvaluateChallenge();
                     break;
                 case "guide_reset":
-                    CancelChallengeCheck(); challengeState.Reset(); guideCompleted = false; guidePointIndex = 0;
+                    CancelChallengeCheck(); challengeState.Reset(); guideCompleted = false; guidePointIndex = 0; visitedGuideStops = 0;
                     RefreshGuideMarker(); message = "引导和任务记录已重置；作品布局、修订和存档未改变。";
                     break;
             }
@@ -1755,6 +1762,7 @@ namespace Jiangnan.XR
             }
             guideActive = true;
             guidePointIndex = 0;
+            visitedGuideStops = 0;
             guideCompleted = false;
             CancelChallengeCheck();
             challengeState.Reset();
@@ -1810,6 +1818,7 @@ namespace Jiangnan.XR
                 message = "先走近金色观察环；或选择到观察位使用安全瞬移。";
                 return;
             }
+            if (guidePointIndex < 2) visitedGuideStops |= 1 << guidePointIndex;
             if (guidePointIndex < 2) guidePointIndex++;
             RefreshGuideMarker();
             message = "下一站：" + GuideNames[guidePointIndex] + "。可自行漫游或选择到观察位。";
@@ -1884,6 +1893,10 @@ namespace Jiangnan.XR
                         adapter.ResetWork();
                         CancelChallengeCheck();
                         challengeState.Reset();
+                        guideActive = false;
+                        visitedGuideStops = 0;
+                        guideCompleted = false;
+                        RefreshGuideMarker();
                         message = "已新建空院，当前编辑对象为零。";
                     }
                     catch (Exception exception) { message = "新建空院失败：" + exception.Message; }
@@ -1991,6 +2004,10 @@ namespace Jiangnan.XR
             {
                 adapter.LoadCourtyardReference(blocked);
                 challengeState.Reset();
+                guideActive = false;
+                visitedGuideStops = 0;
+                guideCompleted = false;
+                RefreshGuideMarker();
                 placementMode = false;
                 message = blocked ? "已加载遮挡参考布局。" : "已加载成功参考布局。";
             }
@@ -2043,6 +2060,7 @@ namespace Jiangnan.XR
             walkMotor?.SetActive(false);
             CancelChallengeCheck();
             challengeState.MarkHistorical();
+            guideCompleted = false;
             UpdateVisitorRegistration(true);
             ResetTransientInteraction();
             viewTransition.TryReturnToMiniature(out _, out _);
@@ -2244,12 +2262,14 @@ namespace Jiangnan.XR
             UpdateChallengeObserver();
             if (challengeState.IsHistorical)
             {
+                guideCompleted = false;
                 message = "发起检查后布局或视点已变；收到的结果仅供回顾。";
                 return;
             }
 
             string source = adapter.CanControlWork ? "本机检查" : "PC 主机检查";
             string count = "可见 " + result.VisibleSampleCount + "/" + result.TotalSampleCount;
+            if (result.Kind != ThroughWindowResultKind.Visible) guideCompleted = false;
             switch (result.Kind)
             {
                 case ThroughWindowResultKind.OutsideObservationZone:
@@ -2265,7 +2285,7 @@ namespace Jiangnan.XR
                     message = source + "：" + count + "；主要遮挡 " + blocker + "。";
                     break;
                 case ThroughWindowResultKind.Visible:
-                    if (guideActive) guideCompleted = true;
+                    if (guideActive && guidePointIndex == 2 && visitedGuideStops == 0b11) guideCompleted = true;
                     message = source + "：" + count + "；透窗借塔通过（几何提示，不是审美评分）。";
                     break;
             }
@@ -2422,6 +2442,10 @@ namespace Jiangnan.XR
                 else UpdateVisitorRegistration(true);
                 adapter.UseOfflineCopy();
                 challengeState.Reset();
+                guideActive = false;
+                visitedGuideStops = 0;
+                guideCompleted = false;
+                RefreshGuideMarker();
                 message = "已将最近确认的状态保留为独立离线作品；不会合并到原房间。";
             }
             catch (Exception exception) { message = "无法创建离线副本：" + exception.Message; }

@@ -49,6 +49,7 @@ $failure = $null
 $buildGuid = $null
 $playerExitCode = $null
 $report = $null
+$imageAudit = $null
 $cleanupVerified = $false
 
 function Assert-WorkspacePath {
@@ -91,6 +92,32 @@ function Get-SourceHashes {
 function Start-OwnedProcess {
     param([string]$FilePath, [string[]]$Arguments, [string]$WorkingDirectory)
     return Start-Process -FilePath $FilePath -ArgumentList $Arguments -WorkingDirectory $WorkingDirectory -WindowStyle Hidden -PassThru
+}
+
+function Get-PngColorSamples {
+    param([Parameter(Mandatory = $true)][string]$Path)
+
+    Add-Type -AssemblyName System.Drawing
+    $bitmap = [Drawing.Bitmap]::new($Path)
+    try {
+        $redSamples = 0
+        $greenSamples = 0
+        for ($row = 0; $row -lt $bitmap.Height; $row += 2) {
+            for ($column = 0; $column -lt $bitmap.Width; $column += 2) {
+                $pixel = $bitmap.GetPixel($column, $row)
+                if ($pixel.R -gt ($pixel.G + 20) -and $pixel.R -gt ($pixel.B + 20)) { $redSamples++ }
+                if ($pixel.G -gt ($pixel.R + 20) -and $pixel.G -gt ($pixel.B + 20)) { $greenSamples++ }
+            }
+        }
+
+        return [ordered]@{
+            path = [IO.Path]::GetRelativePath($workspace, $Path).Replace('\', '/')
+            sampleStride = 2
+            redDominantSamples = $redSamples
+            greenDominantSamples = $greenSamples
+        }
+    }
+    finally { $bitmap.Dispose() }
 }
 
 foreach ($path in @($cloneRoot, $outputDirectory, $evidenceRoot, $artEvidence, $menuEvidence, $manifestAsset, $manifestMeta, $buildLog, $playerLog,
@@ -234,6 +261,68 @@ try {
     if (-not (Test-Path -LiteralPath $artEvidence -PathType Leaf)) { throw 'The staged garden mesh audit report was not written.' }
     $artReport = Get-Content -LiteralPath $artEvidence -Raw | ConvertFrom-Json
     if ($artReport.status -ne 'PASSED' -or $artReport.buildGuid -ne $buildGuid) { throw "The staged garden mesh audit did not pass for this exact build: $artEvidence" }
+
+    $gardenImageSuffixes = @(
+        '-Overview.png', '-Window.png', '-Pavilion.png', '-Shore.png', '-Bamboo.png', '-Paving.png',
+        '-BlockedWindow.png', '-Miniature.png', '-TexturedPrefab.png', '-TexturedPrefab-Unlit.png',
+        '-TexturedPrefab-Standard.png', '-TexturedBench.png'
+    )
+    $gardenImagePaths = @($gardenImageSuffixes | ForEach-Object { Join-Path $evidenceRoot ($runId + $_) })
+    $gardenImageNames = @($gardenImagePaths | ForEach-Object { [IO.Path]::GetFileName($_) })
+    $actualGardenImages = @($gardenImageNames | ForEach-Object {
+        $path = Join-Path $evidenceRoot $_
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "The garden audit image is missing: $path" }
+        Get-Item -LiteralPath $path
+    })
+    if ($actualGardenImages.Count -ne $gardenImagePaths.Count -or
+        (Compare-Object -ReferenceObject $gardenImageNames -DifferenceObject @($actualGardenImages.Name))) {
+        throw 'The garden audit did not produce exactly the expected PNG evidence set.'
+    }
+    $propertyToImage = [ordered]@{
+        overview = '-Overview.png'
+        window = '-Window.png'
+        pavilion = '-Pavilion.png'
+        shore = '-Shore.png'
+        bamboo = '-Bamboo.png'
+        paving = '-Paving.png'
+        blockedWindow = '-BlockedWindow.png'
+        miniature = '-Miniature.png'
+        texturedPrefab = '-TexturedPrefab.png'
+        texturedPrefabUnlit = '-TexturedPrefab-Unlit.png'
+        texturedPrefabStandard = '-TexturedPrefab-Standard.png'
+        texturedBench = '-TexturedBench.png'
+    }
+    foreach ($property in $propertyToImage.Keys) {
+        $expectedPath = Join-Path $evidenceRoot ($runId + $propertyToImage[$property])
+        if ([IO.Path]::GetFullPath([string]$artReport.$property) -cne [IO.Path]::GetFullPath($expectedPath)) {
+            throw "The garden audit reported an unexpected image path for $property."
+        }
+    }
+    $imageEntries = @((Get-Item -LiteralPath $menuEvidence)) + @($actualGardenImages)
+    foreach ($image in $imageEntries) {
+        Assert-WorkspacePath $image.FullName
+        if ($image.Length -gt 1048576) { throw "An evidence PNG exceeds 1,048,576 bytes: $($image.FullName)" }
+    }
+    $uvImageAudits = @(
+        (Get-PngColorSamples (Join-Path $evidenceRoot ($runId + '-TexturedPrefab.png'))),
+        (Get-PngColorSamples (Join-Path $evidenceRoot ($runId + '-TexturedPrefab-Unlit.png'))),
+        (Get-PngColorSamples (Join-Path $evidenceRoot ($runId + '-TexturedPrefab-Standard.png')))
+    )
+    foreach ($uvImageAudit in $uvImageAudits) {
+        if ($uvImageAudit.redDominantSamples -le 100 -or $uvImageAudit.greenDominantSamples -le 100) {
+            throw "The saved UV PNG did not contain both texture colors: $($uvImageAudit.path) red=$($uvImageAudit.redDominantSamples), green=$($uvImageAudit.greenDominantSamples)."
+        }
+    }
+    $imageAudit = [ordered]@{
+        status = 'PASSED'
+        maximumPngBytes = 1048576
+        imageCount = $imageEntries.Count
+        largestPngBytes = ($imageEntries | Measure-Object -Property Length -Maximum).Maximum
+        uvColorSamples = $uvImageAudits
+    }
+    $artReport | Add-Member -NotePropertyName imageAudit -NotePropertyValue $imageAudit -Force
+    [IO.File]::WriteAllText($artEvidence, ($artReport | ConvertTo-Json -Depth 18), [Text.UTF8Encoding]::new($false))
+
     $finalFiles = @(Get-ChildItem -LiteralPath $outputDirectory -File -Recurse -Force)
     if (-not ($finalFiles | Where-Object Name -eq 'UnityPlayer.dll') -or
         -not ($finalFiles | Where-Object { $_.FullName -match '\\Jiangnan_Data\\Managed\\Assembly-CSharp\.dll$' })) {
@@ -310,6 +399,7 @@ if (-not (Test-Path -LiteralPath $evidence)) {
     $report | Add-Member -NotePropertyName playerSha256 -NotePropertyValue (Get-FileHash -LiteralPath $player -Algorithm SHA256).Hash -Force
     $report | Add-Member -NotePropertyName expectedBuildGuid -NotePropertyValue $buildGuid -Force
     $report | Add-Member -NotePropertyName files -NotePropertyValue $reportFiles -Force
+    $report | Add-Member -NotePropertyName imageAudit -NotePropertyValue $imageAudit -Force
     $report | Add-Member -NotePropertyName failure -NotePropertyValue $failure -Force
     $report | Add-Member -NotePropertyName cleanupVerified -NotePropertyValue $cleanupVerified -Force
     $report | Add-Member -NotePropertyName reportSha256File -NotePropertyValue ([IO.Path]::GetRelativePath($workspace, "$evidence.sha256").Replace('\', '/')) -Force

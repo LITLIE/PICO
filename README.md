@@ -22,6 +22,8 @@
 
 `Tools/Invoke-XrViewSmoke.ps1` 在隔离副本中生成双色 UV 与多材质样例，检查实际画面、预览颜色、碰撞隔离和缺失几何回退。目录模型审计同时检查透窗射线和三角形预算。
 
+仓库还包含 `Project/Assets/Resources/GardenPrefabs/builtin_yard_bench.prefab` 的贴图接入样例。它使用 `Project/Assets/Art/GardenBench/` 中两张 CC0 diffuse 贴图，每张文件小于 1 MiB，正式交互仍由目录碰撞代理负责。
+
 ## 版本边界
 
 **当前 Project 已在 v11 构建后更新，Releases/v11-NONFINAL 中 APK/Windows 包属于较早冻结源码。** 请从当前源码重新构建并重新记录输入及产物散列。首个 Git 提交保留了冻结 v11 的 Unity 输入，当前提交保留最新工作区源文件。

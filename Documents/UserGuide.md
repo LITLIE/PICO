@@ -25,7 +25,7 @@
 
 第4页为“漫游与引导”。左摇杆连续前后/侧移，朝向参考头显水平方向；右摇杆固定30°分段转向；左扳机瞬移；右手主按钮召回菜单。默认同时启用摇杆和瞬移，可切换为仅瞬移或仅摇杆；速度0.6/1.0/1.4m/s、死区20/30/40%为待真机舒适性确认的原型设置。松杆停止；菜单/沙盘/暂停/失追踪/断线后须回中再继续，不缓存重放移动。
 
-先在第3页载入12m成功或遮挡布局并确认。第4页开始游园后，可自行走到金色环或选到观察位：铺地与水岸、亭内竹石、中央透窗。每站到达后选下一站。中央面向月洞选入园复查，遮挡结果可定位主要对象并返回沙盘，移动它后再入园复查；重置引导只清记录，不更改作品。旧结果在观察位姿或布局变化后成为历史。
+先在第3页载入12m成功或遮挡布局并确认。第4页开始游园后，必须按顺序完成铺地与水岸、亭内竹石、中央透窗三站。可自行走到金色环或选到观察位，到达当前站后才能进入下一站。中央面向月洞选入园复查，遮挡结果可定位主要对象并返回沙盘，移动它后再入园复查；重置引导只清记录，不更改作品。旧结果在观察位姿或布局变化后成为历史。
 
 Windows新目录实际启动遇到系统网络访问安全提示时，需要用户自行决定；代理没有点击允许/取消或修改防火墙。若要真实LAN测试，两端必须运行同一m6-visit-1候选并在可互访网络上。需要明确记录实际连接和正式操作，桌面回环通过不等于LAN通过。
 
@@ -47,5 +47,5 @@ Windows新目录实际启动遇到系统网络访问安全提示时，需要用�
 
 - Windows Player 默认在 EXE 旁的 `UserData/Works/00000000000000000000000000000001/` 保存，互相独立的解压目录不会共用作品槽。受控启动器可通过 `-WorkRoot D:\VR_PICO\UserData\Works` 显式打开已有工作区作品；两实例不要同时保存同一作品。Android 使用应用私有数据路径；卸载可能删除作品。程序保留上次成功保存，损坏时可提示使用备份。加入端不能写主机磁盘。
 - 不支持构建后导入 GLB；也没有流体、完整天气、实时雕刻或任意开洞。
-- `GardenModelSources.csv` 和 `AI_Use.md` 说明 AI 辅助的 Unity 程序化模型。本项目没有第三方美术模型或贴图。Noto Sans CJK SC Regular 按 OFL 1.1 使用；版权与许可在 `ThirdPartyAssets.csv`、`References/AssetLicenses/` 及应用 `StreamingAssets/ThirdParty/`（APK 是 `assets/ThirdParty/`）中。
+- `GardenModelSources.csv` 和 `AI_Use.md` 说明 AI 辅助的 Unity 程序化模型。带贴图园凳示例使用 `Project/Assets/Art/GardenBench/` 中记录为 CC0 的两张贴图，每张不超过 1,048,576 字节。Noto Sans CJK SC Regular 按 OFL 1.1 使用；版权与许可在 `ThirdPartyAssets.csv`、`References/AssetLicenses/` 及应用 `StreamingAssets/ThirdParty/`（APK 是 `assets/ThirdParty/`）中。
 - 待验收项见 `KnownIssues.md`、`Pico4Acceptance.md` 和 `V1-Acceptance.csv`。只有实际执行并匹配该包的证据才计为通过。
