@@ -37,3 +37,7 @@ Documents/Unity-Config-Request.md
 Documents/Unity-Execution-Request.md
 Documents/Unity-LocalLow-Request.md
 Documents/Windows-Player-Request.md
+
+# Release demo save (authored showcase, not personal data)
+!Releases/**/UserData/
+!Releases/**/UserData/**

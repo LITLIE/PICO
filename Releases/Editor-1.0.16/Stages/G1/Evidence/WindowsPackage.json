@@ -1,0 +1,903 @@
+{
+  "status": "PASSED",
+  "stage": "G1",
+  "windowsBuildGuid": "d3116ef9f2f043338b0bc39b7a400275",
+  "bytes": 198656430,
+  "sha256": "E592618ECE3CB2BAE86BC681B3895887966D932DC67378BBA1DBC3B14DFFBE61",
+  "extractedEntriesVerified": 178,
+  "linksChecked": 5,
+  "screenshots": 7,
+  "demo": null,
+  "files": [
+    {
+      "path": "Jiangnan.exe",
+      "bytes": 666624,
+      "sha256": "9833CED143716DA20C76D90AB0E14F3416506EE7726C7EAEAB7DEA6DA030E41F"
+    },
+    {
+      "path": "UnityCrashHandler64.exe",
+      "bytes": 1113880,
+      "sha256": "5DB44DD9761ACDB5ADEBFBB1D3DFE07784B8C1E611E0CD1AE823BBF8BFB7959B"
+    },
+    {
+      "path": "UnityPlayer.dll",
+      "bytes": 31066904,
+      "sha256": "05EF5273E8D6059240380A99AD8D6F42EB1C19D6BFA1026AD270CF1FE57C2C2A"
+    },
+    {
+      "path": "Jiangnan_Data/app.info",
+      "bytes": 39,
+      "sha256": "7851EDB63F92C0AB50A78ECB255539E34E97E8F28351788E4B7FC02D8057862E"
+    },
+    {
+      "path": "Jiangnan_Data/boot.config",
+      "bytes": 164,
+      "sha256": "3FCB31E23CE9D18F089D380BA2666F3256881049810A267E596661BE4A475620"
+    },
+    {
+      "path": "Jiangnan_Data/globalgamemanagers",
+      "bytes": 60292,
+      "sha256": "531CB6C7B2D20FCE085C252E848E8979F1B5DE81823BA79FA7681E0EEC646D96"
+    },
+    {
+      "path": "Jiangnan_Data/globalgamemanagers.assets",
+      "bytes": 141916,
+      "sha256": "F7B0BF6C5E449B319A62D059A42B94D1B90790386FD87FD2699ACFF6A80DCEF3"
+    },
+    {
+      "path": "Jiangnan_Data/globalgamemanagers.assets.resS",
+      "bytes": 2796240,
+      "sha256": "39DD38FCD8DD95D41D6D55FE16A448D29FE2C31D9A162C825C24C6D99A893D7A"
+    },
+    {
+      "path": "Jiangnan_Data/level0",
+      "bytes": 3368,
+      "sha256": "42562B39C47843D62047C5807BC88D66820FAAA9F4AE890841527B81D0C4B260"
+    },
+    {
+      "path": "Jiangnan_Data/resources.assets",
+      "bytes": 20571640,
+      "sha256": "8B287BD236F78248E1297C0B395970B877CB1931C24093039CC5D6D083BABD8B"
+    },
+    {
+      "path": "Jiangnan_Data/resources.assets.resS",
+      "bytes": 1398144,
+      "sha256": "DB5AFBBDC71BB1511121F9BB6FD975AE0F1B4802F5AA640D721073537DF470CC"
+    },
+    {
+      "path": "Jiangnan_Data/RuntimeInitializeOnLoads.json",
+      "bytes": 3032,
+      "sha256": "BC3D6A68197E60AD362389A4AA9EA9DC68C2E90223CEBD8E82B627AE08757DF3"
+    },
+    {
+      "path": "Jiangnan_Data/ScriptingAssemblies.json",
+      "bytes": 3159,
+      "sha256": "50829513A78930DF16677160AD34E835BECBD9349484888C1503768CEE2211FE"
+    },
+    {
+      "path": "Jiangnan_Data/sharedassets0.assets",
+      "bytes": 81720,
+      "sha256": "E255FD1964452A38EC408D3DA8E586919AF9DBA15BBB8EFD5FA3033744C765A7"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Assembly-CSharp.dll",
+      "bytes": 381952,
+      "sha256": "6369DDCDC93F08AE717B4A579C6A0A5A7DC7C14A77F749677D3D45A0888C043F"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Mono.Security.dll",
+      "bytes": 241152,
+      "sha256": "D29150BCD02BA843F99EEDFBD13938E0F2E6B7D5457547EFAFA485D4D64B4B9C"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/mscorlib.dll",
+      "bytes": 4631552,
+      "sha256": "62EA68DAF78ED2CC20CF34921DE70CE6DEBF33CF3B59FFA79F4DED29EF5FCFE9"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/netstandard.dll",
+      "bytes": 90112,
+      "sha256": "6AE62E082DC494A2433984177F60CA4DB5FAE69B1F360A8B33754172B310B8C5"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.ComponentModel.Composition.dll",
+      "bytes": 257024,
+      "sha256": "B8EDAFF96831E557B1C9B6BD74596255E787EF8B99A67F10BF69838D9A40884D"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.Configuration.dll",
+      "bytes": 124928,
+      "sha256": "405E095BFDA98FB2D3C86016EC14A0BE6B67012943B656406E626D9954B87E93"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.Core.dll",
+      "bytes": 1113088,
+      "sha256": "E0912BD91FB1836723E7C838ED666E070B98FCE3D40AAA0C1F1AAF409F2FCEB4"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.Data.DataSetExtensions.dll",
+      "bytes": 29696,
+      "sha256": "226D97289E858BE298EABB9291FFD662796A984D900F70DBE9B46920C6313139"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.Data.dll",
+      "bytes": 2125312,
+      "sha256": "35AECD3E8F9C4DE96224C708FC3F56FDFF99DEF96D49AF36E10FE1CF0066BB42"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.dll",
+      "bytes": 2637824,
+      "sha256": "56D108DECC8EBAD0B982BC3CCA3E72A607AA0D05FC634D39EBFE137F3C124F5C"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.Drawing.dll",
+      "bytes": 489984,
+      "sha256": "315982FC208B931161DC46D6858A8B781A51BCFF4B757B1913B826F4F4564864"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.EnterpriseServices.dll",
+      "bytes": 44544,
+      "sha256": "E9DBB0199185EF6B71D4AAAF5348F9B1A03E3221F416AE687323DC1C68E385F3"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.IO.Compression.dll",
+      "bytes": 114688,
+      "sha256": "0F854E84B4BD17FE13B1DDE50A77546F2290ED605569579CBF91CB13D835CB0C"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.IO.Compression.FileSystem.dll",
+      "bytes": 18432,
+      "sha256": "8FDC47965051B85F32BD105DFCC307140529F6E9EC38E840262AFC5EAA5605BC"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.Net.Http.dll",
+      "bytes": 122880,
+      "sha256": "60DA13AB2971C03405295B78C29E0F09D2486A6E981E187206B0C5FE8ECDDD81"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.Numerics.dll",
+      "bytes": 119296,
+      "sha256": "A2B3A4B5EC5DFD976FDE2868CB46695A1DEF73230B1DA5CC670BE9F173DD3734"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.Runtime.Serialization.dll",
+      "bytes": 934400,
+      "sha256": "A15D8B43D0E05EBC425E5CD712D1D5CDCF43873E2A2F2D2DA6B63EC8324EDC74"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.Security.dll",
+      "bytes": 320000,
+      "sha256": "208E832491B4C7AD706EFA79222FF07A01B136B213D0FDF1DA09C6C11AC7B937"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.ServiceModel.Internals.dll",
+      "bytes": 215040,
+      "sha256": "D16F83B6FEFFF1034336F2F6EF699AF6E8C280748F6EDF6422F45B4EB4B77999"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.Transactions.dll",
+      "bytes": 35328,
+      "sha256": "E65A5350756EE8B0AFD66917B9C0891A0B325476C4BD65AB5401D4987C22889C"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.Xml.dll",
+      "bytes": 3160064,
+      "sha256": "4F26013A653D66B1DF99AA2F003DD9B6C629D82F5401F1B630AA3FF61771B01D"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/System.Xml.Linq.dll",
+      "bytes": 136704,
+      "sha256": "F66A58563FB9409FB45C427498AFE7775CA62266810018F12832EDA48A4832AB"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Unity.InputSystem.dll",
+      "bytes": 1101824,
+      "sha256": "E78577B94FF1DA675A44EAF3E8840098EE5C5C1D9AB7A91EABF861D7A7AA31A7"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Unity.InputSystem.ForUI.dll",
+      "bytes": 4096,
+      "sha256": "9048DD14B5103B60B5E47E7248A588E3EAA5508D745E85F4320FBB22ABD89F3A"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Unity.Mathematics.dll",
+      "bytes": 741376,
+      "sha256": "DAB3C9E885178ED3181861FC3C4CCF02A4EB0488591A0C1DB227A7DD557A4C4A"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Unity.XR.CoreUtils.dll",
+      "bytes": 86016,
+      "sha256": "3BE0A645EC2A5C3B7CA7668EA7B903E10C9E5DCCC9D80B9E63075BCDB70F4E15"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Unity.XR.Interaction.Toolkit.dll",
+      "bytes": 823296,
+      "sha256": "E53F1CE34BEB9ACE5A322EE8361FDD617B9EFE6408688B1D90FC739A544DFA52"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Unity.XR.Management.dll",
+      "bytes": 17408,
+      "sha256": "FA9E656A94E4EE06A3F205EF60556A5B716593906F704467019146C0861F2CE9"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Unity.XR.OpenXR.dll",
+      "bytes": 175104,
+      "sha256": "864B1E49C7BE1B3C1A1B6B6353B98A50CCFA3B2F77DD2F591CAF3ECC15F15E9D"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Unity.XR.OpenXR.Features.ConformanceAutomation.dll",
+      "bytes": 7680,
+      "sha256": "200645C476C4913C58DBB122B963EFBDC7541A7FCC2C5BF9079B0C2559B74BEB"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Unity.XR.OpenXR.Features.MetaQuestSupport.dll",
+      "bytes": 5120,
+      "sha256": "3E0B9E1F204F192CEB54EEA34BFDEBA4BFD6AB2264F299E23A6E35E596A5D1B6"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Unity.XR.OpenXR.Features.MockRuntime.dll",
+      "bytes": 10240,
+      "sha256": "0E4B2C94059291EB314FD20F9BD371A76CA45231FCBB092535584E8BE5D83A85"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Unity.XR.OpenXR.Features.OculusQuestSupport.dll",
+      "bytes": 5120,
+      "sha256": "D1101F3BAF0C7E56D38709793D4016253DDB56324F53FDA1D566A600227DD45E"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/Unity.XR.OpenXR.Features.RuntimeDebugger.dll",
+      "bytes": 6144,
+      "sha256": "9B2F2A89B123B437D6C2C44DC4DF0A2D8AC8C36E1CA8D880EB3DCC1889E0A02B"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.AccessibilityModule.dll",
+      "bytes": 22808,
+      "sha256": "C06888B6C92031C7E4FF6CFE58B4AC08A673D16246233A4C8A20C39009DE6309"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.AIModule.dll",
+      "bytes": 57624,
+      "sha256": "C02CBFBD4F241F0805214397FF0085F4C71CC0D706C5FB7BB5F44DCCFC0AF8EF"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.AndroidJNIModule.dll",
+      "bytes": 93976,
+      "sha256": "7CC6E557558EAED8ACDB68DEEA39F1BFFBE55661BEFCAFC7BFEC36CD980F305B"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.AnimationModule.dll",
+      "bytes": 163096,
+      "sha256": "3EBB68F5D048D612853132A1A891EE35E8AE0A46307B3C77F2E0FF97499396DC"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.ARModule.dll",
+      "bytes": 20760,
+      "sha256": "7E6054EBD477EDAE02C3916C28F3F27FD55ABEC00905AF85D639026CB17AB9FF"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.AssetBundleModule.dll",
+      "bytes": 32536,
+      "sha256": "479AB437A08B7EE98CAAAB9DC54D48D626180AF8766C88549631185DF362342F"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.AudioModule.dll",
+      "bytes": 70424,
+      "sha256": "D14334BBBD286BB89175512550E7B34DF3C60990F7BBFB462825C7C42083532F"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.ClothModule.dll",
+      "bytes": 25368,
+      "sha256": "2CC7932C439BCD36C76235D6870801D6AF09A6CC70FB38EE1464FBFAE527E6CD"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.ClusterInputModule.dll",
+      "bytes": 20760,
+      "sha256": "4B8CF2CA542DA5831AA70FCCAC65E059DF1EE9674A4E2885D236613483C9B913"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.ClusterRendererModule.dll",
+      "bytes": 21784,
+      "sha256": "5E191309169B6E1E9A2B4FC9516287855C95AAEF81E28B693F29519A78BEC79B"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.ContentLoadModule.dll",
+      "bytes": 26392,
+      "sha256": "E1476C0531F9B968DC21A4636A4CB922C818142BDFB6F6FA582AD62874085FB6"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.CoreModule.dll",
+      "bytes": 1388312,
+      "sha256": "518FAF49E60686E551857236DB11D98D5E2C796D219EB7A7AFE91DF6F2EB4612"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.CrashReportingModule.dll",
+      "bytes": 20248,
+      "sha256": "5528B30B40971850EE68B2FBC9139F96C4A63949482C3F44134752FC96B97312"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.DirectorModule.dll",
+      "bytes": 24344,
+      "sha256": "7CA59AE9C1082D7104DBB8CF3C30C78C5E8AE8714317FE677A2FA004585F77BB"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.dll",
+      "bytes": 126232,
+      "sha256": "E152B9BDE5E9271EE088BF482A81490906D5F0B0C143AE1E6299EAD0483BD2D8"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.DSPGraphModule.dll",
+      "bytes": 28952,
+      "sha256": "2E1EF5761CB474388DB77D4AB9635E0E55082CECB87A51001DD92A7CB374F875"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.GameCenterModule.dll",
+      "bytes": 39192,
+      "sha256": "ABADFC8EE78A4B68FFAFDCC19DBAB444A7F91747E692C31AB4F982ADD64AE171"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.GIModule.dll",
+      "bytes": 19224,
+      "sha256": "BCA1EEC63AA3AFA94BB315B82165A37FA87263BB0A0E3E55A2ADCAF80E8CCA61"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.GridModule.dll",
+      "bytes": 24344,
+      "sha256": "019B0C612972F76C47C32168010F4682B37FF496C36DF13F9FCD11032C302783"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.HotReloadModule.dll",
+      "bytes": 19736,
+      "sha256": "57241B88BC3B40940211E0D2ACF52156773FB5F092271A8776B970F5E1FA6981"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.ImageConversionModule.dll",
+      "bytes": 23832,
+      "sha256": "1FBE7B56A07CB094CF57FEB49461668C95894DB48DB16CDB62E978751C1DB512"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.IMGUIModule.dll",
+      "bytes": 189720,
+      "sha256": "870BF298289DC78CC4FE2FB285301714159BD7BD6F8419A3D0B8947AFCF8AD23"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.InputLegacyModule.dll",
+      "bytes": 38168,
+      "sha256": "0E759F106671F67367460789779C41E9DB0231D574E9E63004281665C45DCF7A"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.InputModule.dll",
+      "bytes": 23320,
+      "sha256": "EA6AFE4D050AA856E1B81278835794E550CDAC75655DC4E5265AEAB9ADD8BD74"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.JSONSerializeModule.dll",
+      "bytes": 21272,
+      "sha256": "A869E78B632F88515CEAD4EF5A686515910CEADC3D74495EA6262478B95CCE7E"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.LocalizationModule.dll",
+      "bytes": 20760,
+      "sha256": "44D3FBDD1ABC8CFE384B134AEE26F049C8CD49C7C474A075B6BF5BAA58A74758"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.NVIDIAModule.dll",
+      "bytes": 33560,
+      "sha256": "57C5280088D3D8415BC8967E72CDF2612C6B10A88CDC1A87334B48EDE1917A75"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.ParticleSystemModule.dll",
+      "bytes": 160536,
+      "sha256": "3DD6E42B6EFCBC1FDE89C45722771A243B6776C9D97E88B2E7921C130BD20E5C"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.PerformanceReportingModule.dll",
+      "bytes": 20248,
+      "sha256": "46246A2D0119A199790DB8414C0B9EF9904D0E99EA77E8C2A9A9BD7C389D6712"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.Physics2DModule.dll",
+      "bytes": 141080,
+      "sha256": "170685F90F879C3C9A6F75DEB0610C5127292F6DA078FC03FF66D1910445FD59"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.PhysicsModule.dll",
+      "bytes": 137496,
+      "sha256": "015B2A1FEEA4F93DC3F5BC1A8BA388A6872F31622CA930778262030090DB87DB"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.ProfilerModule.dll",
+      "bytes": 19224,
+      "sha256": "71D2C6F411A6CED1F98BC97AB3E0AB6ADB94540A227E5DC48EFBDA2F7C6620CB"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.PropertiesModule.dll",
+      "bytes": 154392,
+      "sha256": "3D6EC909AAE0931484BF34ABB4D5067B93E0E8BE8D4EE135137651AA42598654"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll",
+      "bytes": 19736,
+      "sha256": "1EBC77DB284FF6A88E059630946CD527B2BBAADFFEC2E3395F9E5E8463F39351"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.ScreenCaptureModule.dll",
+      "bytes": 20760,
+      "sha256": "74484AB28F26BB85097BCFB500C1D99539E9CC2DAA921E0A5C8FCE81F78F0E4F"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.SharedInternalsModule.dll",
+      "bytes": 32024,
+      "sha256": "E3861F75BDDBD11DE689B28FCED7C6349310E0B8C859B72395C1FC3774F12E65"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.SpatialTracking.dll",
+      "bytes": 11776,
+      "sha256": "6B995DFDA20FACF391E48608DC6B3584E565103499FD8FA3C83F026534FF0101"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.SpriteMaskModule.dll",
+      "bytes": 21272,
+      "sha256": "4FCE74872299B95A7D656D95FE08B01CAB99BC0B2B2134E52B280875D2D51D5F"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.SpriteShapeModule.dll",
+      "bytes": 25368,
+      "sha256": "36C259EB274CDFC510B3E771C363B65FE961FFCE9A22408CF2F3E00131DE74F5"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.StreamingModule.dll",
+      "bytes": 20248,
+      "sha256": "0602A258D0410701BFC4DDBADDB0AF3C31307282E9DFD5A61850418E0F183B4C"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.SubstanceModule.dll",
+      "bytes": 24344,
+      "sha256": "D93256BB9679B85A31B547CEF3EEFB45650AD909EBCFB1F3DDB8CF5F79E9520C"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.SubsystemsModule.dll",
+      "bytes": 34072,
+      "sha256": "FC4EC1666C931C5713B31AA93DB6A883750EB49583820C7DAE504A293C1A4933"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.TerrainModule.dll",
+      "bytes": 100120,
+      "sha256": "75E021F2EF56E42168809DCCA13D470ADB6DC5E0045A1234FA3BC6A5A84FB5FB"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.TerrainPhysicsModule.dll",
+      "bytes": 20248,
+      "sha256": "C01A040394698ED87F8FF35E4EA9CA4D0240AA9A6B7179AA7BBD1933E0B1152E"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.TextCoreFontEngineModule.dll",
+      "bytes": 71960,
+      "sha256": "8B52560CD61E8D2D9E764261E07727B8EAB3E62D2EB2DB4B44F81F50FA547370"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.TextCoreTextEngineModule.dll",
+      "bytes": 248600,
+      "sha256": "2A5C12F84998433A0E1E2D5EBBFD49097D65BB70126A1D0D36ECBB5B8D93BAC6"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.TextRenderingModule.dll",
+      "bytes": 38168,
+      "sha256": "6177FBE2A5218AE522D2942F20B75EDA3289CB327F8030A7DAC99B15F019822E"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.TilemapModule.dll",
+      "bytes": 46360,
+      "sha256": "8829A538CA0C83D855F1439315642F5FFF2D2968DE4921493A62EC3A7E7DB463"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.TLSModule.dll",
+      "bytes": 26392,
+      "sha256": "0322661ABA24E2EFF55E5A91F30882BCB2821DF233E055ECD7B1E2268F815953"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UI.dll",
+      "bytes": 261632,
+      "sha256": "774D674301A84E5F0A0A343D21FB3F0C4317D5EC8F01AE12D56EB7CE981CF375"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UIElementsModule.dll",
+      "bytes": 1527064,
+      "sha256": "838FD656549597B8CFBE6DC74FB5D0C04B14A70348FE17FDC86605497518FCD1"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UIModule.dll",
+      "bytes": 36120,
+      "sha256": "AF5EEE3010819A1192FAE359780AFCB34F337138128AB7211DC947F9DD749E7F"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UmbraModule.dll",
+      "bytes": 19224,
+      "sha256": "AF8847419DDE5D7A7A9168C413F20C0B0A19B8D8CE256373802D5ADFF46343BC"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UnityAnalyticsCommonModule.dll",
+      "bytes": 20248,
+      "sha256": "D34E676D0ECF0E03DD7A3379AEDDEAD6FB58DC77AA75F44EA0CB2211A4B7D4BB"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UnityAnalyticsModule.dll",
+      "bytes": 43800,
+      "sha256": "ED4D6B4F4D3F739E4C221CB4BA5892804463A7F6DCEB51F5F64507FB8A3CE97D"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UnityConnectModule.dll",
+      "bytes": 21272,
+      "sha256": "BB3BE230A34288874B23500B8613DE18951DC543DB3801306D5BAB83772C84B1"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UnityCurlModule.dll",
+      "bytes": 21272,
+      "sha256": "DE760568A7081E5A0F3E3A7F6B5985D20DC06A51EAFBC3321B70E16216342B7D"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UnityTestProtocolModule.dll",
+      "bytes": 19736,
+      "sha256": "2FAA353F2E3302A303160E400F266BE0E466EFFF146D7EC98DA7A91655BB1E49"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll",
+      "bytes": 22296,
+      "sha256": "97E4D499CF1207B78D1AF969BDB6287ABE4EC8B9495F3AE7631513A63CC11B80"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll",
+      "bytes": 22296,
+      "sha256": "A4CEC58363D1869C1439560997AF686DAAE756DD3FF5FDAF5F06E6761CDFD70C"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UnityWebRequestModule.dll",
+      "bytes": 57624,
+      "sha256": "5B61A79916BF05EB63BF2E39833C142FEE8B57A73F2DF75E1EEF2B5FBE048663"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UnityWebRequestTextureModule.dll",
+      "bytes": 21272,
+      "sha256": "22EAF07590925ADAED3099D7196C41C198D04FE8FF9102AD028C04F2EB8C4C0D"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.UnityWebRequestWWWModule.dll",
+      "bytes": 31000,
+      "sha256": "D280BF5614D6FBD73450DB3EFA7AFB7EC5F812D4C9FC7B053F087DD2C8E9FE88"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.VehiclesModule.dll",
+      "bytes": 23320,
+      "sha256": "479B986102A3B1900C4E321C4AC8FAA9307F755B46C95B398273A6E159A9AD66"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.VFXModule.dll",
+      "bytes": 57624,
+      "sha256": "5DCE492C028B7253DAD401E1B123B3F7F60397C8E3427D02B679397323760A71"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.VideoModule.dll",
+      "bytes": 40728,
+      "sha256": "8C05B253A2E93A6F04F8C65B01662102262F92ABA03A375ECB32DF5398CF5EF1"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.VirtualTexturingModule.dll",
+      "bytes": 35096,
+      "sha256": "B0F518667D7AE1E8CB1A6B0CBFEC9DA33199CD41BF62DD839CE5A1B76B10F66E"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.VRModule.dll",
+      "bytes": 26392,
+      "sha256": "F11B0752F51A922A24D0527A820772F7E6DDFBE3403D9C20161F0E3B225CD2CE"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.WindModule.dll",
+      "bytes": 20248,
+      "sha256": "7C5F1AEA21897AEA3E862A7136C28DA796BE0880C9B4ED0B259834B062B2AFB0"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.XR.LegacyInputHelpers.dll",
+      "bytes": 23552,
+      "sha256": "5141B06580B92AA9DD7E8AC9E5BDBA6A2CBEE26457C91E17786E4691B04A57A3"
+    },
+    {
+      "path": "Jiangnan_Data/Managed/UnityEngine.XRModule.dll",
+      "bytes": 70424,
+      "sha256": "1383C1CCAE7E23A7C9DE9DAB69DA1E5216C69592152773F9541750B51A0426D2"
+    },
+    {
+      "path": "Jiangnan_Data/Resources/unity default resources",
+      "bytes": 1564256,
+      "sha256": "CFEC053F11E7933532225C8CFCA6989DAB5895D5F3A76A3CB1FEC61057D4CC22"
+    },
+    {
+      "path": "Jiangnan_Data/Resources/unity_builtin_extra",
+      "bytes": 422904,
+      "sha256": "9CFC21953677332426BFAACB3575BF276F842151BEF38E95D2636722F1C93AFF"
+    },
+    {
+      "path": "Jiangnan_Data/StreamingAssets/ThirdParty/NotoSansCJKsc-NOTICE.txt",
+      "bytes": 4552,
+      "sha256": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D"
+    },
+    {
+      "path": "Jiangnan_Data/UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json",
+      "bytes": 334,
+      "sha256": "9D4E0DECDE352EADAFAFDCE1CE4F3BE76AB4461B9DBEA6723E56C26A9115E18E"
+    },
+    {
+      "path": "MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll",
+      "bytes": 7896856,
+      "sha256": "5A15A65C458FE4939F7E3D422BAB7CF7CB79A73B3C12CDD31768B3A951B22808"
+    },
+    {
+      "path": "MonoBleedingEdge/EmbedRuntime/MonoPosixHelper.dll",
+      "bytes": 610584,
+      "sha256": "109C9976AB8A347BF1737155B183C585CCF61F536BDA2AC4A1536D927FED1C6A"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/browscap.ini",
+      "bytes": 311984,
+      "sha256": "4DDD50F31FB968F30BEDEFC253A46DC3F2890192D05CDAA9E0A64A056EEE807E"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/config",
+      "bytes": 3815,
+      "sha256": "5776169973A26A387B8B3E5C0F2301A7AB9A6DD7C7D3EFA22A96ABC47FBF8662"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/2.0/DefaultWsdlHelpGenerator.aspx",
+      "bytes": 60575,
+      "sha256": "751861040B69EA63A3827507B7C8DA9C7F549DC181C1C8AF4B7CA78CC97D710A"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/2.0/machine.config",
+      "bytes": 29066,
+      "sha256": "E91782A27FA39FC6C1D6EE8B08529F5D35052310D0006034B878EB04B8F2AF30"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/2.0/settings.map",
+      "bytes": 2622,
+      "sha256": "49C6160F9D54AF4270A3B4E997FC4A8301F79B9E2070118FA46DDBCBBC44F9A2"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/2.0/web.config",
+      "bytes": 11635,
+      "sha256": "CF2B54339E069B9E42F7D6795EECBF562C50C1011F4CA8F65F578FE52D97FF92"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/2.0/Browsers/Compat.browser",
+      "bytes": 1605,
+      "sha256": "8A1082057AC5681DCD4E9C227ED7FB8EB42AC1618963B5DE3B65739DD77E2741"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.0/DefaultWsdlHelpGenerator.aspx",
+      "bytes": 60575,
+      "sha256": "751861040B69EA63A3827507B7C8DA9C7F549DC181C1C8AF4B7CA78CC97D710A"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.0/machine.config",
+      "bytes": 33598,
+      "sha256": "E60AEC2C5115D65B3ACB3C55EA21576DBD770F579166C017125571E46AE560ED"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.0/settings.map",
+      "bytes": 2622,
+      "sha256": "CE1DB1AD8A9512073164E3ECCDC193F7EDA036E1A9733CAEC4635DE21B2865C8"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.0/web.config",
+      "bytes": 18802,
+      "sha256": "E38BB8CC68FE5B4EDECDFD288D094B9E8CED7629039B2A347682ABA0D8BD7492"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.0/Browsers/Compat.browser",
+      "bytes": 1605,
+      "sha256": "8A1082057AC5681DCD4E9C227ED7FB8EB42AC1618963B5DE3B65739DD77E2741"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx",
+      "bytes": 60575,
+      "sha256": "751861040B69EA63A3827507B7C8DA9C7F549DC181C1C8AF4B7CA78CC97D710A"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.5/machine.config",
+      "bytes": 34056,
+      "sha256": "EE950004B576FB28DC85F4B0435ED04BF96612DE2E8B53BE84D07AFE85A0DE6C"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.5/settings.map",
+      "bytes": 2622,
+      "sha256": "CE1DB1AD8A9512073164E3ECCDC193F7EDA036E1A9733CAEC4635DE21B2865C8"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.5/web.config",
+      "bytes": 18811,
+      "sha256": "C4CBDDD4FD9347B58CC5A72B36DC4BA1AD2BB699E65869D05CD3FB9865F0D824"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.5/Browsers/Compat.browser",
+      "bytes": 1605,
+      "sha256": "8A1082057AC5681DCD4E9C227ED7FB8EB42AC1618963B5DE3B65739DD77E2741"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/mconfig/config.xml",
+      "bytes": 25817,
+      "sha256": "0C56E34C69124510FA8C19E7B4C2CA6C1C4FF460AE19F798DD0CA035809E396D"
+    },
+    {
+      "path": "UserData/Models/4d64625a65a70362ea5403e691d948193676cacb56f9f541c368d03b88487049.pmodel",
+      "bytes": 26240377,
+      "sha256": "4D64625A65A70362EA5403E691D948193676CACB56F9F541C368D03B88487049"
+    },
+    {
+      "path": "UserData/Models/4e5d4b607357cfd243cf19a25112e00030e864a47b9260e04dbd140b5ce017e6.pmodel",
+      "bytes": 27117329,
+      "sha256": "4E5D4B607357CFD243CF19A25112E00030E864A47B9260E04DBD140B5CE017E6"
+    },
+    {
+      "path": "UserData/Models/6691d435c52fdb1d44d8bdeee2cd0ebad9d44da704b49aebf7a5812ea1db09eb.pmodel",
+      "bytes": 29461187,
+      "sha256": "6691D435C52FDB1D44D8BDEEE2CD0EBAD9D44DA704B49AEBF7A5812EA1DB09EB"
+    },
+    {
+      "path": "UserData/Models/ad98478d437f2c51031630500e824b4e1f0411ba1ee0ef1393acdd51273079c1.pmodel",
+      "bytes": 6069144,
+      "sha256": "AD98478D437F2C51031630500E824B4E1F0411BA1EE0EF1393ACDD51273079C1"
+    },
+    {
+      "path": "UserData/Models/e7ce81719c678f0526a7c12b9870cf641cad14b8db712522d1e95142674367e7.pmodel",
+      "bytes": 14154132,
+      "sha256": "E7CE81719C678F0526A7C12B9870CF641CAD14B8DB712522D1E95142674367E7"
+    },
+    {
+      "path": "UserData/Models/f397ba30155584ceb4363961c94c30ae35ac3785255adbcb9a1a0fd416d5c458.pmodel",
+      "bytes": 30144692,
+      "sha256": "F397BA30155584CEB4363961C94C30AE35AC3785255ADBCB9A1A0FD416D5C458"
+    },
+    {
+      "path": "Import-Models.cmd",
+      "bytes": 98,
+      "sha256": "C8CD7BAA344BBC91B873C953B9861A28788D0B8A4DB00B29A3CC014662A71F96"
+    },
+    {
+      "path": "Tools/Import-Model.cjs",
+      "bytes": 16892,
+      "sha256": "24DDA920D21721A9F4EEBF48CF917410BE95EE31083FBC20113DE4972122A9B8"
+    },
+    {
+      "path": ".agent_cache/assimpjs-0.0.10/assimpjs.js",
+      "bytes": 133435,
+      "sha256": "B9A7702A2156C2B060FB2BA1CF67A25BD2105B7F63774FF9E66AD91CE3E98FF1"
+    },
+    {
+      "path": ".agent_cache/assimpjs-0.0.10/assimpjs.wasm",
+      "bytes": 4046914,
+      "sha256": "4DEC0CD7963531FF8DF7F3E99665473454AD47E612A643C3C58F9602D2F08A41"
+    },
+    {
+      "path": ".agent_cache/assimpjs-0.0.10/license.assimp.txt",
+      "bytes": 3869,
+      "sha256": "DA978696800E69195B770670EDCC4597C002205723C5AE999B8541ACB2C83CD1"
+    },
+    {
+      "path": ".agent_cache/assimpjs-0.0.10/license.assimpjs.txt",
+      "bytes": 1091,
+      "sha256": "5FFAC3A19157F9EF35FD492F723F12310EF8AA49EB579CFFB510E808574FA19C"
+    },
+    {
+      "path": "Documents/ThirdPartyAssets.csv",
+      "bytes": 1828,
+      "sha256": "5F007F973B01CC1B57688FDA1B76F51120BF7C9B31B4820CF5A3AC1870824A35"
+    },
+    {
+      "path": "Documents/CustomModels.md",
+      "bytes": 6251,
+      "sha256": "75A76D369040ED3E6923B87BC03B3255A8E2788616D8C7CF71C38C54A50F36B6"
+    },
+    {
+      "path": "Documents/GardenModelSources.csv",
+      "bytes": 4550,
+      "sha256": "8061AE24ACB00FC760A5FBC2831CE66C85DC02B1A4398A7E13605DEA1411101F"
+    },
+    {
+      "path": "Documents/TestEvidence/Editor-v12-baseline.json",
+      "bytes": 126475,
+      "sha256": "42D8ED69D915AB9AEE8E8A73AD252AF5DED0D10B2185DA347043ED3347395252"
+    },
+    {
+      "path": "References/AssetLicenses/NotoSansCJKsc-NOTICE.txt",
+      "bytes": 4552,
+      "sha256": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D"
+    },
+    {
+      "path": "References/AssetLicenses/NotoSansCJKsc-OFL-1.1.txt",
+      "bytes": 4301,
+      "sha256": "6A73F9541C2DE74158C0E7CF6B0A58EF774F5A780BF191F2D7EC9CC53EFE2BF2"
+    },
+    {
+      "path": "References/AssetLicenses/NotoSansCJKsc-Provenance.md",
+      "bytes": 3399,
+      "sha256": "A7C6773A24544E0F9C26D6F66F95778BBA99FE83C156537A9866063382583098"
+    },
+    {
+      "path": "Documents/编辑器-G1-体验指南.md",
+      "bytes": 3368,
+      "sha256": "C909D3720D9C68B9B67E4932B81013F808DAFC4EED801B96335A9A5F1005A3DD"
+    },
+    {
+      "path": "Evidence/WindowsBuild.json",
+      "bytes": 71610,
+      "sha256": "15318922D034E70553C0CE94AD8FCEEB555657E673AA2DC69361FF1ABAF3CF84"
+    },
+    {
+      "path": "Evidence/AndroidBuild.json",
+      "bytes": 47253,
+      "sha256": "82266B392F2939FBFFFD79ED06A779B50652861EDE085AD7BF5E9E06383BE9AF"
+    },
+    {
+      "path": "Evidence/BuildParity.json",
+      "bytes": 3047,
+      "sha256": "E9F8E9373F950673CCE97625B7FF455178851E5F80ACB700F18A3188C1E87580"
+    },
+    {
+      "path": "Evidence/SyntheticWindowsRegression.json",
+      "bytes": 142621,
+      "sha256": "F9B8CFB7F8429EEBE5F9866192D551CA623F2E3B787DB16E5143CA842B442926"
+    },
+    {
+      "path": "Evidence/AndroidSignature.txt",
+      "bytes": 909,
+      "sha256": "CFB4082D862371D0B65A7C5DB42509A9711F2BFB9241A10FCBD17A54B4B011DA"
+    },
+    {
+      "path": "SOURCE-PROJECT-SHA256SUMS.txt",
+      "bytes": 26586,
+      "sha256": "86EBDA00EB9224AF584B3500C02E881AD24F9D09B8D0DECC0A575182481B2AE4"
+    },
+    {
+      "path": "Screenshots/MenuText.png",
+      "bytes": 55286,
+      "sha256": "DEF451DFC31E5592BF3FBBEB4FFDBCEAE72B0E2C437866FA9517545F393FFAA5"
+    },
+    {
+      "path": "Screenshots/PC-Connection.png",
+      "bytes": 207104,
+      "sha256": "7EA17D102C539BB0E3C4CEEC833FF78B8BD94725A0809E962D725E666B97602B"
+    },
+    {
+      "path": "Screenshots/PC-Drawer.png",
+      "bytes": 151247,
+      "sha256": "F2AE182F1CFE1492F03FBD387A27A32EB106A8E5A08C1A9904CB92E5E3D0B5F0"
+    },
+    {
+      "path": "Screenshots/PC-Imported.png",
+      "bytes": 289394,
+      "sha256": "79A7F86958073708D241298484B3DD4FD3DC2E5BE79FF1A38E943105A9FD6699"
+    },
+    {
+      "path": "Screenshots/PC-Library.png",
+      "bytes": 265946,
+      "sha256": "96C5BADC93E3547DF89FE466D386A4208F0DBC311D23758D7812B6939A2D911A"
+    },
+    {
+      "path": "Screenshots/PC-Properties.png",
+      "bytes": 386363,
+      "sha256": "D357EF7B0B8938896162483A03EC12D7CA3361580FD136CACB8FD5073A6C27B5"
+    },
+    {
+      "path": "Screenshots/PC-Work.png",
+      "bytes": 1031711,
+      "sha256": "98E7B06D2AEF1A3F4324D18770DDC6DFD52FBC00B2171F25B37831215B1AD4E5"
+    },
+    {
+      "path": "README_使用说明.md",
+      "bytes": 693,
+      "sha256": "415C015921D3623318F987923D22E9ABC6C5ACE68032656872FE8F8EE194533C"
+    },
+    {
+      "path": "BUILD_INFO.json",
+      "bytes": 669,
+      "sha256": "B4B48B50E108D9AB6E67DD3EAA89B8078B56345087A746D13E2FD7AB5DA7CC60"
+    }
+  ]
+}

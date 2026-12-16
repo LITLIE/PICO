@@ -1,0 +1,98 @@
+{
+  "capturedUtc": "2026-12-16T06:30:16.7933200Z",
+  "status": "PASSED_WINDOWS_PACKAGE_LOCAL_SAVE_EXIT_AND_FRESH_PROCESS_LOAD",
+  "scope": "Fresh Windows Player from a new .agent_tmp extraction; package-local save in process one, exit, load in process two. Not PICO, LAN, visible GUI, or performance acceptance.",
+  "freshPlayerDirectory": ".agent_tmp/final16-040912293/Fresh-G1",
+  "executableSha256": "9833CED143716DA20C76D90AB0E14F3416506EE7726C7EAEAB7DEA6DA030E41F",
+  "managedAssemblySha256": "6369DDCDC93F08AE717B4A579C6A0A5A7DC7C14A77F749677D3D45A0888C043F",
+  "expectedPackageLocalWorkRoot": ".agent_tmp/final16-040912293/Fresh-G1/UserData/Works",
+  "writeProcess": {
+    "action": "write",
+    "status": "PASSED",
+    "exitCode": 0,
+    "buildGuid": "d3116ef9f2f043338b0bc39b7a400275",
+    "dataRoot": "D:\\VR_PICO\\.agent_tmp\\final16-040912293\\Fresh-G1\\UserData\\Works",
+    "report": "Documents/TestEvidence/WindowsWorkRootSmoke/20261216T063003877Z/write.json",
+    "reportSha256": "7B97AEF8B6A16A1CC6E92C13DF67017FB0EBFDBD69F3D8B3C8A3B3870F803DB9",
+    "log": "Logs/WindowsWorkRootSmoke/20261216T063003877Z/write.log",
+    "logSha256": "CA2F90CDFB2B0AEABF27688888B8B41B7E8B05F75FEECF2D0CAC9E4A77BE9BCA",
+    "finalDocumentId": "a49a97dd337b47c197753bdf561abb4c",
+    "finalEpoch": "1abe4f34516f4e8595acf72a837b1b6c",
+    "entityCount": 42,
+    "exhibitionProducts": null,
+    "revision": 0
+  },
+  "readProcess": {
+    "action": "read",
+    "status": "PASSED",
+    "exitCode": 0,
+    "buildGuid": "d3116ef9f2f043338b0bc39b7a400275",
+    "dataRoot": "D:\\VR_PICO\\.agent_tmp\\final16-040912293\\Fresh-G1\\UserData\\Works",
+    "report": "Documents/TestEvidence/WindowsWorkRootSmoke/20261216T063003877Z/read.json",
+    "reportSha256": "B93DDE5269411DF794AEE545023AE643950E58BBB0A4FB75D55B4202D5626042",
+    "log": "Logs/WindowsWorkRootSmoke/20261216T063003877Z/read.log",
+    "logSha256": "1745F3BA380E62A4E1A124B6E82C8ABE6627F913634BB24C9E95988049FC2143",
+    "finalDocumentId": "a49a97dd337b47c197753bdf561abb4c",
+    "finalEpoch": "482d8c265688484582b49868bf0c20dd",
+    "entityCount": 42,
+    "exhibitionProducts": null,
+    "revision": 0
+  },
+  "bundledFilesBeforeWrite": [],
+  "packageLocalFilesAfterWrite": [
+    {
+      "path": "00000000000000000000000000000001/manifest.json",
+      "bytes": 167,
+      "sha256": "0EC0284379414CDA1AE5C210F23E9543D3591DF46D8551F69B2F98001B04DD6C"
+    },
+    {
+      "path": "00000000000000000000000000000001/scene.json",
+      "bytes": 19091,
+      "sha256": "1DB3D3B5EACC2431EEF209E40357F525CEABE5F179DEF4350A293DBE06DEDAD3"
+    }
+  ],
+  "packageLocalFilesAfterRead": [
+    {
+      "path": "00000000000000000000000000000001/manifest.json",
+      "bytes": 167,
+      "sha256": "0EC0284379414CDA1AE5C210F23E9543D3591DF46D8551F69B2F98001B04DD6C"
+    },
+    {
+      "path": "00000000000000000000000000000001/scene.json",
+      "bytes": 19091,
+      "sha256": "1DB3D3B5EACC2431EEF209E40357F525CEABE5F179DEF4350A293DBE06DEDAD3"
+    }
+  ],
+  "formalWorkSlotUnchanged": true,
+  "formalWorkSlotBefore": [
+    {
+      "path": "00000000000000000000000000000001/manifest.json",
+      "bytes": 167,
+      "sha256": "B5940BF26A5E8C1224B2180727979D4F74291AFB5376A45E6D6E3A6712B677C0"
+    },
+    {
+      "path": "00000000000000000000000000000001/scene.json",
+      "bytes": 7171,
+      "sha256": "14ED657009CD88BB58D196CC51600D36D436BAC0925EEC51F71851200F3B71CB"
+    }
+  ],
+  "formalWorkSlotAfter": [
+    {
+      "path": "00000000000000000000000000000001/manifest.json",
+      "bytes": 167,
+      "sha256": "B5940BF26A5E8C1224B2180727979D4F74291AFB5376A45E6D6E3A6712B677C0"
+    },
+    {
+      "path": "00000000000000000000000000000001/scene.json",
+      "bytes": 7171,
+      "sha256": "14ED657009CD88BB58D196CC51600D36D436BAC0925EEC51F71851200F3B71CB"
+    }
+  ],
+  "ownedPids": [
+    14716,
+    12596
+  ],
+  "ownedProcessesRemaining": 0,
+  "externalWriteAudit": "Project-controlled logs, reports, TEMP/TMP and test work data target D:\\VR_PICO; no full Unity/driver/OS external metadata audit was performed.",
+  "failure": null
+}

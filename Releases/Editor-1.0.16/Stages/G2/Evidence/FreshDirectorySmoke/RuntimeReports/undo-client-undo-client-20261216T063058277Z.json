@@ -1,0 +1,63 @@
+{
+    "role": "undo-client",
+    "buildGuid": "8f03eeb851e54e34ac5fa697419a1229",
+    "unity": "2022.3.34f1c1",
+    "startedUtc": "2026-12-16T06:30:53.1643224Z",
+    "finishedUtc": "2026-12-16T06:30:58.2764619Z",
+    "evidenceKind": "Two actual Windows Players over loopback TCP; not PICO, LAN, OS input, or performance verification",
+    "status": "PASSED",
+    "error": "",
+    "finalState": {
+        "schemaVersion": 1,
+        "documentId": "eeeeb708ab37489bbfe16bb400303dc2",
+        "documentEpoch": "78f10784a3084698be1d3e1a995577f1",
+        "revision": 3,
+        "templateId": "graybox",
+        "templateVersion": 1,
+        "environmentPreset": "neutral",
+        "tiles": [],
+        "entities": [
+            {
+                "entityId": "1b2b3823d16e46ce80e3dfdbd3257e02",
+                "assetId": "builtin.graybox.cube",
+                "entityVersion": 2,
+                "transform": {
+                    "positionMeters": {
+                        "x": -1.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "yawDegrees": 15.0,
+                    "uniformScale": 1.0
+                }
+            },
+            {
+                "entityId": "164c47c4adb24d6bb063087c1fafa184",
+                "assetId": "builtin.yard.rock-b",
+                "entityVersion": 1,
+                "transform": {
+                    "positionMeters": {
+                        "x": 1.0,
+                        "y": 0.0,
+                        "z": 1.0
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0
+                }
+            }
+        ]
+    },
+    "checks": [
+        "real loopback handshake starts with the same one-cube revision-zero snapshot",
+        "client lease renewals retain the participant identity over the room protocol",
+        "remote create and two leased transforms receive authoritative acknowledgements",
+        "two consecutive remote undo requests use fresh snapshot versions and restore both transforms",
+        "remote delete undo sends expected version zero and restores the same ID at version six",
+        "client receives PC ownership and a competing acquire refusal names the owner",
+        "PC lease acquire and formal-edit release are broadcast to the connected participant",
+        "host later edit prevents remote undo; refusal preserves revision and local target",
+        "WorkReplaced changes epoch and clears confirmed undo targets and last acknowledgement",
+        "disconnect and fresh join preserve the work but clear previous participant undo targets",
+        "post-rejoin two-way commits converge to the deterministic revision-three final snapshot"
+    ]
+}

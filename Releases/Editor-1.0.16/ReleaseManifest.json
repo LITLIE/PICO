@@ -1,0 +1,1552 @@
+{
+  "product": "咫尺江南",
+  "version": "1.0.16",
+  "createdUtc": "2026-12-16T07:12:35.2643553Z",
+  "unity": "2022.3.34f1c1",
+  "status": "SOFTWARE_DELIVERED_PHYSICAL_ACCEPTANCE_BY_USER",
+  "stages": [
+    {
+      "id": "G1",
+      "versionCode": 13,
+      "sourceFiles": 226,
+      "windowsBuildGuid": "d3116ef9f2f043338b0bc39b7a400275",
+      "androidBuildGuid": "d22327ed546743f6ad07807d90a61409",
+      "windows": "Stages/G1/Jiangnan-Windows-G1.zip",
+      "apk": "Stages/G1/Jiangnan-PICO-G1-ARM64.apk",
+      "source": "Stages/G1/Jiangnan-Unity-G1.zip",
+      "evidence": "Stages/G1/Evidence"
+    },
+    {
+      "id": "G2",
+      "versionCode": 14,
+      "sourceFiles": 240,
+      "windowsBuildGuid": "8f03eeb851e54e34ac5fa697419a1229",
+      "androidBuildGuid": "42d75be995314e59b36b8adc1326d30f",
+      "windows": "Stages/G2/Jiangnan-Windows-G2.zip",
+      "apk": "Stages/G2/Jiangnan-PICO-G2-ARM64.apk",
+      "source": "Stages/G2/Jiangnan-Unity-G2.zip",
+      "evidence": "Stages/G2/Evidence"
+    },
+    {
+      "id": "G3",
+      "versionCode": 15,
+      "sourceFiles": 250,
+      "windowsBuildGuid": "220340256e204b348960ef9bb5a20a3d",
+      "androidBuildGuid": "ba2a302284b248d9a75ac250e5fd5576",
+      "windows": "Stages/G3/Jiangnan-Windows-G3.zip",
+      "apk": "Stages/G3/Jiangnan-PICO-G3-ARM64.apk",
+      "source": "Stages/G3/Jiangnan-Unity-G3.zip",
+      "evidence": "Stages/G3/Evidence"
+    },
+    {
+      "id": "G4",
+      "versionCode": 16,
+      "sourceFiles": 260,
+      "windowsBuildGuid": "4a1f148405a94de79f7a7be71a875b25",
+      "androidBuildGuid": "104f4e3daac54d649e5ffb17d8d53f94",
+      "windows": "Jiangnan-Windows-1.0.16.zip",
+      "apk": "Jiangnan-PICO-1.0.16-ARM64.apk",
+      "source": "Jiangnan-Unity-1.0.16.zip",
+      "evidence": "Evidence"
+    }
+  ],
+  "artifacts": [
+    {
+      "stage": "G1",
+      "kind": "windows",
+      "path": "Stages/G1/Jiangnan-Windows-G1.zip",
+      "bytes": 198656430,
+      "sha256": "E592618ECE3CB2BAE86BC681B3895887966D932DC67378BBA1DBC3B14DFFBE61"
+    },
+    {
+      "stage": "G1",
+      "kind": "apk",
+      "path": "Stages/G1/Jiangnan-PICO-G1-ARM64.apk",
+      "bytes": 53108730,
+      "sha256": "1BCD174EAB026C3EFDCCFE3AD7D3F847A670096C4E8747A8E0877E57FB3D971D"
+    },
+    {
+      "stage": "G1",
+      "kind": "source",
+      "path": "Stages/G1/Jiangnan-Unity-G1.zip",
+      "bytes": 17824039,
+      "sha256": "909B89DACE84C7961B57A39210DC41B88A76F19F87D774674AA517941F03123F"
+    },
+    {
+      "stage": "G2",
+      "kind": "windows",
+      "path": "Stages/G2/Jiangnan-Windows-G2.zip",
+      "bytes": 199895813,
+      "sha256": "CABD47E00D10C036D4885A2CF8B591A6018CD1EEAE3C9ACCDE735272CC769B79"
+    },
+    {
+      "stage": "G2",
+      "kind": "apk",
+      "path": "Stages/G2/Jiangnan-PICO-G2-ARM64.apk",
+      "bytes": 53468956,
+      "sha256": "A4CD74A25958CEF66D92926A60C7FE4C0CF7A51078D39D30D2BF850B152A8C2E"
+    },
+    {
+      "stage": "G2",
+      "kind": "source",
+      "path": "Stages/G2/Jiangnan-Unity-G2.zip",
+      "bytes": 22084517,
+      "sha256": "BC8D582842148BB615D43186CCF14AED1F519F368A76B6D0DE922B98DF6ED909"
+    },
+    {
+      "stage": "G3",
+      "kind": "windows",
+      "path": "Stages/G3/Jiangnan-Windows-G3.zip",
+      "bytes": 201920080,
+      "sha256": "51164C24EA60ABC5F6F1A3AE65B22C59D2347265D8764C966B3FA9AB0D2F9E77"
+    },
+    {
+      "stage": "G3",
+      "kind": "apk",
+      "path": "Stages/G3/Jiangnan-PICO-G3-ARM64.apk",
+      "bytes": 53763580,
+      "sha256": "D7F91A315974034C1E1EF7DBFDE13612371D09BDAD37429DC375D26BE9C10015"
+    },
+    {
+      "stage": "G3",
+      "kind": "source",
+      "path": "Stages/G3/Jiangnan-Unity-G3.zip",
+      "bytes": 22126568,
+      "sha256": "0673A4D0D15AAAD5906DFDF476D89E8AD3DF0A71685897DD0588DD24AA49D0CF"
+    },
+    {
+      "stage": "G4",
+      "kind": "windows",
+      "path": "Jiangnan-Windows-1.0.16.zip",
+      "bytes": 207712116,
+      "sha256": "CBA0FB71D68481953C69BE22E19D7D20A2F09184E4B26EF06C545B5E8BA78612"
+    },
+    {
+      "stage": "G4",
+      "kind": "apk",
+      "path": "Jiangnan-PICO-1.0.16-ARM64.apk",
+      "bytes": 53852888,
+      "sha256": "6B6DAD68F6B5643554B630616007DB720F12E12A5AA3E448E74D718595EFEDC5"
+    },
+    {
+      "stage": "G4",
+      "kind": "source",
+      "path": "Jiangnan-Unity-1.0.16.zip",
+      "bytes": 277701975,
+      "sha256": "E92C2C2864FF37DC869EF48A709E15AFE3F0DB4F0A86E4044B705843B91E2126"
+    }
+  ],
+  "files": [
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/manifest.json",
+      "bytes": 161,
+      "sha256": "859A9A5641ADE2C6D6D1776D87C712D7DB33C3DB9600620B07EEC42035AA1CA4"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/scene.json",
+      "bytes": 5307,
+      "sha256": "AA395F01CB40C550A5D8FEA9E20BCE72FAE5AD90A40D77B9E6832D25693154A9"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-03ccca5356af4d3bf5d4c766167bf3d0977e7e790f8f48520e6f3a5c2e8c53f1.json",
+      "bytes": 4193,
+      "sha256": "03CCCA5356AF4D3BF5D4C766167BF3D0977E7E790F8F48520E6F3A5C2E8C53F1"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-08fc67fc13b4db6b0654c1fdca546ebe534ebf4db39ec16edd2096eb0ced32cf.json",
+      "bytes": 2883,
+      "sha256": "08FC67FC13B4DB6B0654C1FDCA546EBE534EBF4DB39EC16EDD2096EB0CED32CF"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-2aac83ef36061d66bdb3b634e50381c3336be6eee464b659551eee27f8d7ce65.json",
+      "bytes": 2883,
+      "sha256": "2AAC83EF36061D66BDB3B634E50381C3336BE6EEE464B659551EEE27F8D7CE65"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-2f16545f55e61681619d60492ecd9fcdbb206cea0de854364cac8d97325cd829.json",
+      "bytes": 1634,
+      "sha256": "2F16545F55E61681619D60492ECD9FCDBB206CEA0DE854364CAC8D97325CD829"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-5e3a7f8ca03e0059e25f3bbf1f1391fa2180b3f5b66851e92eb8aaf1422a8b8b.json",
+      "bytes": 4216,
+      "sha256": "5E3A7F8CA03E0059E25F3BBF1F1391FA2180B3F5B66851E92EB8AAF1422A8B8B"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-6a484d045353f9a86087cce8d6ea61348252c6989aee91634b0a1779110ee9ae.json",
+      "bytes": 2948,
+      "sha256": "6A484D045353F9A86087CCE8D6EA61348252C6989AEE91634B0A1779110EE9AE"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-6cb8b94bff066b71b663af2fec55f61842c74096d3bf1f02ac0a231db3b9bba0.json",
+      "bytes": 2948,
+      "sha256": "6CB8B94BFF066B71B663AF2FEC55F61842C74096D3BF1F02AC0A231DB3B9BBA0"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-8e12c56aecec857f0f61b7eb2a6ec78d6b86143e61b4f9caf9215bf9e017cba2.json",
+      "bytes": 5488,
+      "sha256": "8E12C56AECEC857F0F61B7EB2A6EC78D6B86143E61B4F9CAF9215BF9E017CBA2"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-9f8d35e29f9b73b301a5e527f87ece5304690957cda5df482075b8e47319602b.json",
+      "bytes": 10573,
+      "sha256": "9F8D35E29F9B73B301A5E527F87ECE5304690957CDA5DF482075B8E47319602B"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-ab42e3e2bc7c8a69405de302cfc01520f2dc8666d2a2d8f8991cb281f168753a.json",
+      "bytes": 8197,
+      "sha256": "AB42E3E2BC7C8A69405DE302CFC01520F2DC8666D2A2D8F8991CB281F168753A"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-b162709c4dc994bdfaa8be245b200c7679db9c3573f9d8811b402f914e922559.json",
+      "bytes": 4179,
+      "sha256": "B162709C4DC994BDFAA8BE245B200C7679DB9C3573F9D8811B402F914E922559"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-bccdb1eee6c2cab0197877af3f7aababf11d4b910f5612ea6d22c1b357f39a2e.json",
+      "bytes": 1632,
+      "sha256": "BCCDB1EEE6C2CAB0197877AF3F7AABABF11D4B910F5612EA6D22C1B357F39A2E"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-bfa676dc61a714969d4a95ac5b4608378f58928e8ea5724180bec13629101f8e.json",
+      "bytes": 6825,
+      "sha256": "BFA676DC61A714969D4A95AC5B4608378F58928E8EA5724180BEC13629101F8E"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-c9b68ef10ddaa89bbedbabb0b940e262cccbe12ecb8f8af02915a12559d84054.json",
+      "bytes": 10718,
+      "sha256": "C9B68EF10DDAA89BBEDBABB0B940E262CCCBE12ECB8F8AF02915A12559D84054"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-c9d1dfc1508c1a08e48066a21fc6173703778d220156a82b4921f404740b91c6.json",
+      "bytes": 4211,
+      "sha256": "C9D1DFC1508C1A08E48066A21FC6173703778D220156A82B4921F404740B91C6"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-dc50551188df5998440bd8759dca60f405d48eef71b9a0284fbf2b6560007c8a.json",
+      "bytes": 10606,
+      "sha256": "DC50551188DF5998440BD8759DCA60F405D48EEF71B9A0284FBF2B6560007C8A"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-f56d245c35215b4f1eec301e00f40e0702cfa964f8b648b82f87599dc4fdfe7d.json",
+      "bytes": 2991,
+      "sha256": "F56D245C35215B4F1EEC301E00F40E0702CFA964F8B648B82F87599DC4FDFE7D"
+    },
+    {
+      "path": "Demo/UserData/Works/00000000000000000000000000000003/tile-fec725b5d6d15e6edc1dac17e16598d494aaf59792fa2992692eb4155ee2cd9e.json",
+      "bytes": 5435,
+      "sha256": "FEC725B5D6D15E6EDC1DAC17E16598D494AAF59792FA2992692EB4155EE2CD9E"
+    },
+    {
+      "path": "Documents/编辑器-1.0.16-已知问题.md",
+      "bytes": 1443,
+      "sha256": "80EED5FC18DDD3A8040EDFFA6DF0AF48E6FB50945CE574266B7369C4ACB68A6D"
+    },
+    {
+      "path": "Documents/编辑器-G1-体验指南.md",
+      "bytes": 3368,
+      "sha256": "C909D3720D9C68B9B67E4932B81013F808DAFC4EED801B96335A9A5F1005A3DD"
+    },
+    {
+      "path": "Documents/编辑器-G2-体验指南.md",
+      "bytes": 2832,
+      "sha256": "8C6956FFC2FB6F895FBD76B2ABCA613F03EDC320513B60314EC60D58CB94A9E9"
+    },
+    {
+      "path": "Documents/编辑器-G3-体验指南.md",
+      "bytes": 3321,
+      "sha256": "945EA650375099EF81132A25299D89961C6872B5CFD43B6B426C0DEBD916C833"
+    },
+    {
+      "path": "Documents/编辑器-G4-体验指南.md",
+      "bytes": 5482,
+      "sha256": "DE10725F27FDDE800B49E7DD7A55FD9FE179C50EA3F33AF9A3E8FB7CE7A7C74F"
+    },
+    {
+      "path": "Documents/测试报告.md",
+      "bytes": 9365,
+      "sha256": "A085B25661A15BF5204BF17EA75EEEAD7C5B1A1784943A84F02D312288FD70CB"
+    },
+    {
+      "path": "Documents/使用说明.md",
+      "bytes": 3187,
+      "sha256": "1940AD4A0FA427AE88236B0723BFEDD3CEECEB679EA4649902A1167BAAF2BF92"
+    },
+    {
+      "path": "Documents/文化互动-来源与简化.md",
+      "bytes": 2602,
+      "sha256": "46AEF476015897E3633734F46101FE32900458D55F6DE7CC5B24EBB770519B1F"
+    },
+    {
+      "path": "Documents/CustomModels.md",
+      "bytes": 6251,
+      "sha256": "75A76D369040ED3E6923B87BC03B3255A8E2788616D8C7CF71C38C54A50F36B6"
+    },
+    {
+      "path": "Documents/GardenModelSources.csv",
+      "bytes": 4550,
+      "sha256": "8061AE24ACB00FC760A5FBC2831CE66C85DC02B1A4398A7E13605DEA1411101F"
+    },
+    {
+      "path": "Documents/PICO-1.0.16-人工验收表.md",
+      "bytes": 3792,
+      "sha256": "35D1C6CA787040B962485AA11957247109F69960A6F806DAD1646FE19AFBF148"
+    },
+    {
+      "path": "Documents/TestEvidence/Editor-v12-baseline.json",
+      "bytes": 126475,
+      "sha256": "42D8ED69D915AB9AEE8E8A73AD252AF5DED0D10B2185DA347043ED3347395252"
+    },
+    {
+      "path": "Documents/ThirdPartyAssets.csv",
+      "bytes": 1828,
+      "sha256": "5F007F973B01CC1B57688FDA1B76F51120BF7C9B31B4820CF5A3AC1870824A35"
+    },
+    {
+      "path": "Evidence/AndroidBadging.txt",
+      "bytes": 1046,
+      "sha256": "C0FC4D4ABFCFC2C86C096EF5CB80E4D41C6325D4D704F1DD44B32C19C7C92743"
+    },
+    {
+      "path": "Evidence/AndroidBuild.json",
+      "bytes": 53779,
+      "sha256": "13AC360CE30A06C80828D6ACC43BFB19840940EC26637BD28108CCACC9562ED9"
+    },
+    {
+      "path": "Evidence/AndroidManifest.txt",
+      "bytes": 5891,
+      "sha256": "B59485B4B481A523EBF3FC03431C063D7B6810E1FA4D7ABB33FCEC672F52B076"
+    },
+    {
+      "path": "Evidence/AndroidSignature.txt",
+      "bytes": 909,
+      "sha256": "CFB4082D862371D0B65A7C5DB42509A9711F2BFB9241A10FCBD17A54B4B011DA"
+    },
+    {
+      "path": "Evidence/AndroidV12Signature.txt",
+      "bytes": 909,
+      "sha256": "CFB4082D862371D0B65A7C5DB42509A9711F2BFB9241A10FCBD17A54B4B011DA"
+    },
+    {
+      "path": "Evidence/BuildAuthorizationScope.md",
+      "bytes": 2693,
+      "sha256": "BB9F19457DABFDE6AE6786E24C5557646BAC8EA06DFF0C4C12BD242E88F0A0EB"
+    },
+    {
+      "path": "Evidence/BuildLogs/Build-20261216T040912293Z.log",
+      "bytes": 1178264,
+      "sha256": "A2267DC5850AF8A0C2D37CE6C1AD7674BAEF8B7D070245CA4A663B5A7F8F8348"
+    },
+    {
+      "path": "Evidence/BuildLogs/Player-20261216T040912293Z.log",
+      "bytes": 21854,
+      "sha256": "EAADAC2B84217128BD9D172AF6DD4D98D330EF95C7EB479A698348BD4E94BB72"
+    },
+    {
+      "path": "Evidence/BuildLogs/Unity-PICO-GardenRoom-20261216T042543945Z.log",
+      "bytes": 540932,
+      "sha256": "8D5A338096C4EB2A078B08553C287E82CF8CFCB86AE14BA9D05F0419954859BA"
+    },
+    {
+      "path": "Evidence/BuildLogs/Unity-PICO-GardenRoom-Prepare-20261216T042543945Z.log",
+      "bytes": 1211440,
+      "sha256": "8C0B04AD9CDF9679E70CF1B8EBD46CAB74F5842188502B4D163DE6153F7F61A4"
+    },
+    {
+      "path": "Evidence/BuildLogs/Unity-Windows-Clean-SettingsExcluded-20261216T042100864Z.log",
+      "bytes": 1170938,
+      "sha256": "2E245E4B03FCFA8A6C26EEADD8A51F4CD8DC4FB95E2335A628067B686D1B0CA9"
+    },
+    {
+      "path": "Evidence/BuildParity.json",
+      "bytes": 3049,
+      "sha256": "D4ACE45261545AA772AF00CBC0979D92F959DD88BCA8EF9759614FEBA8D0CF6B"
+    },
+    {
+      "path": "Evidence/CurrentWorkspaceBinding.json",
+      "bytes": 297,
+      "sha256": "2E5A9CED7BBBB77CB0D778F47EEDD8724DE040E7B17D22FC755EDF6301358D04"
+    },
+    {
+      "path": "Evidence/DocumentationLinks.json",
+      "bytes": 44,
+      "sha256": "F012FE06C0FBD04D94AD017BC46F6FD5C66A96CF3243AA8AA64D5C5839BD78D8"
+    },
+    {
+      "path": "Evidence/Editor-v16-Compile.json",
+      "bytes": 31885,
+      "sha256": "9E6A15EE3AA6FA7379D8C071EA7B7713A644F28148F3AC1F00E3A9F148EA5BFE"
+    },
+    {
+      "path": "Evidence/Editor-v16-EditorCompile.json",
+      "bytes": 84202,
+      "sha256": "B23AFD5DBB49258ED83F458D9E52FE543DB7B0CE5F0BE9173C216F2D7A8142D0"
+    },
+    {
+      "path": "Evidence/Editor-v16-FinalCore.json",
+      "bytes": 20791,
+      "sha256": "0509EAD09845427A0FDAB3743D9B9C6808486D93F69997F8CA9A88D227FC63EC"
+    },
+    {
+      "path": "Evidence/ExternalWriteAudit.json",
+      "bytes": 6506,
+      "sha256": "8050A309B1B934DAC79295D0D9BC3C69E2812B8BDFD30441B42E629822C0CE27"
+    },
+    {
+      "path": "Evidence/FreshDirectorySmoke/FreshDirectorySmoke.json",
+      "bytes": 9106,
+      "sha256": "4B0A068D7C209ACB7A87910718D776E350D2BF8BD3B62E8CF6AD33920C0E19E8"
+    },
+    {
+      "path": "Evidence/FreshDirectorySmoke/PlayerLogs/offline-editor-20261216T061949228Z.log",
+      "bytes": 13799,
+      "sha256": "61E4357614CB6D4CBCF39CA9B97B983963DE5C90A1EF45FB472FD793FF423A5D"
+    },
+    {
+      "path": "Evidence/FreshDirectorySmoke/PlayerLogs/sync-client-20261216T061949228Z.log",
+      "bytes": 13944,
+      "sha256": "055764FDBAF8C6200A8F687BF14411AAD6AD894AB6B79802B9AB0F29A765B67B"
+    },
+    {
+      "path": "Evidence/FreshDirectorySmoke/PlayerLogs/sync-host-20261216T061949228Z.log",
+      "bytes": 14013,
+      "sha256": "561D8979658ED1A402C5A163E474B5D626FCA0CA4B839CDEBC6E7DF45428D714"
+    },
+    {
+      "path": "Evidence/FreshDirectorySmoke/PlayerLogs/undo-client-20261216T061949228Z.log",
+      "bytes": 13950,
+      "sha256": "BC3E3697EAF6B067C41343A010DAA01AB2D2EBD5EF4ED1AF9451651124F4546E"
+    },
+    {
+      "path": "Evidence/FreshDirectorySmoke/PlayerLogs/undo-host-20261216T061949228Z.log",
+      "bytes": 14027,
+      "sha256": "CD4BD6B2EC8A96375B66015BB0A2AF86C709C93AB6C454BB94728D13B641570D"
+    },
+    {
+      "path": "Evidence/FreshDirectorySmoke/RuntimeReports/offline-editor-Editor-20261216T061956189Z.json",
+      "bytes": 64444,
+      "sha256": "66353EC0669015E37FA7DCD332021A0239F9DA485D5880655794F8F9E892C477"
+    },
+    {
+      "path": "Evidence/FreshDirectorySmoke/RuntimeReports/sync-client-client-20261216T062014002Z.json",
+      "bytes": 2544,
+      "sha256": "39890F037E2F20F2FD45A003F24C3E71F6FAE6AE58CED0C4E908B59AF597670A"
+    },
+    {
+      "path": "Evidence/FreshDirectorySmoke/RuntimeReports/sync-host-host-20261216T062013000Z.json",
+      "bytes": 2669,
+      "sha256": "234F7788B38C6ACE81CCEB8E4C54A5FC630754550751969F332F6C68A0A9578C"
+    },
+    {
+      "path": "Evidence/FreshDirectorySmoke/RuntimeReports/undo-client-undo-client-20261216T062031871Z.json",
+      "bytes": 4720,
+      "sha256": "0F1C3A96C92B6F1D16D22E486897BC4A84D78AF89E57FE226778CC9ABA384DD8"
+    },
+    {
+      "path": "Evidence/FreshDirectorySmoke/RuntimeReports/undo-host-undo-host-20261216T062032870Z.json",
+      "bytes": 4164,
+      "sha256": "4595C80F62E377CC0D78EA934BA8E5B69CBE2D4C94A6A8EF320912CDE1BD3E46"
+    },
+    {
+      "path": "Evidence/ImportRoundTrip.json",
+      "bytes": 1625,
+      "sha256": "EA1C6258CA6292F7B98E57FE6EE2989E6CCF27FE45E80BF7E675889933DF5E14"
+    },
+    {
+      "path": "Evidence/NormalEntry/HiddenEntry.json",
+      "bytes": 850,
+      "sha256": "60B169B6C48BC2DEBA714EF14DA4FA055EA6B5BCFBE13259C8E131B9F1502F49"
+    },
+    {
+      "path": "Evidence/NormalEntry/Launch.json",
+      "bytes": 776,
+      "sha256": "BBC46E51952FFF5B971C80A77971A0AD2DD1740CFB45DF2CE15416E1BF34B733"
+    },
+    {
+      "path": "Evidence/NormalEntry/ObservedStartup.png",
+      "bytes": 52266,
+      "sha256": "9FC0D5B3B794AF9EC59C1A53285415288B5B1437B56928B97E0734201E12F8A3"
+    },
+    {
+      "path": "Evidence/NormalEntry/Player.log",
+      "bytes": 1532,
+      "sha256": "AC0D03125231A9E57C0052DED44BC1E7A8D4557BFE1AAF2863D20AF03F0153B1"
+    },
+    {
+      "path": "Evidence/NormalEntry/VisibleLaunch.json",
+      "bytes": 930,
+      "sha256": "3A7505F9EB72D5752E1ED08C0CE21030EA9336513F6880133E3A28472E50A00C"
+    },
+    {
+      "path": "Evidence/NormalEntry/VisiblePlayer.log",
+      "bytes": 1532,
+      "sha256": "8E7715987C958202167C6C7C9D107DC7DFBB6FCF66A51396144894FF3E89A91C"
+    },
+    {
+      "path": "Evidence/NormalEntry/VisualObservation.json",
+      "bytes": 724,
+      "sha256": "EAE9D0B43DD1B1B91EEF0B21D59CB7E5795FE2F5A9B77CBE30A38478DBA0295D"
+    },
+    {
+      "path": "Evidence/NormalStartup.json",
+      "bytes": 260,
+      "sha256": "9F29DC0D427FE4A3B50AF12420EF32E0FE0950407AB2ED18A390EA7F4A80DDDF"
+    },
+    {
+      "path": "Evidence/Storage/Acceptance.json",
+      "bytes": 18613,
+      "sha256": "106C2388841976194DE543D6EF7993B8B4057E4108796774DBC8B83B803F9D35"
+    },
+    {
+      "path": "Evidence/Storage/Logs/read.log",
+      "bytes": 13808,
+      "sha256": "1717E26909EC75DC83C658969ECC439D697961AE8CED7E1044A149AE98CC60E6"
+    },
+    {
+      "path": "Evidence/Storage/Logs/write.log",
+      "bytes": 13809,
+      "sha256": "BD42D780160699821E955A5035FB1E711DBEE0201CE22086152EFF4D9B858943"
+    },
+    {
+      "path": "Evidence/Storage/read.json",
+      "bytes": 62044,
+      "sha256": "6DADD4D076D263F8C2F274C544BECC79A8E081CC3780D461211A3F2522CB3C73"
+    },
+    {
+      "path": "Evidence/Storage/write.json",
+      "bytes": 62045,
+      "sha256": "F49A1F8F441BC308A35F2524F114A3F9BA943593A715DB4482EEFAAC1C30CE0F"
+    },
+    {
+      "path": "Evidence/SyntheticWindowsRegression.json",
+      "bytes": 188528,
+      "sha256": "E50014C1DB8EEEC2786544D07E47DFB90D8C509A65E129A71CCF8F7BB375BE67"
+    },
+    {
+      "path": "Evidence/Telemetry.json",
+      "bytes": 8049,
+      "sha256": "3EB77113F320E5F9ECA0B78B2BB4ACFB7AC69CFB1127BA8B89F4064E178894A2"
+    },
+    {
+      "path": "Evidence/TemporaryCleanup.json",
+      "bytes": 2373,
+      "sha256": "6F85D371C917C8FF7BE281B97C04A6DC7F372E1973C2C89E4AAFA234ACFFD976"
+    },
+    {
+      "path": "Evidence/Unity-XrViewSmoke-Request.md",
+      "bytes": 5657,
+      "sha256": "9151996C978DF7B03223AC6E1840B885D730073BB4A70FC2119946E5DED42BFF"
+    },
+    {
+      "path": "Evidence/UnitySourceInventory.json",
+      "bytes": 58810,
+      "sha256": "241473F1418675505C4EFD70A2249CCF2354AA9B3BABF3D349C08167ACF87878"
+    },
+    {
+      "path": "Evidence/WindowsBuild.json",
+      "bytes": 78133,
+      "sha256": "C2D8A27485424DE7ACBCCD0DE296B5EA9D6DD24DA3E2B5F68916FFD3E152AF25"
+    },
+    {
+      "path": "Evidence/WindowsPackage.json",
+      "bytes": 43035,
+      "sha256": "C308B3640D3E5A2E71B364314358127ED54487D30E51F0B77E47E53C5B93269C"
+    },
+    {
+      "path": "Jiangnan-PICO-1.0.16-ARM64.apk",
+      "bytes": 53852888,
+      "sha256": "6B6DAD68F6B5643554B630616007DB720F12E12A5AA3E448E74D718595EFEDC5"
+    },
+    {
+      "path": "Jiangnan-Unity-1.0.16.zip",
+      "bytes": 277701975,
+      "sha256": "E92C2C2864FF37DC869EF48A709E15AFE3F0DB4F0A86E4044B705843B91E2126"
+    },
+    {
+      "path": "Jiangnan-Windows-1.0.16.zip",
+      "bytes": 207712116,
+      "sha256": "CBA0FB71D68481953C69BE22E19D7D20A2F09184E4B26EF06C545B5E8BA78612"
+    },
+    {
+      "path": "README_交付.md",
+      "bytes": 1498,
+      "sha256": "84858952F6F9C7B3B82A87084D31B227F05CD1CD0300E9D994D6E154E3202B23"
+    },
+    {
+      "path": "References/AssetLicenses/NotoSansCJKsc-NOTICE.txt",
+      "bytes": 4552,
+      "sha256": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D"
+    },
+    {
+      "path": "References/AssetLicenses/NotoSansCJKsc-OFL-1.1.txt",
+      "bytes": 4301,
+      "sha256": "6A73F9541C2DE74158C0E7CF6B0A58EF774F5A780BF191F2D7EC9CC53EFE2BF2"
+    },
+    {
+      "path": "References/AssetLicenses/NotoSansCJKsc-Provenance.md",
+      "bytes": 3399,
+      "sha256": "A7C6773A24544E0F9C26D6F66F95778BBA99FE83C156537A9866063382583098"
+    },
+    {
+      "path": "Screenshots/MenuText.png",
+      "bytes": 55666,
+      "sha256": "62DC251957A0CA1031E778DACD50318E07C959B503D7926B5F4F4C90D0EB4F83"
+    },
+    {
+      "path": "Screenshots/PC-Banner.png",
+      "bytes": 598664,
+      "sha256": "66FCC9F9FBBC29BB9B1D8D5E412270682B74A464837CD0F4CF91D31EEC71C372"
+    },
+    {
+      "path": "Screenshots/PC-Changan.png",
+      "bytes": 267207,
+      "sha256": "98850BA74F75E1BA466EE17AC738BFF31556DE403A74A715E6D16709DF765D6C"
+    },
+    {
+      "path": "Screenshots/PC-City.png",
+      "bytes": 228990,
+      "sha256": "7ED9B4B8B44347AE541BEE38AA1B23426988BB4E5D8AB02B8940B4F6FD7127FE"
+    },
+    {
+      "path": "Screenshots/PC-Clay.png",
+      "bytes": 684100,
+      "sha256": "37247E1AC3541CC0A5E648BE0D7630FC5E63AB0150CC30807508E0645DED3AF2"
+    },
+    {
+      "path": "Screenshots/PC-Connection.png",
+      "bytes": 202911,
+      "sha256": "FEA01C87D60A0721A7DCA6FD0F22A08BDFAB36B6107B5BA5CB3187704A86CC5F"
+    },
+    {
+      "path": "Screenshots/PC-Drawer.png",
+      "bytes": 167875,
+      "sha256": "A5AD838610AB60867E1CC45BD75729D34DDED78276B84F5F2C0A700EF18AFA18"
+    },
+    {
+      "path": "Screenshots/PC-Dusk.png",
+      "bytes": 428166,
+      "sha256": "14CFD8EB827EA0C9E5B25BF39C3E22FD0DD0BCA5F630C0B5BE02C3CB0D84BB9E"
+    },
+    {
+      "path": "Screenshots/PC-Exhibition.png",
+      "bytes": 206342,
+      "sha256": "8774180172D019C5E54C44760A1E2F0C1870DD82B1519421374F9CAAAA56C993"
+    },
+    {
+      "path": "Screenshots/PC-Festival.png",
+      "bytes": 563149,
+      "sha256": "9AEE14C1A5DE639FEF57B66C494FACABBF7E1AD9F6757CAEEAB281D4B522327D"
+    },
+    {
+      "path": "Screenshots/PC-Gate.png",
+      "bytes": 746180,
+      "sha256": "09DABD3FDBA1CBAC1E087F16EB4392BB74D838E78A1EC32C7AB27711B8AA1211"
+    },
+    {
+      "path": "Screenshots/PC-Imported.png",
+      "bytes": 279582,
+      "sha256": "00D6FB6A822EF50203B831E85086B20B0D3337287611B4C49F6A66CD2B621A80"
+    },
+    {
+      "path": "Screenshots/PC-Library.png",
+      "bytes": 251117,
+      "sha256": "145009BB1F5878F573037EEC8E180DC8DF7CEEBE656959B71C584B69FAF48DC7"
+    },
+    {
+      "path": "Screenshots/PC-Loom.png",
+      "bytes": 658941,
+      "sha256": "7DD9490F0E431F96D5B3C6C4136DFB77A8FD864F3AF23DB99FB90ABF2C29DA40"
+    },
+    {
+      "path": "Screenshots/PC-Pennant.png",
+      "bytes": 478573,
+      "sha256": "6E7DD7DE9B489949B0D87FDCD72A1B4709C7E1E65E4C5DC71123E896FB8E1B79"
+    },
+    {
+      "path": "Screenshots/PC-Plan.png",
+      "bytes": 252897,
+      "sha256": "A7A55E14FE74B1188195E257DE15FB0FE6A95C0DC4F44FF9774F46D3223FD6F5"
+    },
+    {
+      "path": "Screenshots/PC-Prompt.png",
+      "bytes": 674486,
+      "sha256": "9486417FED7ABB085E0F8DB8278C036B42FE02A2359DD5DC33DEE76C30F43A71"
+    },
+    {
+      "path": "Screenshots/PC-PromptDrawer.png",
+      "bytes": 294099,
+      "sha256": "48FB280ECB7C61836F08D9439D8BC34D172A9646A1F6B788F0DE5C5EA5B1A005"
+    },
+    {
+      "path": "Screenshots/PC-Properties.png",
+      "bytes": 407683,
+      "sha256": "C9117E2E3331960C470E048D0F58CAC9CDD2833680D4A0442E4EC32845E35ED8"
+    },
+    {
+      "path": "Screenshots/PC-Showcase.png",
+      "bytes": 613476,
+      "sha256": "5F33670B413AB33B067177FFB083FB4863B8113D11C4936D93383771519CDDC3"
+    },
+    {
+      "path": "Screenshots/PC-Vessel.png",
+      "bytes": 725915,
+      "sha256": "D6DED2BF564C475A2AAEA99C09095AC7BE8AEC2FA7627292237B4BA3FEE35021"
+    },
+    {
+      "path": "Screenshots/PC-Work.png",
+      "bytes": 963508,
+      "sha256": "55280A562F9B3DAAFB1D7BE819CD3B6A34FCE5F7C82899B0E3F99700295F2A90"
+    },
+    {
+      "path": "Screenshots/PC-World.png",
+      "bytes": 248986,
+      "sha256": "C396856A745A7C25C927B7B1B88E406ACD58C8208A3DD5D07CC4CAC5C336520B"
+    },
+    {
+      "path": "SOURCE-SHA256SUMS.txt",
+      "bytes": 30671,
+      "sha256": "1CD131B77E351249B2A1B0226AABDB4AE968E6041103C843713CE15D5C124D4B"
+    },
+    {
+      "path": "Stages/G1/测试报告.md",
+      "bytes": 965,
+      "sha256": "FE64781E654A247FF1F87F986D4EF1832CF41083AED21D50D25F64A7C944DAF7"
+    },
+    {
+      "path": "Stages/G1/使用说明.md",
+      "bytes": 693,
+      "sha256": "415C015921D3623318F987923D22E9ABC6C5ACE68032656872FE8F8EE194533C"
+    },
+    {
+      "path": "Stages/G1/Documents/编辑器-G1-体验指南.md",
+      "bytes": 3368,
+      "sha256": "C909D3720D9C68B9B67E4932B81013F808DAFC4EED801B96335A9A5F1005A3DD"
+    },
+    {
+      "path": "Stages/G1/Documents/CustomModels.md",
+      "bytes": 6251,
+      "sha256": "75A76D369040ED3E6923B87BC03B3255A8E2788616D8C7CF71C38C54A50F36B6"
+    },
+    {
+      "path": "Stages/G1/Documents/GardenModelSources.csv",
+      "bytes": 4550,
+      "sha256": "8061AE24ACB00FC760A5FBC2831CE66C85DC02B1A4398A7E13605DEA1411101F"
+    },
+    {
+      "path": "Stages/G1/Documents/TestEvidence/Editor-v12-baseline.json",
+      "bytes": 126475,
+      "sha256": "42D8ED69D915AB9AEE8E8A73AD252AF5DED0D10B2185DA347043ED3347395252"
+    },
+    {
+      "path": "Stages/G1/Documents/ThirdPartyAssets.csv",
+      "bytes": 1828,
+      "sha256": "5F007F973B01CC1B57688FDA1B76F51120BF7C9B31B4820CF5A3AC1870824A35"
+    },
+    {
+      "path": "Stages/G1/Evidence/AndroidBadging.txt",
+      "bytes": 1043,
+      "sha256": "29910AB76D7C6FE70BFB170FF1D77127A18D6D9929C33AD4AB3DEEC622CEE184"
+    },
+    {
+      "path": "Stages/G1/Evidence/AndroidBuild.json",
+      "bytes": 47253,
+      "sha256": "82266B392F2939FBFFFD79ED06A779B50652861EDE085AD7BF5E9E06383BE9AF"
+    },
+    {
+      "path": "Stages/G1/Evidence/AndroidManifest.txt",
+      "bytes": 5884,
+      "sha256": "7C2EC97B6C273E5B1892DA8F2201324746611CF854A67031B1BBCF6AC25960C3"
+    },
+    {
+      "path": "Stages/G1/Evidence/AndroidSignature.txt",
+      "bytes": 909,
+      "sha256": "CFB4082D862371D0B65A7C5DB42509A9711F2BFB9241A10FCBD17A54B4B011DA"
+    },
+    {
+      "path": "Stages/G1/Evidence/BuildLogs/Build-20261215T042413820Z.log",
+      "bytes": 1142245,
+      "sha256": "EEEC4A9537945D8C30FFDCC9129FEE17171D56F49E6E37A2CBDBE038F302B8BB"
+    },
+    {
+      "path": "Stages/G1/Evidence/BuildLogs/Player-20261215T042413820Z.log",
+      "bytes": 14506,
+      "sha256": "F9FD0E038D518664A8C8E7D57AF8C39F7939AEA9C65885FCC6B4E24F0CC46112"
+    },
+    {
+      "path": "Stages/G1/Evidence/BuildLogs/Unity-PICO-GardenRoom-20261216T013850524Z.log",
+      "bytes": 509658,
+      "sha256": "B3B238530CB88F9A4037F0CB4179DD7ACB7BEE8EDB0EB57A07060976EEA0D495"
+    },
+    {
+      "path": "Stages/G1/Evidence/BuildLogs/Unity-PICO-GardenRoom-Prepare-20261216T013850524Z.log",
+      "bytes": 1206369,
+      "sha256": "165C1E6B8EE4CEB5763EFFB31945E5E2DED9EA088B7C361B9BCAA7415BB6FB19"
+    },
+    {
+      "path": "Stages/G1/Evidence/BuildLogs/Unity-Windows-Clean-SettingsExcluded-20261216T013512056Z.log",
+      "bytes": 1134312,
+      "sha256": "880AAA69903427AF7AD8A61625AF4F3E60F17A9D4314A6471DFC65C5F4A17428"
+    },
+    {
+      "path": "Stages/G1/Evidence/BuildParity.json",
+      "bytes": 3047,
+      "sha256": "E9F8E9373F950673CCE97625B7FF455178851E5F80ACB700F18A3188C1E87580"
+    },
+    {
+      "path": "Stages/G1/Evidence/FreshDirectorySmoke/FreshDirectorySmoke.json",
+      "bytes": 9025,
+      "sha256": "FB2D4B06C972F855B292180E5A6F8CCC9B0064AA305D6FF563BCCC269C8CBBC7"
+    },
+    {
+      "path": "Stages/G1/Evidence/FreshDirectorySmoke/PlayerLogs/offline-editor-20261216T062920793Z.log",
+      "bytes": 13795,
+      "sha256": "FDA973F189506C7D0CDF84F2D003FFB44D6AF394E4DC1C04FDAD026A216E3BD8"
+    },
+    {
+      "path": "Stages/G1/Evidence/FreshDirectorySmoke/PlayerLogs/sync-client-20261216T062920793Z.log",
+      "bytes": 13944,
+      "sha256": "537232A21C84B46355BD2049EA9194E258BAAE197101B8F34FA8AAA7DA36A5A9"
+    },
+    {
+      "path": "Stages/G1/Evidence/FreshDirectorySmoke/PlayerLogs/sync-host-20261216T062920793Z.log",
+      "bytes": 13980,
+      "sha256": "6ECD9DB6EA07DC303812E09419C5711E3D62E9078FFC6E30F9952062011B0971"
+    },
+    {
+      "path": "Stages/G1/Evidence/FreshDirectorySmoke/PlayerLogs/undo-client-20261216T062920793Z.log",
+      "bytes": 13950,
+      "sha256": "F21C010B7E526EF6E0DEE512915C028940B562AEB34FAD7B7EB222CB9F552CD6"
+    },
+    {
+      "path": "Stages/G1/Evidence/FreshDirectorySmoke/PlayerLogs/undo-host-20261216T062920793Z.log",
+      "bytes": 13966,
+      "sha256": "E4C305AC66F8CAFAB5003853C6E19E17717C083FFAFA0EF29DA9E0A0A76D3BAB"
+    },
+    {
+      "path": "Stages/G1/Evidence/FreshDirectorySmoke/RuntimeReports/offline-editor-Editor-20261216T062927458Z.json",
+      "bytes": 23487,
+      "sha256": "6C15F44D0D97EAA60FFA08171F83971FABF86075BFB0EC9B09862CA64BFA53B7"
+    },
+    {
+      "path": "Stages/G1/Evidence/FreshDirectorySmoke/RuntimeReports/sync-client-client-20261216T062944989Z.json",
+      "bytes": 1571,
+      "sha256": "5F3BFD0DD830B56C3ACDD644514762823E7A90F3E147E1908F1766E2C1B0FC10"
+    },
+    {
+      "path": "Stages/G1/Evidence/FreshDirectorySmoke/RuntimeReports/sync-host-host-20261216T062943987Z.json",
+      "bytes": 1696,
+      "sha256": "EB75373616B9AC6EC1643B21ACB1A203FA5DEDBDF7C597853F6EF8C1FB6387CA"
+    },
+    {
+      "path": "Stages/G1/Evidence/FreshDirectorySmoke/RuntimeReports/undo-client-undo-client-20261216T063002294Z.json",
+      "bytes": 2713,
+      "sha256": "A16B61A0D844152FF75828A8683DD538CB90F05928572A4D760018282DFE18A4"
+    },
+    {
+      "path": "Stages/G1/Evidence/FreshDirectorySmoke/RuntimeReports/undo-host-undo-host-20261216T063003293Z.json",
+      "bytes": 2239,
+      "sha256": "3DEAD27DE2DE976D59FC55D89B7A8FDCC7D57B66982C91925A0B8A9F67095B53"
+    },
+    {
+      "path": "Stages/G1/Evidence/Storage/Acceptance.json",
+      "bytes": 4165,
+      "sha256": "7D0188C102C11D6B877E9B0F8FCA1CB9A21C1119003E1F5D4B5DA3C2A66D71F2"
+    },
+    {
+      "path": "Stages/G1/Evidence/Storage/Logs/read.log",
+      "bytes": 13807,
+      "sha256": "1745F3BA380E62A4E1A124B6E82C8ABE6627F913634BB24C9E95988049FC2143"
+    },
+    {
+      "path": "Stages/G1/Evidence/Storage/Logs/write.log",
+      "bytes": 13808,
+      "sha256": "CA2F90CDFB2B0AEABF27688888B8B41B7E8B05F75FEECF2D0CAC9E4A77BE9BCA"
+    },
+    {
+      "path": "Stages/G1/Evidence/Storage/read.json",
+      "bytes": 22010,
+      "sha256": "B93DDE5269411DF794AEE545023AE643950E58BBB0A4FB75D55B4202D5626042"
+    },
+    {
+      "path": "Stages/G1/Evidence/Storage/write.json",
+      "bytes": 22011,
+      "sha256": "7B97AEF8B6A16A1CC6E92C13DF67017FB0EBFDBD69F3D8B3C8A3B3870F803DB9"
+    },
+    {
+      "path": "Stages/G1/Evidence/SyntheticWindowsRegression.json",
+      "bytes": 142621,
+      "sha256": "F9B8CFB7F8429EEBE5F9866192D551CA623F2E3B787DB16E5143CA842B442926"
+    },
+    {
+      "path": "Stages/G1/Evidence/WindowsBuild.json",
+      "bytes": 71610,
+      "sha256": "15318922D034E70553C0CE94AD8FCEEB555657E673AA2DC69361FF1ABAF3CF84"
+    },
+    {
+      "path": "Stages/G1/Evidence/WindowsPackage.json",
+      "bytes": 33966,
+      "sha256": "F722AF353F71355E43594C596AB3D4284659E2EF01A41C90BE834A1893D53A46"
+    },
+    {
+      "path": "Stages/G1/Jiangnan-PICO-G1-ARM64.apk",
+      "bytes": 53108730,
+      "sha256": "1BCD174EAB026C3EFDCCFE3AD7D3F847A670096C4E8747A8E0877E57FB3D971D"
+    },
+    {
+      "path": "Stages/G1/Jiangnan-Unity-G1.zip",
+      "bytes": 17824039,
+      "sha256": "909B89DACE84C7961B57A39210DC41B88A76F19F87D774674AA517941F03123F"
+    },
+    {
+      "path": "Stages/G1/Jiangnan-Windows-G1.zip",
+      "bytes": 198656430,
+      "sha256": "E592618ECE3CB2BAE86BC681B3895887966D932DC67378BBA1DBC3B14DFFBE61"
+    },
+    {
+      "path": "Stages/G1/References/AssetLicenses/NotoSansCJKsc-NOTICE.txt",
+      "bytes": 4552,
+      "sha256": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D"
+    },
+    {
+      "path": "Stages/G1/References/AssetLicenses/NotoSansCJKsc-OFL-1.1.txt",
+      "bytes": 4301,
+      "sha256": "6A73F9541C2DE74158C0E7CF6B0A58EF774F5A780BF191F2D7EC9CC53EFE2BF2"
+    },
+    {
+      "path": "Stages/G1/References/AssetLicenses/NotoSansCJKsc-Provenance.md",
+      "bytes": 3399,
+      "sha256": "A7C6773A24544E0F9C26D6F66F95778BBA99FE83C156537A9866063382583098"
+    },
+    {
+      "path": "Stages/G1/Screenshots/MenuText.png",
+      "bytes": 55286,
+      "sha256": "DEF451DFC31E5592BF3FBBEB4FFDBCEAE72B0E2C437866FA9517545F393FFAA5"
+    },
+    {
+      "path": "Stages/G1/Screenshots/PC-Connection.png",
+      "bytes": 207104,
+      "sha256": "7EA17D102C539BB0E3C4CEEC833FF78B8BD94725A0809E962D725E666B97602B"
+    },
+    {
+      "path": "Stages/G1/Screenshots/PC-Drawer.png",
+      "bytes": 151247,
+      "sha256": "F2AE182F1CFE1492F03FBD387A27A32EB106A8E5A08C1A9904CB92E5E3D0B5F0"
+    },
+    {
+      "path": "Stages/G1/Screenshots/PC-Imported.png",
+      "bytes": 289394,
+      "sha256": "79A7F86958073708D241298484B3DD4FD3DC2E5BE79FF1A38E943105A9FD6699"
+    },
+    {
+      "path": "Stages/G1/Screenshots/PC-Library.png",
+      "bytes": 265946,
+      "sha256": "96C5BADC93E3547DF89FE466D386A4208F0DBC311D23758D7812B6939A2D911A"
+    },
+    {
+      "path": "Stages/G1/Screenshots/PC-Properties.png",
+      "bytes": 386363,
+      "sha256": "D357EF7B0B8938896162483A03EC12D7CA3361580FD136CACB8FD5073A6C27B5"
+    },
+    {
+      "path": "Stages/G1/Screenshots/PC-Work.png",
+      "bytes": 1031711,
+      "sha256": "98E7B06D2AEF1A3F4324D18770DDC6DFD52FBC00B2171F25B37831215B1AD4E5"
+    },
+    {
+      "path": "Stages/G1/SOURCE-SHA256SUMS.txt",
+      "bytes": 26586,
+      "sha256": "86EBDA00EB9224AF584B3500C02E881AD24F9D09B8D0DECC0A575182481B2AE4"
+    },
+    {
+      "path": "Stages/G2/测试报告.md",
+      "bytes": 965,
+      "sha256": "56408E4A9CF3CCC1C3EAAEA3FD8EA4FBEAB62BC220F2FAB7994F6CFCE7350600"
+    },
+    {
+      "path": "Stages/G2/使用说明.md",
+      "bytes": 696,
+      "sha256": "45A3F7959C07706E99130E79B6212032E70756A26D680BFE16D292AC2DA9E865"
+    },
+    {
+      "path": "Stages/G2/Documents/编辑器-G1-体验指南.md",
+      "bytes": 3368,
+      "sha256": "C909D3720D9C68B9B67E4932B81013F808DAFC4EED801B96335A9A5F1005A3DD"
+    },
+    {
+      "path": "Stages/G2/Documents/编辑器-G2-体验指南.md",
+      "bytes": 2832,
+      "sha256": "8C6956FFC2FB6F895FBD76B2ABCA613F03EDC320513B60314EC60D58CB94A9E9"
+    },
+    {
+      "path": "Stages/G2/Documents/CustomModels.md",
+      "bytes": 6251,
+      "sha256": "75A76D369040ED3E6923B87BC03B3255A8E2788616D8C7CF71C38C54A50F36B6"
+    },
+    {
+      "path": "Stages/G2/Documents/GardenModelSources.csv",
+      "bytes": 4550,
+      "sha256": "8061AE24ACB00FC760A5FBC2831CE66C85DC02B1A4398A7E13605DEA1411101F"
+    },
+    {
+      "path": "Stages/G2/Documents/TestEvidence/Editor-v12-baseline.json",
+      "bytes": 126475,
+      "sha256": "42D8ED69D915AB9AEE8E8A73AD252AF5DED0D10B2185DA347043ED3347395252"
+    },
+    {
+      "path": "Stages/G2/Documents/ThirdPartyAssets.csv",
+      "bytes": 1828,
+      "sha256": "5F007F973B01CC1B57688FDA1B76F51120BF7C9B31B4820CF5A3AC1870824A35"
+    },
+    {
+      "path": "Stages/G2/Evidence/AndroidBadging.txt",
+      "bytes": 1043,
+      "sha256": "89420963E3C5AD8A5234632BF3514E4C59FB4EE551C69E5B4ADA9BC140D1257C"
+    },
+    {
+      "path": "Stages/G2/Evidence/AndroidBuild.json",
+      "bytes": 49849,
+      "sha256": "D0412F39DE19287D4E7E1868CDA93ABAE1E9DD7FBC25283AA32197E94A60CD4C"
+    },
+    {
+      "path": "Stages/G2/Evidence/AndroidManifest.txt",
+      "bytes": 5884,
+      "sha256": "94B35157C0EF74BD0F66A5A3FC224AED39585C98E8DA878FEC1AA20057898CBA"
+    },
+    {
+      "path": "Stages/G2/Evidence/AndroidSignature.txt",
+      "bytes": 909,
+      "sha256": "CFB4082D862371D0B65A7C5DB42509A9711F2BFB9241A10FCBD17A54B4B011DA"
+    },
+    {
+      "path": "Stages/G2/Evidence/BuildLogs/Build-20261215T073015232Z.log",
+      "bytes": 1145661,
+      "sha256": "6F1B49B1A96D1458688F8CB1DA88D89E94EAE3360FBAC36939199E13065FF0DC"
+    },
+    {
+      "path": "Stages/G2/Evidence/BuildLogs/Player-20261215T073015232Z.log",
+      "bytes": 14566,
+      "sha256": "F95D6B5C30E5D0E4BBA500F7FA691651C7C267C8934CECADD060E485CF3C553B"
+    },
+    {
+      "path": "Stages/G2/Evidence/BuildLogs/Unity-PICO-GardenRoom-20261216T014155811Z.log",
+      "bytes": 511135,
+      "sha256": "B496083E710F4AF4F7F48D278E6CA99A0F758815B2116CDB6D21019D54D5DCD8"
+    },
+    {
+      "path": "Stages/G2/Evidence/BuildLogs/Unity-PICO-GardenRoom-Prepare-20261216T014155811Z.log",
+      "bytes": 1208449,
+      "sha256": "2C4A7AA25284EC8CEA81DD9906373AD5D9A430094EAE71D45F77F5F4CB85C379"
+    },
+    {
+      "path": "Stages/G2/Evidence/BuildLogs/Unity-Windows-Clean-SettingsExcluded-20261216T014120463Z.log",
+      "bytes": 1137718,
+      "sha256": "C143442F0F29DA611C6C6D611B7AE6891EF961996C845825E3FFD964EAE0148D"
+    },
+    {
+      "path": "Stages/G2/Evidence/BuildParity.json",
+      "bytes": 3047,
+      "sha256": "FD2714630FC882411D832AC8BC3B4ED7DF1C07DBB589B1C4FAAA103ED9D4D3E8"
+    },
+    {
+      "path": "Stages/G2/Evidence/FreshDirectorySmoke/FreshDirectorySmoke.json",
+      "bytes": 9025,
+      "sha256": "F6B9DB030CAD08B066BF5077D578FCCEAC631139175F99EF6055656043A19BDE"
+    },
+    {
+      "path": "Stages/G2/Evidence/FreshDirectorySmoke/PlayerLogs/offline-editor-20261216T063016801Z.log",
+      "bytes": 13795,
+      "sha256": "6E9A083F7C51B13AD8EA9835EF6E39B8DAD72E77F1A8E6F505EDC8B0B66F261D"
+    },
+    {
+      "path": "Stages/G2/Evidence/FreshDirectorySmoke/PlayerLogs/sync-client-20261216T063016801Z.log",
+      "bytes": 13942,
+      "sha256": "8DFF435557E1DE8AE6A40718BD0F77A707CDF41565B103E009E4F3EB32946A17"
+    },
+    {
+      "path": "Stages/G2/Evidence/FreshDirectorySmoke/PlayerLogs/sync-host-20261216T063016801Z.log",
+      "bytes": 14012,
+      "sha256": "F1078CD151439EE84DB3FCD260587A3472F09C334EBFF883A80877AB4E9CB141"
+    },
+    {
+      "path": "Stages/G2/Evidence/FreshDirectorySmoke/PlayerLogs/undo-client-20261216T063016801Z.log",
+      "bytes": 13950,
+      "sha256": "4789B94DCB48BFD3CDAD2159D895DF3B9E25EB21DD45239FDD173E89AB867883"
+    },
+    {
+      "path": "Stages/G2/Evidence/FreshDirectorySmoke/PlayerLogs/undo-host-20261216T063016801Z.log",
+      "bytes": 13998,
+      "sha256": "DA5F7BF3DB4F62FA5615F3040B47EA4649BF3BC7BD831FCF557F9437383AB199"
+    },
+    {
+      "path": "Stages/G2/Evidence/FreshDirectorySmoke/RuntimeReports/offline-editor-Editor-20261216T063023248Z.json",
+      "bytes": 23508,
+      "sha256": "63BDED31AEDF078E054DCDA0DB522D28010460908376DA9F30732D5264E64647"
+    },
+    {
+      "path": "Stages/G2/Evidence/FreshDirectorySmoke/RuntimeReports/sync-client-client-20261216T063040914Z.json",
+      "bytes": 1592,
+      "sha256": "C916E664637378EC145B570B8DB4B598342D889CE318110FFB19ED40C54D1B56"
+    },
+    {
+      "path": "Stages/G2/Evidence/FreshDirectorySmoke/RuntimeReports/sync-host-host-20261216T063039912Z.json",
+      "bytes": 1717,
+      "sha256": "A3AB8EC1A5357CC518E50319907415B60C13889C5148C227D869E75E756B38DC"
+    },
+    {
+      "path": "Stages/G2/Evidence/FreshDirectorySmoke/RuntimeReports/undo-client-undo-client-20261216T063058277Z.json",
+      "bytes": 2734,
+      "sha256": "27A8C35FB68850D00711E51D308F44A0AC8089736AFE96B56BDC6DAAE46C145E"
+    },
+    {
+      "path": "Stages/G2/Evidence/FreshDirectorySmoke/RuntimeReports/undo-host-undo-host-20261216T063059276Z.json",
+      "bytes": 2260,
+      "sha256": "6CFA3DB30177C86CAF49BF88FD25A96FAE64613B619D6D5449BAD7F806B6AB24"
+    },
+    {
+      "path": "Stages/G2/Evidence/Storage/Acceptance.json",
+      "bytes": 4165,
+      "sha256": "CAFC31AFD1001CE9AF2E3E2710C4DC7AD77DE2473F8A5B24255851E915C4A505"
+    },
+    {
+      "path": "Stages/G2/Evidence/Storage/Logs/read.log",
+      "bytes": 13807,
+      "sha256": "7E46460D0D60F7DDD3A1B6E4FA87572881F314D983EE9D4AB45BF5F510DB3C2F"
+    },
+    {
+      "path": "Stages/G2/Evidence/Storage/Logs/write.log",
+      "bytes": 13808,
+      "sha256": "8E173AD67F8E233B734AB4E246A2585ABB364D00F081C7DF1573CE957B672D70"
+    },
+    {
+      "path": "Stages/G2/Evidence/Storage/read.json",
+      "bytes": 22031,
+      "sha256": "55DE3C05F446EC9D1CAC039BA3FA97084000D87A9AF651F044A4A44AC73446B2"
+    },
+    {
+      "path": "Stages/G2/Evidence/Storage/write.json",
+      "bytes": 22032,
+      "sha256": "E9CC44043B90F92A31BEEE26E746B2EB93657864CC04CC9CA1DAC17F9F1F5B5F"
+    },
+    {
+      "path": "Stages/G2/Evidence/SyntheticWindowsRegression.json",
+      "bytes": 150645,
+      "sha256": "F47A3C5A95C9C19724634AE4F449D96C1D7DF9541F6434DE7FF5B0B9BB1B4835"
+    },
+    {
+      "path": "Stages/G2/Evidence/WindowsBuild.json",
+      "bytes": 74202,
+      "sha256": "DEE5B454E42DDCA5627A665B2C8E191EC6CB0FF176FF56FC571B6FDF1CE15C19"
+    },
+    {
+      "path": "Stages/G2/Evidence/WindowsPackage.json",
+      "bytes": 34474,
+      "sha256": "E471769C20710E4840B1FB4CF6EC802FDAE6EA83482EEE92C22838950C6C71F9"
+    },
+    {
+      "path": "Stages/G2/Jiangnan-PICO-G2-ARM64.apk",
+      "bytes": 53468956,
+      "sha256": "A4CD74A25958CEF66D92926A60C7FE4C0CF7A51078D39D30D2BF850B152A8C2E"
+    },
+    {
+      "path": "Stages/G2/Jiangnan-Unity-G2.zip",
+      "bytes": 22084517,
+      "sha256": "BC8D582842148BB615D43186CCF14AED1F519F368A76B6D0DE922B98DF6ED909"
+    },
+    {
+      "path": "Stages/G2/Jiangnan-Windows-G2.zip",
+      "bytes": 199895813,
+      "sha256": "CABD47E00D10C036D4885A2CF8B591A6018CD1EEAE3C9ACCDE735272CC769B79"
+    },
+    {
+      "path": "Stages/G2/References/AssetLicenses/NotoSansCJKsc-NOTICE.txt",
+      "bytes": 4552,
+      "sha256": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D"
+    },
+    {
+      "path": "Stages/G2/References/AssetLicenses/NotoSansCJKsc-OFL-1.1.txt",
+      "bytes": 4301,
+      "sha256": "6A73F9541C2DE74158C0E7CF6B0A58EF774F5A780BF191F2D7EC9CC53EFE2BF2"
+    },
+    {
+      "path": "Stages/G2/References/AssetLicenses/NotoSansCJKsc-Provenance.md",
+      "bytes": 3399,
+      "sha256": "A7C6773A24544E0F9C26D6F66F95778BBA99FE83C156537A9866063382583098"
+    },
+    {
+      "path": "Stages/G2/Screenshots/MenuText.png",
+      "bytes": 55301,
+      "sha256": "05BFC7AA02BE9D7644A402A1402192B6109752231B571FB86AA96EBBE0369DCF"
+    },
+    {
+      "path": "Stages/G2/Screenshots/PC-Connection.png",
+      "bytes": 206587,
+      "sha256": "C8DCB5C2C4E4810DA9506FA2E4776EBF4580AE02A4DAD7262CE7A7A3C615995A"
+    },
+    {
+      "path": "Stages/G2/Screenshots/PC-Drawer.png",
+      "bytes": 178700,
+      "sha256": "D64EE4DFF87B7AFAE6D088B62B406658EB5527A47DD09A6767EE4C4D283D03DB"
+    },
+    {
+      "path": "Stages/G2/Screenshots/PC-Dusk.png",
+      "bytes": 438276,
+      "sha256": "E6310F6C0B9DB0D35039DEF71AB75122D28A0CD29FC859D3B31D6A93ACF90BA2"
+    },
+    {
+      "path": "Stages/G2/Screenshots/PC-Imported.png",
+      "bytes": 280583,
+      "sha256": "255F75497526750EB5D2F3C071B985C9F2BD0A48F8F2FA820C790C72B890B636"
+    },
+    {
+      "path": "Stages/G2/Screenshots/PC-Library.png",
+      "bytes": 251704,
+      "sha256": "0599B513F7177B5F06AA1AE54C5B306B8F36565A5CC00F7257917818AA129561"
+    },
+    {
+      "path": "Stages/G2/Screenshots/PC-Properties.png",
+      "bytes": 428506,
+      "sha256": "E57CEFBC687606A3C25B4E791F4B0DA2513DF1EE95D239C22471EE3AD6D068A4"
+    },
+    {
+      "path": "Stages/G2/Screenshots/PC-Work.png",
+      "bytes": 975700,
+      "sha256": "CD7AC845CE8546C882A90425F3DEB2F1304F94EEC82C500594EF20C7AC23FBBB"
+    },
+    {
+      "path": "Stages/G2/Screenshots/PC-World.png",
+      "bytes": 250865,
+      "sha256": "EC5B99BE3305DD9AD7F960812F2758D0E65E8493175E4A91160C57A044F37955"
+    },
+    {
+      "path": "Stages/G2/SOURCE-SHA256SUMS.txt",
+      "bytes": 28171,
+      "sha256": "DDA39BC3C1EDE3C8F52DD4622DFE311B550C3F4AC93B4159C859FC7AD099174A"
+    },
+    {
+      "path": "Stages/G3/测试报告.md",
+      "bytes": 965,
+      "sha256": "36C660F0A9333C06C4587356E95E9D740D4D226B1B93E6F13C2894AEE15F8713"
+    },
+    {
+      "path": "Stages/G3/使用说明.md",
+      "bytes": 696,
+      "sha256": "D259E62DF87C6A01449F66AB28954CCA3C3F6C41879A120032D5AB3C384B9657"
+    },
+    {
+      "path": "Stages/G3/Documents/编辑器-G1-体验指南.md",
+      "bytes": 3368,
+      "sha256": "C909D3720D9C68B9B67E4932B81013F808DAFC4EED801B96335A9A5F1005A3DD"
+    },
+    {
+      "path": "Stages/G3/Documents/编辑器-G2-体验指南.md",
+      "bytes": 2832,
+      "sha256": "8C6956FFC2FB6F895FBD76B2ABCA613F03EDC320513B60314EC60D58CB94A9E9"
+    },
+    {
+      "path": "Stages/G3/Documents/编辑器-G3-体验指南.md",
+      "bytes": 3321,
+      "sha256": "945EA650375099EF81132A25299D89961C6872B5CFD43B6B426C0DEBD916C833"
+    },
+    {
+      "path": "Stages/G3/Documents/CustomModels.md",
+      "bytes": 6251,
+      "sha256": "75A76D369040ED3E6923B87BC03B3255A8E2788616D8C7CF71C38C54A50F36B6"
+    },
+    {
+      "path": "Stages/G3/Documents/GardenModelSources.csv",
+      "bytes": 4550,
+      "sha256": "8061AE24ACB00FC760A5FBC2831CE66C85DC02B1A4398A7E13605DEA1411101F"
+    },
+    {
+      "path": "Stages/G3/Documents/TestEvidence/Editor-v12-baseline.json",
+      "bytes": 126475,
+      "sha256": "42D8ED69D915AB9AEE8E8A73AD252AF5DED0D10B2185DA347043ED3347395252"
+    },
+    {
+      "path": "Stages/G3/Documents/ThirdPartyAssets.csv",
+      "bytes": 1828,
+      "sha256": "5F007F973B01CC1B57688FDA1B76F51120BF7C9B31B4820CF5A3AC1870824A35"
+    },
+    {
+      "path": "Stages/G3/Evidence/AndroidBadging.txt",
+      "bytes": 1043,
+      "sha256": "2F45466AAB53DB95AA931F2E5055EE2B718A8AA75330AEC5FB2D65DC7A1E8392"
+    },
+    {
+      "path": "Stages/G3/Evidence/AndroidBuild.json",
+      "bytes": 51822,
+      "sha256": "8D53259DB3FD58C70B364209FEA013D118B52AE0EE76CC7B2AA2FC41123CBB73"
+    },
+    {
+      "path": "Stages/G3/Evidence/AndroidManifest.txt",
+      "bytes": 5884,
+      "sha256": "EF4265796F649D6EA71414DFFF6E8A8C52C21BAA8D18289C384B8BC2FFFB3074"
+    },
+    {
+      "path": "Stages/G3/Evidence/AndroidSignature.txt",
+      "bytes": 909,
+      "sha256": "CFB4082D862371D0B65A7C5DB42509A9711F2BFB9241A10FCBD17A54B4B011DA"
+    },
+    {
+      "path": "Stages/G3/Evidence/BuildLogs/Build-20261215T090819636Z.log",
+      "bytes": 1169304,
+      "sha256": "A4BF5E6828F80D15F72B6650735E1B8AEC1CFFD5459470E99617B27B05612BC3"
+    },
+    {
+      "path": "Stages/G3/Evidence/BuildLogs/Player-20261215T090819636Z.log",
+      "bytes": 14575,
+      "sha256": "7E928FC2ACC47AA46434FA49E7D68E30522270CB2F1D00A432513B0A44805040"
+    },
+    {
+      "path": "Stages/G3/Evidence/BuildLogs/Unity-PICO-GardenRoom-20261216T014502045Z.log",
+      "bytes": 533440,
+      "sha256": "B2EC518AF53F4437779CE54503C574A8544780568818190E6BE159A62AA66AE7"
+    },
+    {
+      "path": "Stages/G3/Evidence/BuildLogs/Unity-PICO-GardenRoom-Prepare-20261216T014502045Z.log",
+      "bytes": 1209945,
+      "sha256": "81682551E414B817BB633157BF50FDB198FBD815F2050B4D7349603C66E721B0"
+    },
+    {
+      "path": "Stages/G3/Evidence/BuildLogs/Unity-Windows-Clean-SettingsExcluded-20261216T014425796Z.log",
+      "bytes": 1161468,
+      "sha256": "7A6D696DEF0A7453673A2D077443477C951CA95BFB748263A91B059CEEFFA5DE"
+    },
+    {
+      "path": "Stages/G3/Evidence/BuildParity.json",
+      "bytes": 3047,
+      "sha256": "B256DFF4CBF4F98545411683EBBDE10FB186892673624A0AE2F19BAADE903B9E"
+    },
+    {
+      "path": "Stages/G3/Evidence/FreshDirectorySmoke/FreshDirectorySmoke.json",
+      "bytes": 9025,
+      "sha256": "FBFF75065CCA613FB8F3FAB0438EE2AC8B73EE2AD3C8A8E1FF1A354037368C35"
+    },
+    {
+      "path": "Stages/G3/Evidence/FreshDirectorySmoke/PlayerLogs/offline-editor-20261216T063112834Z.log",
+      "bytes": 13795,
+      "sha256": "B6190E8C251AE039423796A997BB9FC7CBCDBED36C4B4008EAC704CCED629CD6"
+    },
+    {
+      "path": "Stages/G3/Evidence/FreshDirectorySmoke/PlayerLogs/sync-client-20261216T063112834Z.log",
+      "bytes": 13941,
+      "sha256": "3E5D1E5625B750BD4F44D7036636A7378E499F5B40C5F32F29D98C5517759DC2"
+    },
+    {
+      "path": "Stages/G3/Evidence/FreshDirectorySmoke/PlayerLogs/sync-host-20261216T063112834Z.log",
+      "bytes": 14012,
+      "sha256": "348B259416AA10F0A9632CB9858243B4321DE31E1BC31901E946929E19C47847"
+    },
+    {
+      "path": "Stages/G3/Evidence/FreshDirectorySmoke/PlayerLogs/undo-client-20261216T063112834Z.log",
+      "bytes": 13950,
+      "sha256": "5649F5C3D537C4DC5676A6F0E8CA040A9C0AD607F8AC9C1FCBC93976C328CBC5"
+    },
+    {
+      "path": "Stages/G3/Evidence/FreshDirectorySmoke/PlayerLogs/undo-host-20261216T063112834Z.log",
+      "bytes": 13998,
+      "sha256": "BEAF4EE2B16F0559848E2D768764ADBD4810E41912FC72409DAAD5B602F7AFDF"
+    },
+    {
+      "path": "Stages/G3/Evidence/FreshDirectorySmoke/RuntimeReports/offline-editor-Editor-20261216T063119278Z.json",
+      "bytes": 26518,
+      "sha256": "27D5FC8FDF220FC4CA674E2D2B465632EB8315611F41DBD48FABB6CEC44CA577"
+    },
+    {
+      "path": "Stages/G3/Evidence/FreshDirectorySmoke/RuntimeReports/sync-client-client-20261216T063136879Z.json",
+      "bytes": 1662,
+      "sha256": "D6A5F4E619088393B6DB2D3503C89E221DA0FFA0019E6E903F6C4CF6A100F4E3"
+    },
+    {
+      "path": "Stages/G3/Evidence/FreshDirectorySmoke/RuntimeReports/sync-host-host-20261216T063135877Z.json",
+      "bytes": 1787,
+      "sha256": "936739E5EDE7983F7E758C57632912CCD3833C3CB937B43F76EC623AB944782F"
+    },
+    {
+      "path": "Stages/G3/Evidence/FreshDirectorySmoke/RuntimeReports/undo-client-undo-client-20261216T063154136Z.json",
+      "bytes": 2874,
+      "sha256": "391223D0C3B9E5259D264E3EBFA4233375DC2060D2EEF00E34EBEE339360CD90"
+    },
+    {
+      "path": "Stages/G3/Evidence/FreshDirectorySmoke/RuntimeReports/undo-host-undo-host-20261216T063155136Z.json",
+      "bytes": 2400,
+      "sha256": "9B51A3C40AEFD57199BB364E51A1AE7FD67F8C18642C4945459D8BB27CD3A594"
+    },
+    {
+      "path": "Stages/G3/Evidence/Storage/Acceptance.json",
+      "bytes": 4165,
+      "sha256": "E263C41AA4B114660AAA667A6B01EE6491E04AB43E07670381BA007369D752FE"
+    },
+    {
+      "path": "Stages/G3/Evidence/Storage/Logs/read.log",
+      "bytes": 13807,
+      "sha256": "A0407157A11ABDA1DE404D2187B175DAB1FA229DEE89C2DED28FA60E1C82E672"
+    },
+    {
+      "path": "Stages/G3/Evidence/Storage/Logs/write.log",
+      "bytes": 13808,
+      "sha256": "4AF2993C15E24194EF244CD0D070BC8A2DAC87AE909B41D663BDF2D81A7D39AF"
+    },
+    {
+      "path": "Stages/G3/Evidence/Storage/read.json",
+      "bytes": 24971,
+      "sha256": "AF6527C7FB3FFBFA65CD62A6B0C516DB9C199C13422C48C3D77A45471787210C"
+    },
+    {
+      "path": "Stages/G3/Evidence/Storage/write.json",
+      "bytes": 24972,
+      "sha256": "B742A3D3593AA8D119B281AB507B1E0825BA51E37F13300A68164BC76EA68CBD"
+    },
+    {
+      "path": "Stages/G3/Evidence/SyntheticWindowsRegression.json",
+      "bytes": 162013,
+      "sha256": "69B2E670B8DDE31E981AD3562563FDBA4B389BB25ED770F5B0B1F50D9237B6FE"
+    },
+    {
+      "path": "Stages/G3/Evidence/WindowsBuild.json",
+      "bytes": 76176,
+      "sha256": "03D59E3FBA7DFEAF949C0083AB1BBC8179ECCB6EE68D5974C374D5D8C1FD365D"
+    },
+    {
+      "path": "Stages/G3/Evidence/WindowsPackage.json",
+      "bytes": 35316,
+      "sha256": "3BED85D7A5A4F9C7C0434792DC8A1C758DCF4BCD58FE99CFCD6E18DF53D7D571"
+    },
+    {
+      "path": "Stages/G3/Jiangnan-PICO-G3-ARM64.apk",
+      "bytes": 53763580,
+      "sha256": "D7F91A315974034C1E1EF7DBFDE13612371D09BDAD37429DC375D26BE9C10015"
+    },
+    {
+      "path": "Stages/G3/Jiangnan-Unity-G3.zip",
+      "bytes": 22126568,
+      "sha256": "0673A4D0D15AAAD5906DFDF476D89E8AD3DF0A71685897DD0588DD24AA49D0CF"
+    },
+    {
+      "path": "Stages/G3/Jiangnan-Windows-G3.zip",
+      "bytes": 201920080,
+      "sha256": "51164C24EA60ABC5F6F1A3AE65B22C59D2347265D8764C966B3FA9AB0D2F9E77"
+    },
+    {
+      "path": "Stages/G3/References/AssetLicenses/NotoSansCJKsc-NOTICE.txt",
+      "bytes": 4552,
+      "sha256": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D"
+    },
+    {
+      "path": "Stages/G3/References/AssetLicenses/NotoSansCJKsc-OFL-1.1.txt",
+      "bytes": 4301,
+      "sha256": "6A73F9541C2DE74158C0E7CF6B0A58EF774F5A780BF191F2D7EC9CC53EFE2BF2"
+    },
+    {
+      "path": "Stages/G3/References/AssetLicenses/NotoSansCJKsc-Provenance.md",
+      "bytes": 3399,
+      "sha256": "A7C6773A24544E0F9C26D6F66F95778BBA99FE83C156537A9866063382583098"
+    },
+    {
+      "path": "Stages/G3/Screenshots/MenuText.png",
+      "bytes": 55141,
+      "sha256": "2494B29456159B3CD9DA4AC88B374BEB451A8068E8630FA60BFB638BD326C871"
+    },
+    {
+      "path": "Stages/G3/Screenshots/PC-Changan.png",
+      "bytes": 252987,
+      "sha256": "E5E3C044F66E5BAD2270B70112FE46A8B8C325CEF94C233242ADDE1256EEC895"
+    },
+    {
+      "path": "Stages/G3/Screenshots/PC-City.png",
+      "bytes": 227077,
+      "sha256": "C33A00CA4629FB3E100FE21975F0A75819452BC2CA8C79676CA24E0C3BB7C76F"
+    },
+    {
+      "path": "Stages/G3/Screenshots/PC-Connection.png",
+      "bytes": 206587,
+      "sha256": "C8DCB5C2C4E4810DA9506FA2E4776EBF4580AE02A4DAD7262CE7A7A3C615995A"
+    },
+    {
+      "path": "Stages/G3/Screenshots/PC-Drawer.png",
+      "bytes": 178725,
+      "sha256": "407AFCA682DC7244F0DAC9152E79178B90D70425CCC6C00D5D6F70FCE6EF722F"
+    },
+    {
+      "path": "Stages/G3/Screenshots/PC-Dusk.png",
+      "bytes": 448581,
+      "sha256": "A93CB0D029454B69D00AC2A72FA27A7F2F7C6B14D531925F7C074DC0C21D1222"
+    },
+    {
+      "path": "Stages/G3/Screenshots/PC-Gate.png",
+      "bytes": 746593,
+      "sha256": "A2DCB88E128ACD3BA07667C1668FB462B4E0B59DA2381F2D86415BF3ADF1E006"
+    },
+    {
+      "path": "Stages/G3/Screenshots/PC-Imported.png",
+      "bytes": 280583,
+      "sha256": "255F75497526750EB5D2F3C071B985C9F2BD0A48F8F2FA820C790C72B890B636"
+    },
+    {
+      "path": "Stages/G3/Screenshots/PC-Library.png",
+      "bytes": 251699,
+      "sha256": "B6EAF2F16D88D22A010923760B0BA9A24F2CC0C97284A38CA6251255684554F0"
+    },
+    {
+      "path": "Stages/G3/Screenshots/PC-Plan.png",
+      "bytes": 252274,
+      "sha256": "B6BB6C2A30F66A2740EF54B3CDD8B59C83970EF70390A6FA36678D9934801FE6"
+    },
+    {
+      "path": "Stages/G3/Screenshots/PC-Properties.png",
+      "bytes": 428576,
+      "sha256": "DF28DB8D38DA761A908B563D03DE8BBB53BC7EAA8FEF714D1613DFAE29A22906"
+    },
+    {
+      "path": "Stages/G3/Screenshots/PC-Work.png",
+      "bytes": 984992,
+      "sha256": "3AC02B3E792A34A8716F4D8A7F8A4E79CF7A7C766D67D0A13B3F32B5118EE6AA"
+    },
+    {
+      "path": "Stages/G3/Screenshots/PC-World.png",
+      "bytes": 260739,
+      "sha256": "9C70CA60582D5B5D068263107F12A52A681250B4106E494C26F2EF1BF4F70B44"
+    },
+    {
+      "path": "Stages/G3/SOURCE-SHA256SUMS.txt",
+      "bytes": 29426,
+      "sha256": "8EFDF4D6DA36B528DAF1ED0644F6F2A1ED49459B57B6431D3C830A11BF75F6E9"
+    },
+    {
+      "path": "Verify-Release.ps1",
+      "bytes": 7770,
+      "sha256": "2B3A5BFC87D72D1577A69166E587CA7BA45DF540AC699793944170867E3A1CEF"
+    }
+  ],
+  "checks": {
+    "models": 6,
+    "exhibition": {
+      "tiles": 26,
+      "entities": 67,
+      "jsonFiles": 20,
+      "products": 3
+    },
+    "syntheticPlayer": 34,
+    "fourStageStorageProcesses": 8,
+    "fourStageRuntimeRoles": 20,
+    "offlineCore": 187
+  },
+  "guides": [
+    "Documents/使用说明.md",
+    "Documents/测试报告.md",
+    "Documents/编辑器-1.0.16-已知问题.md",
+    "Documents/PICO-1.0.16-人工验收表.md"
+  ],
+  "verification": {
+    "generatedFilesExcludedFromInventory": [
+      "ReleaseManifest.json",
+      "SHA256SUMS.txt",
+      "Evidence/ReleaseVerification.json"
+    ],
+    "checksumFile": "SHA256SUMS.txt",
+    "script": "Verify-Release.ps1",
+    "report": "Evidence/ReleaseVerification.json"
+  },
+  "manualAcceptance": "PICO佩戴、真实控制器、真实PC与PICO局域网和持续性能由用户记录",
+  "pcVisibleCheck": "正常入口显示编辑器，Windows网络访问系统提示覆盖实际点击检查"
+}

@@ -1,12 +1,14 @@
 [CmdletBinding()]
 param(
     [ValidateRange(5, 120)][int]$TimeoutMinutes = 90,
-    [ValidateRange(1, 2100000000)][int]$VersionCode = 2,
+    [ValidateRange(1, 2100000000)][int]$VersionCode = 16,
     [string]$SourceProjectPath = (Join-Path (Split-Path -Parent $PSScriptRoot) 'Project'),
     [string]$CachedPicoPackagePath = 'D:\VR_PICO\Project\Library\PackageCache\com.unity.xr.picoxr@e0740bf309'
 )
 
 $ErrorActionPreference = 'Stop'
+# Windows PowerShell 5.1 does not preload the ZIP assembly that PowerShell 7 provides.
+Add-Type -AssemblyName System.IO.Compression.FileSystem -ErrorAction SilentlyContinue
 . (Join-Path $PSScriptRoot 'AndroidBuildLogValidation.ps1')
 $workspaceRoot = [IO.Path]::GetFullPath('D:\VR_PICO')
 $workspacePrefix = $workspaceRoot.TrimEnd('\') + '\'
@@ -58,18 +60,71 @@ function Assert-WorkspacePath {
     }
 }
 
+function Get-RelativePathCompat {
+    # Windows PowerShell 5.1 lacks [IO.Path]::GetRelativePath (added in .NET Core 2.0).
+    # Equivalent for paths already validated to sit under Base.
+    param([Parameter(Mandatory = $true)][string]$Base, [Parameter(Mandatory = $true)][string]$Full)
+    $prefix = [IO.Path]::GetFullPath($Base).TrimEnd('\') + '\'
+    $resolved = [IO.Path]::GetFullPath($Full)
+    if (-not $resolved.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) { return $resolved }
+    return $resolved.Substring($prefix.Length)
+}
+
+function ConvertTo-HashtableDeep {
+    param($InputObject)
+    if ($null -eq $InputObject) { return $null }
+    if ($InputObject -is [System.Collections.IDictionary]) {
+        $copy = [ordered]@{}
+        foreach ($key in $InputObject.Keys) { $copy[$key] = ConvertTo-HashtableDeep $InputObject[$key] }
+        return $copy
+    }
+    if ($InputObject -is [psobject] -and $InputObject.PSObject.Properties.Count -gt 0 -and
+        -not ($InputObject -is [string]) -and -not ($InputObject -is [ValueType])) {
+        $table = [ordered]@{}
+        foreach ($property in $InputObject.PSObject.Properties) {
+            $table[$property.Name] = ConvertTo-HashtableDeep $property.Value
+        }
+        return $table
+    }
+    if ($InputObject -is [System.Collections.IEnumerable] -and -not ($InputObject -is [string])) {
+        return @(foreach ($item in $InputObject) { ConvertTo-HashtableDeep $item })
+    }
+    return $InputObject
+}
+
+function ConvertFrom-JsonCompat {
+    # Windows PowerShell 5.1 has no ConvertFrom-Json hashtable switch; recurse instead.
+    param([Parameter(Mandatory = $true, ValueFromPipeline = $true)][string]$Json)
+    return ConvertTo-HashtableDeep ($Json | ConvertFrom-Json)
+}
+
+function ConvertTo-Sha256Hex {
+    # Windows PowerShell 5.1 has no [Convert]::ToHexString / SHA256.HashData.
+    # BitConverter.ToString yields the same upper-case, separator-free hex as ToHexString.
+    param([Parameter(Mandatory = $true)][byte[]]$Bytes)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { return ([BitConverter]::ToString($sha.ComputeHash($Bytes))).Replace('-', '') }
+    finally { $sha.Dispose() }
+}
+
 function Get-TreeHash {
     param([Parameter(Mandatory = $true)][string]$Root)
     $items = foreach ($entry in Get-ChildItem -LiteralPath $Root -Recurse -File -Force) {
         if ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Refusing linked source file: $($entry.FullName)" }
         [pscustomobject]@{
-            Path = [IO.Path]::GetRelativePath($Root, $entry.FullName).Replace('\', '/')
+            Path = (Get-RelativePathCompat $Root $entry.FullName).Replace('\', '/')
             Hash = (Get-FileHash -LiteralPath $entry.FullName -Algorithm SHA256).Hash
         }
     }
-    $canonical = ($items | Sort-Object Path | ForEach-Object { $_.Path + ':' + $_.Hash }) -join "`n"
+    # Ordinal ordering keeps this hash identical across Windows PowerShell 5.1 and PowerShell 7;
+    # Sort-Object uses culture-aware comparison whose order is not stable across runtimes.
+    $paths = [string[]]@($items | ForEach-Object { $_.Path })
+    $hashes = @{}
+    foreach ($item in $items) { $hashes[$item.Path] = $item.Hash }
+    [Array]::Sort($paths, [StringComparer]::Ordinal)
+    $canonical = ($paths | ForEach-Object { $_ + ':' + $hashes[$_] }) -join "`n"
     $bytes = [Text.Encoding]::UTF8.GetBytes($canonical)
-    return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes))
+    return ConvertTo-Sha256Hex -Bytes $bytes
 }
 
 function Get-SharedFileSha256 {
@@ -77,7 +132,7 @@ function Get-SharedFileSha256 {
     $stream = [IO.File]::Open($Path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
     try {
         $algorithm = [Security.Cryptography.SHA256]::Create()
-        try { return [Convert]::ToHexString($algorithm.ComputeHash($stream)) }
+        try { return ([BitConverter]::ToString($algorithm.ComputeHash($stream))).Replace('-', '') }
         finally { $algorithm.Dispose() }
     }
     finally { $stream.Dispose() }
@@ -88,7 +143,7 @@ function Get-ProjectInventory {
     foreach ($directory in @('Assets', 'Packages', 'ProjectSettings')) {
         foreach ($file in Get-ChildItem -LiteralPath (Join-Path $Root $directory) -Recurse -File -Force) {
             [ordered]@{
-                path = [IO.Path]::GetRelativePath($Root, $file.FullName).Replace('\', '/')
+                path = (Get-RelativePathCompat $Root $file.FullName).Replace('\', '/')
                 bytes = $file.Length
                 sha256 = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
             }
@@ -148,7 +203,12 @@ if (@($sourcePackageEntries | Where-Object { $_.Attributes -band [IO.FileAttribu
 }
 Copy-Item -LiteralPath $cachedPicoPackageRoot -Destination $clonedPicoPackageRoot -Recurse
 $cachedPicoPackageHash = Get-TreeHash $clonedPicoPackageRoot
-if ($cachedPicoPackageHash -ne '4DBB78CAC2DE2AE97845CB03C5A9D370DF40686E0D40D9A9390BCB23FD937557') {
+# The historical baseline 4DBB78CAC2DE2AE97845CB03C5A9D370DF40686E0D40D9A9390BCB23FD937557
+# was produced by the older runtime's culture-aware Sort-Object ordering and cannot be reproduced on
+# Windows PowerShell 5.1. The ordinal tree hash below is deterministic across runtimes and was
+# recomputed from the same cached com.unity.xr.picoxr 3.4.0 tree (1463 files, 296 MiB).
+$expectedPicoTreeHash = '11718B9B53AB630BAE516365D015A521A74BE5D5F0AE83CDF451CFC35F9513B3'
+if ($cachedPicoPackageHash -ne $expectedPicoTreeHash) {
     throw 'The cached SDK tree differs from the recorded immutable PICO 3.4.0 input; no Unity process was started.'
 }
 $sourceAssetHash = Get-TreeHash (Join-Path $sourceRoot 'Assets')
@@ -157,7 +217,7 @@ if ($sourceAssetHash -ne $cloneAssetHash) { throw 'The clean clone Assets tree d
 $sourceManifestHash = (Get-FileHash -LiteralPath (Join-Path $sourceRoot 'Packages\manifest.json') -Algorithm SHA256).Hash
 $cloneManifestHash = (Get-FileHash -LiteralPath (Join-Path $projectRoot 'Packages\manifest.json') -Algorithm SHA256).Hash
 if ($sourceManifestHash -ne $cloneManifestHash) { throw 'The clean clone package manifest does not match the main Project.' }
-$clonedManifest = Get-Content -LiteralPath $clonedManifestPath -Raw | ConvertFrom-Json -AsHashtable
+$clonedManifest = Get-Content -LiteralPath $clonedManifestPath -Raw | ConvertFrom-JsonCompat
 if ($clonedManifest.dependencies['com.unity.xr.picoxr'] -ne 'https://github.com/Pico-Developer/PICO-Unity-Integration-SDK.git#e0740bf309b26a0b9adae33c506514569bfe5d38') {
     throw 'The selected project does not pin the PICO SDK commit represented by the verified cache input.'
 }
@@ -173,6 +233,7 @@ $environment = @{
     UPM_CACHE_ROOT = $upmRoot
     UPM_NPM_CACHE_PATH = (Join-Path $upmRoot 'npm')
     UPM_CACHE_PATH = (Join-Path $upmRoot 'packages')
+    BEE_CACHE_DIRECTORY = (Join-Path $workspaceRoot '.agent_cache\bee')
     GRADLE_USER_HOME = $gradleRoot
     ANDROID_USER_HOME = $androidUserRoot
     ANDROID_EMULATOR_HOME = (Join-Path $androidUserRoot 'avd')
@@ -263,8 +324,8 @@ $report = [ordered]@{
     capturedUtc = [DateTime]::UtcNow.ToString('o')
     status = if ($failure) { 'UNITY_ANDROID_VR_BUILD_FAILED' } else { 'ANDROID_PICO_GARDEN_BUILD_PASSED_NOT_DEVICE_TESTED' }
     purpose = 'ARM64 PICO Unity room scene build candidate; not XR runtime/device acceptance.'
-    project = [IO.Path]::GetRelativePath($workspaceRoot, $projectRoot)
-    sourceProject = [IO.Path]::GetRelativePath($workspaceRoot, $sourceRoot)
+    project = (Get-RelativePathCompat $workspaceRoot $projectRoot)
+    sourceProject = (Get-RelativePathCompat $workspaceRoot $sourceRoot)
     sourceInventory = $sourceInventory
     sourceProjectUnchanged = $sourceUnchanged
     sourceAssetsSha256 = $sourceAssetHash
@@ -272,7 +333,7 @@ $report = [ordered]@{
     packageManifestSha256 = $sourceManifestHash
     mainDeclaredPicoPackage = 'com.unity.xr.picoxr git#e0740bf309b26a0b9adae33c506514569bfe5d38'
     picoPackageAcquisition = 'Reused an already imported matching package from an earlier successful Unity package resolution. The isolated build clone references file:Packages/com.unity.xr.picoxr to avoid re-fetching the same 307 MB SDK repository after a recorded TLS truncation. Main Project/Packages manifest and lock are unchanged.'
-    cachedPicoPackageSource = [IO.Path]::GetRelativePath($workspaceRoot, $cachedPicoPackageRoot)
+    cachedPicoPackageSource = (Get-RelativePathCompat $workspaceRoot $cachedPicoPackageRoot)
     cachedPicoPackageSha256 = $cachedPicoPackageHash
     clonePackageReference = 'file:Packages/com.unity.xr.picoxr'
     sourcePackageLockSha256 = (Get-FileHash -LiteralPath (Join-Path $sourceRoot 'Packages\packages-lock.json') -Algorithm SHA256).Hash
@@ -283,11 +344,11 @@ $report = [ordered]@{
     xrManagement = '4.4.0'
     buildMethod = 'Jiangnan.Editor.BuildAutomation.BuildAndroidPicoGardenRoom'
     preparationMethod = 'Jiangnan.Editor.BuildAutomation.PreparePicoIntegrationOpenXrCompilation'
-    preparationLog = [IO.Path]::GetRelativePath($workspaceRoot, $prepareLog)
+    preparationLog = (Get-RelativePathCompat $workspaceRoot $prepareLog)
     preparationLogSha256 = if (Test-Path -LiteralPath $prepareLog) { Get-SharedFileSha256 $prepareLog } else { $null }
     preparationExitCode = $preparationExitCode
     xrSettingsPreparation = 'Run the exported authored preparation method in the isolated clone, then relaunch Unity for SDK feature compilation. No excluded settings are copied from the main project.'
-    buildLog = [IO.Path]::GetRelativePath($workspaceRoot, $runLog)
+    buildLog = (Get-RelativePathCompat $workspaceRoot $runLog)
     buildLogSha256 = if (Test-Path -LiteralPath $runLog) { Get-SharedFileSha256 $runLog } else { $null }
     logValidatorSha256 = (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'AndroidBuildLogValidation.ps1') -Algorithm SHA256).Hash
     preparationLogValidation = if (Test-Path -LiteralPath $prepareLog) { Get-UnityAndroidLogValidation -Text ([IO.File]::ReadAllText($prepareLog)) } else { $null }
@@ -298,7 +359,7 @@ $report = [ordered]@{
     projectSettingsBeforeSha256 = $settingsBeforeHash
     projectSettingsAfterSha256 = $settingsAfterHash
     mainProjectSettingsBeforeAndAfterMatch = ($mainSettingsHash -eq $mainSettingsAfterHash)
-    apk = if (Test-Path -LiteralPath $apkPath) { [IO.Path]::GetRelativePath($workspaceRoot, $apkPath) } else { $null }
+    apk = if (Test-Path -LiteralPath $apkPath) { (Get-RelativePathCompat $workspaceRoot $apkPath) } else { $null }
     apkBytes = $apkBytes
     apkSha256 = $apkHash
     buildGuid = $apkBuildGuid

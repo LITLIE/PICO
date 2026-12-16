@@ -1,0 +1,235 @@
+{
+    "schemaVersion": 1,
+    "documentId": "",
+    "documentEpoch": "",
+    "revision": 0,
+    "templateId": "world.tile",
+    "templateVersion": 1,
+    "environmentPreset": "neutral",
+    "tiles": [
+        {
+            "x": 3,
+            "z": 1,
+            "revision": 0,
+            "contentHash": "",
+            "objectCount": 0
+        }
+    ],
+    "entities": [
+        {
+            "entityId": "0225e9613aa74c3f9b5eec3b47a0bc45",
+            "assetId": "street.paving.stone",
+            "entityVersion": 1,
+            "groupId": "ffbe5956b5f6458a9f81fa9f0e8ea7fe",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": -0.3000011444091797,
+                    "y": 0.0,
+                    "z": 1.5
+                },
+                "yawDegrees": 90.0,
+                "uniformScale": 0.5,
+                "roadLength": 6.599999904632568
+            }
+        },
+        {
+            "entityId": "0bd1fa1154e348cb84ab4823cda56ca1",
+            "assetId": "street.paving.plaza",
+            "entityVersion": 1,
+            "groupId": "festival.east",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "yawDegrees": 0.0,
+                "uniformScale": 0.8999999761581421,
+                "roadLength": 0.0
+            }
+        },
+        {
+            "entityId": "2dd5314e561d4a15af2cc562f0b454b1",
+            "assetId": "street.changan.lantern",
+            "entityVersion": 1,
+            "groupId": "festival.east",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": -3.0,
+                    "y": 0.0,
+                    "z": 3.0
+                },
+                "yawDegrees": 0.0,
+                "uniformScale": 1.0,
+                "roadLength": 0.0
+            }
+        },
+        {
+            "entityId": "983dd02d43194ef0815680d3c3e0f5ac",
+            "assetId": "street.changan.lantern",
+            "entityVersion": 1,
+            "groupId": "festival.east",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": 3.0,
+                    "y": 0.0,
+                    "z": 3.0
+                },
+                "yawDegrees": 0.0,
+                "uniformScale": 1.0,
+                "roadLength": 0.0
+            }
+        },
+        {
+            "entityId": "festival.example.3",
+            "assetId": "craft.festival.pennant",
+            "entityVersion": 1,
+            "groupId": "festival.east",
+            "craft": {
+                "kind": 3,
+                "owner": "",
+                "skin": "",
+                "prompt": "草原节庆 · 观巡游，听鼓辨认旗纹",
+                "pattern": 0,
+                "color": 4,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 2,
+                "route": 1,
+                "order": 1,
+                "range": 3,
+                "theme": 0,
+                "trace": "220212022414",
+                "contour": "35664334",
+                "done": true,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 2.0
+                },
+                "yawDegrees": 0.0,
+                "uniformScale": 1.0,
+                "roadLength": 0.0
+            }
+        }
+    ]
+}

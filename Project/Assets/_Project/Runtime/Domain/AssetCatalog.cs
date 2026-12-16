@@ -121,13 +121,16 @@ namespace Jiangnan.Domain
         private const double BoundaryToleranceMeters = 0.000001;
         private const double SupportToleranceMeters = 0.005;
         private readonly AssetCatalog catalog;
+        private readonly SpaceDocument world;
+        private readonly SpaceRules courtyardRules;
         public float MinimumX { get; }
         public float MaximumX { get; }
         public float MinimumZ { get; }
         public float MaximumZ { get; }
         public int EntityLimit { get; }
 
-        public SpaceRules(float minimumX, float maximumX, float minimumZ, float maximumZ, int entityLimit, AssetCatalog catalog = null)
+        public SpaceRules(float minimumX, float maximumX, float minimumZ, float maximumZ, int entityLimit, AssetCatalog catalog = null,
+            SpaceDocument world = null, SpaceRules courtyardRules = null)
         {
             if (!AssetDefinition.IsFinite(minimumX) || !AssetDefinition.IsFinite(maximumX) ||
                 !AssetDefinition.IsFinite(minimumZ) || !AssetDefinition.IsFinite(maximumZ) ||
@@ -142,7 +145,13 @@ namespace Jiangnan.Domain
             MaximumZ = maximumZ;
             EntityLimit = entityLimit;
             this.catalog = catalog;
+            this.world = world;
+            this.courtyardRules = courtyardRules ?? this;
         }
+
+        public SpaceRules ForDocument(SpaceDocument document) => WorldMap.IsOpen(document)
+            ? new SpaceRules(-float.MaxValue, float.MaxValue, -float.MaxValue, float.MaxValue, int.MaxValue, catalog, document, courtyardRules)
+            : courtyardRules;
 
         public string ValidateTransform(AssetDefinition asset, EntityTransform transform)
         {
@@ -174,13 +183,17 @@ namespace Jiangnan.Domain
             {
                 return "Uniform scale is outside this asset's allowed range.";
             }
+            if (transform.roadLength != 0 && (!StreetKit.IsRoad(asset.AssetId) ||
+                !(transform.roadLength >= 0.5f && transform.roadLength <= StreetPlan.SectionLength)))
+                return "道路段长度超出范围。";
 
             float normalizedYaw = transform.yawDegrees % 360f;
             double angle = normalizedYaw * (Math.PI / 180.0);
             double cosine = Math.Abs(Math.Cos(angle));
             double sine = Math.Abs(Math.Sin(angle));
-            double width = transform.uniformScale * (asset.HalfWidthMeters * cosine + asset.HalfDepthMeters * sine);
-            double depth = transform.uniformScale * (asset.HalfWidthMeters * sine + asset.HalfDepthMeters * cosine);
+            double width = transform.uniformScale * asset.HalfWidthMeters * cosine + transform.DepthScale * asset.HalfDepthMeters * sine;
+            double depth = transform.uniformScale * asset.HalfWidthMeters * sine + transform.DepthScale * asset.HalfDepthMeters * cosine;
+            if (world != null && !WorldMap.Covers(world, position, width, depth)) return "物件跨入未铺设的地块，请先扩建。";
             if (position.x - width < MinimumX - BoundaryToleranceMeters || position.x + width > MaximumX + BoundaryToleranceMeters ||
                 position.z - depth < MinimumZ - BoundaryToleranceMeters || position.z + depth > MaximumZ + BoundaryToleranceMeters)
             {
@@ -196,6 +209,7 @@ namespace Jiangnan.Domain
                 {
                     return "An asset catalog is required to validate object occupancy.";
                 }
+                if (supported) return null;
 
                 foreach (SceneEntity entity in existingEntities)
                 {
@@ -217,7 +231,7 @@ namespace Jiangnan.Domain
                         (asset.AllowedSupportSurfaces & otherAsset.TopSupportSurface) != 0 &&
                         FootprintContains(other, candidate))
                     {
-                        supported = true;
+                        return null;
                     }
                 }
             }
@@ -260,11 +274,13 @@ namespace Jiangnan.Domain
                 double candidateTop = candidateBottom + asset.HeightMeters * transform.uniformScale;
                 double otherBottom = entity.transform.positionMeters.y;
                 double otherTop = otherBottom + otherAsset.HeightMeters * entity.transform.uniformScale;
+                if (StreetKit.IsRoad(otherAsset.AssetId) || otherAsset.AssetId == StreetKit.Square ||
+                    otherAsset.AssetId == StreetKit.Crossing || StreetKit.IsPin(otherAsset.AssetId)) continue;
+                if (StreetKit.HasInterior(otherAsset.AssetId) && Workshop.Kind(asset.AssetId) != 0) continue;
                 if (candidateBottom < otherTop - BoundaryToleranceMeters && candidateTop > otherBottom + BoundaryToleranceMeters &&
                     FootprintsOverlap(candidate, CreateFootprint(otherAsset, entity.transform)))
                 {
-                    return "灰盒占用代理提示：与对象 " + entity.entityId.Substring(0, Math.Min(8, entity.entityId.Length)) +
-                        " 的占用体重叠；当前规则不阻止提交，请检查放置位置。";
+                    return "与物件 " + entity.entityId.Substring(0, Math.Min(8, entity.entityId.Length)) + " 的外框重叠，可检查位置后继续。";
                 }
             }
 
@@ -306,7 +322,7 @@ namespace Jiangnan.Domain
             double cosine = Math.Cos(yaw);
             double sine = Math.Sin(yaw);
             return new PlacementFootprint(transform.positionMeters.x, transform.positionMeters.z,
-                asset.HalfWidthMeters * transform.uniformScale, asset.HalfDepthMeters * transform.uniformScale,
+                asset.HalfWidthMeters * transform.uniformScale, asset.HalfDepthMeters * transform.DepthScale,
                 cosine, sine);
         }
 

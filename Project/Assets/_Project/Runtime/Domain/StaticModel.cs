@@ -10,7 +10,12 @@ namespace Jiangnan.Domain
     public sealed class StaticModel
     {
         public const string Prefix = "model.";
-        public const int MaximumBytes = 8 * 1024 * 1024;
+        // Budget raised 2026-12-14 so 4096-square base-colour exports are admitted.
+        // Packet ceiling 96 MiB; 50,331,648 pixels leaves headroom for three 4096-square maps,
+        // though the converter keeps only the base-colour map (one 4096-square = 64 MiB RGBA).
+        public const int MaximumBytes = 96 * 1024 * 1024;
+        public const int MaximumPixels = 50331648;
+        public const int MaximumTextureEdge = 4096;
         public GrayboxAssetSpec Spec { get; private set; }
         public float[] Vertices { get; private set; }
         public Part[] Parts { get; private set; }
@@ -92,7 +97,7 @@ namespace Jiangnan.Domain
                 throw new InvalidDataException("贴图数据不完整");
             part.Image = reader.ReadBytes(length);
             if (length > 0) Pixels += ImagePixels(part.Image);
-            if (Pixels > 4194304) throw new InvalidDataException("贴图像素总量超限");
+            if (Pixels > MaximumPixels) throw new InvalidDataException("贴图像素总量超限");
             int count = reader.ReadInt32();
             if (count <= 0 || count % 3 != 0 || count > 90000 - Triangles * 3 ||
                 count * 4 > reader.BaseStream.Length - reader.BaseStream.Position) throw new InvalidDataException("三角形数量无效");
@@ -119,7 +124,7 @@ namespace Jiangnan.Domain
             int U16(int pos) => data[pos] * 256 + data[pos + 1];
             int Check(int w, int h)
             {
-                if (w < 1 || w > 2048 || h < 1 || h > 2048) throw new InvalidDataException("贴图尺寸超限");
+                if (w < 1 || w > MaximumTextureEdge || h < 1 || h > MaximumTextureEdge) throw new InvalidDataException("贴图尺寸超限");
                 return w * h;
             }
             if (data.Length >= 33 && U16(0) == 0x8950 && U16(2) == 0x4e47 && U16(4) == 0x0d0a && U16(6) == 0x1a0a &&

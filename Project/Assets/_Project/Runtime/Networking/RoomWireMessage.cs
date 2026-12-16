@@ -25,7 +25,14 @@ namespace Jiangnan.Networking
         ModelOffer = 18,
         ModelRequest = 19,
         ModelChunk = 20,
-        ModelReady = 21
+        ModelReady = 21,
+        WorldIndex = 22,
+        WorldRequest = 23,
+        WorldBlocks = 24,
+        WorldDelta = 25,
+        WorldRepair = 26,
+        WorldReady = 27,
+        ModelLibraryRequest = 28
     }
 
     [Serializable]
@@ -36,6 +43,11 @@ namespace Jiangnan.Networking
         public string applicationVersion;
         public string catalogVersion;
         public int modelProtocol;
+        public int worldProtocol;
+        public RoomMessageKind worldPurpose;
+        public int worldOffset;
+        public bool worldFinal;
+        public string[] worldAssets;
         public string modelId;
         public int modelBytes;
         public int modelOffset;
@@ -73,6 +85,11 @@ namespace Jiangnan.Networking
                 applicationVersion = applicationVersion,
                 catalogVersion = catalogVersion,
                 modelProtocol = modelProtocol,
+                worldProtocol = worldProtocol,
+                worldPurpose = worldPurpose,
+                worldOffset = worldOffset,
+                worldFinal = worldFinal,
+                worldAssets = worldAssets == null ? null : (string[])worldAssets.Clone(),
                 modelId = modelId,
                 modelBytes = modelBytes,
                 modelOffset = modelOffset,

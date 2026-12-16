@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Jiangnan.Networking
 {
-    public sealed class RoomGrayboxView : MonoBehaviour
+    public sealed partial class RoomGrayboxView : MonoBehaviour
     {
         [SerializeField] private Transform referenceCube;
         [SerializeField] private GrayboxRoomAdapter adapter;
@@ -17,7 +17,19 @@ namespace Jiangnan.Networking
         private readonly Dictionary<string, string> leaseOwners = new Dictionary<string, string>(StringComparer.Ordinal);
         private readonly SpaceRules placementRules = new SpaceRules(-6f, 6f, -6f, 6f, 60, EditorAssetLibrary.Catalog);
         private WorkStore workStore;
-        private Rect panel => new Rect(12f, 12f, 470f, Mathf.Max(300f, Screen.height - 24f));
+        private EditorMenuLayout menuLayout => new EditorMenuLayout(Screen.width, Screen.height, UiScale,
+            sidebarWidth, sidebarCollapsed, pendingAsset != null, networkPanelExpanded, helpExpanded);
+        private Rect panel
+        {
+            get
+            {
+                EditorMenuLayout layout = menuLayout;
+                return new Rect(EditorMenuLayout.Margin, layout.ContentTop, layout.SidebarWidth, layout.ContentHeight);
+            }
+        }
+        private float UiScale => manualUiScale > 0f ? manualUiScale : Mathf.Clamp(Screen.dpi / 96f, 1f, 1.5f);
+        private float LogicalWidth => menuLayout.Width;
+        private float LogicalHeight => Screen.height / UiScale;
         private string selectedEntityId;
         private string selectedAssetId = GrayboxRoomAdapter.CubeAssetId;
         private string hostAddress = "127.0.0.1";
@@ -37,6 +49,18 @@ namespace Jiangnan.Networking
         private Vector3 dragOffset;
         private double nextPreviewTime;
         private Vector2 assetScroll;
+        private Vector2 messageScroll;
+        private bool helpExpanded;
+        private Vector2 propertyScroll;
+        private readonly List<string> recentAssetIds = new List<string>();
+        private AssetThumbnailCache thumbnails;
+        private string assetSearchText = "";
+        private AssetLibraryCategory assetCategory;
+        private float sidebarWidth = 386f;
+        private bool sidebarCollapsed;
+        private bool resizingSidebar;
+        private bool networkPanelExpanded;
+        private bool detailsExpanded;
         private LineRenderer[] previewLines;
         private LineRenderer[] selectionLines;
         private Mesh referenceMesh;
@@ -65,14 +89,26 @@ namespace Jiangnan.Networking
         private bool textInputFocused;
         private bool wasReady;
         private bool wasConnected;
+        private bool wasJoining;
         private bool hasPreviewPosition;
         private GrayboxAssetSpec pendingAsset;
         private string pendingSupportEntityId;
         private string currentDocumentEpoch;
+        private string savedDocumentEpoch;
+        private long savedRevision = -1;
+        private long documentRevision;
         private Vector3 cameraTarget;
         private float cameraDistance = 14f;
         private float cameraYaw;
+        private SpaceDocument visibleDocument;
+        private Rect lastViewArea;
         private Vector2 panelScroll;
+        private WorldStage worldStage;
+        private bool extending;
+        private string pendingWorldAction;
+        private bool worldOverview;
+        private Vector3 stageCenter;
+        private Vector3 RenderOrigin => worldStage?.Origin ?? Vector3.zero;
 
         private void Awake()
         {
@@ -117,9 +153,12 @@ namespace Jiangnan.Networking
         {
             Application.runInBackground = true;
             Application.targetFrameRate = 60;
+            if (Camera.main != null && Camera.main.GetComponent<AudioListener>() == null) Camera.main.gameObject.AddComponent<AudioListener>();
             referenceCube.gameObject.SetActive(false);
             stageMaterial = RegisteredAssetPresentation.CreateSolidMaterial();
+            thumbnails = new AssetThumbnailCache(presentation, referenceMesh, referenceMaterial);
             Transform ground = transform.Find("Ground");
+            worldStage = new WorldStage(transform, ground?.gameObject, referenceMesh, stageMaterial ?? referenceMaterial, Camera.main);
             if (ground != null && stageMaterial != null && ground.TryGetComponent(out MeshRenderer groundRenderer))
             {
                 groundRenderer.sharedMaterial = stageMaterial;
@@ -131,6 +170,7 @@ namespace Jiangnan.Networking
             cameraTarget = Vector3.zero;
             UpdateCamera();
             adapter.SnapshotChanged += OnSnapshotChanged;
+            adapter.WorldPreviewChanged += OnSnapshotChanged;
             adapter.MessageReceived += OnRoomMessage;
             OnSnapshotChanged(adapter.CurrentSnapshot);
             wasReady = adapter.IsReady;
@@ -163,6 +203,9 @@ namespace Jiangnan.Networking
             bool isConnected = adapter.IsConnected;
             if (!isReady && wasReady)
             {
+                CancelPlan();
+                if (streetVisit) ExitTaskObservation();
+                StopExtending();
                 if (pendingOperation != Operation.None) ClearPending(false);
                 if (pendingAsset != null)
                 {
@@ -179,6 +222,8 @@ namespace Jiangnan.Networking
             {
                 leaseOwners.Clear();
             }
+            if (wasJoining && !adapter.IsJoining || wasConnected && !isConnected) message = adapter.Status;
+            wasJoining = adapter.IsJoining;
             wasReady = isReady;
             wasConnected = isConnected;
 
@@ -190,41 +235,142 @@ namespace Jiangnan.Networking
                 DrawRemotePreview();
                 return;
             }
+            FitEditorCamera();
+            UpdateParadeView();
             ProcessPointer();
             ProcessKeyboard();
+            DrawPlanPreview();
             if (!dragging && pendingAsset == null) DrawRemotePreview();
+            if (!scriptedSmoke && !sidebarCollapsed && !networkPanelExpanded && activeTab == DeskTab.Library) UpdateAssetThumbnails();
         }
 
-        private void OnGUI()
+        private void StopExtending()
         {
-            if (scriptedSmoke) return;
-            Font priorFont = GUI.skin.font;
-            if (interfaceFont != null) GUI.skin.font = interfaceFont;
-            try { DrawEditorPanel(); }
-            finally { if (interfaceFont != null) GUI.skin.font = priorFont; }
+            extending = false;
+            worldStage?.Preview(0, 0, false);
         }
 
-        private void DrawEditorPanel()
+        private void DrawWorldTools(bool open)
         {
-            GUILayout.BeginArea(panel, GUI.skin.box);
-            panelScroll = GUILayout.BeginScrollView(panelScroll, GUILayout.ExpandHeight(true));
-            GUILayout.Label("自由场景编辑器 · 咫尺江南", GUI.skin.box);
-            GUILayout.Label("12m × 12m 院落  |  1:15 沙盘映射  |  对象上限 60");
-            GUILayout.Label("状态：" + adapter.Status);
-            if (RuntimeModels.Count > 0 && adapter.CanControlWork)
-                GUILayout.Label($"主持时将向加入者共享模型库中的 {RuntimeModels.Count} 件自制模型");
+            GUI.enabled = adapter.IsReady && !taskObservationMode;
             GUILayout.BeginHorizontal();
-            GUI.SetNextControlName("RoomHostAddress");
-            hostAddress = GUILayout.TextField(hostAddress);
-            GUI.SetNextControlName("RoomPort");
-            portText = GUILayout.TextField(portText, GUILayout.Width(74f));
-            if (GUILayout.Button("主持", GUILayout.Width(52f))) TryRun(() => adapter.Host(ParsePort()));
-            if (GUILayout.Button("加入", GUILayout.Width(52f))) TryRun(() => adapter.Join(hostAddress, ParsePort()));
-            if (GUILayout.Button("断开", GUILayout.Width(52f))) TryRun(adapter.StopSession);
+            bool dusk = visibleDocument.environmentPreset == WorldMap.Dusk;
+            if (GUILayout.Button(dusk ? "薄暮 · 切晴昼" : "晴昼 · 切薄暮"))
+                TryRun(() => adapter.SetSky(dusk ? WorldMap.Day : WorldMap.Dusk));
+            if (open)
+            {
+                GUI.enabled &= pendingAsset == null && pendingOperation == Operation.None;
+                if (GUILayout.Button(extending ? "结束铺地" : "沿边铺地"))
+                {
+                    if (extending) StopExtending();
+                    else { CancelPlan(); extending = true; message = "指向边缘空地，单击添加 10 米地块。"; }
+                }
+            }
             GUILayout.EndHorizontal();
+            if (open)
+            {
+                GUI.enabled = !taskObservationMode;
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button("全景")) ResetCamera();
+                if (GUILayout.Button("局部编辑")) { cameraDistance = 16f; UpdateCamera(); }
+                if (GUILayout.Button("近景预算 " + worldStage.ResidentLimit))
+                {
+                    worldStage.ResidentLimit = worldStage.ResidentLimit >= 640 ? 160 : worldStage.ResidentLimit * 2;
+                    RefreshStage();
+                }
+                GUILayout.EndHorizontal();
+            }
+            GUI.enabled = adapter.CanControlWork && !taskObservationMode;
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("新建 50 米世界")) pendingWorldAction = "new";
+            if (GUILayout.Button(open ? "读取庭院" : "读取世界")) pendingWorldAction = "load";
+            GUILayout.EndHorizontal();
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("长安风古街")) pendingWorldAction = "changan";
+            if (GUILayout.Button("现代街区")) pendingWorldAction = "city";
+            GUILayout.EndHorizontal();
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("锦市灯会 · 演示")) pendingWorldAction = "exhibition";
+            if (GUILayout.Button("读取灯会存档")) pendingWorldAction = "resume_exhibition";
+            GUILayout.EndHorizontal();
+            if (visibleDocument.documentId == StreetKit.ExhibitionId && GUILayout.Button("读取普通世界存档")) pendingWorldAction = "resume_world";
+            if (!open && GUILayout.Button("另存为扩建世界")) pendingWorldAction = "copy";
+            if (pendingWorldAction != null)
+            {
+                confirmLoad = confirmReset = confirmCourtyardReference = false;
+                GUILayout.Label(pendingWorldAction == "copy" ? "复制当前庭院并写入世界存档，原庭院存档保留。" : "切换作品会丢失未保存的修改。");
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button("确认切换"))
+                {
+                    string action = pendingWorldAction;
+                    pendingWorldAction = null;
+                    if (action == "load") LoadSlot(open ? UnityWorkStoreFactory.MainWorkId : UnityWorkStoreFactory.WorldWorkId);
+                    else if (action == "resume_exhibition") LoadSlot(UnityWorkStoreFactory.ExhibitionWorkId);
+                    else if (action == "resume_world") LoadSlot(UnityWorkStoreFactory.WorldWorkId);
+                    else TryRun(() =>
+                    {
+                        if (action == "exhibition")
+                        {
+                            adapter.CreateExhibition();
+                            OpenPlanning();
+                            message = "锦市灯会 · 向下滚动规划页定位三件作品。保存写入独立灯会存档。";
+                            return;
+                        }
+                        if (action == "changan" || action == "city")
+                        {
+                            adapter.CreateStreet(action == "city");
+                            message = "已载入街区。打开规划页绘路，或选点进入街面。";
+                            return;
+                        }
+                        adapter.CreateOpenWorld(action == "copy");
+                        if (action == "copy") SaveWork();
+                        else message = "已新建 50 米世界，可沿边铺地。";
+                    });
+                }
+                if (GUILayout.Button("取消切换")) pendingWorldAction = null;
+                GUILayout.EndHorizontal();
+            }
+            GUI.enabled = true;
+        }
+
+        private void DrawWorkTools()
+        {
+            GUILayout.BeginHorizontal();
+            snapToGrid = GUILayout.Toggle(snapToGrid, "网格吸附", "Button");
+            snapToAngle = GUILayout.Toggle(snapToAngle, "角度吸附", "Button");
+            if (!taskObservationMode && GUILayout.Button("重置视角", GUILayout.Width(78f))) ResetCamera();
+            GUILayout.EndHorizontal();
+            GUILayout.Label("视角：滚轮缩放 · 中键拖动平移 · 放置预览可用 Q/E 与 +/− 调整 · Esc 取消");
+
+            SpaceDocument document = visibleDocument;
+            bool open = WorldMap.IsOpen(document);
+            if (open && GUILayout.Button(streetVisit ? "退出街面观察" : "街区规划与现场反馈"))
+            {
+                if (streetVisit) ExitTaskObservation();
+                else OpenPlanning();
+            }
+            DrawWorldTools(open);
+            GUILayout.Label(open ? "地块 " + worldStage.ActiveTileCount + " / " + document.tiles.Count + "   近景物件 " + worldStage.DetailCount +
+                " / " + document.entities.Count : "庭院物件 " + document.entities.Count + " / 60");
+            GUILayout.BeginHorizontal();
+            GUI.enabled = !taskObservationMode && adapter.CanControlWork;
+            if (GUILayout.Button(open ? "读取世界" : "读取庭院")) { confirmLoad = !confirmLoad; confirmReset = false; pendingWorldAction = null; }
+            if (GUILayout.Button(open ? "清空物件" : "新建空院")) { confirmReset = !confirmReset; confirmLoad = false; pendingWorldAction = null; }
+            GUI.enabled = !taskObservationMode && adapter.CanControlWork;
+            GUILayout.EndHorizontal();
+            if (confirmLoad || confirmReset)
+            {
+                GUILayout.Label(confirmLoad ? "读取存档会替换当前作品，未保存的修改将丢失。" : "新建会清除当前布局，保留上次存档。");
+                GUILayout.BeginHorizontal();
+                if (confirmLoad && GUILayout.Button("确认读取")) LoadWork();
+                if (confirmReset && GUILayout.Button("确认新建")) ResetWork();
+                if (GUILayout.Button("取消")) { confirmLoad = false; confirmReset = false; }
+                GUILayout.EndHorizontal();
+            }
+            GUI.enabled = true;
+
             if (!adapter.IsReady && GUILayout.Button("保留已确认状态为独立离线副本")) TryRun(adapter.UseOfflineCopy);
-            GUILayout.Label(adapter.IsConnected ? "PC 权威房间：远端已同步" : adapter.IsHosting ? "PC 权威房间：等待一名参与者" : "当前为本地离线编辑");
-            GUI.enabled = !taskObservationMode;
+            GUI.enabled = !taskObservationMode && adapter.CanControlWork;
             if (GUILayout.Button("载入江南小院参考布局")) confirmCourtyardReference = true;
             if (confirmCourtyardReference)
             {
@@ -233,13 +379,12 @@ namespace Jiangnan.Networking
                 if (GUILayout.Button("取消模板载入")) confirmCourtyardReference = false;
             }
             GUI.enabled = true;
+            if (open) return;
             if (taskObservationMode)
             {
-                GUILayout.BeginHorizontal();
                 if (GUILayout.Button("退出院内观察")) ExitTaskObservation();
                 if (GUILayout.Button("重置观察点")) ResetTaskObservationPose();
                 GUILayout.Label("PC 参考观察点：WASD 移动 · 按住鼠标右键转向 · PgUp/PgDn 升降");
-                GUILayout.EndHorizontal();
                 if (taskObservationCamera != null)
                 {
                     Vector3 position = taskObservationCamera.transform.position;
@@ -279,133 +424,127 @@ namespace Jiangnan.Networking
                 }
             }
 
-            GUI.enabled = !taskObservationMode;
-            GUILayout.BeginHorizontal();
-            GUILayout.Label("资产库 · 自制模型与内置物件");
-            GUI.enabled = !taskObservationMode && adapter.CanRefreshModels;
-            if (GUILayout.Button("刷新模型库", GUILayout.Width(100f)))
-            {
-                TryRun(adapter.RefreshModels);
-                assetScroll = Vector2.zero;
-            }
-            GUILayout.EndHorizontal();
-            GUI.enabled = !taskObservationMode;
-            if (adapter.CanControlWork)
-            {
-                GUILayout.Label("模型包目录  " + RuntimeModels.Folder);
-                if (!string.IsNullOrEmpty(adapter.ModelStatus)) GUILayout.Label(adapter.ModelStatus);
-            }
-            assetScroll = GUILayout.BeginScrollView(assetScroll, GUILayout.Height(158f));
-            var allAssets = EditorAssetLibrary.Items;
-            int builtinCount = allAssets.Count - RuntimeModels.Count;
-            for (int row = 0; row < allAssets.Count; row++)
-            {
-                int index = row < RuntimeModels.Count ? builtinCount + row : row - RuntimeModels.Count;
-                GrayboxAssetSpec asset = allAssets[index];
-                if (!adapter.CanUseAsset(asset.Id)) continue;
-                GUILayout.BeginHorizontal();
-                string label = StaticModel.ValidId(asset.Id) ? asset.DisplayName + " · " + asset.Id.Substring(StaticModel.Prefix.Length, 5) : asset.DisplayName;
-                GUILayout.Label(label + " · " + asset.WidthMeters.ToString("0.##") + "×" + asset.DepthMeters.ToString("0.##") + "m");
-                if (GUILayout.Toggle(selectedAssetId == asset.Id, "当前", "Button", GUILayout.Width(55f))) selectedAssetId = asset.Id;
-                if (GUILayout.Button("预览放置", GUILayout.Width(72f))) BeginAssetPlacement(asset);
-                GUILayout.EndHorizontal();
-            }
-            GUILayout.EndScrollView();
+        }
 
-            GUILayout.BeginHorizontal();
-            snapToGrid = GUILayout.Toggle(snapToGrid, "0.25m 网格吸附", "Button");
-            snapToAngle = GUILayout.Toggle(snapToAngle, "15° 角度吸附", "Button");
-            if (!taskObservationMode && GUILayout.Button("重置视角", GUILayout.Width(78f))) ResetCamera();
-            GUILayout.EndHorizontal();
-            GUILayout.Label("视角：滚轮缩放 · 中键拖动平移 · 放置预览可用 Q/E 与 +/− 调整 · Esc 取消");
-
-            SpaceDocument document = adapter.CurrentSnapshot;
-            GUILayout.Label("正式对象：" + document.entities.Count + "/60" + (string.IsNullOrEmpty(selectedEntityId) ? "" : "  |  " + ShortId(selectedEntityId)));
+        private void DrawSelectedEntityControls(float contentWidth)
+        {
             SceneEntity selectedEntity = FindEntity(selectedEntityId);
-            if (selectedEntity != null)
+            if (selectedEntity == null) return;
+
+            EntityTransform pose = selectedEntity.transform;
+            string name = EditorAssetLibrary.TryGet(selectedEntity.assetId, out GrayboxAssetSpec spec)
+                ? spec.DisplayName : selectedEntity.assetId;
+            GUILayout.Label(name + " · " + ShortId(selectedEntity.entityId), GUI.skin.box, GUILayout.Width(contentWidth));
+            GUILayout.Label("位置　" + pose.positionMeters.x.ToString("0.00") + " / " + pose.positionMeters.y.ToString("0.00") +
+                " / " + pose.positionMeters.z.ToString("0.00") + "m");
+            GUILayout.Label("朝向　" + pose.yawDegrees.ToString("0") + "°　　比例　" + pose.uniformScale.ToString("0.00"));
+            bool priorEnabled = GUI.enabled;
+            GUI.enabled = priorEnabled && adapter.IsReady && !taskObservationMode;
+            if (selectedEntity.craft?.kind > 0) DrawCraftControls(selectedEntity, contentWidth);
+            if (WorldMap.IsOpen(visibleDocument) && GUILayout.Button(string.IsNullOrEmpty(selectedEntity.groupId) ? "加入街坊规划" : "选中所在街坊"))
+                SelectBlock(selectedEntity);
+
+            string overlap = GetOverlapWarning(selectedEntity.assetId, pose, selectedEntity.entityId);
+            if (!string.IsNullOrEmpty(overlap)) GUILayout.Label(overlap);
+            if (EditorAssetLibrary.Catalog.TryGet(selectedEntity.assetId, out AssetDefinition supportAsset) &&
+                supportAsset.TopSupportSurface != PlacementSurfaceMask.None &&
+                EditorAssetLibrary.Catalog.TryGet(selectedAssetId, out AssetDefinition placingAsset) &&
+                (placingAsset.AllowedSupportSurfaces & supportAsset.TopSupportSurface) != 0)
             {
-                EntityTransform selectedPose = selectedEntity.transform;
-                string selectedLabel = EditorAssetLibrary.TryGet(selectedEntity.assetId, out GrayboxAssetSpec selectedSpec)
-                    ? selectedSpec.DisplayName : selectedEntity.assetId;
-                GUILayout.Label("选中：" + selectedLabel + " · ID " + ShortId(selectedEntity.entityId));
-                GUILayout.Label("位置 X/Y/Z " + selectedPose.positionMeters.x.ToString("0.00") + " / " + selectedPose.positionMeters.y.ToString("0.00") + " / " + selectedPose.positionMeters.z.ToString("0.00") + "m  |  朝向 " + selectedPose.yawDegrees.ToString("0") + "°  |  等比 " + selectedPose.uniformScale.ToString("0.00"));
-                string selectedOverlapWarning = GetOverlapWarning(selectedEntity.assetId, selectedPose, selectedEntity.entityId);
-                if (!string.IsNullOrEmpty(selectedOverlapWarning)) GUILayout.Label(selectedOverlapWarning);
-                if (EditorAssetLibrary.Catalog.TryGet(selectedEntity.assetId, out AssetDefinition supportAsset) &&
-                    supportAsset.TopSupportSurface != PlacementSurfaceMask.None &&
-                    EditorAssetLibrary.Catalog.TryGet(selectedAssetId, out AssetDefinition placingAsset) &&
-                    (placingAsset.AllowedSupportSurfaces & supportAsset.TopSupportSurface) != 0)
-                {
-                    placeOnSelectedSupportSurface = GUILayout.Toggle(placeOnSelectedSupportSurface,
-                        "在选中对象的支撑面上放置", "Button");
-                }
-                else
-                {
-                    placeOnSelectedSupportSurface = false;
-                }
-                if (leaseOwners.TryGetValue(selectedEntity.entityId, out string leaseOwner))
-                    GUILayout.Label(leaseOwner == adapter.ClientId ? "占用：本人正在编辑" : leaseOwner == "pc" ? "占用：PC 正在编辑" : "占用：VR 正在编辑");
+                placeOnSelectedSupportSurface = GUILayout.Toggle(placeOnSelectedSupportSurface,
+                    "在此物件的支撑面上放置", "Button");
             }
+            else placeOnSelectedSupportSurface = false;
+
+            if (leaseOwners.TryGetValue(selectedEntity.entityId, out string owner))
+                GUILayout.Label(owner == adapter.ClientId ? "本人正在编辑" : owner == "pc" ? "PC 正在编辑" : "PICO 正在编辑");
+
             GUILayout.BeginHorizontal();
-            GUI.enabled = !taskObservationMode;
-            if (GUILayout.Button("复制", GUILayout.Width(64f))) DuplicateSelected();
-            if (GUILayout.Button("删除", GUILayout.Width(64f))) DeleteSelected();
-            GUI.enabled = adapter.CanControlWork;
-            if (GUILayout.Button("保存作品", GUILayout.Width(88f))) SaveWork();
-            GUI.enabled = !taskObservationMode && adapter.CanControlWork;
-            if (GUILayout.Button(confirmLoad ? "加载" : "读取存档", GUILayout.Width(78f))) confirmLoad = !confirmLoad;
-            if (GUILayout.Button(confirmReset ? "重置" : "新建空院", GUILayout.Width(86f))) confirmReset = !confirmReset;
-            GUI.enabled = !taskObservationMode;
-            GUILayout.EndHorizontal();
-            if (confirmLoad || confirmReset)
-            {
-                GUILayout.BeginHorizontal();
-                GUILayout.Label(confirmLoad ? "读取会更换 epoch，并清除未提交状态。" : "新建会清除当前布局；上次保存备份保留。", GUILayout.Width(320f));
-                if (confirmLoad && GUILayout.Button("确认读取")) LoadWork();
-                if (confirmReset && GUILayout.Button("确认新建")) ResetWork();
-                if (GUILayout.Button("取消")) { confirmLoad = false; confirmReset = false; }
-                GUILayout.EndHorizontal();
-            }
-            GUILayout.BeginHorizontal();
-            if (GUILayout.Button("← 0.25m")) Nudge(-0.25f, 0f, 0f, 0f);
-            if (GUILayout.Button("→ 0.25m")) Nudge(0.25f, 0f, 0f, 0f);
-            if (GUILayout.Button("↑ 0.25m")) Nudge(0f, 0.25f, 0f, 0f);
-            if (GUILayout.Button("↓ 0.25m")) Nudge(0f, -0.25f, 0f, 0f);
+            if (GUILayout.Button("复制")) DuplicateSelected();
+            if (GUILayout.Button("删除")) DeleteSelected();
             GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("旋转 -15°")) Nudge(0f, 0f, -15f, 0f);
-            if (GUILayout.Button("旋转 +15°")) Nudge(0f, 0f, 15f, 0f);
-            if (GUILayout.Button("等比缩小")) Nudge(0f, 0f, 0f, -0.1f);
-            if (GUILayout.Button("等比放大")) Nudge(0f, 0f, 0f, 0.1f);
+            if (GUILayout.Button("← 左移")) Nudge(-0.25f, 0f, 0f, 0f);
+            if (GUILayout.Button("右移 →")) Nudge(0.25f, 0f, 0f, 0f);
             GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal();
-            GUI.enabled = !taskObservationMode && adapter.HasKnownUndoTarget;
-            if (GUILayout.Button("撤销本人最近一次正式修改"))
-            {
-                string undoError = adapter.UndoLatest();
-                message = string.IsNullOrEmpty(undoError) ? "已撤销本人栈顶修改（新 revision）。" : undoError;
-            }
+            if (GUILayout.Button("↑ 前移")) Nudge(0f, 0.25f, 0f, 0f);
+            if (GUILayout.Button("↓ 后移")) Nudge(0f, -0.25f, 0f, 0f);
             GUILayout.EndHorizontal();
-            GUI.enabled = true;
-            GUILayout.Label("快捷键：Ctrl+S 保存 · Ctrl+Z 撤销 · Ctrl+D 复制 · Delete 删除 · Q/E 旋转 · +/− 等比缩放 · 滚轮/中键控制相机");
-            GUILayout.Label("预览框：绿色为有效边界；红色为越界；蓝色为远端临时预览。放置点击确认，移动松开提交；预览不写正式状态。");
-            GUILayout.Label(message);
-            GUILayout.EndScrollView();
-            GUILayout.EndArea();
-            string focusedControl = GUI.GetNameOfFocusedControl();
-            textInputFocused = focusedControl == "RoomHostAddress" || focusedControl == "RoomPort";
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("转 -15°")) Nudge(0f, 0f, -15f, 0f);
+            if (GUILayout.Button("转 +15°")) Nudge(0f, 0f, 15f, 0f);
+            GUILayout.EndHorizontal();
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("缩小")) Nudge(0f, 0f, 0f, -0.1f);
+            if (GUILayout.Button("放大")) Nudge(0f, 0f, 0f, 0.1f);
+            GUILayout.EndHorizontal();
+            GUI.enabled = priorEnabled;
+        }
+
+        private void SetAssetCategory(AssetLibraryCategory category)
+        {
+            if (category == AssetLibraryCategory.Imported) TryRun(adapter.RequestModelLibrary);
+            if (assetCategory == category) return;
+            assetCategory = category;
+            assetScroll = Vector2.zero;
+        }
+
+        private List<GrayboxAssetSpec> GetVisibleAssets()
+        {
+            EditorAssetLibraryFilter.Filter(EditorAssetLibrary.Items, visibleAssets, assetCategory, assetSearchText,
+                recentAssetIds, adapter.CanUseAsset);
+            return visibleAssets;
         }
 
         private void ProcessPointer()
         {
             if (!adapter.IsReady || Camera.main == null) return;
+            Vector3 pointerPosition = Input.mousePosition;
+            Vector2 pointerGui = new Vector2(pointerPosition.x / UiScale, LogicalHeight - pointerPosition.y / UiScale);
+            Rect visiblePanel = panel;
+            if (resizingSidebar)
+            {
+                if (Input.GetMouseButton(0))
+                {
+                    float availableWidth = Mathf.Max(0f, LogicalWidth - 24f);
+                    float minimumWidth = Mathf.Min(340f, availableWidth);
+                    float maximumWidth = Mathf.Min(520f, availableWidth);
+                    sidebarWidth = Mathf.Clamp(pointerGui.x - 12f, minimumWidth, maximumWidth);
+                }
+                else resizingSidebar = false;
+                return;
+            }
+            if (!sidebarCollapsed && Input.GetMouseButtonDown(0) &&
+                Mathf.Abs(pointerGui.x - visiblePanel.xMax) <= 8f && pointerGui.y >= visiblePanel.yMin && pointerGui.y <= visiblePanel.yMax)
+            {
+                resizingSidebar = true;
+                return;
+            }
+            if (IsPointerOverEditorUi(pointerGui))
+            {
+                if (pendingOperation != Operation.None && Input.GetMouseButtonUp(0))
+                    FinishPending(true, "在界面内释放鼠标，未提交的场景拖动已取消。");
+                return;
+            }
             ProcessCameraInput();
+            if (planMode != PlanMode.None) { ProcessPlanPointer(); return; }
+            if (extending)
+            {
+                Ray pointerRay = Camera.main.ScreenPointToRay(Input.mousePosition);
+                if (!TryPlacementPlane(pointerRay, 0, out Vector3 target)) { worldStage.Preview(0, 0, false); return; }
+                int x = WorldMap.TileAt(target.x), z = WorldMap.TileAt(target.z);
+                bool valid = WorldMap.CanExtend(visibleDocument, x, z);
+                worldStage.Preview(x, z, valid);
+                message = valid ? $"铺设地块 ({x}, {z}) · 单击确认，Esc 结束" : "指向地图外沿的相邻空地 · Esc 结束铺地";
+                if (valid && Input.GetMouseButtonDown(0)) TryRun(() => adapter.ExtendTile(x, z));
+                return;
+            }
 
             if (pendingAsset != null)
             {
                 Vector3 screen = Input.mousePosition;
-                Vector2 gui = new Vector2(screen.x, Screen.height - screen.y);
-                if (!panel.Contains(gui) && TryPlacementPlane(Camera.main.ScreenPointToRay(screen), pendingTransform.positionMeters.y, out Vector3 floor))
+                if (TryPlacementPlane(Camera.main.ScreenPointToRay(screen), pendingTransform.positionMeters.y, out Vector3 floor))
                 {
                     bool hadVisiblePreview = hasPreviewPosition;
                     EntityTransform placement = pendingTransform ?? new EntityTransform();
@@ -428,26 +567,7 @@ namespace Jiangnan.Networking
                             return;
                         }
 
-                        string assetId = pendingAsset.Id;
-                        EntityTransform committedPose = placement.Clone();
-                        try
-                        {
-                            string createdEntityId = adapter.Create(assetId, committedPose);
-                            string overlapWarning = GetOverlapWarning(assetId, committedPose, createdEntityId);
-                            pendingAsset = null;
-                            pendingTransform = null;
-                            pendingSupportEntityId = null;
-                            hasPreviewPosition = false;
-                            SetOutlineEnabled(previewLines, false);
-                            Select(createdEntityId);
-                            message = string.IsNullOrEmpty(overlapWarning)
-                                ? "已确认放置；正式状态已提交。"
-                                : "已确认放置；" + overlapWarning;
-                        }
-                        catch (Exception exception)
-                        {
-                            message = exception.Message;
-                        }
+                        CommitAssetPlacement();
                     }
                 }
                 return;
@@ -456,8 +576,6 @@ namespace Jiangnan.Networking
             if (Input.GetMouseButtonDown(0))
             {
                 Vector3 screen = Input.mousePosition;
-                Vector2 gui = new Vector2(screen.x, Screen.height - screen.y);
-                if (panel.Contains(gui)) return;
                 Ray ray = Camera.main.ScreenPointToRay(screen);
                 if (Physics.Raycast(ray, out RaycastHit hit) && hit.collider.GetComponentInParent<EditableEntityView>() is EditableEntityView selectable)
                 {
@@ -465,7 +583,7 @@ namespace Jiangnan.Networking
                     BeginLease(Operation.Move, selectable.EntityId, null);
                     if (TryPlacementPlane(ray, selectable.transform.position.y, out Vector3 floor))
                     {
-                        dragOffset = new Vector3(selectable.transform.position.x - floor.x, 0f, selectable.transform.position.z - floor.z);
+                        dragOffset = new Vector3(selectable.transform.position.x - floor.x, 0f, selectable.transform.position.z - floor.z) + RenderOrigin;
                     }
                 }
                 else Select(null);
@@ -491,6 +609,25 @@ namespace Jiangnan.Networking
             UpdatePreview();
         }
 
+        private void CommitAssetPlacement()
+        {
+            string assetId = pendingAsset.Id;
+            EntityTransform committedPose = pendingTransform.Clone();
+            try
+            {
+                string createdEntityId = adapter.Create(assetId, committedPose);
+                string overlapWarning = GetOverlapWarning(assetId, committedPose, createdEntityId);
+                pendingAsset = null;
+                pendingTransform = null;
+                pendingSupportEntityId = null;
+                hasPreviewPosition = false;
+                SetOutlineEnabled(previewLines, false);
+                Select(createdEntityId);
+                message = string.IsNullOrEmpty(overlapWarning) ? "已提交放置。" : "已提交放置。" + overlapWarning;
+            }
+            catch (Exception exception) { message = exception.Message; }
+        }
+
         private void BeginTaskObservation()
         {
             try
@@ -512,6 +649,8 @@ namespace Jiangnan.Networking
                 Camera camera = Camera.main;
                 if (camera == null) throw new InvalidOperationException("主相机不存在，无法进入 PC 观察模式。");
                 taskObservationCamera = camera;
+                camera.ResetProjectionMatrix();
+                lastViewArea = default;
                 taskObservationMinimum = new Vector3(config.ObservationBounds.Minimum.x, config.ObservationBounds.Minimum.y,
                     config.ObservationBounds.Minimum.z);
                 taskObservationMaximum = new Vector3(config.ObservationBounds.Maximum.x, config.ObservationBounds.Maximum.y,
@@ -556,8 +695,8 @@ namespace Jiangnan.Networking
             Vector3 previousPosition = taskObservationCamera.transform.position;
             float previousYaw = taskObservationYaw;
             float previousPitch = taskObservationPitch;
-            Vector2 guiMouse = new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y);
-            if (!textInputFocused && Input.GetMouseButton(1) && !panel.Contains(guiMouse))
+            Vector2 guiMouse = new Vector2(Input.mousePosition.x / UiScale, LogicalHeight - Input.mousePosition.y / UiScale);
+            if (!textInputFocused && Input.GetMouseButton(1) && !IsPointerOverEditorUi(guiMouse))
             {
                 taskObservationYaw = NormalizeYawUnsnapped(taskObservationYaw + Input.GetAxis("Mouse X") * 3f);
                 taskObservationPitch = Mathf.Clamp(taskObservationPitch + Input.GetAxis("Mouse Y") * 3f, -20f, 45f);
@@ -582,6 +721,11 @@ namespace Jiangnan.Networking
                 if (direction.sqrMagnitude > 1f) direction.Normalize();
                 float speed = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) ? 2.5f : 1.25f;
                 Vector3 position = previousPosition + direction * (speed * Time.unscaledDeltaTime);
+                if (streetVisit)
+                {
+                    if (direction.sqrMagnitude > 0) MoveStreetObserver(position - previousPosition);
+                    return;
+                }
                 position.x = Mathf.Clamp(position.x, taskObservationMinimum.x, taskObservationMaximum.x);
                 position.y = Mathf.Clamp(position.y, taskObservationMinimum.y, taskObservationMaximum.y);
                 position.z = Mathf.Clamp(position.z, taskObservationMinimum.z, taskObservationMaximum.z);
@@ -602,9 +746,17 @@ namespace Jiangnan.Networking
 
         private void ExitTaskObservation()
         {
+            bool leavingStreet = streetVisit;
+            if (streetVisit)
+            {
+                streetVisit = false;
+                if (adapter.IsReady) TryRun(() => adapter.UpdateVisitorPose(false, default));
+                RefreshStage();
+            }
             taskObservationMode = false;
             taskObservationCamera = null;
             UpdateCamera();
+            if (leavingStreet) { sidebarCollapsed = false; message = "已返回街区规划。"; return; }
             if (Camera.main != null)
             {
                 Vector3 position = Camera.main.transform.position;
@@ -632,11 +784,12 @@ namespace Jiangnan.Networking
         private void ProcessCameraInput()
         {
             Vector3 screen = Input.mousePosition;
-            Vector2 gui = new Vector2(screen.x, Screen.height - screen.y);
-            bool overPanel = panel.Contains(gui);
+            Vector2 gui = new Vector2(screen.x / UiScale, LogicalHeight - screen.y / UiScale);
+            bool overPanel = IsPointerOverEditorUi(gui);
             if (!overPanel && Input.mouseScrollDelta.y != 0f)
             {
-                cameraDistance = Mathf.Clamp(cameraDistance - Input.mouseScrollDelta.y * 0.9f, 5f, 32f);
+                cameraDistance = WorldMap.IsOpen(visibleDocument) ? Mathf.Clamp(cameraDistance * Mathf.Pow(.86f, Input.mouseScrollDelta.y),
+                    4f, 2f / WorldMap.OverviewScale(visibleDocument)) : Mathf.Clamp(cameraDistance - Input.mouseScrollDelta.y * 0.9f, 5f, 32f);
                 UpdateCamera();
             }
 
@@ -655,11 +808,37 @@ namespace Jiangnan.Networking
             }
         }
 
+        internal bool CanUndoEdit => adapter.HasKnownUndoTarget && !taskObservationMode;
+
+        internal void UndoEdit()
+        {
+            if (!adapter.IsReady)
+            {
+                message = adapter.IsJoining ? "正在同步，完成后再撤销。" : "已断开连接，请重新加入或保留离线副本。";
+                return;
+            }
+            if (!CanUndoEdit)
+            {
+                message = taskObservationMode ? "请先退出观察，再撤销编辑。" : "当前没有已确认的本人操作可以撤销。";
+                return;
+            }
+            TryRun(() => message = adapter.UndoLatest() ?? (adapter.CanControlWork
+                ? "已撤销本人最近一次修改。" : "已请求撤销，等待主持端确认。"));
+        }
+
         private void ProcessKeyboard()
         {
             if (scriptedSmoke) return;
+            if (textInputFocused) return;
+            if (planMode != PlanMode.None)
+            {
+                if (Input.GetKeyDown(KeyCode.Escape)) CancelPlan();
+                else if (Input.GetKeyDown(KeyCode.Return)) ConfirmPlan();
+                return;
+            }
             if (Input.GetKeyDown(KeyCode.Escape))
             {
+                if (extending) { StopExtending(); message = "已结束铺地。"; return; }
                 if (pendingAsset != null)
                 {
                     pendingAsset = null;
@@ -675,15 +854,13 @@ namespace Jiangnan.Networking
                 }
                 return;
             }
-            if (textInputFocused) return;
-
             bool control = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
             if (control && Input.GetKeyDown(KeyCode.Z))
             {
-                string undoError = adapter.UndoLatest();
-                message = string.IsNullOrEmpty(undoError) ? "已撤销本人最近一次正式修改。" : undoError;
+                UndoEdit();
                 return;
             }
+            if (!adapter.IsReady) return;
             if (control && Input.GetKeyDown(KeyCode.D))
             {
                 DuplicateSelected();
@@ -804,7 +981,9 @@ namespace Jiangnan.Networking
             }
             if (!adapter.IsReady) { message = "需先收到主机正式快照。"; return; }
             SpaceDocument current = adapter.CurrentSnapshot;
-            if (current.entities.Count >= 60) { message = "已达到首版 60 个对象上限。"; return; }
+            CancelPlan();
+            StopExtending();
+            if (current.entities.Count >= placementRules.ForDocument(current).EntityLimit) { message = "已达到庭院物件上限。"; return; }
             float placementHeight = 0f;
             pendingSupportEntityId = null;
             if (placeOnSelectedSupportSurface)
@@ -828,6 +1007,7 @@ namespace Jiangnan.Networking
             }
             pendingAsset = asset;
             selectedAssetId = asset.Id;
+            RememberRecentAsset(asset.Id);
             pendingTransform = new EntityTransform
             {
                 positionMeters = new PositionMeters(SnapPosition(cameraTarget.x), placementHeight, SnapPosition(cameraTarget.z)),
@@ -836,6 +1016,11 @@ namespace Jiangnan.Networking
             };
             hasPreviewPosition = false;
             message = "移动鼠标到场地内查看预览，点击确认放置，Esc 取消。";
+        }
+
+        private void RememberRecentAsset(string assetId)
+        {
+            EditorAssetLibraryFilter.Remember(recentAssetIds, assetId);
         }
 
         private string UpdateAssetPlacementPreview()
@@ -877,12 +1062,12 @@ namespace Jiangnan.Networking
             }
             SceneEntity entity = FindEntity(selectedEntityId);
             if (entity == null) { message = "请先选择一个对象。"; return; }
-            if (adapter.CurrentSnapshot.entities.Count >= 60) { message = "已达到首版 60 个对象上限。"; return; }
+            if (visibleDocument.entities.Count >= placementRules.ForDocument(visibleDocument).EntityLimit) { message = "已达到庭院物件上限。"; return; }
             if (!EditorAssetLibrary.TryGet(entity.assetId, out GrayboxAssetSpec spec)) { message = "对象资产不在当前目录。"; return; }
             EntityTransform pose = entity.transform.Clone();
             pose.yawDegrees = NormalizeYaw(pose.yawDegrees);
             float xStep = spec.WidthMeters * pose.uniformScale + 0.25f;
-            float zStep = spec.DepthMeters * pose.uniformScale + 0.25f;
+            float zStep = spec.DepthMeters * pose.DepthScale + 0.25f;
             Vector2[] offsets =
             {
                 new Vector2(xStep, 0f), new Vector2(-xStep, 0f), new Vector2(0f, zStep), new Vector2(0f, -zStep),
@@ -912,7 +1097,7 @@ namespace Jiangnan.Networking
             }
             TryRun(() =>
             {
-                string copyId = adapter.Create(entity.assetId, pose);
+                string copyId = adapter.Duplicate(entity, pose);
                 Select(copyId);
                 string warning = GetOverlapWarning(entity.assetId, pose, copyId);
                 if (warning != null) message = "已创建副本；" + warning;
@@ -1017,16 +1202,22 @@ namespace Jiangnan.Networking
 
         private void Select(string entityId)
         {
+            if (selectedEntityId != entityId) propertyScroll = Vector2.zero;
             selectedEntityId = entityId;
             SceneEntity entity = FindEntity(entityId);
-            if (entity != null) selectedAssetId = entity.assetId;
+            if (entity != null)
+            {
+                selectedAssetId = entity.assetId;
+                if (!menuLayout.SeparateProperties && !networkPanelExpanded && !taskObservationMode) activeTab = DeskTab.Properties;
+            }
             UpdateSelectionOutline();
         }
 
         private SceneEntity FindEntity(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;
-            foreach (SceneEntity entity in adapter.CurrentSnapshot.entities)
+            if (visibleDocument == null) return null;
+            foreach (SceneEntity entity in visibleDocument.entities)
                 if (entity.entityId == id) return entity;
             return null;
         }
@@ -1040,13 +1231,13 @@ namespace Jiangnan.Networking
         private string Validate(string assetId, EntityTransform pose, string ignoredEntityId = null)
         {
             if (!EditorAssetLibrary.Catalog.TryGet(assetId, out AssetDefinition asset)) return "目录中不存在该资产。";
-            return placementRules.ValidateTransform(asset, pose, adapter.CurrentSnapshot.entities, ignoredEntityId);
+            return placementRules.ForDocument(visibleDocument).ValidateTransform(asset, pose, visibleDocument.entities, ignoredEntityId);
         }
 
         private string GetOverlapWarning(string assetId, EntityTransform pose, string ignoredEntityId = null)
         {
             if (!EditorAssetLibrary.Catalog.TryGet(assetId, out AssetDefinition asset)) return null;
-            return placementRules.GetOverlapWarning(asset, pose, adapter.CurrentSnapshot.entities, ignoredEntityId);
+            return placementRules.GetOverlapWarning(asset, pose, visibleDocument.entities, ignoredEntityId);
         }
 
         private void OnRoomMessage(RoomWireMessage roomMessage)
@@ -1111,15 +1302,28 @@ namespace Jiangnan.Networking
                     !string.IsNullOrEmpty(roomMessage.entityId))
                     leaseOwners.Remove(roomMessage.entityId);
                 message = roomMessage.accepted
-                    ? roomMessage.commandType == EditCommandType.Undo ? "已获权威撤销确认 · revision " + roomMessage.revision : "已获权威确认 · revision " + roomMessage.revision
+                    ? roomMessage.commandType == EditCommandType.Undo ? "撤销已确认 · 修订 " + roomMessage.revision : "修改已确认 · 修订 " + roomMessage.revision
                     : "编辑被拒绝：" + roomMessage.reason;
             }
         }
 
         private void OnSnapshotChanged(SpaceDocument document)
         {
+            SceneEntity changed = Workshop.ChangedSurface(visibleDocument, document);
+            visibleDocument = document;
             if (!string.IsNullOrEmpty(currentDocumentEpoch) && currentDocumentEpoch != document.documentEpoch)
             {
+                CancelPlan();
+                if (streetVisit) ExitTaskObservation();
+                if (activeTab == DeskTab.Plan && !WorldMap.IsOpen(document)) activeTab = DeskTab.Work;
+                StopExtending();
+                pendingWorldAction = null;
+                confirmCourtyardReference = confirmLoad = confirmReset = false;
+                promptTarget = null;
+                propertyScroll = Vector2.zero;
+                cameraTarget = Vector3.zero;
+                paradeOffset = 0;
+                cameraDistance = WorldMap.IsOpen(document) ? 1.1f / WorldMap.OverviewScale(document) : 14f;
                 pendingAsset = null;
                 pendingTransform = null;
                 pendingSupportEntityId = null;
@@ -1129,12 +1333,30 @@ namespace Jiangnan.Networking
                 leaseOwners.Clear();
             }
             currentDocumentEpoch = document.documentEpoch;
+            documentRevision = document.revision;
             if (challengeState.CurrentResult != null) challengeState.OnDocumentChanged(document.documentEpoch, document.revision);
+            if (changed != null)
+            {
+                if (views.TryGetValue(changed.entityId, out GameObject station))
+                    WorkshopVisual.Sync(station, changed, referenceMesh, referenceMaterial, adapter.ClientId);
+                return;
+            }
             UpdateTemplateBackdrop(document);
-            presentation.UpdateGroundShade(stageMaterial, document);
+            RefreshStage();
+            if (!taskObservationMode) UpdateCamera();
+        }
+
+        private void RefreshStage()
+        {
+            SpaceDocument document = visibleDocument;
+            worldOverview = !streetVisit && WorldMap.IsOpen(document) && cameraDistance >= 34f;
+            stageCenter = WorldStage.TileCenter(cameraTarget);
+            worldStage.Refresh(document, stageCenter, stageCenter, 4, !streetVisit, worldOverview);
+            presentation.UpdateGroundShade(stageMaterial, document, new Vector2(stageCenter.x, stageCenter.z), worldOverview ? 60f : 36f);
             HashSet<string> retained = new HashSet<string>(StringComparer.Ordinal);
             foreach (SceneEntity entity in document.entities)
             {
+                if (WorldMap.IsOpen(document) && !worldStage.IsDetailed(entity.entityId)) continue;
                 if (!EditorAssetLibrary.TryGet(entity.assetId, out GrayboxAssetSpec spec)) continue;
                 retained.Add(entity.entityId);
                 if (!views.TryGetValue(entity.entityId, out GameObject view))
@@ -1158,6 +1380,7 @@ namespace Jiangnan.Networking
                     viewAssetIds.Add(entity.entityId, entity.assetId);
                 }
                 ApplyPose(entity, view.transform, spec);
+                WorkshopVisual.Sync(view, entity, referenceMesh, referenceMaterial, adapter.ClientId);
             }
 
             List<string> stale = new List<string>();
@@ -1165,6 +1388,7 @@ namespace Jiangnan.Networking
                 if (!retained.Contains(entry.Key)) stale.Add(entry.Key);
             foreach (string id in stale)
             {
+                views[id].SetActive(false);
                 Destroy(views[id]);
                 views.Remove(id);
                 viewAssetIds.Remove(id);
@@ -1206,9 +1430,9 @@ namespace Jiangnan.Networking
 
         private void ApplyPose(SceneEntity entity, Transform view, GrayboxAssetSpec spec)
         {
-            view.position = new Vector3(entity.transform.positionMeters.x, entity.transform.positionMeters.y, entity.transform.positionMeters.z);
+            view.position = new Vector3(entity.transform.positionMeters.x, entity.transform.positionMeters.y, entity.transform.positionMeters.z) - RenderOrigin;
             view.rotation = Quaternion.Euler(0f, entity.transform.yawDegrees, 0f);
-            view.localScale = Vector3.one * entity.transform.uniformScale;
+            view.localScale = new Vector3(entity.transform.uniformScale, entity.transform.uniformScale, entity.transform.DepthScale);
             BoxCollider collider = view.GetComponent<BoxCollider>();
             collider.center = new Vector3(0f, spec.HeightMeters * 0.5f, 0f);
             collider.size = new Vector3(spec.WidthMeters, spec.HeightMeters, spec.DepthMeters);
@@ -1261,7 +1485,7 @@ namespace Jiangnan.Networking
             if (pose == null || lines == null || lines.Length != 12) return;
             float x = spec.WidthMeters * pose.uniformScale * 0.5f;
             float y = spec.HeightMeters * pose.uniformScale;
-            float z = spec.DepthMeters * pose.uniformScale * 0.5f;
+            float z = spec.DepthMeters * pose.DepthScale * 0.5f;
             Vector3[] corner =
             {
                 new Vector3(-x,0f,-z),new Vector3(x,0f,-z),new Vector3(x,0f,z),new Vector3(-x,0f,z),
@@ -1270,7 +1494,7 @@ namespace Jiangnan.Networking
             int[] from = { 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3 };
             int[] to = { 1, 2, 3, 0, 5, 6, 7, 4, 4, 5, 6, 7 };
             Quaternion rotation = Quaternion.Euler(0f, pose.yawDegrees, 0f);
-            Vector3 origin = new Vector3(pose.positionMeters.x, pose.positionMeters.y, pose.positionMeters.z);
+            Vector3 origin = new Vector3(pose.positionMeters.x, pose.positionMeters.y, pose.positionMeters.z) - RenderOrigin;
             for (int index = 0; index < from.Length; index++)
             {
                 lines[index].SetPosition(0, origin + rotation * corner[from[index]]);
@@ -1291,7 +1515,7 @@ namespace Jiangnan.Networking
         private bool TryPlacementPlane(Ray ray, float elevationMeters, out Vector3 point)
         {
             Plane floor = new Plane(Vector3.up, new Vector3(0f, elevationMeters, 0f));
-            if (floor.Raycast(ray, out float distance)) { point = ray.GetPoint(distance); return true; }
+            if (floor.Raycast(ray, out float distance)) { point = ray.GetPoint(distance) + RenderOrigin; return true; }
             point = Vector3.zero;
             return false;
         }
@@ -1314,18 +1538,48 @@ namespace Jiangnan.Networking
             return value < 0f ? value + 360f : value;
         }
 
+        private void FitEditorCamera()
+        {
+            EditorMenuLayout layout = menuLayout;
+            float left = sidebarCollapsed && !networkPanelExpanded ? 0f : panel.xMax + EditorMenuLayout.Gap;
+            float right = layout.SeparateProperties && FindEntity(selectedEntityId) != null
+                ? GetPropertiesDrawerRect().x - EditorMenuLayout.Gap : layout.Width;
+            Rect area = Rect.MinMaxRect(left, layout.ContentTop, right, layout.FooterTop);
+            Rect pixels = new Rect(area.position * UiScale, area.size * UiScale);
+            Camera camera = Camera.main;
+            if (camera == null || pixels == lastViewArea) return;
+            lastViewArea = pixels;
+            camera.ResetProjectionMatrix();
+            Matrix4x4 projection = camera.projectionMatrix;
+            // Keep full-screen rendering and ray picking on the same off-axis projection.
+            float available = Mathf.Min(pixels.width / (Screen.height * 1.45f), pixels.height / (Screen.height * 0.94f));
+            projection.m00 *= Mathf.Clamp(available, 0.28f, 1f);
+            projection.m11 *= Mathf.Clamp(available, 0.28f, 1f);
+            projection.m02 = 1f - pixels.center.x * 2f / Screen.width;
+            projection.m12 = pixels.center.y * 2f / Screen.height - 1f;
+            camera.projectionMatrix = projection;
+        }
+
         private void UpdateCamera()
         {
             if (Camera.main == null) return;
-            Quaternion rotation = Quaternion.Euler(38f, cameraYaw, 0f);
-            Camera.main.transform.position = cameraTarget + rotation * new Vector3(0f, 0f, -cameraDistance);
-            Camera.main.transform.LookAt(cameraTarget);
+            bool open = WorldMap.IsOpen(visibleDocument);
+            if (open && (WorldStage.TileCenter(cameraTarget) != stageCenter || worldOverview != (cameraDistance >= 34f))) RefreshStage();
+            float pitch = planMode != PlanMode.None ? 89.95f : open && worldOverview ? 65f : cameraDistance < 4 ? 12f : 38f;
+            Quaternion rotation = Quaternion.Euler(pitch, cameraYaw, 0f);
+            Vector3 center = cameraTarget - RenderOrigin;
+            if (planMode == PlanMode.None) center += rotation * Vector3.right * paradeOffset;
+            Camera camera = Camera.main;
+            float far = Mathf.Max(150f, cameraDistance * 3f);
+            if (camera.farClipPlane != far) { camera.farClipPlane = far; lastViewArea = default; }
+            camera.transform.position = center + rotation * new Vector3(0f, 0f, -cameraDistance);
+            camera.transform.LookAt(center);
         }
 
         private void ResetCamera()
         {
             cameraTarget = Vector3.zero;
-            cameraDistance = 14f;
+            cameraDistance = WorldMap.IsOpen(visibleDocument) ? 1.1f / WorldMap.OverviewScale(visibleDocument) : 14f;
             cameraYaw = 0f;
             UpdateCamera();
             message = "视角已重置；仅改变本地相机。";
@@ -1347,9 +1601,24 @@ namespace Jiangnan.Networking
 
         private void SaveWork()
         {
+            if (!adapter.CanControlWork)
+            {
+                message = "当前端没有作品保存权限；请由 PC 主持端保存。";
+                return;
+            }
+            if (taskObservationMode)
+            {
+                message = "先退出院内观察，再保存作品。";
+                return;
+            }
             try
             {
-                WorkSaveResult result = adapter.SaveCurrentWork(workStore, UnityWorkStoreFactory.MainWorkId);
+                WorkSaveResult result = adapter.SaveCurrentWork(workStore, UnityWorkStoreFactory.SlotFor(visibleDocument));
+                if (result.Succeeded)
+                {
+                    savedDocumentEpoch = currentDocumentEpoch;
+                    savedRevision = documentRevision;
+                }
                 message = result.Succeeded
                     ? "作品已保存；保留最近一次成功版本作为备份。"
                     : "保存失败，现有存档未被覆盖：" + result.Error;
@@ -1360,12 +1629,24 @@ namespace Jiangnan.Networking
             }
         }
 
+        private string SaveStateLabel()
+        {
+            return savedDocumentEpoch == currentDocumentEpoch && savedRevision == documentRevision
+                ? "已保存 r" + savedRevision
+                : "有未保存修改";
+        }
+
         private void LoadWork()
+        {
+            LoadSlot(UnityWorkStoreFactory.SlotFor(visibleDocument));
+        }
+
+        private void LoadSlot(string slot)
         {
             confirmLoad = false;
             try
             {
-                WorkLoadResult result = adapter.LoadWork(workStore, UnityWorkStoreFactory.MainWorkId);
+                WorkLoadResult result = adapter.LoadWork(workStore, slot);
                 if (!result.Succeeded)
                 {
                     message = "读取失败，当前作品保持不变：" + result.Error;
@@ -1373,7 +1654,8 @@ namespace Jiangnan.Networking
                 }
 
                 if (taskObservationMode) ExitTaskObservation();
-                message = result.RecoveredFromBackup ? result.Warning : "作品已加载；共享房间已切换到新 epoch。";
+                if (!result.RecoveredFromBackup) { savedDocumentEpoch = currentDocumentEpoch; savedRevision = documentRevision; }
+                message = result.RecoveredFromBackup ? result.Warning : "已读取作品。";
             }
             catch (Exception exception)
             {
@@ -1458,11 +1740,19 @@ namespace Jiangnan.Networking
             if (adapter != null)
             {
                 adapter.SnapshotChanged -= OnSnapshotChanged;
+                adapter.WorldPreviewChanged -= OnSnapshotChanged;
                 adapter.MessageReceived -= OnRoomMessage;
             }
             if (templateBackdrop != null) Destroy(templateBackdrop);
+            if (deskSkin != null) Destroy(deskSkin);
+            if (buttonFill != null) Destroy(buttonFill);
+            if (hoverFill != null) Destroy(hoverFill);
+            if (activeFill != null) Destroy(activeFill);
+            if (insetFill != null) Destroy(insetFill);
             if (outlineMaterial != null) Destroy(outlineMaterial);
+            worldStage?.Dispose();
             if (stageMaterial != null) Destroy(stageMaterial);
+            thumbnails?.Dispose();
             if (ownsPresentation) presentation?.Dispose();
         }
 

@@ -7,7 +7,11 @@ namespace Jiangnan.Domain
         Create = 1,
         SetTransform = 2,
         Delete = 3,
-        Undo = 4
+        Undo = 4,
+        ExtendTile = 5,
+        SetSky = 6,
+        BuildPlan = 7,
+        Workshop = 8
     }
 
     [Serializable]
@@ -23,7 +27,14 @@ namespace Jiangnan.Domain
         public string assetId;
         public string undoTargetCommandId;
         public int expectedEntityVersion;
+        public int tileX, tileZ;
+        public string sky;
         public EntityTransform transform;
+        public StreetPlan plan;
+        public CraftAction craftAction;
+        public int craftValue;
+        public string craftText;
+        public PositionMeters craftPoint;
 
         public EditCommand Clone()
         {
@@ -39,6 +50,10 @@ namespace Jiangnan.Domain
                 assetId = assetId,
                 undoTargetCommandId = undoTargetCommandId,
                 expectedEntityVersion = expectedEntityVersion,
+                tileX = tileX, tileZ = tileZ, sky = sky,
+                // Unity may materialize a null inline object as an empty object on the wire.
+                plan = type == EditCommandType.BuildPlan ? plan?.Clone() : null,
+                craftAction = craftAction, craftValue = craftValue, craftText = craftText, craftPoint = craftPoint,
                 transform = transform == null ? null : transform.Clone()
             };
         }

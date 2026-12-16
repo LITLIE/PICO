@@ -1,0 +1,23 @@
+{
+  "observedUtc": "2026-12-16T06:40:35.625Z",
+  "window": {
+    "app": "process:D:\\VR_PICO\\.agent_tmp\\final16-040912293\\Fresh-G4\\Jiangnan.exe",
+    "id": 12258962,
+    "title": "咫尺江南"
+  },
+  "screenshot": "ObservedStartup.png",
+  "width": 856,
+  "height": 511,
+  "result": "EDITOR_RENDERED_WINDOWS_SECURITY_NETWORK_PROMPT_BLOCKED_UI_INPUT",
+  "observations": [
+    "正常入口显示咫尺江南自由庭院、模型库、场景、撤销与保存控件",
+    "Windows安全中心网络访问提示遮挡窗口",
+    "可见点击检查停在系统提示处"
+  ],
+  "actionsPerformed": [
+    "选择已启动程序窗口",
+    "激活程序窗口",
+    "捕获当前画面"
+  ],
+  "productInputsPerformed": 0
+}

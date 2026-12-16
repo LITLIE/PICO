@@ -87,6 +87,22 @@ namespace Jiangnan.Validation
                 {
                     if (!EditorAssetLibrary.TryGet(entity.assetId, out GrayboxAssetSpec spec)) throw new InvalidOperationException(entity.assetId);
                     Transform root = BuildSceneAsset(stage.transform, spec, entity.transform, presentation, cube, defaultMaterial);
+                    if (spec.Id == "builtin.yard.pond" && GardenPrefab.LoadSource(spec.Id) == null)
+                    {
+                        var pond = new VisualSurface(root);
+                        Vector3 origin = root.TransformPoint(Vector3.up);
+                        Require(pond.Raycast(new Ray(origin, -root.up), out RaycastHit water, 2f) &&
+                            Mathf.Abs(root.InverseTransformPoint(water.point).y - spec.HeightMeters) < 0.001f,
+                            "The visible pond surface and the lotus support plane differ.");
+                    }
+                    if (spec.Id == "builtin.yard.taihu-rock" && GardenPrefab.LoadSource(spec.Id) == null)
+                    {
+                        var stone = new VisualSurface(root);
+                        Vector3 origin = root.TransformPoint(new Vector3(-0.11f, 0.59f, -1f));
+                        Require(!stone.Raycast(new Ray(origin, root.forward), out _, 2.5f) &&
+                            stone.Raycast(new Ray(origin - root.up * 0.43f * entity.transform.uniformScale, root.forward), out _, 2.5f),
+                            "The Taihu stone must have a clear tunnel above a solid foot.");
+                    }
                     if (entity.entityId == JiangnanCourtyardTemplate.WindowHostEntityId)
                     {
                         VisualSurface wall = new VisualSurface(root);
@@ -134,8 +150,8 @@ namespace Jiangnan.Validation
                 report.bamboo = Render(stage.transform, reportPath, "-Bamboo.png", new Vector3(0.88f, 1.54f, -1.2f), new Vector3(3.42f, 1.05f, 1.45f), false);
                 report.paving = Render(stage.transform, reportPath, "-Paving.png", new Vector3(-2.65f, 1.5f, -2.63f), new Vector3(-3.4f, 0.05f, -1.35f), false);
                 report.tea = Render(stage.transform, reportPath, "-Tea.png", new Vector3(1.42f, 1.4f, 0.13f), new Vector3(1.93f, 0.65f, 1.13f), false);
-                report.plum = Render(stage.transform, reportPath, "-Plum.png", new Vector3(0.05f, 1.58f, -0.4f), new Vector3(-1.12f, 1.65f, -3.44f), false);
-                report.pine = Render(stage.transform, reportPath, "-Pine.png", new Vector3(-0.34f, 1.51f, 1.23f), new Vector3(-3.14f, 1.76f, 3.9f), false);
+                report.plum = Render(stage.transform, reportPath, "-Plum.png", new Vector3(0.27f, 1.58f, 0.23f), new Vector3(-1.12f, 1.62f, -3.44f), false);
+                report.pine = Render(stage.transform, reportPath, "-Pine.png", new Vector3(-1.77f, 1.64f, 0.13f), new Vector3(-3.82f, 1.83f, 3.92f), false);
                 report.ceramics = Render(stage.transform, reportPath, "-Ceramics.png", new Vector3(1.53f, 1.37f, -3.13f), new Vector3(2.14f, 0.61f, -4.33f), false);
                 report.lantern = Render(stage.transform, reportPath, "-Lantern.png", new Vector3(-0.24f, 1.5f, -0.04f), new Vector3(-1.48f, 0.85f, 2.48f), false);
                 report.taihu = Render(stage.transform, reportPath, "-Taihu.png", new Vector3(-2.65f, 1.29f, 1.7f), new Vector3(-2.52f, 0.80f, 3.7f), false);

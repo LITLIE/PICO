@@ -1,0 +1,196 @@
+{
+  "capturedUtc": "2026-12-16T06:53:33.8963684Z",
+  "scope": "Read-only metadata of recorded Unity, Android, driver and registry locations",
+  "baseline": "Prior four-stage builds",
+  "changes": [
+    {
+      "path": "C:\\Users\\wzc\\AppData\\Local\\Unity\\Editor\\upm.log",
+      "before": {
+        "path": "C:\\Users\\wzc\\AppData\\Local\\Unity\\Editor\\upm.log",
+        "exists": true,
+        "bytes": 1271,
+        "modified": "2026-12-16T01:47:37.2914267Z",
+        "values": null
+      },
+      "after": {
+        "path": "C:\\Users\\wzc\\AppData\\Local\\Unity\\Editor\\upm.log",
+        "exists": true,
+        "bytes": 1271,
+        "modified": "2026-12-16T04:28:14.8349534Z",
+        "values": null
+      }
+    },
+    {
+      "path": "C:\\Users\\wzc\\AppData\\Local\\Unity\\Unity.Licensing.Client.log",
+      "before": {
+        "path": "C:\\Users\\wzc\\AppData\\Local\\Unity\\Unity.Licensing.Client.log",
+        "exists": true,
+        "bytes": 7492684,
+        "modified": "2026-12-16T01:47:37.1631142Z",
+        "values": null
+      },
+      "after": {
+        "path": "C:\\Users\\wzc\\AppData\\Local\\Unity\\Unity.Licensing.Client.log",
+        "exists": true,
+        "bytes": 7549352,
+        "modified": "2026-12-16T04:28:13.9430017Z",
+        "values": null
+      }
+    },
+    {
+      "path": "C:\\Users\\wzc\\AppData\\Local\\Unity\\Unity.Entitlements.Audit.log",
+      "before": {
+        "path": "C:\\Users\\wzc\\AppData\\Local\\Unity\\Unity.Entitlements.Audit.log",
+        "exists": true,
+        "bytes": 5415541,
+        "modified": "2026-12-16T01:47:35.0678082Z",
+        "values": null
+      },
+      "after": {
+        "path": "C:\\Users\\wzc\\AppData\\Local\\Unity\\Unity.Entitlements.Audit.log",
+        "exists": true,
+        "bytes": 5474285,
+        "modified": "2026-12-16T04:28:11.8280995Z",
+        "values": null
+      }
+    },
+    {
+      "path": "C:\\ProgramData\\Unity\\Unity_lic.ulf",
+      "before": {
+        "path": "C:\\ProgramData\\Unity\\Unity_lic.ulf",
+        "exists": true,
+        "bytes": 2698,
+        "modified": "2026-12-16T01:45:37.9184115Z",
+        "values": null
+      },
+      "after": {
+        "path": "C:\\ProgramData\\Unity\\Unity_lic.ulf",
+        "exists": true,
+        "bytes": 2698,
+        "modified": "2026-12-16T04:26:20.5284077Z",
+        "values": null
+      }
+    },
+    {
+      "path": "C:\\Users\\wzc\\AppData\\LocalLow\\Unity\\CoreBusinessMetrics.db-wal",
+      "before": {
+        "path": "C:\\Users\\wzc\\AppData\\LocalLow\\Unity\\CoreBusinessMetrics.db-wal",
+        "exists": true,
+        "bytes": 4754512,
+        "modified": "2026-12-16T01:47:35.1107715Z",
+        "values": null
+      },
+      "after": {
+        "path": "C:\\Users\\wzc\\AppData\\LocalLow\\Unity\\CoreBusinessMetrics.db-wal",
+        "exists": true,
+        "bytes": 4754512,
+        "modified": "2026-12-16T04:28:11.8696104Z",
+        "values": null
+      }
+    },
+    {
+      "path": "C:\\Users\\wzc\\AppData\\LocalLow\\Unity\\CoreBusinessMetrics.db-shm",
+      "before": {
+        "path": "C:\\Users\\wzc\\AppData\\LocalLow\\Unity\\CoreBusinessMetrics.db-shm",
+        "exists": true,
+        "bytes": 32768,
+        "modified": "2026-12-16T01:45:36.7528024Z",
+        "values": null
+      },
+      "after": {
+        "path": "C:\\Users\\wzc\\AppData\\LocalLow\\Unity\\CoreBusinessMetrics.db-shm",
+        "exists": true,
+        "bytes": 32768,
+        "modified": "2026-12-16T04:26:19.4385957Z",
+        "values": null
+      }
+    },
+    {
+      "path": "C:\\Users\\wzc\\AppData\\LocalLow\\Unity\\Editor\\719672514\\config",
+      "before": {
+        "path": "C:\\Users\\wzc\\AppData\\LocalLow\\Unity\\Editor\\719672514\\config",
+        "exists": true,
+        "bytes": 292,
+        "modified": "2026-12-16T01:45:44.9524973Z",
+        "values": null
+      },
+      "after": {
+        "path": "C:\\Users\\wzc\\AppData\\LocalLow\\Unity\\Editor\\719672514\\config",
+        "exists": true,
+        "bytes": 292,
+        "modified": "2026-12-16T04:26:27.3707099Z",
+        "values": null
+      }
+    },
+    {
+      "path": "C:\\Users\\wzc\\AppData\\LocalLow\\Unity\\Editor\\719672514\\values",
+      "before": {
+        "path": "C:\\Users\\wzc\\AppData\\LocalLow\\Unity\\Editor\\719672514\\values",
+        "exists": true,
+        "bytes": 413,
+        "modified": "2026-12-16T01:47:35.1128738Z",
+        "values": null
+      },
+      "after": {
+        "path": "C:\\Users\\wzc\\AppData\\LocalLow\\Unity\\Editor\\719672514\\values",
+        "exists": true,
+        "bytes": 413,
+        "modified": "2026-12-16T04:28:11.8713254Z",
+        "values": null
+      }
+    },
+    {
+      "path": "C:\\Users\\wzc\\AppData\\Local\\NVIDIA\\GLCache",
+      "before": {
+        "path": "C:\\Users\\wzc\\AppData\\Local\\NVIDIA\\GLCache",
+        "exists": true,
+        "bytes": 1,
+        "modified": "2025-04-04T09:41:24.98901Z",
+        "values": null
+      },
+      "after": {
+        "path": "C:\\Users\\wzc\\AppData\\Local\\NVIDIA\\GLCache",
+        "exists": true,
+        "bytes": 1,
+        "modified": "2025-04-04T09:41:24.9890100Z",
+        "values": null
+      }
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\SDK\\.knownPackages",
+      "before": {
+        "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\SDK\\.knownPackages",
+        "exists": true,
+        "bytes": 16,
+        "modified": "2026-12-16T01:45:49.3322883Z",
+        "values": null
+      },
+      "after": {
+        "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\SDK\\.knownPackages",
+        "exists": true,
+        "bytes": 16,
+        "modified": "2026-12-16T04:26:31.9507668Z",
+        "values": null
+      }
+    },
+    {
+      "path": "HKCU:\\Software\\Unity Technologies\\Unity Editor 5.x",
+      "before": {
+        "path": "HKCU:\\Software\\Unity Technologies\\Unity Editor 5.x",
+        "exists": true,
+        "bytes": 1,
+        "modified": null,
+        "values": 218
+      },
+      "after": {
+        "path": "HKCU:\\Software\\Unity Technologies\\Unity Editor 5.x",
+        "exists": true,
+        "bytes": 1,
+        "modified": null,
+        "values": 220
+      }
+    }
+  ],
+  "afterRuntimeSnapshotChanges": [],
+  "externalCleanupPerformed": false
+}

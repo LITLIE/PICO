@@ -12,6 +12,8 @@ $playerDirectory = [IO.Path]::GetFullPath($FreshPlayerDirectory)
 $executable = Join-Path $playerDirectory 'Jiangnan.exe'
 $runId = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')
 $expectedRoot = Join-Path $playerDirectory 'UserData\Works'
+$courtyardId = '00000000000000000000000000000001'
+$exhibitionId = '00000000000000000000000000000003'
 $runRoot = Join-Path $workspace ('.agent_tmp\windows-workroot-smoke\' + $runId)
 $logs = Join-Path $workspace ('Logs\WindowsWorkRootSmoke\' + $runId)
 $reports = Join-Path $workspace ('Documents\TestEvidence\WindowsWorkRootSmoke\' + $runId)
@@ -59,7 +61,7 @@ function Invoke-StorageProcess {
         '-logFile', $logPath,
         '-screen-fullscreen', '0', '-screen-width', '1280', '-screen-height', '800', '-force-d3d11',
         '--work-root-smoke', $Action,
-        '--expected-work-root', $expectedRoot,
+        '--expected-work-root', ('"' + $expectedRoot + '"'),
         '--work-root-report', $runtimeReport
     )
     [Environment]::SetEnvironmentVariable('JIANGNAN_WORK_ROOT', $null, 'Process')
@@ -85,6 +87,8 @@ function Invoke-StorageProcess {
     }
     $runtime = Get-Content -LiteralPath $runtimeReport -Raw | ConvertFrom-Json
     if ($runtime.status -ne 'PASSED' -or $runtime.action -ne $Action -or
+        $runtime.buildGuid -notmatch '^[0-9a-f]{32}$' -or
+        ($hasExhibition -and $runtime.exhibitionProducts -ne 3) -or
         -not [string]::Equals($runtime.root, $expectedRoot, [StringComparison]::OrdinalIgnoreCase) -or
         $runtime.finalState.templateId -ne 'template.jiangnan.courtyard' -or
         $runtime.finalState.templateVersion -ne 1 -or $runtime.finalState.entities.Count -notin @(26, 42)) {
@@ -103,6 +107,7 @@ function Invoke-StorageProcess {
         finalDocumentId = $runtime.finalState.documentId
         finalEpoch = $runtime.finalState.documentEpoch
         entityCount = $runtime.finalState.entities.Count
+        exhibitionProducts = $runtime.exhibitionProducts
         revision = $runtime.finalState.revision
     }
 }
@@ -114,12 +119,14 @@ if (-not $playerDirectory.StartsWith($temporaryPrefix, [StringComparison]::Ordin
     throw 'The fresh Player must be extracted under the workspace .agent_tmp directory for this disposable data-root test.'
 }
 if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) { throw 'Fresh extracted Windows executable is missing.' }
-if (Test-Path -LiteralPath $expectedRoot) { throw "Refusing to overwrite existing package-local data: $expectedRoot" }
+if (Test-Path -LiteralPath (Join-Path $expectedRoot $courtyardId)) { throw 'The test requires a fresh courtyard slot.' }
 if (Test-Path -LiteralPath $runRoot) { throw "Refusing to reuse a prior run directory: $runRoot" }
 if (Test-Path -LiteralPath $reports) { throw "Refusing to reuse prior evidence directory: $reports" }
 foreach ($item in Get-ChildItem -LiteralPath $playerDirectory -Recurse -Force) {
     if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Refusing linked Player content: $($item.FullName)" }
 }
+$hasExhibition = Test-Path -LiteralPath (Join-Path $expectedRoot $exhibitionId) -PathType Container
+$bundledFiles = @(Get-TreeSnapshot $expectedRoot)
 if (Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'Jiangnan.exe' -and $_.ExecutablePath -eq $executable }) {
     throw 'This fresh Windows Player is already running; no process was started.'
 }
@@ -143,12 +150,17 @@ try {
     [Environment]::SetEnvironmentVariable('TMP', $tempRoot, 'Process')
     [Environment]::SetEnvironmentVariable('JIANGNAN_WORK_ROOT', $null, 'Process')
     $writeResult = Invoke-StorageProcess 'write'
-    $workHashesAfterWrite = Get-TreeSnapshot $expectedRoot
-    if ($workHashesAfterWrite.Count -ne 2 -or @($workHashesAfterWrite | Where-Object { $_.path -notin @('00000000000000000000000000000001/manifest.json', '00000000000000000000000000000001/scene.json') }).Count -gt 0) {
+    $workHashesAfterWrite = @(Get-TreeSnapshot $expectedRoot)
+    $newFiles = @($workHashesAfterWrite | Where-Object { $_.path.StartsWith("$courtyardId/") })
+    if ($newFiles.Count -ne 2 -or $newFiles.path -notcontains "$courtyardId/manifest.json" -or $newFiles.path -notcontains "$courtyardId/scene.json") {
         throw 'The writer did not produce exactly the isolated work manifest and scene files.'
     }
+    $otherFiles = @($workHashesAfterWrite | Where-Object { !$_.path.StartsWith("$courtyardId/") })
+    if ((ConvertTo-Json -InputObject $bundledFiles -Depth 6 -Compress) -cne (ConvertTo-Json -InputObject $otherFiles -Depth 6 -Compress)) {
+        throw 'The courtyard save modified a bundled work.'
+    }
     $readResult = Invoke-StorageProcess 'read'
-    $workHashesAfterRead = Get-TreeSnapshot $expectedRoot
+    $workHashesAfterRead = @(Get-TreeSnapshot $expectedRoot)
     $dataUnchangedAfterRead = (ConvertTo-Json -InputObject $workHashesAfterWrite -Depth 6 -Compress) -ceq
         (ConvertTo-Json -InputObject $workHashesAfterRead -Depth 6 -Compress)
     if (-not $dataUnchangedAfterRead) { throw 'Loading the isolated work changed its saved manifest or scene bytes.' }
@@ -184,6 +196,7 @@ $report = [ordered]@{
     expectedPackageLocalWorkRoot = [IO.Path]::GetRelativePath($workspace, $expectedRoot).Replace('\', '/')
     writeProcess = $writeResult
     readProcess = $readResult
+    bundledFilesBeforeWrite = $bundledFiles
     packageLocalFilesAfterWrite = $workHashesAfterWrite
     packageLocalFilesAfterRead = $workHashesAfterRead
     formalWorkSlotUnchanged = $formalUnchanged

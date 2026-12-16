@@ -5,7 +5,7 @@ namespace Jiangnan.Domain
 {
     public static class EditorAssetLibrary
     {
-        public const string Version = "asset-library-4";
+        public const string Version = "asset-library-6";
         public const string IndustrialCrateId = "builtin.industry.crate";
 
         private static readonly GrayboxAssetSpec IndustrialCrate =
@@ -56,9 +56,11 @@ namespace Jiangnan.Domain
         private static GrayboxAssetSpec[] CreateItems()
         {
             IReadOnlyList<GrayboxAssetSpec> gardenItems = GrayboxAssetSet.Items;
-            GrayboxAssetSpec[] items = new GrayboxAssetSpec[gardenItems.Count + 1];
+            GrayboxAssetSpec[] items = new GrayboxAssetSpec[gardenItems.Count + 1 + StreetKit.Items.Count + Workshop.Items.Count];
             for (int index = 0; index < gardenItems.Count; index++) items[index] = gardenItems[index];
-            items[items.Length - 1] = IndustrialCrate;
+            items[gardenItems.Count] = IndustrialCrate;
+            for (int index = 0; index < StreetKit.Items.Count; index++) items[gardenItems.Count + 1 + index] = StreetKit.Items[index];
+            for (int index = 0; index < Workshop.Items.Count; index++) items[items.Length - Workshop.Items.Count + index] = Workshop.Items[index];
             return items;
         }
 
@@ -94,7 +96,12 @@ namespace Jiangnan.Domain
                     continue;
                 }
 
-                throw new InvalidOperationException("Every displayable asset must have a physical domain definition: " + spec.Id);
+                if (Workshop.Kind(spec.Id) == 0) definitions.Add(StreetKit.Definition(spec));
+                else definitions.Add(new AssetDefinition(spec.Id, spec.WidthMeters / 2, spec.DepthMeters / 2, spec.HeightMeters,
+                    spec.MinimumScale, spec.MaximumScale, spec.Id == Workshop.Pot ? PlacementSurfaceMask.Ground |
+                    PlacementSurfaceMask.Stone | PlacementSurfaceMask.Timber : PlacementSurfaceMask.Ground,
+                    spec.Id == Workshop.Wheel ? PlacementSurfaceMask.Timber : PlacementSurfaceMask.None,
+                    spec.Id != Workshop.Pennant && spec.Id != Workshop.Banner));
             }
 
             return new AssetCatalog(Version, definitions);

@@ -1,0 +1,12 @@
+{
+  "status": "PASSED",
+  "files": 260,
+  "projectManifestSha256": "1CD131B77E351249B2A1B0226AABDB4AE968E6041103C843713CE15D5C124D4B",
+  "matched": [
+    "Current workspace Project",
+    "Frozen source ZIP",
+    "Windows input",
+    "Android input",
+    "Unity regression input"
+  ]
+}

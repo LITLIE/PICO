@@ -51,11 +51,48 @@ function Assert-WorkspacePath {
     }
 }
 
+function Get-RelativePathCompat {
+    # Older Windows PowerShell lacks the .NET Core relative-path helper; Substring is equivalent here.
+    param([Parameter(Mandatory = $true)][string]$Base, [Parameter(Mandatory = $true)][string]$Full)
+    $prefix = [IO.Path]::GetFullPath($Base).TrimEnd('\') + '\'
+    $resolved = [IO.Path]::GetFullPath($Full)
+    if (-not $resolved.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) { return $resolved }
+    return $resolved.Substring($prefix.Length)
+}
+
+function ConvertTo-HashtableDeep {
+    param($InputObject)
+    if ($null -eq $InputObject) { return $null }
+    if ($InputObject -is [System.Collections.IDictionary]) {
+        $copy = [ordered]@{}
+        foreach ($key in $InputObject.Keys) { $copy[$key] = ConvertTo-HashtableDeep $InputObject[$key] }
+        return $copy
+    }
+    if ($InputObject -is [psobject] -and $InputObject.PSObject.Properties.Count -gt 0 -and
+        -not ($InputObject -is [string]) -and -not ($InputObject -is [ValueType])) {
+        $table = [ordered]@{}
+        foreach ($property in $InputObject.PSObject.Properties) {
+            $table[$property.Name] = ConvertTo-HashtableDeep $property.Value
+        }
+        return $table
+    }
+    if ($InputObject -is [System.Collections.IEnumerable] -and -not ($InputObject -is [string])) {
+        return @(foreach ($item in $InputObject) { ConvertTo-HashtableDeep $item })
+    }
+    return $InputObject
+}
+
+function ConvertFrom-JsonCompat {
+    # Windows PowerShell 5.1 has no ConvertFrom-Json hashtable switch; recurse instead.
+    param([Parameter(Mandatory = $true, ValueFromPipeline = $true)][string]$Json)
+    return ConvertTo-HashtableDeep ($Json | ConvertFrom-Json)
+}
+
 function Get-RelativeFileHashes {
     param([Parameter(Mandatory = $true)][string]$Directory)
     $items = [Collections.Generic.List[object]]::new()
     foreach ($file in Get-ChildItem -LiteralPath $Directory -File -Recurse -Force) {
-        $relative = [IO.Path]::GetRelativePath($Directory, $file.FullName).Replace('\', '/')
+        $relative = (Get-RelativePathCompat $Directory $file.FullName).Replace('\', '/')
         $items.Add([ordered]@{
             path = $relative
             bytes = $file.Length
@@ -85,12 +122,12 @@ foreach ($root in @('Assets', 'Packages', 'ProjectSettings')) {
     Copy-Item -LiteralPath (Join-Path $mainProject $root) -Destination $project -Recurse
 }
 $cloneManifestPath = Join-Path $project 'Packages\manifest.json'
-$cloneManifest = Get-Content -LiteralPath $cloneManifestPath -Raw | ConvertFrom-Json -AsHashtable
+$cloneManifest = Get-Content -LiteralPath $cloneManifestPath -Raw | ConvertFrom-JsonCompat
 if (-not $cloneManifest.dependencies.Contains('com.unity.xr.picoxr')) { throw 'The main source no longer pins the PICO package expected by this clean Windows build.' }
 $cloneManifest.dependencies.Remove('com.unity.xr.picoxr')
 [IO.File]::WriteAllText($cloneManifestPath, ($cloneManifest | ConvertTo-Json -Depth 20), [Text.UTF8Encoding]::new($false))
 $cloneLockPath = Join-Path $project 'Packages\packages-lock.json'
-$cloneLock = Get-Content -LiteralPath $cloneLockPath -Raw | ConvertFrom-Json -AsHashtable
+$cloneLock = Get-Content -LiteralPath $cloneLockPath -Raw | ConvertFrom-JsonCompat
 if (-not $cloneLock.dependencies.Contains('com.unity.xr.picoxr')) { throw 'The source package lock does not contain the pinned PICO package.' }
 $cloneLock.dependencies.Remove('com.unity.xr.picoxr')
 [IO.File]::WriteAllText($cloneLockPath, ($cloneLock | ConvertTo-Json -Depth 24), [Text.UTF8Encoding]::new($false))
@@ -109,7 +146,7 @@ $cloneAssets = Join-Path $project 'Assets'
 $mainAssetFiles = @(Get-ChildItem -LiteralPath $mainAssets -File -Recurse -Force)
 $cloneAssetFiles = @(Get-ChildItem -LiteralPath $cloneAssets -File -Recurse -Force)
 $excludedSourceAssetCount = @($mainAssetFiles | Where-Object {
-    $ExcludePicoGeneratedSettings -and $excludedAssetPaths -ccontains [IO.Path]::GetRelativePath($mainAssets, $_.FullName)
+    $ExcludePicoGeneratedSettings -and $excludedAssetPaths -ccontains (Get-RelativePathCompat $mainAssets $_.FullName)
 }).Count
 $expectedCloneAssetCount = $mainAssetFiles.Count - $excludedSourceAssetCount
 if ($cloneAssetFiles.Count -ne $expectedCloneAssetCount) { throw 'The clean clone Asset file count differs from the main project and the explicitly excluded SDK settings.' }
@@ -119,7 +156,7 @@ foreach ($relative in $excludedAssetPaths) {
     if (-not $ExcludePicoGeneratedSettings -and -not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "The original clone is missing an asset outside its exclusion mode: $relative" }
 }
 foreach ($file in $mainAssetFiles) {
-    $relative = [IO.Path]::GetRelativePath($mainAssets, $file.FullName)
+    $relative = (Get-RelativePathCompat $mainAssets $file.FullName)
     $cloneFile = Join-Path $cloneAssets $relative
     if ($ExcludePicoGeneratedSettings -and $excludedAssetPaths -ccontains $relative) { continue }
     if (-not (Test-Path -LiteralPath $cloneFile -PathType Leaf)) { throw "A main-project asset is absent from the clone: $relative" }
@@ -133,7 +170,7 @@ $mainSettingsHash = (Get-FileHash -LiteralPath (Join-Path $mainProject 'ProjectS
 $sourceInventory = foreach ($sourceDirectory in @('Assets', 'Packages', 'ProjectSettings')) {
     foreach ($sourceFile in Get-ChildItem -LiteralPath (Join-Path $mainProject $sourceDirectory) -File -Recurse -Force) {
         [ordered]@{
-            path = [IO.Path]::GetRelativePath($mainProject, $sourceFile.FullName).Replace('\', '/')
+            path = (Get-RelativePathCompat $mainProject $sourceFile.FullName).Replace('\', '/')
             bytes = $sourceFile.Length
             sha256 = (Get-FileHash -LiteralPath $sourceFile.FullName -Algorithm SHA256).Hash
         }
@@ -143,19 +180,19 @@ $cloneSettingsHash = (Get-FileHash -LiteralPath (Join-Path $project 'ProjectSett
 if ($mainSettingsHash -ne $cloneSettingsHash) { throw 'ProjectSettings differs between main project and clean clone.' }
 
 $manifestPath = Join-Path $project 'Packages\manifest.json'
-$manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json -AsHashtable
+$manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-JsonCompat
 if ($manifest.dependencies.Contains('com.unity.xr.picoxr')) { throw 'The clone still references the PICO Integration SDK package.' }
 $mainManifestPath = Join-Path $mainProject 'Packages\manifest.json'
-$mainManifest = Get-Content -LiteralPath $mainManifestPath -Raw | ConvertFrom-Json -AsHashtable
+$mainManifest = Get-Content -LiteralPath $mainManifestPath -Raw | ConvertFrom-JsonCompat
 $mainManifest.dependencies.Remove('com.unity.xr.picoxr')
 if (($mainManifest | ConvertTo-Json -Depth 20) -cne ($manifest | ConvertTo-Json -Depth 20)) {
     throw 'The clone manifest differs beyond removing the PICO Integration SDK package.'
 }
 $lockPath = Join-Path $project 'Packages\packages-lock.json'
-$lock = Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-Json -AsHashtable
+$lock = Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-JsonCompat
 if ($lock.dependencies.Contains('com.unity.xr.picoxr')) { throw 'The clone lock still contains the PICO Integration SDK package.' }
 $mainLockPath = Join-Path $mainProject 'Packages\packages-lock.json'
-$mainLock = Get-Content -LiteralPath $mainLockPath -Raw | ConvertFrom-Json -AsHashtable
+$mainLock = Get-Content -LiteralPath $mainLockPath -Raw | ConvertFrom-JsonCompat
 $mainLock.dependencies.Remove('com.unity.xr.picoxr')
 if (($mainLock | ConvertTo-Json -Depth 20) -cne ($lock | ConvertTo-Json -Depth 20)) {
     throw 'The clone package lock differs beyond removing the PICO Integration SDK package.'
@@ -178,6 +215,7 @@ $environment = @{
     UPM_CACHE_ROOT = $cache
     UPM_CACHE_PATH = $upmCache
     UPM_NPM_CACHE_PATH = $upmNpmCache
+    BEE_CACHE_DIRECTORY = (Join-Path $workspace '.agent_cache\bee')
     JIANGNAN_WINDOWS_ROOM_OUTPUT = $output
 }
 $previousEnvironment = @{}
@@ -197,6 +235,7 @@ $unityArguments = @(
 $failure = $null
 $exitCode = $null
 $logText = $null
+$windowsBuildGuid = $null
 try {
     $process = Start-Process -FilePath $unity -ArgumentList $unityArguments -WorkingDirectory $workspace -WindowStyle Hidden -PassThru
     if (-not $process.WaitForExit($TimeoutMinutes * 60000)) {
@@ -210,6 +249,10 @@ try {
     $compilerErrors = @([regex]::Matches($logText, '(?im)^.*\berror CS\d+\s*:.*$') | ForEach-Object Value)
     if ($compilerErrors.Count -gt 0) { throw "Unity log contains C# compiler errors:`n$($compilerErrors -join "`n")" }
     if ($logText -notmatch 'Build Finished, Result:\s*Success\.') { throw 'Unity did not report BuildPipeline success.' }
+    $bootConfig = Get-Content -LiteralPath (Join-Path $outputDirectory 'Jiangnan_Data\boot.config') -Raw
+    $windowsBuildGuid = [regex]::Match($bootConfig, '(?im)^build-guid=([0-9a-f]{32})\s*$').Groups[1].Value
+    $reportedGuid = [regex]::Match($logText,'(?im)^JIANGNAN_WINDOWS_ROOM_BUILD ([0-9a-f]{32}) ').Groups[1].Value
+    if (!$windowsBuildGuid -or ($reportedGuid -and $windowsBuildGuid -ne $reportedGuid)) { throw 'Windows build GUID verification failed.' }
     if ($ExcludePicoGeneratedSettings -and $logText -match '(?im)^.*Script attached to .*?(?:PICOProjectSetting|PXR_PlatformSetting|PXR_ProjectSetting).*?(?:missing|no valid script).*$') {
         throw 'Unity logged a missing script warning for an excluded PICO SDK Resources setting.'
     }
@@ -250,12 +293,13 @@ $report = [ordered]@{
         'Standalone Windows desktop candidate built without com.unity.xr.picoxr; not final V1 release acceptance.'
     }
     unityVersion = '2022.3.34f1c1'
-    sourceProject = [IO.Path]::GetRelativePath($workspace, $mainProject)
+    buildGuid = $windowsBuildGuid
+    sourceProject = (Get-RelativePathCompat $workspace $mainProject)
     sourceInventory = @($sourceInventory)
-    project = [IO.Path]::GetRelativePath($workspace, $project)
-    output = [IO.Path]::GetRelativePath($workspace, $output)
+    project = (Get-RelativePathCompat $workspace $project)
+    output = (Get-RelativePathCompat $workspace $output)
     excludedAssets = if ($ExcludePicoGeneratedSettings) { $excludedAssetPaths } else { @() }
-    unityLog = [IO.Path]::GetRelativePath($workspace, $log)
+    unityLog = (Get-RelativePathCompat $workspace $log)
     unityLogSha256 = if (Test-Path -LiteralPath $log -PathType Leaf) { (Get-FileHash -LiteralPath $log -Algorithm SHA256).Hash } else { $null }
     unityExitCode = $exitCode
     buildPipelineSuccess = [bool]($logText -and $logText -match 'Build Finished, Result:\s*Success\.')

@@ -124,6 +124,7 @@ namespace Jiangnan.Networking
                 released = activePeer;
                 activePeer = null;
                 acceptedPeerPending = false;
+                Monitor.PulseAll(peerGate);
             }
 
             released.Dispose();
@@ -145,6 +146,7 @@ namespace Jiangnan.Networking
                 released = activePeer;
                 activePeer = null;
                 acceptedPeerPending = false;
+                Monitor.PulseAll(peerGate);
             }
 
             if (released != null)
@@ -168,6 +170,10 @@ namespace Jiangnan.Networking
                     bool rejected;
                     lock (peerGate)
                     {
+                        // The receiver detects EOF before the main thread drains the last
+                        // acknowledgements and releases its participant. Give it a frame.
+                        if (!IsClosed && activePeer != null && activePeer.IsClosed)
+                            Monitor.Wait(peerGate, 1000);
                         rejected = IsClosed || activePeer != null;
                         if (!rejected)
                         {

@@ -1,0 +1,192 @@
+{
+    "schemaVersion": 1,
+    "documentId": "",
+    "documentEpoch": "",
+    "revision": 0,
+    "templateId": "world.tile",
+    "templateVersion": 1,
+    "environmentPreset": "neutral",
+    "tiles": [
+        {
+            "x": -1,
+            "z": 0,
+            "revision": 0,
+            "contentHash": "",
+            "objectCount": 0
+        }
+    ],
+    "entities": [
+        {
+            "entityId": "9c8068cdee4d45b58c0de4e8ae5aafd0",
+            "assetId": "street.paving.stone",
+            "entityVersion": 1,
+            "groupId": "4cc12789f2be466a893007dec0a92cf7",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": -1.5,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "yawDegrees": 90.0,
+                "uniformScale": 0.75,
+                "roadLength": 7.666666507720947
+            }
+        },
+        {
+            "entityId": "4f1b88b00b9c4339b563c4dd605845ae",
+            "assetId": "street.changan.stall",
+            "entityVersion": 1,
+            "groupId": "",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": -1.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "yawDegrees": 90.0,
+                "uniformScale": 1.0,
+                "roadLength": 0.0
+            }
+        },
+        {
+            "entityId": "b8703fe045a7495bbd7737990a5c36f5",
+            "assetId": "builtin.yard.wall",
+            "entityVersion": 1,
+            "groupId": "",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": -1.0,
+                    "y": 0.0,
+                    "z": 2.0
+                },
+                "yawDegrees": 0.0,
+                "uniformScale": 1.0,
+                "roadLength": 0.0
+            }
+        },
+        {
+            "entityId": "4f5581a7c270485599541f10b860d3f3",
+            "assetId": "builtin.yard.wall",
+            "entityVersion": 1,
+            "groupId": "",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": -1.0,
+                    "y": 0.0,
+                    "z": -2.0
+                },
+                "yawDegrees": 0.0,
+                "uniformScale": 1.0,
+                "roadLength": 0.0
+            }
+        }
+    ]
+}

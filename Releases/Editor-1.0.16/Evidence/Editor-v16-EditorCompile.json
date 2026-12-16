@@ -1,0 +1,1829 @@
+{
+  "kind": "Offline in-memory Unity Editor BuildAutomation and current Runtime source compilation; no Unity process or API execution",
+  "startedUtc": "2026-12-16T03:47:02.4754204Z",
+  "projectRoot": "D:\\VR_PICO\\Project",
+  "responseFilePath": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Assembly-CSharp-Editor.rsp",
+  "responseFileSha256": "C4536254C10BC590D41249C4CF0DFBC2528A169E26D371FCAA527D7D68C37DB6",
+  "status": "ALL_EDITOR_TARGETS_COMPILED_IN_MEMORY",
+  "sourceInputs": [
+    {
+      "path": "Project\\Assets\\_Project\\Editor\\BuildAutomation.cs",
+      "bytes": 46899,
+      "sha256": "FAB11AB79383896D74822E46459EC83D27339BAF18FCE86A6378B2CB96CFD85F"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\AssetCatalog.cs",
+      "bytes": 19430,
+      "sha256": "A169D075BA90215DBF0741DF7909F993956DF32B2B29DE44197D695B93AEA437"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\EditCommand.cs",
+      "bytes": 3002,
+      "sha256": "2557DC8693A09FFB5A4ECA6C2290B924305A9BA70CE1A9629EE609B272564D73"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\EditorAssetLibrary.cs",
+      "bytes": 5291,
+      "sha256": "F332EF7841E46FDE43FE67178238009967BBE7A0516D145709484F96EA299F1B"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\EditorAssetLibraryFilter.cs",
+      "bytes": 4625,
+      "sha256": "CD73D842949FE180BCBA4BCBCEE6D7D23FAE953B514729C903041193B406B889"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\EditorMenu.cs",
+      "bytes": 3047,
+      "sha256": "EE55B852BE365445A80F51C553D978FA1D757014A6689BF23F7D9636D9FD966F"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\GardenSpaceMapper.cs",
+      "bytes": 8973,
+      "sha256": "4E58CA93867D7E1E1952DC724FC3C333241E9DDF10D71C268B0818DCDF089E53"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\GardenTraversal.cs",
+      "bytes": 7371,
+      "sha256": "137A79ACD21337D93320885C9625010805898A83B24E7DF8A32187F06F130A1F"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\GrayboxAssetSet.cs",
+      "bytes": 7521,
+      "sha256": "4913287FB972CE5B311CAF8B1A1CE0D3C404BB02B099E53A8B0BC76FEAEF0DD9"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\JiangnanCourtyardTemplate.cs",
+      "bytes": 8517,
+      "sha256": "557AB00B8307E338B7ED77EEEAA0CD317BEE3F214AA3CC5AA4FCBF48734A1B7D"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\SpaceAuthority.cs",
+      "bytes": 36689,
+      "sha256": "6F1FE266BAFBC8C2FC57B18F3D3CB795BCD67CD5869C275FA21833946194BC14"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\SpaceAuthority.Plan.cs",
+      "bytes": 9965,
+      "sha256": "26436801C116009B232D69C9A5AD43EEDB586055DB4B502C8F0BDBE61321B6A8"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\SpaceAuthority.Workshop.cs",
+      "bytes": 7958,
+      "sha256": "1A40ECC4A2864384F68B0BD3DD244A92FF232A84F0E5657CCD0162D7E04A43FB"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\SpaceDocument.cs",
+      "bytes": 3768,
+      "sha256": "474253CFF8B5593B492AEAA349BA472D768F405EC67AE80935FEA138857F8C29"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\StaticModel.cs",
+      "bytes": 7674,
+      "sha256": "04AAAD249C1E09362133FB5BEADB631C700D162355FC31CFBE88456A1C4E3DA0"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\StreetKit.cs",
+      "bytes": 9942,
+      "sha256": "F957081015F6ED9455A1E554299DBECA6F2FD22E7A764A579746ED9C3F1B222B"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\StreetPlan.cs",
+      "bytes": 12120,
+      "sha256": "D84D0002903C50B6059D0D196A2519D8AE5D667936A6BD48328BC091E3168899"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\ThroughWindowChallenge.cs",
+      "bytes": 25286,
+      "sha256": "1D07D40DF6B6322CA51BCD7B9C477C6C8289734545E61C6FDE22C87D56F81F66"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\VisitorSafety.cs",
+      "bytes": 3266,
+      "sha256": "E55B337E9DB3083EFF17BB943ED41A0C5C0301FB3FF5BC651B86F3D3E710192B"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\Workshop.cs",
+      "bytes": 15989,
+      "sha256": "622F5309360F7D24B01CE361C665F4A16E11A1A171BDFBF10134228348DEE063"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\WorldMap.cs",
+      "bytes": 5559,
+      "sha256": "EF7F43E9D067F45538AF677E1B58377C49DA12039120FC67920F5321DDB6BF3F"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\GrayboxBootstrap.cs",
+      "bytes": 6391,
+      "sha256": "4896F0BEC28A1D538B2FFE0C6F178FBF97AE01103F1F7B790AC96DF6C5E0AA53"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\GrayboxSmokeTest.cs",
+      "bytes": 6712,
+      "sha256": "0E46DBD9154880CB3E834341201614F5AA69AB944A997DE816B28FE699F7B721"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\AssetThumbnailCache.cs",
+      "bytes": 5655,
+      "sha256": "5A87F715C9F04EFFC9B12C6602C7AFCDE2341F61346AC32062FF4B7620BFB7EF"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\FramedTcpHost.cs",
+      "bytes": 8178,
+      "sha256": "5745D423EB4F92FEF3CB4AF15F2388E290B98DA3B2C259985E9B35FCCE1938DB"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\FramedTcpPeer.cs",
+      "bytes": 14254,
+      "sha256": "A4A351DE867053870377D02F7B44B8FAFD7C93CA181638ABAEF627DF24883DD8"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\GardenPrefab.cs",
+      "bytes": 7830,
+      "sha256": "FAD37DC7DF2C866D97C5DECE98B6F760C28ACEE77693E09548E03D6AC8E85AE6"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\GrayboxRoomAdapter.cs",
+      "bytes": 52412,
+      "sha256": "F7314EB06C36FA6024EEA3432244810CAE69C25FFDA583650EC4C019FCAAE88E"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\GrayboxRoomAdapter.World.cs",
+      "bytes": 10805,
+      "sha256": "7C13BDE105C20C2009CE0C8970F55A94977553BF6C5E9A6D71D5A46DF07489EB"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\MessageFrameCodec.cs",
+      "bytes": 3496,
+      "sha256": "12A60300587AF2ED968392483D70D9128E463725FD9D3984617D0F53089E93CB"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RegisteredAssetPresentation.cs",
+      "bytes": 68129,
+      "sha256": "9CD6ED7F92C93285E67F8C1B4A5C68E67BE45955EC12F37F7EADD9E0E3DA39A3"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RegisteredAssetPresentation.GardenDetails.cs",
+      "bytes": 24744,
+      "sha256": "8BD99AE64513D59B493A3939006C7BD5A928DAFEBED08315328638045EA95958"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RegisteredAssetPresentation.GroundShade.cs",
+      "bytes": 5936,
+      "sha256": "00723940689060419A614743396812A72D1E64A706B1F6E251CEE1C97FB47FC0"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RegisteredAssetPresentation.Streets.cs",
+      "bytes": 11176,
+      "sha256": "C6C3522799DEB55C285BFCD6E256DAEAED2B83A2D5E717B516C7119A8392B8CD"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomGrayboxView.cs",
+      "bytes": 89225,
+      "sha256": "E7CA2075E6AF32669B859FA5940B33B0C583FEC6222C9FA30CBECDAB74665A1D"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomGrayboxView.Menu.cs",
+      "bytes": 21985,
+      "sha256": "F772BC9DEB63A4AE5981ECA48D1E07127F7E8451166AAC1D75BBF1609514E73C"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomGrayboxView.Planning.cs",
+      "bytes": 18747,
+      "sha256": "60B0AE840460BF50115BE9BF027504228DCCC1798BF71B7E97173734ECD8306E"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomGrayboxView.Workshop.cs",
+      "bytes": 12607,
+      "sha256": "8F710A8F8FB2166E2AD8157151F498417336B8777C1D4ED82CC78B2F7DD31713"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomModelSync.cs",
+      "bytes": 6347,
+      "sha256": "559D69DE6052AD5B38BAE9A0DBEAE63ADD75DADEAD112F166CA2DC6F65BBB8C5"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomPlayerSmokeTest.cs",
+      "bytes": 54602,
+      "sha256": "86B299D1634610A1921DAAD85CA70F7D8A75E5FC10CAAD16CB4049706CACD975"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomProtocolCoordinator.cs",
+      "bytes": 28616,
+      "sha256": "E1D0A4D8425BCA99A1DBFCDB7837420646BA73554C7206F84BC49C6CCD4983CA"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomUndoLedger.cs",
+      "bytes": 4357,
+      "sha256": "1295581F1DB06AFE716E9135833985FE58884D595306F2F9F19861B22B99C971"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomWireMessage.cs",
+      "bytes": 9706,
+      "sha256": "ACCDC3E8FD282471DC3F94F7647D39ACED925FDF905DB62539DCD3A7E5B0D649"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomWorldSync.cs",
+      "bytes": 18926,
+      "sha256": "447677ED918C5E1046F05850249A78B72417E53E205FF867F5F8059DB95BE13A"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RuntimeModels.cs",
+      "bytes": 9560,
+      "sha256": "81183E659C1C7729DDE2DA55DD6793652429DA66A242905A36FF42121C33DD46"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\WorkshopVisual.cs",
+      "bytes": 18676,
+      "sha256": "888059C18A2CEEF80CA9979922AC705203CE4CC732D8B618A3E1CB62C8BBF67B"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\WorldStage.cs",
+      "bytes": 10947,
+      "sha256": "7DC275FE9CF2AA9B74F58AA6E76D3C13F9E1040A139610DDE1B036F8C9AB98E6"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Persistence\\UnityWorkStore.cs",
+      "bytes": 9265,
+      "sha256": "F8E4B97D1ABD8CAFBADB5651BA7900B11E25777630C978FE4EC95408A0B9D312"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Persistence\\WorkRootResolver.cs",
+      "bytes": 1449,
+      "sha256": "CBF5B470769379BE4922F0161C27D6BFEF89CE3232CE7C91DE1BC38C91858555"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Persistence\\WorkStore.cs",
+      "bytes": 29951,
+      "sha256": "91036861975BE9AD81364F1B8D5934A2E373E8C88B4ADC0E7AC4987F454F1125"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\XR\\Pico4ControllerProfileFeature.cs",
+      "bytes": 10077,
+      "sha256": "313E39EA80D7B069A6C0914CCACFBBD6227157728AF73908935AE7D1AA73F3B3"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\XR\\PicoGardenRoomView.cs",
+      "bytes": 174271,
+      "sha256": "85B9B1957B3ADFD4849D1C9DB97AAB30F2087C83386922807AD5844CFCC86237"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\XR\\PicoGardenRoomView.Workshop.cs",
+      "bytes": 9674,
+      "sha256": "D8C98EF681A1B0E630A131AC3CB502054F958023FEA2F62F4DC5D85803E3EAE6"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\XR\\XrAcceptanceTelemetry.cs",
+      "bytes": 7557,
+      "sha256": "454F4EDBBEF640947CE8954219D216FA2D5CB589F0DCCEF116E0241296D39B4F"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\XR\\XrGardenMotor.cs",
+      "bytes": 7727,
+      "sha256": "5C2FA63247CBB0F3A3DA6065B4E62178F80427686C3376B92AC9EC2ABDD8C8DD"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\XR\\XrHeadPoseDriver.cs",
+      "bytes": 2321,
+      "sha256": "BD4158770BDFEDAD1E135A620C90A7554855BA5A641184C189BC0635161A466E"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\XR\\XrRuntimeProbe.cs",
+      "bytes": 14616,
+      "sha256": "4D733F8614BE68101D3FE46F6A80DA4E7ABE13C0B6EF9FE14DFFDAB4488A8423"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\XR\\XrStartupDiagnostics.cs",
+      "bytes": 1597,
+      "sha256": "D137BF2ECD7E6413C4515CDE0BECEB2CB001CB77885951EF8074854B511472CE"
+    }
+  ],
+  "compilerInputs": [
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\DotNetSdkRoslyn\\Microsoft.CodeAnalysis.dll",
+      "sha256": "2CC1D3423D8D4B56AD5763EC38BFF75FF81E8A0409B8BA562036E251F2516074"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\DotNetSdkRoslyn\\Microsoft.CodeAnalysis.CSharp.dll",
+      "sha256": "08A814098ABC995A93F492CC2ACDD51B09270ED8431BD7FD447A298641BF70D2"
+    }
+  ],
+  "baseReferenceInputs": [
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEditor.Graphs.dll",
+      "bytes": 253952,
+      "sha256": "D4D62051CA839EFA59F53E20C5241535E0E7CD63B98F16F64A406638C9D403B4"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.CoreModule.dll",
+      "bytes": 9798144,
+      "sha256": "F044ED5B706D8C46287A3E91FB3ECC68961005146B2C5C008EFA67D539055911"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.DeviceSimulatorModule.dll",
+      "bytes": 105472,
+      "sha256": "105F8566B90C0414C2DAF3EB914320868841D15BC0D23DF5600C0265BEFBBF65"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.DiagnosticsModule.dll",
+      "bytes": 26112,
+      "sha256": "783DF4C0D26DC244BEC9FE14A8353CE9033E45B603BA049A581CEA50DD249AB0"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.dll",
+      "bytes": 218112,
+      "sha256": "6509A369E63770D68E57E88F3179A40DAF263A4C0E42E307A376650E7F83E0FA"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.EditorToolbarModule.dll",
+      "bytes": 56832,
+      "sha256": "43DFD8332B8FFF12146958C6886283B88A65B553EC1C2ECC5F1FFDD61EA99423"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.GraphViewModule.dll",
+      "bytes": 252928,
+      "sha256": "82BDA25D0ED29C2ED8B72884CBF2FD41589E236135F9DC329306A9AC06204C2C"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.PresetsUIModule.dll",
+      "bytes": 36352,
+      "sha256": "D2CCD71A22D9094F95715A8CD74E1EDE9B4EFA86EADEE7A7992EE871D9FA9D8D"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.QuickSearchModule.dll",
+      "bytes": 1570816,
+      "sha256": "596B23396E670F275912016EA12F2BEBDB8C04A9C5DB6D58F59DC5118F29DC26"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.SceneTemplateModule.dll",
+      "bytes": 148480,
+      "sha256": "42A1456F39AFD78B4920368A748F88C426DD878FBC9A3E7E11BEB2D6B9C566A9"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.SceneViewModule.dll",
+      "bytes": 49152,
+      "sha256": "2C485E354CF983288E656317E75474352A2E466A6F2DA3A5291E74F9B32E8078"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.TextCoreFontEngineModule.dll",
+      "bytes": 15360,
+      "sha256": "2421AC7A3B8439B735B9AEEB8E627D1CD3C30CD5CC003D973C2017E11A84A4DE"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.TextCoreTextEngineModule.dll",
+      "bytes": 196608,
+      "sha256": "750B2A20E2924B9623BF41672EF66A4EBF30E0F14F9024295CE1AF916E953077"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.UIBuilderModule.dll",
+      "bytes": 666624,
+      "sha256": "D4DE02040C6946DE5B348C12F44CCF9953D926C5F0CEA1DDC58A58C55B843B20"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.UIElementsModule.dll",
+      "bytes": 373248,
+      "sha256": "38A46CEC1ADD1A59A58ED576C8F26FCE273940FC84874113DC78D38368812567"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.UIElementsSamplesModule.dll",
+      "bytes": 56320,
+      "sha256": "D2278D0B2D872128CC10C7BF6CE9A547B8AC8991F3E48D8EB9272487C6288435"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEditor.UnityConnectModule.dll",
+      "bytes": 233984,
+      "sha256": "F308B08035FB2485893AC607CD0BDAE6BE3A8B24D49EACB7C5BD0C69A6264DA8"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.AccessibilityModule.dll",
+      "bytes": 14848,
+      "sha256": "0D7D086C2E5853F5AD7C3C89C5F7B69268FF3775899D1FAA87991E5D1D95D0FF"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.AIModule.dll",
+      "bytes": 54272,
+      "sha256": "8FA853C895129DC7959685A7A041D7CE33D729E4B7E49B0AC26333B1F1B95421"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.AndroidJNIModule.dll",
+      "bytes": 86016,
+      "sha256": "FF7C3C8989E51F30F21B110E5B8FBB1E4AA799D68A6DFC52FE3EE156555F83D2"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.AnimationModule.dll",
+      "bytes": 161792,
+      "sha256": "C0543F189FC5EF24FB6FB337F4627330AB60AE13659E5054AE38A58EBA9F6595"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.ARModule.dll",
+      "bytes": 12800,
+      "sha256": "1A4763DD39279F39694B1A4780E6B0A4320BC68269A7B37020E3DC5523873D0A"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.AssetBundleModule.dll",
+      "bytes": 25088,
+      "sha256": "C27B661922BC1729CD20F99C0BAF7359590C1D3EA3F7485A941B26A08B1A46B1"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.AudioModule.dll",
+      "bytes": 66048,
+      "sha256": "1064769BECC477B562F26C0DAA45D0200ACDCB2C5326689A6F02F25763FFFF1F"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.ClothModule.dll",
+      "bytes": 17408,
+      "sha256": "DC22E67AB1CF0AA45EA4C9B1A590F59E97281FFA6EF636EB5070B2379BFF2C4A"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.ClusterInputModule.dll",
+      "bytes": 12800,
+      "sha256": "1CAD522DACC5B3D8AFEA0C9FED5EBCF5B527EF9E088722024158B39CBE3EF629"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.ClusterRendererModule.dll",
+      "bytes": 13824,
+      "sha256": "C22B09E88A3F0D10087BC62B107975B89C951CA811493E941F8C0CEAE1207831"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.ContentLoadModule.dll",
+      "bytes": 18432,
+      "sha256": "C1482E761CAA952543A9E3C1A49C3CEE8CE9D5BCDF0DDB16AFFC0FDD90AEC46C"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.CoreModule.dll",
+      "bytes": 1531392,
+      "sha256": "2B4FA9B770A89B061993CBCBE289EF93F433DC3E64AB5DAA571970D882C183EB"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.CrashReportingModule.dll",
+      "bytes": 12800,
+      "sha256": "A3495C067D9EB18B23D25BEF250813DCAA591B48A48B8218F1DD5D4F9B84B263"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.DirectorModule.dll",
+      "bytes": 16384,
+      "sha256": "3698DC92965833FAA0062DC1ACCBC8C00BB0DF386E59E4CD2427E35F5CBCE1C4"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.dll",
+      "bytes": 120832,
+      "sha256": "59C00BC0A305925F480259F750CF685E77E09BC67133401293EC4D842238F351"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.DSPGraphModule.dll",
+      "bytes": 20992,
+      "sha256": "C1C63B0B1D88AD872C0D712D88C09EA09039194AE16A6F4F945E49366079C668"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.GameCenterModule.dll",
+      "bytes": 40960,
+      "sha256": "8665F6A20F4B6DC90F1C5DFBCF95B7D6B2A3E9A68F0E3D37A19E09370BF48B6C"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.GIModule.dll",
+      "bytes": 11776,
+      "sha256": "D08BF23A735AFD6FC67AD15C1934E4A6F2B0ED3DA7A6B1E5777CC176376E1F4A"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.GridModule.dll",
+      "bytes": 16384,
+      "sha256": "2080E26EC418A3E426E55F3AFABD6368A33FCCABC211FAE139B5DD2D5B9BDCA0"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.HotReloadModule.dll",
+      "bytes": 11776,
+      "sha256": "DB6D32339177CDC8DC26352A3A822473266A8568A0C73BEE950E9BEB05F8E0E0"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.ImageConversionModule.dll",
+      "bytes": 16384,
+      "sha256": "3172A5D1E4091B79A42AF19F112CC1630E4FF32C8D1FF6284C178490272EFC63"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.IMGUIModule.dll",
+      "bytes": 185856,
+      "sha256": "71D94665DAFE609A26054F010D6FBDA48C497E696CA2B4B306B58B68F9E282A7"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.InputLegacyModule.dll",
+      "bytes": 31232,
+      "sha256": "4267EB3857699F84941CA3CF18F98FC8327361E13A099898C80C1783507DFF18"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.InputModule.dll",
+      "bytes": 15360,
+      "sha256": "874684F9003709A3DFD3FD81AA17F702D1B3757E716AC8F510B937F9BA1F1BB1"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.JSONSerializeModule.dll",
+      "bytes": 13824,
+      "sha256": "6B7D73691A2035FF09E268A0DEB3031F4FAA48F02A0EC9E344672D6FECEF1D68"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.LocalizationModule.dll",
+      "bytes": 12800,
+      "sha256": "A875511615112A6A18ED5522ED66D8260710B696E89335833C91EA24EB43C85B"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.NVIDIAModule.dll",
+      "bytes": 25600,
+      "sha256": "BB715C9B5EE763013455A6F7280708ECF23E0D48F0247D129E5F34B906A947E1"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.ParticleSystemModule.dll",
+      "bytes": 156160,
+      "sha256": "77B72D2858F0E79A60849EFE2A456BBBFFA8F678638C47721CF33B8BA6751AC9"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.PerformanceReportingModule.dll",
+      "bytes": 12288,
+      "sha256": "DF0170856EAF80605E064F47544284202319F3A62CE86D61A6D850652BB3A9C8"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.Physics2DModule.dll",
+      "bytes": 133120,
+      "sha256": "768B425BD0B6011C002699D92A8A5D0FC1408358990A2195B39DAE4934C29539"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.PhysicsModule.dll",
+      "bytes": 130560,
+      "sha256": "6F033C06D1C1582666B8E2EB55B6C7EBE388AA0DBFFE2043A6D793A408CD45FD"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.ProfilerModule.dll",
+      "bytes": 11776,
+      "sha256": "FAE337657F60A703848FCBA7E59732BB711E53F24958FE64167D32E753CFE1B3"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.PropertiesModule.dll",
+      "bytes": 146432,
+      "sha256": "81ADDF1662C6DDE6294066BF33AF96FC7196D2E6D008503DA69FD47968C5A435"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll",
+      "bytes": 11776,
+      "sha256": "4C9DA3FB003B79935645554FD7D4E2855DEA68D816BBA115E54C13EB9782C306"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.ScreenCaptureModule.dll",
+      "bytes": 12800,
+      "sha256": "FBE0E4CEF0496EEB42DCCF74CE05068F9C6D3AC19E59DA24A15E97802D171369"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.SharedInternalsModule.dll",
+      "bytes": 24064,
+      "sha256": "5D686DB84C7F75F7306AD309FA21554096C0545DBBBAA3BBAF7D82CA9F92870C"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.SpriteMaskModule.dll",
+      "bytes": 13312,
+      "sha256": "C6B7A9EBD3475CCF5DEFBAE8116B8F554D6505C708531FF0BB96F9AB06B43126"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.SpriteShapeModule.dll",
+      "bytes": 17920,
+      "sha256": "ED67B46193CD69301A847F7DD1C684ACA6BCB94FBA23ABB31903B7EB9F3EC22E"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.StreamingModule.dll",
+      "bytes": 12288,
+      "sha256": "6EACFE9897796365B8A959FE24EE0F3AB6B6FAC26531E6A9D4BDBF96264CF1D1"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.SubstanceModule.dll",
+      "bytes": 16384,
+      "sha256": "3053AF90CD14F90E5335B8BDA2E34C7DF649008B5A2FDE7A7A5EF27226D1C4DD"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.SubsystemsModule.dll",
+      "bytes": 26112,
+      "sha256": "B600EFE6624EA18380E439E7B6B45F4AA5DCDE3856166C055AAA9F1DF072C890"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.TerrainModule.dll",
+      "bytes": 93184,
+      "sha256": "321682CBBFEADC1C93C57667EECC702C7ED50C384AA4FD38E07F5F2C179836B6"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.TerrainPhysicsModule.dll",
+      "bytes": 12288,
+      "sha256": "EA27A199DEF550F2386FD3148037A5A31FC31C4FAAA1526B84B93C10860C47FB"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.TextCoreFontEngineModule.dll",
+      "bytes": 64512,
+      "sha256": "C952D21C9EDBB1BCC77C3C177E59CAD2222C95C64552CB671C80DE441242ED35"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.TextCoreTextEngineModule.dll",
+      "bytes": 242688,
+      "sha256": "3FF5F45C5669CB3A8BBD7B175884A2EF0D2E196E3DD6598FD4BF49833E4E04AC"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.TextRenderingModule.dll",
+      "bytes": 31232,
+      "sha256": "6C8AFF1E19E1BD5C09C197C99101911758E7E8D173DF82626AC466C10C3040F8"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.TilemapModule.dll",
+      "bytes": 40960,
+      "sha256": "2ACAFAEE8E2CE1E8866D0799A72C6999B1A4C3E784C9926C8B00998F15083712"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.TLSModule.dll",
+      "bytes": 18432,
+      "sha256": "F491B4DEC46EB5EF20982022A5C1BEB754E57B882B062AB361AB3E0C32103692"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.UIElementsModule.dll",
+      "bytes": 1540608,
+      "sha256": "CC2C09D4BA67B25FCAF2FEEF96076BC14A1DBC68EC5FDA2CDF6C029CCE695066"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.UIModule.dll",
+      "bytes": 28672,
+      "sha256": "A55633E8C19D44096A0C47E8BF9E8BACBB83C93D15E3F9BEB0DD245D5F710E38"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.UmbraModule.dll",
+      "bytes": 11776,
+      "sha256": "746843B9F0A5262F3F8AD3F49BADE74D06E10AD24C0C9A4C63E6D94BF3A4E44E"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.UnityAnalyticsCommonModule.dll",
+      "bytes": 12288,
+      "sha256": "D93A8B166119BCF0329EE96C32D7FF09D79394FA76A0003509ED72E9C1DFE11E"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.UnityAnalyticsModule.dll",
+      "bytes": 35840,
+      "sha256": "26C23C730C3587594947F7F5D54FE86B1A45DB7CC497C9ECAF10344423D01C3E"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.UnityConnectModule.dll",
+      "bytes": 13312,
+      "sha256": "639812C97E8D35EB073F25F944C6EABAFE038FA65FC49FC091DC180927E9A430"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.UnityCurlModule.dll",
+      "bytes": 13312,
+      "sha256": "3F8A7DA14C0E6838CDC34B7E5E63892ED68236A9B63C541A72A5CBBB8EFA0221"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.UnityTestProtocolModule.dll",
+      "bytes": 11776,
+      "sha256": "FC26C8310129BDBDF7EC9B5986D98C8ACF9691E1A710536ECAB4447F4C8CFA0B"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.UnityWebRequestAssetBundleModule.dll",
+      "bytes": 14848,
+      "sha256": "520E160672C059F1919E549CA74BAF6ACC15BD1D97A03BB8E1105DFD8CD3F3AE"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.UnityWebRequestAudioModule.dll",
+      "bytes": 14336,
+      "sha256": "B86998BCBD2D997B8F96A4FEBAD2C12FEC735CAC3CA24F381CA2E6C3F5BED234"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.UnityWebRequestModule.dll",
+      "bytes": 50176,
+      "sha256": "16BFB2C92AD88956A7EDC3404B9DB5FE75AC71DD9626CEBC8D6718A91E1486BB"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.UnityWebRequestTextureModule.dll",
+      "bytes": 13312,
+      "sha256": "F02DFE2BB43DABF97285666BD4D29F9B96DEDE23B26A730909754A35B5445976"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.UnityWebRequestWWWModule.dll",
+      "bytes": 23040,
+      "sha256": "F232BF6F94D1E22C81B7F135CFAA9BD534C65BA4B725F1C02BED189D20AAEC8A"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.VehiclesModule.dll",
+      "bytes": 15872,
+      "sha256": "03C4EF767D276B606860806AB2131284DDBEDC505A7B5432441C7C06DF38B012"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.VFXModule.dll",
+      "bytes": 50176,
+      "sha256": "FAF74B4386CCD35A9EDEF7EBABF315DC0DAF13E8799093B1CD5022295C6B5CB2"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.VideoModule.dll",
+      "bytes": 33280,
+      "sha256": "999D9CD67BDB4D5724A880E0D514F7F6F7D70E1D5DAC9A693E0A12FDB64A9682"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.VirtualTexturingModule.dll",
+      "bytes": 27136,
+      "sha256": "A4ACF0F7075F1B91B30DA6219C6C91A65B8346E05A8DA26B9EA944970877990C"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.VRModule.dll",
+      "bytes": 18432,
+      "sha256": "8963EE094E1843503DA7898DF26611699E57B457EA22245D4DA24E6877AF4C1D"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.WindModule.dll",
+      "bytes": 12288,
+      "sha256": "5E701F1D003BCCBF0EA888F9951EEBC533AD8F2A40FC6859A316A2CC16922811"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.XRModule.dll",
+      "bytes": 62464,
+      "sha256": "A0957CAFBDAA8F83C47F912C1DB69DE16A82F69B47CC746963E1D7F9CCC39D8C"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\Unity.Android.Gradle.dll",
+      "bytes": 92160,
+      "sha256": "E31EF198C434AB6DA70DA712EED0A2C562D516E92DA80686DCBC93B9E7F83E5B"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\Unity.Android.GradleProject.dll",
+      "bytes": 118272,
+      "sha256": "936199ACD85E88C5C07B914D0E1C0E9226A2B716C54EDF84A9BE4BB6B906C33D"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\Unity.Android.Types.dll",
+      "bytes": 26624,
+      "sha256": "00EE41965A14BA9E07F18E87222CF1794F2151C2E61BDE604F0A8DD4DAC2CE48"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\UnityEditor.Android.Extensions.dll",
+      "bytes": 343552,
+      "sha256": "2075E44559AB5EA43459A471AED5B311B4609CFC529D3C389D7CAC4817F9A0D3"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\PlaybackEngines\\WindowsStandaloneSupport\\UnityEditor.WindowsStandalone.Extensions.dll",
+      "bytes": 27416,
+      "sha256": "4B7D5938AEE2702E978EE075EDC59D7E9B4A731B19620FDBEA203DF365B0570C"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\Microsoft.Win32.Primitives.dll",
+      "bytes": 5120,
+      "sha256": "0E70EF3AE765D4E429D6A210358AFEE42E71848431328020808A76921002122D"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\netstandard.dll",
+      "bytes": 87040,
+      "sha256": "3B20C3BB5DA550371635C8FF930C2A3404D4F51FC9A7D8E530C99F99CADF1699"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.AppContext.dll",
+      "bytes": 4608,
+      "sha256": "95A1524A337A0E967AC4E23FCE8D4B02E0681479A86FE15327823844355CD4DB"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Buffers.dll",
+      "bytes": 4608,
+      "sha256": "AC128C3C138EE6F6A397615D23EB248C85614E69DEFA7AFC8D33D49087100233"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Collections.Concurrent.dll",
+      "bytes": 5120,
+      "sha256": "BEA496D6DCB322F28D0B2341FFF91838FCEA9940654BCFA6B218BA42EEFEDCC0"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Collections.dll",
+      "bytes": 5632,
+      "sha256": "F84E0A371E52A533D933D2C835EFEB6A96B08D7DA0008D6AB2242D980F1D7E46"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Collections.NonGeneric.dll",
+      "bytes": 5120,
+      "sha256": "874F96623A7971B402CBA236AAB49E550D52786641701D43AE172C952FB9EF26"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Collections.Specialized.dll",
+      "bytes": 5120,
+      "sha256": "900A35B9A013806DB1043FA504D0EA8CA7F61DB142BB8826557835EBD0A55AF6"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.ComponentModel.Annotations.dll",
+      "bytes": 6144,
+      "sha256": "F3315940BB42A3FE8D07B9B34C94B4597C75B494302DF722122C4A2911CCFFFB"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.ComponentModel.dll",
+      "bytes": 5120,
+      "sha256": "3E95F1A35C1788F2B34AF0E27946C7E4A4E3C0172BCCE4B843C8677B788E7A11"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.ComponentModel.EventBasedAsync.dll",
+      "bytes": 5120,
+      "sha256": "25D642C437951B1F5D50676CCDEC7284D1A1EFBD25561A40D79C856F7CE2A795"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.ComponentModel.Primitives.dll",
+      "bytes": 5632,
+      "sha256": "ACAF33F2E91F83D744276EF2B8245CB48A78D88A798EEF5499048DC15BBFCAEE"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.ComponentModel.TypeConverter.dll",
+      "bytes": 6656,
+      "sha256": "84FF0C6EB1830D3951F18DBF551DDBB8A81BD92EAFA6064AB120FB005BA4982F"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Console.dll",
+      "bytes": 5120,
+      "sha256": "20613CD1602B4A2AB79386D1B42CEC0A83EEE3D00F8E955ABFA2A0CEFB3D88C1"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Data.Common.dll",
+      "bytes": 9728,
+      "sha256": "226FC9D84A1F2AA883E6DB932062E1467DD687BEAD20C299FA1243C66C0F2C0A"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Diagnostics.Contracts.dll",
+      "bytes": 5120,
+      "sha256": "9666AE0D143A6D3529FAD8984677F6C7105728F6C64F453676F168E8FB964086"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Diagnostics.Debug.dll",
+      "bytes": 5120,
+      "sha256": "34F9376F3AEEC0DA52BD9F56A3CB96AB29272C0F2AB36646144E4E4A60826B7C"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Diagnostics.FileVersionInfo.dll",
+      "bytes": 4608,
+      "sha256": "F6F514800CF3543CE3D71CDC5D24119D0374ACDE950EEF780179E0187739B579"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Diagnostics.Process.dll",
+      "bytes": 5120,
+      "sha256": "BFC1D49E5CE9EB820027644EB228A550E0DEDB4172097749B97F6D2A52A86393"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Diagnostics.StackTrace.dll",
+      "bytes": 5632,
+      "sha256": "8905F767326006EAEE279049CC2538AA0E76A59B5109466D513E42B670BC7463"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Diagnostics.TextWriterTraceListener.dll",
+      "bytes": 5120,
+      "sha256": "211BE7B185A6A6656E2D8EF774B29AAC3ED4D337210B3FA7F41A1C19C7119BEE"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Diagnostics.Tools.dll",
+      "bytes": 5120,
+      "sha256": "E96B8BFA656B24195B5DDBED5EC43AA251D0FB22B262BDC1C26A6A21DE9ADD5C"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Diagnostics.TraceSource.dll",
+      "bytes": 5120,
+      "sha256": "F2AFB80A833FF38B4ACFDD18A7253741B0B9A51A72FF61254BBF72BB03B6A0E0"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Drawing.Primitives.dll",
+      "bytes": 5120,
+      "sha256": "00A4CE24C70B4F29B67C74774AB81B21BED253D8FD835B8DC9BC92C3C21C45AD"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Dynamic.Runtime.dll",
+      "bytes": 5632,
+      "sha256": "15E4752E92054AB4AE65AC433C72CFB7937F4D2CBCE48C58437B1B1D89723B71"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Globalization.Calendars.dll",
+      "bytes": 5120,
+      "sha256": "04F7980F8B3D7E2F516418EE6C1BDE006A358DCF99B2CCEB1FD3D16D8789C1C7"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Globalization.dll",
+      "bytes": 5120,
+      "sha256": "4E9EB12E49FA58904A3B2402AA3811297D65A28D6499239609A2735D3724C337"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Globalization.Extensions.dll",
+      "bytes": 5120,
+      "sha256": "64929DBC8B5D1FEFA1FB24C996259CAF23A34CA9814EEAD6679DB1B8A0DF82F9"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.IO.Compression.ZipFile.dll",
+      "bytes": 4608,
+      "sha256": "509D3D9E5B5B7E7A32B35B4865443C013916141EEEAED4979CF696BE644A7FF9"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.IO.dll",
+      "bytes": 4608,
+      "sha256": "C5288C373F4E41AE45C5B2A8F4AC6B5D68D22E28CD956024070BD94B0ED41DC5"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.IO.FileSystem.dll",
+      "bytes": 5120,
+      "sha256": "2CE8A9FA98F853D95439A24A3FB7117C619D44CC1AC383A8944EF33055ABAF1D"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.IO.FileSystem.DriveInfo.dll",
+      "bytes": 5120,
+      "sha256": "50945CEE237616367E649C762D989857B34464C52FAB8D7B77258A4F23BAD9BC"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.IO.FileSystem.Primitives.dll",
+      "bytes": 5120,
+      "sha256": "FE91A21541F8143B717379B5AB4716A3D4CC170ADC8AB5998F7CFFF35FF38B5A"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.IO.FileSystem.Watcher.dll",
+      "bytes": 5120,
+      "sha256": "FF5B79EEFDC4DEFD88B7906658F4BEDD0083944887D1B154424730E94D949E55"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.IO.IsolatedStorage.dll",
+      "bytes": 5120,
+      "sha256": "B9CF9BC8A7A5B9BEF1B81294D8FC15DA919DBF6E880131194390E3D32A73E7FE"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.IO.MemoryMappedFiles.dll",
+      "bytes": 5120,
+      "sha256": "362D9AFEB570763025FA78698BA461CEAD8FAAEC20514A220075AB3F0E5A0AC6"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.IO.Pipes.dll",
+      "bytes": 5120,
+      "sha256": "313DB96A0282DE9376C471F5AF64075F22B101544AFFEE0BB781EEE6DFE9B897"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.IO.UnmanagedMemoryStream.dll",
+      "bytes": 5120,
+      "sha256": "0DBD15DB47D662035C6A52363FE0CE0CF22FF4226DE9CC9BED75FF275AE86200"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Linq.dll",
+      "bytes": 4608,
+      "sha256": "97D3BCDE64D1C1884330554E75EDBF0791EF1C3E5AA831DB3BA6D9CD3F377D09"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Linq.Expressions.dll",
+      "bytes": 6144,
+      "sha256": "E8B623417716403A478465FB4906F4F181639AAA895AD298FC092D7E2C731A22"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Linq.Parallel.dll",
+      "bytes": 5120,
+      "sha256": "426EC85EDA5596DB68A6C14B603F98A1D43CBAB92B0783F233C05FBEE9952811"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Linq.Queryable.dll",
+      "bytes": 5120,
+      "sha256": "024D17E6AE98D4EA56F07869643A0D464AF47FF7D837DB1E569E6464E6EDAB5F"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Memory.dll",
+      "bytes": 4608,
+      "sha256": "A6CA0C07281E587E03EFA0042F9A48C13E5CC53A9C0AB005FF4573FCC6657B2E"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Net.Http.Rtc.dll",
+      "bytes": 4608,
+      "sha256": "DD5A88A7E5E1EE9DF07E6E4E5B053F9F52AA4E4993DA5C74C0AD4BEA2F2F7C1F"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Net.NameResolution.dll",
+      "bytes": 5120,
+      "sha256": "9F0CBF7943EA42CB8AC2FFFA3A9B9B3986712549B97626472932C5BF99DE6EB0"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Net.NetworkInformation.dll",
+      "bytes": 6144,
+      "sha256": "8BA75C2F9C337407968838D936472272CBD98248A8BB16B4E8CF9B6BFEC804B2"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Net.Ping.dll",
+      "bytes": 5120,
+      "sha256": "F6E7756EBD90C708B8EF8AFAF459822BFDD15A15F80BE46B8DE1085BCA4E8F9A"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Net.Primitives.dll",
+      "bytes": 5632,
+      "sha256": "BDB1580746EA3E41752249A342AF0EB140821B7850EB3A01329CDA1D76863077"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Net.Requests.dll",
+      "bytes": 5120,
+      "sha256": "08E011EEE889ECFF6200B316EE4A3C6693BA8A97D61EEA30B1E7FD438ADC88C6"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Net.Security.dll",
+      "bytes": 5120,
+      "sha256": "93F108D9DD3334551531C93F5A98A45DAE2A635A08705E66AAEFA06343EECB84"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Net.Sockets.dll",
+      "bytes": 5632,
+      "sha256": "3900768A66073CE12C67934748584292BA0CC3C10E613C9E2C4C280D81813E0E"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Net.WebHeaderCollection.dll",
+      "bytes": 5120,
+      "sha256": "B418B7BAC3FB1BA125DE733E82B956D9C98F3E2789AC4A449C200C4654F78C97"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Net.WebSockets.Client.dll",
+      "bytes": 5120,
+      "sha256": "3DFC5C488D14FC44502CB18F277C4F26163019FD0DD8A283BF78782A3D45F905"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Net.WebSockets.dll",
+      "bytes": 5120,
+      "sha256": "4F1510BE5A1760FAE21A97710427012B168FB96F32BA77037690EEB358420572"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.ObjectModel.dll",
+      "bytes": 5632,
+      "sha256": "F8867E17CB0746323073275B7FD2D0F37D4C17F97C4D00C3479503575084E816"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Reflection.DispatchProxy.dll",
+      "bytes": 4608,
+      "sha256": "27A02EF402846EE204B78FF7DD0CFEDE2D72AD1428BFC11AF85DB1E9FB6DA8A1"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Reflection.dll",
+      "bytes": 5632,
+      "sha256": "9E6442BEE0CCF14EFFFC95DEFEC5651B58FB33104A7FCF6FCCF3913E9BB09738"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Reflection.Emit.dll",
+      "bytes": 5120,
+      "sha256": "ABD6DFEEFAFA60599E8A5F0C628459B11C0431099847263AE67568B12DDC2855"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Reflection.Emit.ILGeneration.dll",
+      "bytes": 5120,
+      "sha256": "B21849B0956088A46F6B6F8E2EA22B59FC8D5BC8FAC2466F693ACA152217D873"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Reflection.Emit.Lightweight.dll",
+      "bytes": 4608,
+      "sha256": "FBF930BADB304F8970267BDEB7DB30D86445026CCC042A1E2F4F171125655E3E"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Reflection.Extensions.dll",
+      "bytes": 5120,
+      "sha256": "AEC29396ED672EA9FE1B8F3091E1445F87447F22369B531D32FDE36F3C43542A"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Reflection.Primitives.dll",
+      "bytes": 5120,
+      "sha256": "387C47B07A331E8CEEE469DC4B4BBB3651823DAA6C6556912850A9138E754A63"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Resources.Reader.dll",
+      "bytes": 4608,
+      "sha256": "E7F55C37975FB7E22DC0B386D6237F014D22064C37860A5A2F09EE1BBC4F7B9E"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Resources.ResourceManager.dll",
+      "bytes": 5120,
+      "sha256": "03D6DB9AD69C0493629B74D3BB7D5D182497DF4FF6D605E2C61A00F4A3C2EC09"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Resources.Writer.dll",
+      "bytes": 4608,
+      "sha256": "ED99EB2DB493C9A131422F5F608416E9D58724CDB5B4F388BFAC25813C518BED"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Runtime.CompilerServices.VisualC.dll",
+      "bytes": 5120,
+      "sha256": "82B3C1EB78E36919FCB1F65C233F829105D2EA26DAF65CE4254987C66F25E706"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Runtime.dll",
+      "bytes": 12800,
+      "sha256": "67755C37816BD9B0811067FB5721FFF3AE9ED598CC5F7D4AB685BF2929CE70FF"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Runtime.Extensions.dll",
+      "bytes": 5120,
+      "sha256": "E672D1D1B128F185EBA5EA6F63CFCDAF20CDA48638D96FF4846F109E245346AE"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Runtime.Handles.dll",
+      "bytes": 5120,
+      "sha256": "EFDB80D2DEA56FDD5821FE13083196933A21C1ECC55BF3572C5624C5306476B6"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Runtime.InteropServices.dll",
+      "bytes": 8192,
+      "sha256": "2EA619FEE24916DBBBA7533F1109C5536E10D280ABBC8F13F6B11B8C49EB56F7"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Runtime.InteropServices.RuntimeInformation.dll",
+      "bytes": 5120,
+      "sha256": "94F0F8BB5F484476510CF80D65B9E6DAA5732ABC69CE7F3A86DD6755248E5F46"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Runtime.InteropServices.WindowsRuntime.dll",
+      "bytes": 5120,
+      "sha256": "15F7BF54AA0B317379F579CE1DD00A6DCAC9BBC41D1921DE4E04BB1107795980"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Runtime.Numerics.dll",
+      "bytes": 4608,
+      "sha256": "5A7DD020DCA51C58A37E34E015E3E8E9558B3D535233AAE1544456677C91B8BC"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Runtime.Serialization.Formatters.dll",
+      "bytes": 5120,
+      "sha256": "994463F988DC9B75AF0386CF259DF3F803566E24F7F7A10F5C5B915FC5B0A6B6"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Runtime.Serialization.Json.dll",
+      "bytes": 5120,
+      "sha256": "B09733D3CAAE9F67636D2ABB93E023F7F3B61E31C0BA75B748AE8FF3C2D97455"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Runtime.Serialization.Primitives.dll",
+      "bytes": 5632,
+      "sha256": "CA601331D732336546757D43A27138C164A2A93C521DC52C6C0466CE544D8CE3"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Runtime.Serialization.Xml.dll",
+      "bytes": 5632,
+      "sha256": "331B6A5BC12133EA6FFE332CAB77A4B3446D1E8DF9431B23C62137AE70A0F721"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Security.Claims.dll",
+      "bytes": 5120,
+      "sha256": "6DC2B88FEE35BC921B00953CF6C569CD0AC8027DE655FD64D73FDDD269E53EF9"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Security.Cryptography.Algorithms.dll",
+      "bytes": 6656,
+      "sha256": "E9C085A6DDF8AC98BBE51976EE3918AF713B8AFFCD81CE3281213468EE70471A"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Security.Cryptography.Csp.dll",
+      "bytes": 5120,
+      "sha256": "1292E245052B56E9FCF6F5BA3DA08C4C51DC6E3EB571F98705F76136A7E46CCC"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Security.Cryptography.Encoding.dll",
+      "bytes": 5120,
+      "sha256": "F0358A2C9E4ABB94C6C5D16A0193E30EF38E004898778DB2DB1406936AEBDE1B"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Security.Cryptography.Primitives.dll",
+      "bytes": 5120,
+      "sha256": "17A62A776BEBBB2E95947689AFA67B4EF730944825F5BB6E7DB10DFA558A2211"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Security.Cryptography.X509Certificates.dll",
+      "bytes": 6144,
+      "sha256": "CF6BBB72D38BD9D435B620A57F02E5E5A3FCE51B690921ADD601C4A2BD39E405"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Security.Principal.dll",
+      "bytes": 5120,
+      "sha256": "57FD8163F3E303DA3B3B4BD013554433C3FA9DB3B905915903AAD2287FEA488E"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Security.SecureString.dll",
+      "bytes": 5120,
+      "sha256": "66738FAA411EEEFFA6920933F5AF6BB1EF1DD43D7F7566AD383AEF83DF9B279D"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.ServiceModel.Duplex.dll",
+      "bytes": 5120,
+      "sha256": "6A32745908EA7875D5045C822501008F1BB0836D877A4B722F7919250F32C776"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.ServiceModel.Http.dll",
+      "bytes": 5632,
+      "sha256": "648703953FCD7EA397D5978447AE2C943B403A1CC6B12DADF8E117C60FD9C051"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.ServiceModel.NetTcp.dll",
+      "bytes": 5120,
+      "sha256": "0F2BB21C09415B0C38847C52695F8B5E49FEAD656458D65F02C859BB43782AD1"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.ServiceModel.Primitives.dll",
+      "bytes": 9728,
+      "sha256": "2BC09F454FA1B9F42C8BAABA42AF7BF414060D95EC6580B6D70220ADDC69E9FB"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.ServiceModel.Security.dll",
+      "bytes": 5632,
+      "sha256": "18CE85A3CCE8DF673E02FD98533F6861A1A34A97A21DBC61AF2BADBCB90C3CC1"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Text.Encoding.dll",
+      "bytes": 5120,
+      "sha256": "FE8607AB56D9F456BD69F6F12ED88B27537282BC97FAF5D7EAF696403248E992"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Text.Encoding.Extensions.dll",
+      "bytes": 5120,
+      "sha256": "845E469167F70A5D3B0D17B42A4AD5F121568AF9D0EA8D73E640757262D064B8"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Text.RegularExpressions.dll",
+      "bytes": 5120,
+      "sha256": "BF446AB48B09037F07D5E0828620B340DE9F282D7DD8FA67DF3F25D83E1B8F19"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Threading.dll",
+      "bytes": 5632,
+      "sha256": "7A28B6CFFEA2F721701D7C27B2B39DCAA484D281971B53413CFD72ACC9874243"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Threading.Overlapped.dll",
+      "bytes": 5120,
+      "sha256": "C562EE030D66BD68D76B5175957865EE0E4EE3867EDD6EDF6E3B7E1A736EC182"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Threading.Tasks.dll",
+      "bytes": 6144,
+      "sha256": "F2B2198EE4ACFB4EF7D6D07CFE037ACC5681E8A1C894931A7A170C38D3AFE944"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Threading.Tasks.Extensions.dll",
+      "bytes": 5120,
+      "sha256": "6455C1307C4DE0E5875856B0C18B9EC449D9E541904759F5A310744303F1FD18"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Threading.Tasks.Parallel.dll",
+      "bytes": 5120,
+      "sha256": "C7FDFADE96F5CFCE459C6771A83F47305A26BD536B51CA54815BC4C8A26FFC54"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Threading.Thread.dll",
+      "bytes": 5120,
+      "sha256": "3FE5A363D4C12C57E88AF4D866AAE65ECA0F750943B2D824307AEB490CAA223A"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Threading.ThreadPool.dll",
+      "bytes": 5120,
+      "sha256": "9829DE8FF80ED99415C5A18E35174C21B3BD118DE3415D65DBC6BB57B5A93491"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Threading.Timer.dll",
+      "bytes": 4608,
+      "sha256": "21B08C040FA6373BFE802D910BE567C3E2DD55540BDA6082D00469ABF2738487"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.ValueTuple.dll",
+      "bytes": 5120,
+      "sha256": "702FE8344CB343F11F1CCE895F4ECB5995207F8046EA06B13E55EA0B62CBC157"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Xml.ReaderWriter.dll",
+      "bytes": 5632,
+      "sha256": "00BFEEA19962BBEC8A51DFE55E1BD8AD4CF02EF0C565FEE880B3CEB84744BC8E"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Xml.XDocument.dll",
+      "bytes": 5632,
+      "sha256": "EAB5886D4285C69E03C9F5A5984EEA68BD7A24B8E930C095ED559DCED8E088DE"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Xml.XmlDocument.dll",
+      "bytes": 5632,
+      "sha256": "62049ED17429E37772F8CBC83BD5B65A500C7A979207F40AEB45D7F75D5B1917"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Xml.XmlSerializer.dll",
+      "bytes": 5632,
+      "sha256": "A14F0E5E83DC393BE95FAB05EBA94F83AAC2A5ABA8E16E4E3311CD2EA4779C53"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Xml.XPath.dll",
+      "bytes": 5120,
+      "sha256": "59D920E0B80F5F9CEFD52B0B88969F225483D8FCE1A4E7723A369700C7FBA93E"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Facades\\System.Xml.XPath.XDocument.dll",
+      "bytes": 5120,
+      "sha256": "231077479671377A327AE0C72DA8C766F63C2DC412D14EBFAA0263F06A41D7A9"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\Microsoft.CSharp.dll",
+      "bytes": 7680,
+      "sha256": "78B521C40B3031FDBB0FA3DF65AB6347AD56F564EDB13251965B47013A934F24"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\mscorlib.dll",
+      "bytes": 925696,
+      "sha256": "800371597A06660E3F20251785D44CDAB5EDC681B9AA4B09120AD4A7AB2F9478"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.ComponentModel.Composition.dll",
+      "bytes": 28160,
+      "sha256": "673B2B71A9D0C83629676647C908C67048DC1E9B51D9B43C7561E72882ABC693"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.Core.dll",
+      "bytes": 157184,
+      "sha256": "A87B470D5878D9FA7BB3201C86D8E5FD62FDCCC7CE6E4241A77B07A7510005F7"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.Data.DataSetExtensions.dll",
+      "bytes": 9216,
+      "sha256": "1D9C2E9D867F5521CF80BBD37B3DCB0291AE9BB98DBC49365FF35C866C1697B4"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.Data.dll",
+      "bytes": 194560,
+      "sha256": "045EB935B721514205F762ED39EA033F68EF647CCF7ECB9C65E513261841F5D6"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.dll",
+      "bytes": 488448,
+      "sha256": "CFB1AAEFD49DCABCD4ABCCE2D15592D6ACCA29E6FAC1A418EC41AAB9B71A1C6D"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.Drawing.dll",
+      "bytes": 131584,
+      "sha256": "4B54159D6ACAFA0A00F90EEFDC3273F573539D8150C5F718A4992298ECB2AAAB"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.IO.Compression.dll",
+      "bytes": 8704,
+      "sha256": "B8F7557C6B517F82A47643A344198CD7DD2B6310E3B1EA55DA09298888519833"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.IO.Compression.FileSystem.dll",
+      "bytes": 6656,
+      "sha256": "ACE98E3269C9D21D7A5A86D1BD5F975921A228101C37B1F202D943B1C5C2A68E"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.Net.Http.dll",
+      "bytes": 29184,
+      "sha256": "ECB4F41D4573DEC929660DFB04C46A0C31BE415CE4BEFD2369BC34B3DE2CD8F8"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.Numerics.dll",
+      "bytes": 22528,
+      "sha256": "3ACD08429A7CE3028AD0BE4134FF5C603A14A202C39A08499B188B9018D34D3A"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.Numerics.Vectors.dll",
+      "bytes": 11776,
+      "sha256": "395E47E04869F6A5BA90BB005918A3FF755C1BCEFE58994BFE4F035563E98D32"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.Runtime.Serialization.dll",
+      "bytes": 37888,
+      "sha256": "9F28B56D5A2675066CC22F62EB9AF8244E8E9CCC17BA97A49B5C9D59BAC824A9"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.Transactions.dll",
+      "bytes": 16384,
+      "sha256": "0B2E0053FE55ACDE33F356C967DB6B179E500D0B1E6A4232474A1A0BABC88069"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.Xml.dll",
+      "bytes": 126976,
+      "sha256": "E014FB786EDFABA4E0CC714F162944DC55883F0BDBC33B90DD0EC5DFEF175705"
+    },
+    {
+      "path": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.Xml.Linq.dll",
+      "bytes": 22016,
+      "sha256": "30C6A9AC36EE1B08E23028B135F6152DE336B069DEA7BBB0F5E6340CBAAC6C6A"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\PICO.Platform.Editor.ref.dll",
+      "bytes": 11776,
+      "sha256": "30C380CACF41655996A6FDEF7BD94E679B894E0ED7FAEFD9A74BA54F1FA5D56D"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\PICO.Platform.ref.dll",
+      "bytes": 143360,
+      "sha256": "0BAA2C2239B2CA2FFFD70A98ECEEF153463FEFF2D6E38EC2A46E11563B52C11B"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Pico.Spatializer.Editor.ref.dll",
+      "bytes": 7168,
+      "sha256": "2EFE672B5FAE00B5209939D07A0D85C2FCDAE10F3C6587E6C37A1236F38A2F71"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Pico.Spatializer.Example.ref.dll",
+      "bytes": 5632,
+      "sha256": "1987635BF26F25D8A46F73935648133DF8EB78C5FD21A71E5F4F1C39B7FB02A0"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Pico.Spatializer.ref.dll",
+      "bytes": 25600,
+      "sha256": "21A06FA3F12C0F876924471BAEB2D8EC78420A755CF5FD6B8CAABC2BB38BE7CA"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\PICO.TobSupport.ref.dll",
+      "bytes": 58368,
+      "sha256": "E4BEDDDCD5B08C4FB30FBA9848BC076A88D4CF847C6E60DCE1D6718F1F02803D"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.InputSystem.ForUI.ref.dll",
+      "bytes": 5120,
+      "sha256": "169803DEB3908B1D5F972F84E5ACA434A05D98A980EB44E3D81C285198E7AA48"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.InputSystem.ref.dll",
+      "bytes": 567808,
+      "sha256": "7A89B3FC6B0AB8B2F9F5C3D2911DA595CDE8890AED7E6020015F6D3A2CC114C7"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.Mathematics.Editor.ref.dll",
+      "bytes": 15872,
+      "sha256": "56A3A68475B05B38FD99CD0A2555562E9C907A3F0D780083E1EF22092CFC45D0"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.Mathematics.ref.dll",
+      "bytes": 314880,
+      "sha256": "ABF1AC0E495F698C6E7E3C053B2F857E9C50AFD4C309F01B501BA21892238287"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.CoreUtils.Editor.ref.dll",
+      "bytes": 33792,
+      "sha256": "E112376FCA13CE5921C93934433517E35A4EB7A8C13B4F120C4B587FAB98DF88"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.CoreUtils.ref.dll",
+      "bytes": 45056,
+      "sha256": "1DC78FB64531511E5D89A0D79855C3D8D3597CC324C8CAE14A98E0A54D37AA71"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.Interaction.Toolkit.Editor.ref.dll",
+      "bytes": 79872,
+      "sha256": "DFBBB032AD27A42966E5515D38F5DE1B3BB3216BF31F2DAEAB9CB2B954B49F16"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.Interaction.Toolkit.ref.dll",
+      "bytes": 384512,
+      "sha256": "BB431499BCDC5DD950A544251E85BA945D5AFC6CDC501B86B6ABF0B556E12AF3"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.Management.Editor.ref.dll",
+      "bytes": 34816,
+      "sha256": "A645618FD50093BCBBD9F90665D70BE08326806CB9CB26E49D951CE19FB5A698"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.Management.ref.dll",
+      "bytes": 11776,
+      "sha256": "9644C2F3AF229BF7B39D480FCBA375DCC62260257B7F2509C2090E61BE7F3E55"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.OpenXR.Editor.ref.dll",
+      "bytes": 30208,
+      "sha256": "D5548A063E9409C9FE81934F5B6E350578520C040E8705F7F435425F33A9BEF0"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.OpenXR.Features.ConformanceAutomation.ref.dll",
+      "bytes": 7168,
+      "sha256": "F2A81FF5864DD946E3EA9D7CDFA537A1BBEBF413167B9BF9712BAF0A487DF0CE"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.OpenXR.Features.MetaQuestSupport.Editor.ref.dll",
+      "bytes": 7680,
+      "sha256": "3DF13AF803937AD17D14A2E5FCF7A9907C19E2C8D1ECFC7C22CF518EE719A9B6"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.OpenXR.Features.MetaQuestSupport.ref.dll",
+      "bytes": 9216,
+      "sha256": "FA11C60851BA6F72D9DBA9C3C12A24D7AFF4BA3D6F0076E172E773C8A560DCAA"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.OpenXR.Features.OculusQuestSupport.Editor.ref.dll",
+      "bytes": 7168,
+      "sha256": "8F8840CCBF90ABFD7F059313E6B9A4BB62804C25A1F23395BA108AAAC28FA5C3"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.OpenXR.Features.OculusQuestSupport.ref.dll",
+      "bytes": 7168,
+      "sha256": "3680A9AA98567EE69D4BBFF08BB4FA732FFA6FA5710A863CD962A00AF8C44C7B"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.OpenXR.Features.RuntimeDebugger.Editor.ref.dll",
+      "bytes": 6656,
+      "sha256": "CE76A155A33831DB99DED2CFAB7BD5A03E1CFBF3C61FFA25B1A023272A3D3407"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.OpenXR.ref.dll",
+      "bytes": 96768,
+      "sha256": "D7CCB91BC667964314B556D6B1EDDD36ADF2E8DC153E0996A4FA1B4767570CF3"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.PICO.Editor.ref.dll",
+      "bytes": 42496,
+      "sha256": "436ECF374EBE1F99D9C83665015EC767587EE80A9D71118A398E7E51910DDE9E"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.PICO.ref.dll",
+      "bytes": 241664,
+      "sha256": "37778A373BCDC16B99AE8F7776061920554FDD9A2DF62E1D0444DF7EBDC47FB8"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\UnityEditor.SpatialTracking.ref.dll",
+      "bytes": 6144,
+      "sha256": "A54DADAE8BF4CBAAB22D4D5C2856DFE9E1E087D0824B03E7F0EEF3FE28C43653"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\UnityEditor.UI.ref.dll",
+      "bytes": 23552,
+      "sha256": "0CD8717DC33176D9FD4D017C626F1ACFEAC7BFF2C14A3509074398CB7F3D713E"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\UnityEditor.XR.LegacyInputHelpers.ref.dll",
+      "bytes": 9728,
+      "sha256": "0A42256256E1AC2522F45E84076DBCD0AEBE78B079BE98C18158009E454150A0"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\UnityEngine.SpatialTracking.ref.dll",
+      "bytes": 9216,
+      "sha256": "818FD543ACEEA8AEF8573A9CCB0BA2DC4C80B1556CCA752060C2B1A2C03A8E3C"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\UnityEngine.UI.ref.dll",
+      "bytes": 100352,
+      "sha256": "17097ED76ECD0E8372466092AD23C18A22EDC12639820A5AE13B61928414C91C"
+    },
+    {
+      "path": "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\UnityEngine.XR.LegacyInputHelpers.ref.dll",
+      "bytes": 12800,
+      "sha256": "365AE8A1EE1B1BF4C35FCC872BDE1D8C770E2365C7C3107DDC68C441B2B5AE2F"
+    }
+  ],
+  "targets": [
+    {
+      "name": "Android Editor metadata with current installed package references",
+      "defines": [
+        "UNITY_2022_3_34",
+        "UNITY_2022_3",
+        "UNITY_2022",
+        "UNITY_5_3_OR_NEWER",
+        "UNITY_5_4_OR_NEWER",
+        "UNITY_5_5_OR_NEWER",
+        "UNITY_5_6_OR_NEWER",
+        "UNITY_2017_1_OR_NEWER",
+        "UNITY_2017_2_OR_NEWER",
+        "UNITY_2017_3_OR_NEWER",
+        "UNITY_2017_4_OR_NEWER",
+        "UNITY_2018_1_OR_NEWER",
+        "UNITY_2018_2_OR_NEWER",
+        "UNITY_2018_3_OR_NEWER",
+        "UNITY_2018_4_OR_NEWER",
+        "UNITY_2019_1_OR_NEWER",
+        "UNITY_2019_2_OR_NEWER",
+        "UNITY_2019_3_OR_NEWER",
+        "UNITY_2019_4_OR_NEWER",
+        "UNITY_2020_1_OR_NEWER",
+        "UNITY_2020_2_OR_NEWER",
+        "UNITY_2020_3_OR_NEWER",
+        "UNITY_2021_1_OR_NEWER",
+        "UNITY_2021_2_OR_NEWER",
+        "UNITY_2021_3_OR_NEWER",
+        "UNITY_2022_1_OR_NEWER",
+        "UNITY_2022_2_OR_NEWER",
+        "UNITY_2022_3_OR_NEWER",
+        "UNITY_INCLUDE_TESTS",
+        "ENABLE_AR",
+        "ENABLE_AUDIO",
+        "ENABLE_CACHING",
+        "ENABLE_CLOTH",
+        "ENABLE_EVENT_QUEUE",
+        "ENABLE_MICROPHONE",
+        "ENABLE_MULTIPLE_DISPLAYS",
+        "ENABLE_PHYSICS",
+        "ENABLE_TEXTURE_STREAMING",
+        "ENABLE_LZMA",
+        "ENABLE_UNITYEVENTS",
+        "ENABLE_VR",
+        "ENABLE_WEBCAM",
+        "ENABLE_UNITYWEBREQUEST",
+        "ENABLE_WWW",
+        "ENABLE_CLOUD_SERVICES",
+        "ENABLE_CLOUD_SERVICES_ADS",
+        "ENABLE_CLOUD_SERVICES_USE_WEBREQUEST",
+        "ENABLE_CLOUD_SERVICES_CRASH_REPORTING",
+        "ENABLE_CLOUD_SERVICES_NATIVE_CRASH_REPORTING",
+        "ENABLE_CLOUD_SERVICES_PURCHASING",
+        "ENABLE_CLOUD_SERVICES_ANALYTICS",
+        "ENABLE_CLOUD_SERVICES_BUILD",
+        "ENABLE_EDITOR_GAME_SERVICES",
+        "ENABLE_UNITY_GAME_SERVICES_ANALYTICS_SUPPORT",
+        "ENABLE_CLOUD_LICENSE",
+        "ENABLE_EDITOR_HUB_LICENSE",
+        "ENABLE_WEBSOCKET_CLIENT",
+        "ENABLE_GENERATE_NATIVE_PLUGINS_FOR_ASSEMBLIES_API",
+        "ENABLE_DIRECTOR_AUDIO",
+        "ENABLE_DIRECTOR_TEXTURE",
+        "ENABLE_MANAGED_JOBS",
+        "ENABLE_MANAGED_TRANSFORM_JOBS",
+        "ENABLE_MANAGED_ANIMATION_JOBS",
+        "ENABLE_MANAGED_AUDIO_JOBS",
+        "ENABLE_RUNTIME_PERMISSIONS",
+        "ENABLE_ENGINE_CODE_STRIPPING",
+        "ENABLE_ONSCREEN_KEYBOARD",
+        "ENABLE_MANAGED_UNITYTLS",
+        "INCLUDE_DYNAMIC_GI",
+        "ENABLE_SCRIPTING_GC_WBARRIERS",
+        "PLATFORM_SUPPORTS_MONO",
+        "ENABLE_VIDEO",
+        "ENABLE_ACCELERATOR_CLIENT_DEBUGGING",
+        "ENABLE_NAVIGATION_PACKAGE_DEBUG_VISUALIZATION",
+        "ENABLE_NAVIGATION_HEIGHTMESH_RUNTIME_SUPPORT",
+        "ENABLE_NAVIGATION_UI_REQUIRES_PACKAGE",
+        "PLATFORM_ANDROID",
+        "TEXTCORE_1_0_OR_NEWER",
+        "UNITY_ANDROID",
+        "UNITY_ANDROID_API",
+        "ENABLE_EGL",
+        "ENABLE_NETWORK",
+        "ENABLE_RUNTIME_GI",
+        "ENABLE_CRUNCH_TEXTURE_COMPRESSION",
+        "UNITY_CAN_SHOW_SPLASH_SCREEN",
+        "UNITY_HAS_GOOGLEVR",
+        "UNITY_HAS_TANGO",
+        "ENABLE_SPATIALTRACKING",
+        "ENABLE_ETC_COMPRESSION",
+        "PLATFORM_EXTENDS_VULKAN_DEVICE",
+        "PLATFORM_HAS_MULTIPLE_SWAPCHAINS",
+        "UNITY_ANDROID_SUPPORTS_SHADOWFILES",
+        "PLATFORM_UPDATES_TIME_OUTSIDE_OF_PLAYER_LOOP",
+        "ENABLE_UNITYADS_RUNTIME",
+        "UNITY_UNITYADS_API",
+        "ENABLE_MONO",
+        "NET_4_6",
+        "NET_UNITY_4_8",
+        "ENABLE_PROFILER",
+        "DEBUG",
+        "TRACE",
+        "UNITY_ASSERTIONS",
+        "UNITY_EDITOR",
+        "UNITY_EDITOR_64",
+        "UNITY_EDITOR_WIN",
+        "ENABLE_UNITY_COLLECTIONS_CHECKS",
+        "ENABLE_BURST_AOT",
+        "UNITY_TEAM_LICENSE",
+        "ENABLE_CUSTOM_RENDER_TEXTURE",
+        "ENABLE_DIRECTOR",
+        "ENABLE_LOCALIZATION",
+        "ENABLE_SPRITES",
+        "ENABLE_TERRAIN",
+        "ENABLE_TILEMAP",
+        "ENABLE_TIMELINE",
+        "ENABLE_INPUT_SYSTEM",
+        "ENABLE_LEGACY_INPUT_MANAGER",
+        "TEXTCORE_FONT_ENGINE_1_5_OR_NEWER",
+        "PICO_OPENXR_SDK",
+        "CSHARP_7_OR_LATER",
+        "CSHARP_7_3_OR_NEWER",
+        "UNITY_EDITOR_ONLY_COMPILATION"
+      ],
+      "referenceCount": 247,
+      "excludedReferences": [],
+      "status": "COMPILED_IN_MEMORY",
+      "diagnostics": [],
+      "outputBytes": 505344,
+      "outputSha256": "A897695314613CD9FBC4F6C29CFC10FE39D50ED86A043348BD406DAE2FD3B495"
+    },
+    {
+      "name": "Windows Editor metadata excluding all PICO vendor references",
+      "defines": [
+        "UNITY_2022_3_34",
+        "UNITY_2022_3",
+        "UNITY_2022",
+        "UNITY_5_3_OR_NEWER",
+        "UNITY_5_4_OR_NEWER",
+        "UNITY_5_5_OR_NEWER",
+        "UNITY_5_6_OR_NEWER",
+        "UNITY_2017_1_OR_NEWER",
+        "UNITY_2017_2_OR_NEWER",
+        "UNITY_2017_3_OR_NEWER",
+        "UNITY_2017_4_OR_NEWER",
+        "UNITY_2018_1_OR_NEWER",
+        "UNITY_2018_2_OR_NEWER",
+        "UNITY_2018_3_OR_NEWER",
+        "UNITY_2018_4_OR_NEWER",
+        "UNITY_2019_1_OR_NEWER",
+        "UNITY_2019_2_OR_NEWER",
+        "UNITY_2019_3_OR_NEWER",
+        "UNITY_2019_4_OR_NEWER",
+        "UNITY_2020_1_OR_NEWER",
+        "UNITY_2020_2_OR_NEWER",
+        "UNITY_2020_3_OR_NEWER",
+        "UNITY_2021_1_OR_NEWER",
+        "UNITY_2021_2_OR_NEWER",
+        "UNITY_2021_3_OR_NEWER",
+        "UNITY_2022_1_OR_NEWER",
+        "UNITY_2022_2_OR_NEWER",
+        "UNITY_2022_3_OR_NEWER",
+        "UNITY_INCLUDE_TESTS",
+        "ENABLE_AR",
+        "ENABLE_AUDIO",
+        "ENABLE_CACHING",
+        "ENABLE_CLOTH",
+        "ENABLE_EVENT_QUEUE",
+        "ENABLE_MICROPHONE",
+        "ENABLE_MULTIPLE_DISPLAYS",
+        "ENABLE_PHYSICS",
+        "ENABLE_TEXTURE_STREAMING",
+        "ENABLE_LZMA",
+        "ENABLE_UNITYEVENTS",
+        "ENABLE_VR",
+        "ENABLE_WEBCAM",
+        "ENABLE_UNITYWEBREQUEST",
+        "ENABLE_WWW",
+        "ENABLE_CLOUD_SERVICES",
+        "ENABLE_CLOUD_SERVICES_ADS",
+        "ENABLE_CLOUD_SERVICES_USE_WEBREQUEST",
+        "ENABLE_CLOUD_SERVICES_CRASH_REPORTING",
+        "ENABLE_CLOUD_SERVICES_NATIVE_CRASH_REPORTING",
+        "ENABLE_CLOUD_SERVICES_PURCHASING",
+        "ENABLE_CLOUD_SERVICES_ANALYTICS",
+        "ENABLE_CLOUD_SERVICES_BUILD",
+        "ENABLE_EDITOR_GAME_SERVICES",
+        "ENABLE_UNITY_GAME_SERVICES_ANALYTICS_SUPPORT",
+        "ENABLE_CLOUD_LICENSE",
+        "ENABLE_EDITOR_HUB_LICENSE",
+        "ENABLE_WEBSOCKET_CLIENT",
+        "ENABLE_GENERATE_NATIVE_PLUGINS_FOR_ASSEMBLIES_API",
+        "ENABLE_DIRECTOR_AUDIO",
+        "ENABLE_DIRECTOR_TEXTURE",
+        "ENABLE_MANAGED_JOBS",
+        "ENABLE_MANAGED_TRANSFORM_JOBS",
+        "ENABLE_MANAGED_ANIMATION_JOBS",
+        "ENABLE_MANAGED_AUDIO_JOBS",
+        "ENABLE_RUNTIME_PERMISSIONS",
+        "ENABLE_ENGINE_CODE_STRIPPING",
+        "ENABLE_ONSCREEN_KEYBOARD",
+        "ENABLE_MANAGED_UNITYTLS",
+        "INCLUDE_DYNAMIC_GI",
+        "ENABLE_SCRIPTING_GC_WBARRIERS",
+        "PLATFORM_SUPPORTS_MONO",
+        "ENABLE_VIDEO",
+        "ENABLE_ACCELERATOR_CLIENT_DEBUGGING",
+        "ENABLE_NAVIGATION_PACKAGE_DEBUG_VISUALIZATION",
+        "ENABLE_NAVIGATION_HEIGHTMESH_RUNTIME_SUPPORT",
+        "ENABLE_NAVIGATION_UI_REQUIRES_PACKAGE",
+        "TEXTCORE_1_0_OR_NEWER",
+        "ENABLE_NETWORK",
+        "ENABLE_RUNTIME_GI",
+        "ENABLE_CRUNCH_TEXTURE_COMPRESSION",
+        "UNITY_CAN_SHOW_SPLASH_SCREEN",
+        "UNITY_HAS_GOOGLEVR",
+        "UNITY_HAS_TANGO",
+        "ENABLE_SPATIALTRACKING",
+        "ENABLE_ETC_COMPRESSION",
+        "PLATFORM_EXTENDS_VULKAN_DEVICE",
+        "PLATFORM_HAS_MULTIPLE_SWAPCHAINS",
+        "PLATFORM_UPDATES_TIME_OUTSIDE_OF_PLAYER_LOOP",
+        "ENABLE_UNITYADS_RUNTIME",
+        "UNITY_UNITYADS_API",
+        "ENABLE_MONO",
+        "NET_4_6",
+        "NET_UNITY_4_8",
+        "ENABLE_PROFILER",
+        "DEBUG",
+        "TRACE",
+        "UNITY_ASSERTIONS",
+        "UNITY_EDITOR",
+        "UNITY_EDITOR_64",
+        "UNITY_EDITOR_WIN",
+        "ENABLE_UNITY_COLLECTIONS_CHECKS",
+        "ENABLE_BURST_AOT",
+        "UNITY_TEAM_LICENSE",
+        "ENABLE_CUSTOM_RENDER_TEXTURE",
+        "ENABLE_DIRECTOR",
+        "ENABLE_LOCALIZATION",
+        "ENABLE_SPRITES",
+        "ENABLE_TERRAIN",
+        "ENABLE_TILEMAP",
+        "ENABLE_TIMELINE",
+        "ENABLE_INPUT_SYSTEM",
+        "ENABLE_LEGACY_INPUT_MANAGER",
+        "TEXTCORE_FONT_ENGINE_1_5_OR_NEWER",
+        "CSHARP_7_OR_LATER",
+        "CSHARP_7_3_OR_NEWER",
+        "UNITY_EDITOR_ONLY_COMPILATION",
+        "UNITY_STANDALONE",
+        "UNITY_STANDALONE_WIN",
+        "PLATFORM_STANDALONE_WIN"
+      ],
+      "referenceCount": 239,
+      "excludedReferences": [
+        "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\PICO.Platform.Editor.ref.dll",
+        "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\PICO.Platform.ref.dll",
+        "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Pico.Spatializer.Editor.ref.dll",
+        "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Pico.Spatializer.Example.ref.dll",
+        "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Pico.Spatializer.ref.dll",
+        "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\PICO.TobSupport.ref.dll",
+        "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.PICO.Editor.ref.dll",
+        "D:\\VR_PICO\\Project\\Library\\Bee\\artifacts\\1300b0aE.dag\\Unity.XR.PICO.ref.dll"
+      ],
+      "status": "COMPILED_IN_MEMORY",
+      "diagnostics": [],
+      "outputBytes": 505344,
+      "outputSha256": "50A18568C3DBBAC001E00E61BE1829AB031901530C0391689705873B4623AA15"
+    }
+  ],
+  "errors": [],
+  "emittedAssembliesPersisted": false,
+  "unityEditorStarted": false,
+  "adbOrDeviceCalled": false,
+  "compilerOrUnityApiExecuted": "Roslyn compilation only; Unity managed DLLs are metadata references, not loaded or invoked",
+  "sourceCount": 58,
+  "baseReferenceCount": 247,
+  "endedUtc": "2026-12-16T03:47:06.3099704Z"
+}

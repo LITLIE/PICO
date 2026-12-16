@@ -1,0 +1,72 @@
+{
+    "role": "client",
+    "buildGuid": "4a1f148405a94de79f7a7be71a875b25",
+    "unity": "2022.3.34f1c1",
+    "startedUtc": "2026-12-16T06:20:08.6322305Z",
+    "finishedUtc": "2026-12-16T06:20:14.0010063Z",
+    "evidenceKind": "Two actual Windows Players over loopback TCP; not PICO, LAN, OS input, or performance verification",
+    "status": "PASSED",
+    "error": "",
+    "finalState": {
+        "schemaVersion": 1,
+        "documentId": "4f9243dfbfa341cda5f8454fe82f5789",
+        "documentEpoch": "18601ab9e5204f46a64434a77baa591f",
+        "revision": 40,
+        "templateId": "graybox",
+        "templateVersion": 1,
+        "environmentPreset": "neutral",
+        "tiles": [],
+        "entities": [
+            {
+                "entityId": "736a7dd7dfef47059782b346eda0d2b5",
+                "assetId": "builtin.graybox.cube",
+                "entityVersion": 41,
+                "groupId": "",
+                "craft": {
+                    "kind": 0,
+                    "owner": "",
+                    "skin": "",
+                    "prompt": "",
+                    "pattern": 0,
+                    "color": 0,
+                    "section": 0,
+                    "rotation": 0,
+                    "tempo": 0,
+                    "route": 0,
+                    "order": 0,
+                    "range": 0,
+                    "theme": 0,
+                    "trace": "",
+                    "contour": "",
+                    "done": false,
+                    "hint": false,
+                    "autoStart": false,
+                    "glide": false,
+                    "hasDisplay": false,
+                    "display": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
+                },
+                "transform": {
+                    "positionMeters": {
+                        "x": -0.09999997168779373,
+                        "y": 0.0,
+                        "z": 1.0
+                    },
+                    "yawDegrees": 285.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            }
+        ]
+    },
+    "checks": [
+        "real TCP handshake and initial snapshot",
+        "received 20 host operations in order",
+        "committed 20 owned transforms with matching acknowledgements and revisions",
+        "one shared entity and deterministic final transform at revision 40",
+        "disconnected state frozen then full rejoin snapshot restored without duplicates"
+    ]
+}

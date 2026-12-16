@@ -339,7 +339,7 @@ namespace Jiangnan.Validation
             overlap.transform = Pose(0.75f, 0f, 0f);
             string warning = fixture.Rules.GetOverlapWarning(fixture.Catalog.TryGet(CubeAsset, out AssetDefinition cube) ? cube : null,
                 overlap.transform, fixture.Authority.Snapshot().entities);
-            Require(!string.IsNullOrEmpty(warning) && warning.Contains("占用代理"), "Intersecting footprints must return an actionable, non-authoritative geometry warning.");
+            Require(!string.IsNullOrEmpty(warning) && warning.Contains("外框重叠"), "Intersecting footprints must return an actionable, non-authoritative geometry warning.");
             Require(fixture.Authority.Apply(overlap).accepted, "Greybox overlap warnings must not silently reject the formal edit command.");
             EditCommand touching = fixture.Create();
             touching.transform = Pose(1f, 0f, 0f);

@@ -1,0 +1,8 @@
+{
+  "status": "PASSED",
+  "buildGuid": "4a1f148405a94de79f7a7be71a875b25",
+  "visibleStartup": true,
+  "startupLogBytes": 1532,
+  "diagnosticLines": [],
+  "permissionPromptRecorded": "EDITOR_RENDERED_WINDOWS_SECURITY_NETWORK_PROMPT_BLOCKED_UI_INPUT"
+}

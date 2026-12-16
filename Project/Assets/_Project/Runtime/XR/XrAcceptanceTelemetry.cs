@@ -17,14 +17,19 @@ namespace Jiangnan.XR
         private Transform origin;
         private double nextSample;
         private double intervalStart;
-        private int frames;
+        private double previousFrame, longestFrame;
+        private long peakUnityBytes;
+        private int frames, sampleNumber;
         private string session;
 
         public void Configure(PicoGardenRoomView gardenView, GrayboxRoomAdapter room, Camera suppliedCamera, Transform rig)
         {
             view = gardenView; adapter = room; trackedCamera = suppliedCamera; origin = rig;
             session = Guid.NewGuid().ToString("N");
+            frames = sampleNumber = 0;
+            longestFrame = peakUnityBytes = 0;
             intervalStart = Time.realtimeSinceStartupAsDouble;
+            previousFrame = intervalStart;
             nextSample = intervalStart + 1d;
         }
 
@@ -34,11 +39,15 @@ namespace Jiangnan.XR
             frames++;
             FrameTimingManager.CaptureFrameTimings();
             double now = Time.realtimeSinceStartupAsDouble;
+            longestFrame = Math.Max(longestFrame, (now - previousFrame) * 1000d);
+            previousFrame = now;
             if (now < nextSample) return;
-            var state = adapter.CurrentSnapshot;
+            // Read the displayed counts directly. A full snapshot would clone every object each second.
+            long allocated = UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
+            peakUnityBytes = Math.Max(peakUnityBytes, allocated);
             Sample sample = new Sample
             {
-                sessionId = session, buildGuid = Application.buildGUID, utc = DateTime.UtcNow.ToString("o"),
+                sessionId = session, sample = ++sampleNumber, buildGuid = Application.buildGUID, utc = DateTime.UtcNow.ToString("o"),
                 elapsedSeconds = now, intervalSeconds = now - intervalStart,
                 updateCadenceHz = frames / (now - intervalStart), // application Update cadence, NOT display refresh rate.
                 fullScale = view.IsFullScale, menuVisible = view.IsMenuVisible,
@@ -46,8 +55,13 @@ namespace Jiangnan.XR
                 originPosition = origin.position, originScale = origin.lossyScale, headLocal = origin.InverseTransformPoint(trackedCamera.transform.position),
                 headWorld = trackedCamera.transform.position, headForward = trackedCamera.transform.forward, stereo = trackedCamera.stereoEnabled,
                 focused = Application.isFocused, connected = adapter.IsConnected, ready = adapter.IsReady,
-                templateId = state?.templateId, templateVersion = state?.templateVersion ?? 0,
-                documentEpoch = state?.documentEpoch, revision = state?.revision ?? -1, entityCount = state?.entities?.Count ?? 0,
+                templateId = view.VisibleTemplate, templateVersion = view.VisibleTemplateVersion,
+                documentEpoch = view.VisibleEpoch, revision = view.VisibleRevision, entityCount = view.VisibleEntityCount,
+                activeTiles = view.ActiveTiles, totalTiles = view.VisibleTileCount, detailedObjects = view.DetailedObjects,
+                nearPreview = adapter.ShowingWorldPreview,
+                renderOrigin = view.RenderCenter, residentModels = RuntimeModels.ResidentCount, libraryModels = RuntimeModels.Count,
+                unityAllocatedBytes = allocated, peakSampledUnityBytes = peakUnityBytes,
+                longestFrameMilliseconds = longestFrame, lastJoinMilliseconds = adapter.LastJoinMilliseconds,
                 head = ReadDevice(XRNode.Head), left = ReadDevice(XRNode.LeftHand), right = ReadDevice(XRNode.RightHand)
             };
             displays.Clear();
@@ -66,8 +80,8 @@ namespace Jiangnan.XR
             sample.frameTimingAvailable = timingCount > 0;
             sample.cpuMilliseconds = timingCount > 0 ? timings[0].cpuFrameTime : -1d;
             sample.gpuMilliseconds = timingCount > 0 ? timings[0].gpuFrameTime : -1d;
-            Debug.Log("JIANGNAN_ACCEPTANCE_SAMPLE " + JsonUtility.ToJson(sample));
-            frames = 0; intervalStart = now; nextSample = now + 1d;
+            XrRuntimeProbe.LogChunks("JIANGNAN_ACCEPTANCE_CHUNK ", JsonUtility.ToJson(sample), sample.sample, session);
+            frames = 0; longestFrame = 0; intervalStart = now; nextSample = now + 1d;
         }
 
         private static Device ReadDevice(XRNode node)
@@ -96,9 +110,13 @@ namespace Jiangnan.XR
         {
             public string sessionId, buildGuid, utc, templateId, documentEpoch;
             public double elapsedSeconds, intervalSeconds, updateCadenceHz, cpuMilliseconds = -1d, gpuMilliseconds = -1d;
-            public bool fullScale, menuVisible, stereo, focused, connected, ready, displayRunning;
+            public bool fullScale, menuVisible, stereo, focused, connected, ready, displayRunning, nearPreview;
             public bool refreshRateAvailable, xrGpuAvailable, droppedFramesAvailable, frameTimingAvailable;
-            public int movementMode, templateVersion, entityCount, droppedFrames = -1;
+            public int sample, movementMode, templateVersion, entityCount, droppedFrames = -1;
+            public int activeTiles, totalTiles, detailedObjects, residentModels, libraryModels;
+            public double longestFrameMilliseconds, lastJoinMilliseconds;
+            public long unityAllocatedBytes, peakSampledUnityBytes;
+            public Vector3 renderOrigin;
             public long revision;
             public float speedMetersPerSecond, refreshRateHz = -1f, xrGpuMilliseconds = -1f;
             public Vector3 originPosition, originScale, headLocal, headWorld, headForward;

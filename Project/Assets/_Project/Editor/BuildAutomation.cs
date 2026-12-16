@@ -26,6 +26,8 @@ namespace Jiangnan.Editor
     {
         private const string ScenePath = "Assets/_Project/Scenes/M1-Graybox.unity";
         private const string OutputPath = @"D:\VR_PICO\Builds\Windows\M1\Jiangnan.exe";
+        private const string EditorProductName = "咫尺江南";
+        private const string EditorProductVersion = "1.0.16";
 
         public static void BuildWindowsGraybox()
         {
@@ -93,8 +95,10 @@ namespace Jiangnan.Editor
             if (!EditorSceneManager.SaveScene(scene, roomScene)) throw new BuildFailedException("Could not save M2 scene.");
             BakeGardenPresentation();
             PlayerSettings.SetScriptingBackend(BuildTargetGroup.Standalone, ScriptingImplementation.Mono2x);
-            PlayerSettings.productName = "Jiangnan M2 Room Graybox";
+            PlayerSettings.productName = EditorProductName;
+            PlayerSettings.bundleVersion = EditorProductVersion;
             PlayerSettings.runInBackground = true;
+            PlayerSettings.resizableWindow = true;
             PlayerSettings.defaultScreenWidth = 1280;
             PlayerSettings.defaultScreenHeight = 800;
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
@@ -111,7 +115,9 @@ namespace Jiangnan.Editor
                 scenes = new[] { roomScene }, locationPathName = output,
                 target = BuildTarget.StandaloneWindows64, options = BuildOptions.None
             });
-            if (report.summary.result != BuildResult.Succeeded) throw new BuildFailedException("M2 Windows build failed.");
+            if (report.summary.result != BuildResult.Succeeded || report.summary.totalErrors > 0)
+                throw new BuildFailedException("Windows scene editor build failed: " + report.summary.result);
+            Debug.Log("JIANGNAN_WINDOWS_ROOM_BUILD " + report.summary.guid + " " + EditorProductVersion);
         }
 
         public static void BuildAndroidEmulatorGraybox()
@@ -316,7 +322,7 @@ namespace Jiangnan.Editor
                 !output.EndsWith(".apk", StringComparison.OrdinalIgnoreCase))
                 throw new BuildFailedException("PICO APK output must stay in the workspace PICO build directory.");
             int requestedVersionCode = int.TryParse(Environment.GetEnvironmentVariable("JIANGNAN_ANDROID_VERSION_CODE"),
-                out int parsedVersionCode) && parsedVersionCode > 0 ? parsedVersionCode : 1;
+                out int parsedVersionCode) && parsedVersionCode > 0 ? parsedVersionCode : 16;
             AndroidArchitecture previousArchitectures = PlayerSettings.Android.targetArchitectures;
             AndroidSdkVersions previousMinimumSdk = PlayerSettings.Android.minSdkVersion;
             int previousInputHandler = GetActiveInputHandler();
@@ -326,6 +332,7 @@ namespace Jiangnan.Editor
             ScriptingImplementation previousBackend = PlayerSettings.GetScriptingBackend(BuildTargetGroup.Android);
             string previousIdentifier = PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.Android);
             string previousProductName = PlayerSettings.productName;
+            string previousProductVersion = PlayerSettings.bundleVersion;
             int previousVersionCode = PlayerSettings.Android.bundleVersionCode;
             bool previousAppBundle = EditorUserBuildSettings.buildAppBundle;
             bool previousFrameTimingStats = PlayerSettings.enableFrameTimingStats;
@@ -344,7 +351,8 @@ namespace Jiangnan.Editor
                 PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel29;
                 PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
                 PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.jiangnan.zhichijiangnan");
-                PlayerSettings.productName = "咫尺江南";
+                PlayerSettings.productName = EditorProductName;
+                PlayerSettings.bundleVersion = EditorProductVersion;
                 PlayerSettings.Android.bundleVersionCode = Math.Max(previousVersionCode, requestedVersionCode);
                 EditorUserBuildSettings.buildAppBundle = false;
                 string outputDirectory = Path.GetDirectoryName(output);
@@ -368,6 +376,7 @@ namespace Jiangnan.Editor
                 PlayerSettings.enableFrameTimingStats = previousFrameTimingStats;
                 EditorUserBuildSettings.buildAppBundle = previousAppBundle;
                 PlayerSettings.Android.bundleVersionCode = previousVersionCode;
+                PlayerSettings.bundleVersion = previousProductVersion;
                 PlayerSettings.productName = previousProductName;
                 PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, previousIdentifier);
                 PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, previousBackend);

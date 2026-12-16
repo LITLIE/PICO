@@ -1,0 +1,72 @@
+{
+  "status": "PASSED",
+  "stage": "G4",
+  "sourceFiles": 260,
+  "sourceZipItemsVerified": 320,
+  "sourceZipSha256": "E92C2C2864FF37DC869EF48A709E15AFE3F0DB4F0A86E4044B705843B91E2126",
+  "projectListSha256": "1CD131B77E351249B2A1B0226AABDB4AE968E6041103C843713CE15D5C124D4B",
+  "sourceMatchesBothBuilds": true,
+  "sourceMatchesSyntheticRun": true,
+  "syntheticGuid": "92a68c7c1c8e4084a1b35fa567b16b94",
+  "syntheticCases": 34,
+  "windowsBuildGuid": "4a1f148405a94de79f7a7be71a875b25",
+  "windowsBoot": "gfx-enable-gfx-jobs=1\ngfx-enable-native-gfx-jobs=1\nwait-for-native-debugger=0\nhdr-display-enabled=0\ngc-max-time-slice=3\nbuild-guid=4a1f148405a94de79f7a7be71a875b25\n",
+  "windowsFiles": 143,
+  "windowsLogGuid": true,
+  "windowsCSharpWarnings": 0,
+  "androidCSharpWarnings": 171,
+  "outsidePicoSdkWarnings": 0,
+  "apk": {
+    "versionName": "1.0.16",
+    "versionCode": 16,
+    "guid": "104f4e3daac54d649e5ffb17d8d53f94",
+    "apkSha256": "6B6DAD68F6B5643554B630616007DB720F12E12A5AA3E448E74D718595EFEDC5",
+    "bytes": 53852888,
+    "zipalign4": true,
+    "signatureV2": true,
+    "certificateMatchesV12": true,
+    "bootConfig": "wait-for-native-debugger=0\nhdr-display-enabled=0\ngc-max-time-slice=3\nxrsdk-pre-init-library=UnityOpenXR\nxr-usable-core-mask-enabled=1\nxr-require-backbuffer-textures=0\nxr-hide-memoryless-render-texture=1\nxr-vulkan-extension-fragment-density-map-enabled=1\nandroidStartInFullscreen=1\nandroidRenderOutsideSafeArea=1\nbuild-guid=104f4e3daac54d649e5ffb17d8d53f94\n",
+    "checkedEntries": [
+      {
+        "path": "lib/arm64-v8a/libil2cpp.so",
+        "bytes": 39550376,
+        "sha256": "C19E1B8B6240F1F5CFC49EC2CF861AE98C410B58F61D7B27236421B2D649D06A"
+      },
+      {
+        "path": "lib/arm64-v8a/libUnityOpenXR.so",
+        "bytes": 1399048,
+        "sha256": "4CD53FF6F0719722FD187A6579550C2E2081E2882D7AEC5A2398B42C3672F04A"
+      },
+      {
+        "path": "lib/arm64-v8a/libopenxr_loader.so",
+        "bytes": 732800,
+        "sha256": "E7331FAB9BF8B06A1B3C8271F0752764EF214437F09A3CEE9E2F4B5C8C8A62CA"
+      },
+      {
+        "path": "lib/arm64-v8a/libunity.so",
+        "bytes": 16355976,
+        "sha256": "422BC96FED883EE421BDDB6D9142C4B08389DEB3EB869DA246A1FBB695046F8E"
+      },
+      {
+        "path": "assets/bin/Data/level0",
+        "bytes": 2756,
+        "sha256": "FBDE8FC334842278DC18AC20309BD2954988F3F483F3AED4232B2B5AAA943C7D"
+      },
+      {
+        "path": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+        "bytes": 6820224,
+        "sha256": "19A4AB3D4BEDDAFCD7FA30F3F657878DB8EE1CDAFF30B3A49797A695607D9C9F"
+      },
+      {
+        "path": "assets/bin/Data/boot.config",
+        "bytes": 356,
+        "sha256": "192374E5EFDDE4D3B086AAD7536699AEF9767A11E6D800B9FF83C222A12C57BB"
+      },
+      {
+        "path": "assets/ThirdParty/NotoSansCJKsc-NOTICE.txt",
+        "bytes": 4552,
+        "sha256": "68D63A0DDC457D984716F6906D58F4888DAC036B094D1AE6E4CA7AD82F582C3D"
+      }
+    ]
+  }
+}

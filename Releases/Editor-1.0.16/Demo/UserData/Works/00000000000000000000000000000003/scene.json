@@ -1,0 +1,194 @@
+{
+    "schemaVersion": 1,
+    "documentId": "festival.street.exhibition",
+    "documentEpoch": "3a848d72172f477187d4c9557ece2622",
+    "revision": 0,
+    "templateId": "world.open",
+    "templateVersion": 1,
+    "environmentPreset": "clear-day",
+    "tiles": [
+        {
+            "x": -2,
+            "z": -2,
+            "revision": 0,
+            "contentHash": "",
+            "objectCount": 0
+        },
+        {
+            "x": -1,
+            "z": -2,
+            "revision": 0,
+            "contentHash": "",
+            "objectCount": 0
+        },
+        {
+            "x": 0,
+            "z": -2,
+            "revision": 4,
+            "contentHash": "8e12c56aecec857f0f61b7eb2a6ec78d6b86143e61b4f9caf9215bf9e017cba2",
+            "objectCount": 4
+        },
+        {
+            "x": 1,
+            "z": -2,
+            "revision": 0,
+            "contentHash": "",
+            "objectCount": 0
+        },
+        {
+            "x": 2,
+            "z": -2,
+            "revision": 0,
+            "contentHash": "",
+            "objectCount": 0
+        },
+        {
+            "x": -2,
+            "z": -1,
+            "revision": 0,
+            "contentHash": "",
+            "objectCount": 0
+        },
+        {
+            "x": -1,
+            "z": -1,
+            "revision": 3,
+            "contentHash": "c9d1dfc1508c1a08e48066a21fc6173703778d220156a82b4921f404740b91c6",
+            "objectCount": 3
+        },
+        {
+            "x": 0,
+            "z": -1,
+            "revision": 6,
+            "contentHash": "ab42e3e2bc7c8a69405de302cfc01520f2dc8666d2a2d8f8991cb281f168753a",
+            "objectCount": 6
+        },
+        {
+            "x": 1,
+            "z": -1,
+            "revision": 3,
+            "contentHash": "5e3a7f8ca03e0059e25f3bbf1f1391fa2180b3f5b66851e92eb8aaf1422a8b8b",
+            "objectCount": 3
+        },
+        {
+            "x": 2,
+            "z": -1,
+            "revision": 0,
+            "contentHash": "",
+            "objectCount": 0
+        },
+        {
+            "x": -2,
+            "z": 0,
+            "revision": 3,
+            "contentHash": "03ccca5356af4d3bf5d4c766167bf3d0977e7e790f8f48520e6f3a5c2e8c53f1",
+            "objectCount": 3
+        },
+        {
+            "x": -1,
+            "z": 0,
+            "revision": 4,
+            "contentHash": "fec725b5d6d15e6edc1dac17e16598d494aaf59792fa2992692eb4155ee2cd9e",
+            "objectCount": 4
+        },
+        {
+            "x": 0,
+            "z": 0,
+            "revision": 8,
+            "contentHash": "c9b68ef10ddaa89bbedbabb0b940e262cccbe12ecb8f8af02915a12559d84054",
+            "objectCount": 8
+        },
+        {
+            "x": 1,
+            "z": 0,
+            "revision": 3,
+            "contentHash": "b162709c4dc994bdfaa8be245b200c7679db9c3573f9d8811b402f914e922559",
+            "objectCount": 3
+        },
+        {
+            "x": 2,
+            "z": 0,
+            "revision": 2,
+            "contentHash": "6a484d045353f9a86087cce8d6ea61348252c6989aee91634b0a1779110ee9ae",
+            "objectCount": 2
+        },
+        {
+            "x": -2,
+            "z": 1,
+            "revision": 1,
+            "contentHash": "bccdb1eee6c2cab0197877af3f7aababf11d4b910f5612ea6d22c1b357f39a2e",
+            "objectCount": 1
+        },
+        {
+            "x": -1,
+            "z": 1,
+            "revision": 1,
+            "contentHash": "2f16545f55e61681619d60492ecd9fcdbb206cea0de854364cac8d97325cd829",
+            "objectCount": 1
+        },
+        {
+            "x": 0,
+            "z": 1,
+            "revision": 8,
+            "contentHash": "dc50551188df5998440bd8759dca60f405d48eef71b9a0284fbf2b6560007c8a",
+            "objectCount": 8
+        },
+        {
+            "x": 1,
+            "z": 1,
+            "revision": 2,
+            "contentHash": "6cb8b94bff066b71b663af2fec55f61842c74096d3bf1f02ac0a231db3b9bba0",
+            "objectCount": 2
+        },
+        {
+            "x": 2,
+            "z": 1,
+            "revision": 2,
+            "contentHash": "f56d245c35215b4f1eec301e00f40e0702cfa964f8b648b82f87599dc4fdfe7d",
+            "objectCount": 2
+        },
+        {
+            "x": -2,
+            "z": 2,
+            "revision": 0,
+            "contentHash": "",
+            "objectCount": 0
+        },
+        {
+            "x": -1,
+            "z": 2,
+            "revision": 2,
+            "contentHash": "08fc67fc13b4db6b0654c1fdca546ebe534ebf4db39ec16edd2096eb0ced32cf",
+            "objectCount": 2
+        },
+        {
+            "x": 0,
+            "z": 2,
+            "revision": 8,
+            "contentHash": "9f8d35e29f9b73b301a5e527f87ece5304690957cda5df482075b8e47319602b",
+            "objectCount": 8
+        },
+        {
+            "x": 1,
+            "z": 2,
+            "revision": 2,
+            "contentHash": "2aac83ef36061d66bdb3b634e50381c3336be6eee464b659551eee27f8d7ce65",
+            "objectCount": 2
+        },
+        {
+            "x": 2,
+            "z": 2,
+            "revision": 0,
+            "contentHash": "",
+            "objectCount": 0
+        },
+        {
+            "x": 3,
+            "z": 1,
+            "revision": 5,
+            "contentHash": "bfa676dc61a714969d4a95ac5b4608378f58928e8ea5724180bec13629101f8e",
+            "objectCount": 5
+        }
+    ],
+    "entities": []
+}

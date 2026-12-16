@@ -1,0 +1,106 @@
+{
+    "schemaVersion": 1,
+    "documentId": "",
+    "documentEpoch": "",
+    "revision": 0,
+    "templateId": "world.tile",
+    "templateVersion": 1,
+    "environmentPreset": "neutral",
+    "tiles": [
+        {
+            "x": 2,
+            "z": 1,
+            "revision": 0,
+            "contentHash": "",
+            "objectCount": 0
+        }
+    ],
+    "entities": [
+        {
+            "entityId": "8ef38311ee0642b888916eedd98002e9",
+            "assetId": "street.paving.stone",
+            "entityVersion": 1,
+            "groupId": "ffbe5956b5f6458a9f81fa9f0e8ea7fe",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": -3.5,
+                    "y": 0.0,
+                    "z": 1.5
+                },
+                "yawDegrees": 90.0,
+                "uniformScale": 0.5,
+                "roadLength": 6.599999904632568
+            }
+        },
+        {
+            "entityId": "71348b7068854f99b21d4ce1830a2982",
+            "assetId": "street.paving.stone",
+            "entityVersion": 1,
+            "groupId": "ffbe5956b5f6458a9f81fa9f0e8ea7fe",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": 3.1000003814697267,
+                    "y": 0.0,
+                    "z": 1.5
+                },
+                "yawDegrees": 90.0,
+                "uniformScale": 0.5,
+                "roadLength": 6.599999904632568
+            }
+        }
+    ]
+}

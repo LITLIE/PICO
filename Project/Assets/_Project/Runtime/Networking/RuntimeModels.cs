@@ -14,8 +14,18 @@ namespace Jiangnan.Networking
         private static readonly Dictionary<string, Visual> Models = new Dictionary<string, Visual>(StringComparer.Ordinal);
         private static int users, totalBytes, totalPixels, totalTriangles;
         private static UnityWorkStorage storage;
+        private static float nextSweep;
         internal static string Folder { get; private set; }
         internal static int Count => Models.Count;
+        internal static int ResidentCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (Visual visual in Models.Values) if (visual.Mesh != null) ++count;
+                return count;
+            }
+        }
         internal static IEnumerable<string> Ids => Models.Keys;
         internal static bool Has(string id) => Models.ContainsKey(id);
         internal static byte[] GetBytes(string id) => Models[id].Bytes;
@@ -32,7 +42,7 @@ namespace Jiangnan.Networking
         {
             int added = 0, skipped = 0;
             string firstError = null;
-            storage = new UnityWorkStorage(Folder);
+            storage = new UnityWorkStorage(Folder, StaticModel.MaximumBytes);
             if (!Directory.Exists(Folder)) return null;
             string[] files = Directory.GetFiles(Folder, "*.pmodel");
             Array.Sort(files, StringComparer.Ordinal);
@@ -43,7 +53,7 @@ namespace Jiangnan.Networking
                 try
                 {
                     if (!StaticModel.ValidId(id) || new FileInfo(file).Length > StaticModel.MaximumBytes)
-                        throw new InvalidDataException("请保留转换工具生成的文件名，单包上限 8 MiB");
+                        throw new InvalidDataException($"请保留转换工具生成的文件名，单包上限 {StaticModel.MaximumBytes / (1024 * 1024)} MiB");
                     Add(id, storage.ReadAllBytes(file), false);
                     added++;
                 }
@@ -62,8 +72,10 @@ namespace Jiangnan.Networking
         {
             if (Has(id)) return;
             StaticModel model = StaticModel.Decode(bytes, id);
-            if (Count >= RoomModelSync.MaxModels || totalBytes + bytes.Length > 32 * 1024 * 1024 ||
-                totalTriangles + model.Triangles > 180000 || totalPixels + model.Pixels > 16777216)
+            // Library budget raised 2026-12-14: 8 x the 96 MiB packet ceiling, 400k triangles,
+            // 6 x StaticModel.MaximumPixels. Texture decoding dominates residency; verify on device.
+            if (Count >= RoomModelSync.MaxModels || totalBytes + bytes.Length > 640 * 1024 * 1024 ||
+                totalTriangles + model.Triangles > 400000 || totalPixels + model.Pixels > 302000000)
                 throw new InvalidDataException("模型库预算已满，请分组使用模型或降低贴图和面数");
             var visual = new Visual(bytes);
             try
@@ -106,6 +118,11 @@ namespace Jiangnan.Networking
         internal static bool TryBuild(Transform parent, string id)
         {
             if (!Models.TryGetValue(id, out Visual model)) return false;
+            if (model.Mesh == null)
+            {
+                try { model.Build(StaticModel.Decode(model.Bytes, id)); }
+                catch { model.Dispose(); throw; }
+            }
             var child = new GameObject("ImportedModel");
             child.transform.SetParent(parent, false);
             child.AddComponent<MeshFilter>().sharedMesh = model.Mesh;
@@ -113,7 +130,22 @@ namespace Jiangnan.Networking
             renderer.sharedMaterials = model.Materials;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
+            model.InstanceRenderers.Add(renderer);
             return true;
+        }
+
+        internal static void ReleaseUnused()
+        {
+            float now = Time.unscaledTime;
+            if (now < nextSweep) return;
+            nextSweep = now + 2f;
+            foreach (Visual model in Models.Values)
+            {
+                if (model.Mesh == null) continue;
+                model.InstanceRenderers.RemoveAll(renderer => renderer == null);
+                if (model.InstanceRenderers.Count > 0) model.LastUsed = now;
+                else if (now - model.LastUsed >= 10f) model.Dispose();
+            }
         }
 
         private sealed class Visual : IDisposable
@@ -121,12 +153,15 @@ namespace Jiangnan.Networking
             internal readonly byte[] Bytes;
             internal Mesh Mesh;
             internal Material[] Materials;
+            internal float LastUsed;
+            internal readonly List<Renderer> InstanceRenderers = new List<Renderer>();
             private readonly List<Texture2D> textures = new List<Texture2D>();
 
             internal Visual(byte[] bytes) { Bytes = bytes; }
 
             internal void Build(StaticModel model)
             {
+                LastUsed = Time.unscaledTime;
                 Shader shader = Resources.Load<Shader>("ImportedModel");
                 if (shader == null || !shader.isSupported) throw new InvalidDataException("设备缺少模型着色器");
                 int count = model.Vertices.Length / 5;
@@ -166,6 +201,10 @@ namespace Jiangnan.Networking
                 if (Mesh != null) UnityEngine.Object.Destroy(Mesh);
                 if (Materials != null) foreach (Material material in Materials) if (material != null) UnityEngine.Object.Destroy(material);
                 foreach (Texture2D texture in textures) UnityEngine.Object.Destroy(texture);
+                textures.Clear();
+                InstanceRenderers.Clear();
+                Mesh = null;
+                Materials = null;
             }
         }
     }

@@ -6,6 +6,7 @@ Shader "Jiangnan/Garden Surface"
         _SurfaceDetail ("Meter-space surface detail", Range(0, 1)) = 1
         _GroundMeters ("Ground local-to-metre scale", Vector) = (0, 0, 0, 0)
         _GardenShade ("Courtyard contact shade", 2D) = "white" {}
+        _ShadeWindow ("Local shade center and span", Vector) = (0,0,12,0)
     }
     SubShader
     {
@@ -21,6 +22,7 @@ Shader "Jiangnan/Garden Surface"
             #include "UnityCG.cginc"
             half _SurfaceDetail;
             sampler2D _GardenShade;
+            float4 _ShadeWindow;
 
             UNITY_INSTANCING_BUFFER_START(GardenInstances)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _Color)
@@ -53,12 +55,12 @@ Shader "Jiangnan/Garden Surface"
                 UNITY_INITIALIZE_OUTPUT(RasterInput, result);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(result);
                 result.position = UnityObjectToClipPos(input.vertex);
-                float2 groundScale = UNITY_ACCESS_INSTANCED_PROP(GardenInstances, _GroundMeters).xy;
+                float4 groundScale = UNITY_ACCESS_INSTANCED_PROP(GardenInstances, _GroundMeters);
                 result.meterPosition = input.vertex.xyz;
                 result.family = input.color.a * 255.0;
                 if (groundScale.x > 0.0)
                 {
-                    result.meterPosition.xz *= groundScale;
+                    result.meterPosition.xz = result.meterPosition.xz * groundScale.xy + groundScale.zw;
                     result.family = 6.0;
                 }
                 half3 normal = UnityObjectToWorldNormal(input.normal);
@@ -122,7 +124,9 @@ Shader "Jiangnan/Garden Surface"
                     float tile = frac(dot(floor(courses), float2(0.382, 0.791)));
                     broadTone = 0.045 * mottling + 0.075 * (tile - 0.5) - 0.19 * joint *
                         (1.0 - smoothstep(0.008, 0.04, footprint));
-                    shade = tex2D(_GardenShade, p.xz / 12.0 + 0.5).a;
+                    float2 maskUV = (p.xz - _ShadeWindow.xy) / _ShadeWindow.z + 0.5;
+                    shade = tex2D(_GardenShade, maskUV).a;
+                    shade = lerp(shade, 1.0, smoothstep(0.47, 0.5, max(abs(maskUV.x-0.5), abs(maskUV.y-0.5))));
                 }
                 else if (input.family < 7.5)
                 {

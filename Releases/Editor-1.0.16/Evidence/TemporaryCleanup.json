@@ -1,0 +1,74 @@
+[
+  {
+    "path": "D:\\VR_PICO\\.agent_tmp\\final16-040912293",
+    "files": 1112,
+    "bytes": 1377171434.0,
+    "status": "RECYCLED_AFTER_POLICY_REJECTED_DIRECT_REMOVE"
+  },
+  {
+    "path": "D:\\VR_PICO\\.agent_tmp\\editor16-20261216T000336524Z",
+    "files": 1534,
+    "bytes": 985415474.0,
+    "status": "RECYCLED_AFTER_POLICY_REJECTED_DIRECT_REMOVE"
+  },
+  {
+    "path": "D:\\VR_PICO\\.agent_tmp\\pico-free-windows-20261216T002331848Z",
+    "files": 10036,
+    "bytes": 300962997.0,
+    "status": "RECYCLED_AFTER_POLICY_REJECTED_DIRECT_REMOVE"
+  },
+  {
+    "path": "D:\\VR_PICO\\.agent_tmp\\pico-free-windows-20261216T013512056Z",
+    "files": 9933,
+    "bytes": 287888722.0,
+    "status": "RECYCLED_AFTER_POLICY_REJECTED_DIRECT_REMOVE"
+  },
+  {
+    "path": "D:\\VR_PICO\\.agent_tmp\\pico-free-windows-20261216T014120463Z",
+    "files": 9958,
+    "bytes": 294595037.0,
+    "status": "RECYCLED_AFTER_POLICY_REJECTED_DIRECT_REMOVE"
+  },
+  {
+    "path": "D:\\VR_PICO\\.agent_tmp\\pico-free-windows-20261216T014425796Z",
+    "files": 10009,
+    "bytes": 300241662.0,
+    "status": "RECYCLED_AFTER_POLICY_REJECTED_DIRECT_REMOVE"
+  },
+  {
+    "path": "D:\\VR_PICO\\.agent_tmp\\pico-free-windows-20261216T042100864Z",
+    "files": 10036,
+    "bytes": 300960028.0,
+    "status": "RECYCLED_AFTER_POLICY_REJECTED_DIRECT_REMOVE"
+  },
+  {
+    "path": "D:\\VR_PICO\\.agent_tmp\\pico-garden-room-20261216T003354290Z",
+    "files": 16813,
+    "bytes": 4555584519.0,
+    "status": "RECYCLED_AFTER_POLICY_REJECTED_DIRECT_REMOVE"
+  },
+  {
+    "path": "D:\\VR_PICO\\.agent_tmp\\pico-garden-room-20261216T013850524Z",
+    "files": 16532,
+    "bytes": 4484781762.0,
+    "status": "RECYCLED_AFTER_POLICY_REJECTED_DIRECT_REMOVE"
+  },
+  {
+    "path": "D:\\VR_PICO\\.agent_tmp\\pico-garden-room-20261216T014155811Z",
+    "files": 16585,
+    "bytes": 4521464456.0,
+    "status": "RECYCLED_AFTER_POLICY_REJECTED_DIRECT_REMOVE"
+  },
+  {
+    "path": "D:\\VR_PICO\\.agent_tmp\\pico-garden-room-20261216T014502045Z",
+    "files": 16744,
+    "bytes": 4544204749.0,
+    "status": "RECYCLED_AFTER_POLICY_REJECTED_DIRECT_REMOVE"
+  },
+  {
+    "path": "D:\\VR_PICO\\.agent_tmp\\pico-garden-room-20261216T042543945Z",
+    "files": 16813,
+    "bytes": 4556099727.0,
+    "status": "RECYCLED_AFTER_POLICY_REJECTED_DIRECT_REMOVE"
+  }
+]

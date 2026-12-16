@@ -1,0 +1,46 @@
+{
+    "role": "host",
+    "buildGuid": "220340256e204b348960ef9bb5a20a3d",
+    "unity": "2022.3.34f1c1",
+    "startedUtc": "2026-12-16T06:31:25.2961069Z",
+    "finishedUtc": "2026-12-16T06:31:35.8774649Z",
+    "evidenceKind": "Two actual Windows Players over loopback TCP; not PICO, LAN, OS input, or performance verification",
+    "status": "PASSED",
+    "error": "",
+    "finalState": {
+        "schemaVersion": 1,
+        "documentId": "12148886eb3c447db9c42569992bc560",
+        "documentEpoch": "3eb940a5a06b45d1a0a29eb046430ba2",
+        "revision": 40,
+        "templateId": "graybox",
+        "templateVersion": 1,
+        "environmentPreset": "neutral",
+        "tiles": [],
+        "entities": [
+            {
+                "entityId": "d0478e47daa44942b072240db407fb23",
+                "assetId": "builtin.graybox.cube",
+                "entityVersion": 41,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -0.09999997168779373,
+                        "y": 0.0,
+                        "z": 1.0
+                    },
+                    "yawDegrees": 285.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            }
+        ]
+    },
+    "checks": [
+        "real TCP handshake and initial snapshot",
+        "committed 20 owned transforms with matching acknowledgements and revisions",
+        "one shared entity and deterministic final transform at revision 40",
+        "Unity JsonUtility + file storage save/load preserves IDs in a workspace temp folder",
+        "corrupt-current runtime test recovers prior successful scene backup",
+        "host survived client disconnect and rejoin with unchanged epoch and formal state"
+    ]
+}

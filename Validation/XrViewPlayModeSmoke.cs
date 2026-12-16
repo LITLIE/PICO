@@ -26,6 +26,11 @@ namespace Jiangnan.Validation
 
         private IEnumerator Start()
         {
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--xr-view-report") < 0)
+            {
+                CreateDesktopPreview();
+                yield break;
+            }
             bool initialized = TryRun(() =>
             {
                 reportPath = RequireReportPath(Argument("--xr-view-report"));
@@ -45,12 +50,17 @@ namespace Jiangnan.Validation
             {
                 CheckLeaseDrivenEdits, CheckDragGhostIsolation, CheckRoundTripsAndObservationGuard,
                 CheckEpochReplacement, CheckSameIdAssetReplacement, CheckHostVisitorProtection,
-                CheckMenuDepthAndVisibility, CheckCommandAcknowledgements, CheckRemoteOccupancyAndPreview,
+                CheckMenuDepthAndVisibility, CheckWorldAnchoredMenuDrag, CheckPrimaryMenuGesture, CheckAssetBrowserCategoriesAndPlacement,
+                CheckCommandAcknowledgements, CheckRemoteOccupancyAndPreview,
                 CheckMiniatureRepositionAndRoundTrip, CheckSnapControls, CheckEntityListSelection, CheckHostEntryRecovery,
                 CheckLocalAuthorityChallengeResult, CheckWorkReplacementConfirmation, CheckMenuTextAndRenderEvidence,
                 CheckContinuousWalkingAndCollision, CheckRepeatableVisitGuide, CheckTrackedLocomotionRecovery,
-                CheckTexturedPreviewIsolation
+                CheckTexturedPreviewIsolation, CheckRepeatedPlacement, CheckImportedPlacement, CheckLegacySlot, CheckOpenWorld, CheckStreetVisit,
+                CheckWorkshopRays
             };
+            var sequences = new[] { CheckFestival(), CheckTelemetry(), CheckWorldLink() };
+            if (initialized && tests.Length + sequences.Length + 2 != report.cases.Count)
+                initialized = TryRun(() => throw new InvalidOperationException("Mismatch between test actions and report slots."));
             if (initialized)
             {
                 for (int index = 0; index < tests.Length; index++)
@@ -62,6 +72,20 @@ namespace Jiangnan.Validation
                     if (!TryRun(() => RunCase(caseIndex, test))) break;
                 }
             }
+            int completedSequences = 0;
+            foreach (IEnumerator check in sequences)
+            {
+                if (report.error != null) break;
+                CaseResult link = report.cases[tests.Length + 1 + completedSequences++];
+                link.startedUtc = DateTime.UtcNow.ToString("o");
+                bool next = true;
+                while (TryRun(() => next = check.MoveNext()) && next) yield return check.Current;
+                (check as IDisposable)?.Dispose();
+                link.status = report.error == null ? "PASS" : "FAIL";
+                link.error = report.error;
+                link.finishedUtc = DateTime.UtcNow.ToString("o");
+            }
+            if (report.error == null) yield return CaptureWorkstations();
             Finish();
         }
 
@@ -117,6 +141,9 @@ namespace Jiangnan.Validation
                 "work reload reuses entity ID with another asset and retires collider",
                 "host adapter rejects edits into registered observer volume",
                 "paged menu recall, active collider isolation and label depth",
+                "world-fixed menu drag recall and independent folded entry handle",
+                "short menu toggle and long recall do not double-trigger",
+                "categorized model browser scrolling direct selection and auto-fold placement",
                 "local authority acknowledgements clear rejected create selection",
                 "remote occupancy and preview feedback clear on expiry and commit",
                 "real yard-root translation elevation yaw and recall preserve WIM mapping",
@@ -129,7 +156,17 @@ namespace Jiangnan.Validation
                 "continuous walking moves only unit-scale origin and preserves collision and mode boundaries",
                 "single-player visit route explains occlusion, preserves edits and resets repeatably",
                 "left and right controller tracking recovery require independent stick release",
-                "textured ghosts tint each part without changing shared material slots or the formal proxy"
+                "textured ghosts tint each part without changing shared material slots or the formal proxy",
+                "ten continuous placements and ten cancelled library previews through physical raycasts",
+                "imported model refresh, XR ray placement, edit, undo and isolated work reload",
+                "original schema-1 courtyard copied to isolated storage, reopened and upgraded without modifying source",
+                "open world sky, tile rays, rebased walking, independent partition save and recovery",
+                "street ray entry, gate, silk and pottery interiors, on-site pin and city public hall",
+                "XR embroidery and pottery, ownership, undo, return to table, resume and reset",
+                "XR six festival gates, pause, resume, two viewpoints, beats and pennant",
+                "two telemetry samples at Android log message size, including the public exhibition",
+                "two adapters over TCP, indexed join, repair, workshop handoff, disconnect, resume and save",
+                "Windows desk renders, scaled controls, imported model thumbnails and property drawer"
             }) report.cases.Add(new CaseResult { name = name });
         }
 
@@ -309,8 +346,8 @@ namespace Jiangnan.Validation
                     "Entering observation did not keep the rig at unit scale and expand only the yard.");
                 Require(Math.Abs(head.position.x) < 0.0001f && Math.Abs(head.position.z + 2f) < 0.0001f && Math.Abs(head.position.y - 1.65f) < 0.0001f,
                     "The known head pose did not arrive over the chosen safe floor anchor at its original height.");
-                Require(!Field<GameObject>("panelObject").activeSelf && Field<TextMesh>("menuRecallText").gameObject.activeSelf,
-                    "Observation entry did not hide the large menu and retain its recall hint.");
+                Require(!Field<GameObject>("panelObject").activeSelf && Field<GameObject>("foldedMenuHandle").activeSelf,
+                    "Observation entry did not hide the large menu and retain its folded entry handle.");
                 Physics.SyncTransforms();
                 Ray hitRay = new Ray(new Vector3(2f, 3f, 1f), Vector3.down);
                 Require(Physics.Raycast(hitRay, out RaycastHit hit, 5f, ~(1 << XrGardenMotor.TraversalLayer)) && hit.collider == EntityView(entityId).GetComponent<BoxCollider>(),
@@ -329,7 +366,8 @@ namespace Jiangnan.Validation
 
         private void CheckEpochReplacement()
         {
-            Call("InvokePanelAction", "placement");
+            Call("SetMenuPage", 4);
+            Call("SelectLibraryAsset", 0);
             Require(Field<bool>("placementMode"), "Placement mode fixture did not open.");
             SpaceDocument before = adapter.CurrentSnapshot;
             adapter.ResetWork();
@@ -622,13 +660,14 @@ namespace Jiangnan.Validation
 
         private void CheckMenuDepthAndVisibility()
         {
+            Call("SetMenuPage", 0);
             GameObject panel = Field<GameObject>("panelObject");
             Require(panel != null && panel.activeSelf, "The miniature menu is not initially visible.");
             Transform backing = panel.transform.Find("Menu Backing");
             Require(backing != null, "Menu backing was not created.");
             float backingNear = MeshNearDepth(panel.transform, backing);
             Dictionary<Collider, string> buttons = Field<Dictionary<Collider, string>>("buttonByCollider");
-            Require(Field<List<GameObject>>("menuPages").Count == 4, "The reachable panel must contain all four pages including locomotion settings.");
+            Require(Field<List<GameObject>>("menuPages").Count == 9, "Missing street or craft pages.");
             CheckVisibleButtonGeometry(panel.transform, backingNear, "placement");
             PressMenuButton("page_next");
             CheckVisibleButtonGeometry(panel.transform, backingNear, "mini_recall");
@@ -637,17 +676,1087 @@ namespace Jiangnan.Validation
             PressMenuButton("page_next");
             CheckVisibleButtonGeometry(panel.transform, backingNear, "move_mode");
             PressMenuButton("page_next");
+            CheckVisibleButtonGeometry(panel.transform, backingNear, "library_all");
+            Renderer[] thumbnails = Field<Renderer[]>("rowThumbnails");
+            int visibleAssets = Field<List<GrayboxAssetSpec>>("filteredAssets").Count;
+            for (int row = 0; row < thumbnails.Length; row++)
+                Require(thumbnails[row] != null && thumbnails[row].gameObject.activeSelf == (row < visibleAssets),
+                    "A model thumbnail was missing or visible outside the active model-library rows.");
+            PressMenuButton("page_next");
+            CheckVisibleButtonGeometry(panel.transform, backingNear, "world_new");
+            PressMenuButton("page_next");
+            CheckVisibleButtonGeometry(panel.transform, backingNear, "pin_blocked");
+            PressMenuButton("page_next");
+            CheckVisibleButtonGeometry(panel.transform, backingNear, "craft_enter");
+            PressMenuButton("page_next");
+            CheckVisibleButtonGeometry(panel.transform, backingNear, "craft_4");
+            PressMenuButton("page_next");
             CheckVisibleButtonGeometry(panel.transform, backingNear, "placement");
+            foreach (Renderer thumbnail in thumbnails)
+                Require(!thumbnail.gameObject.activeSelf, "A model thumbnail remained visible over a different menu page.");
             Call("SetPanelVisible", false);
-            Require(!panel.activeSelf && Field<TextMesh>("menuRecallText").gameObject.activeInHierarchy,
-                "Direct menu-hide intent left the center panel active or removed its recall hint.");
+            GameObject foldedHandle = Field<GameObject>("foldedMenuHandle");
+            Require(!panel.activeSelf && foldedHandle.activeInHierarchy,
+                "Direct menu-hide intent left the center panel active or removed its folded entry handle.");
             foreach (KeyValuePair<Collider, string> button in buttons)
-                Require(!button.Key.gameObject.activeInHierarchy, "A hidden-menu button can still intercept the ray.");
+                if (button.Value != "menu_unfold")
+                    Require(!button.Key.gameObject.activeInHierarchy, "A hidden-menu button can still intercept the ray.");
             Call("SetPanelVisible", true);
-            Require(panel.activeInHierarchy && !Field<TextMesh>("menuRecallText").gameObject.activeSelf,
+            Require(panel.activeInHierarchy && !foldedHandle.activeSelf,
                 "Direct recall intent did not restore the reachable menu.");
             Require(head.InverseTransformPoint(panel.transform.position).z > 0.05f, "The recalled menu is behind the synthetic head camera.");
-            report.observations.Add("Four pages share one panel with 15 targets on editing pages and 9 on locomotion, and only the current page plus navigation can intercept a ray. Direct hide/recall toggles colliders and hint. This does not verify hardware mapping, Chinese glyph pixels or human reachability.");
+            report.observations.Add("Nine pages share one world-space panel. Only the active page, drag handle and navigation intercept rays. Hiding the menu leaves a narrow folded entry handle.");
+        }
+
+        private void CheckWorldAnchoredMenuDrag()
+        {
+            GameObject panel = Field<GameObject>("panelObject");
+            GameObject foldedHandle = Field<GameObject>("foldedMenuHandle");
+            Require(panel != null && panel.transform.parent == null, "The menu must live in world space outside the tracking-camera hierarchy.");
+            Vector3 originalPosition = panel.transform.position;
+            Quaternion originalRotation = panel.transform.rotation;
+            Vector3 headPosition = head.position;
+            Quaternion headRotation = head.rotation;
+            head.SetPositionAndRotation(headPosition + Vector3.right * 0.2f, headRotation);
+            Require(Near(panel.transform.position, originalPosition), "Head motion carried the visible menu along.");
+            head.SetPositionAndRotation(headPosition, headRotation);
+
+            Dictionary<Collider, string> buttons = Field<Dictionary<Collider, string>>("buttonByCollider");
+            Collider dragHandle = FindMenuCollider("menu_drag");
+            Require(dragHandle != null && dragHandle.gameObject.activeInHierarchy, "The menu title bar has no drag target.");
+            Ray dragRay = RayAtMenuButton("menu_drag");
+            Call("RefreshInputSuppression");
+            Call("ProcessRightRay", dragRay, true, 0f, Time.unscaledTimeAsDouble);
+            Require(Field<bool>("panelDragging"), "The title ray did not begin an actual held drag.");
+            Ray movedRay = new Ray(head.position, (head.forward + head.right * 0.42f).normalized);
+            Call("ProcessRightRay", movedRay, true, 0f, Time.unscaledTimeAsDouble + 0.1d);
+            Call("ProcessRightRay", movedRay, false, 0f, Time.unscaledTimeAsDouble + 0.2d);
+            Require(Vector3.Distance(panel.transform.position, originalPosition) > 0.1f,
+                "Dragging the world menu did not change its fixed position.");
+            Require(!Field<bool>("panelDragging"), "Releasing the title drag left the panel attached to controller input.");
+
+            Call("RecallPanelToCurrentView");
+            float recallDistance = Vector3.Distance(head.position, panel.transform.position);
+            Require(recallDistance >= 1.1f && recallDistance <= 1.3f,
+                "Menu recall did not place the panel at the expected reachable distance.");
+            Call("SetPanelVisible", false);
+            Require(foldedHandle.activeSelf && FindMenuCollider("menu_unfold").enabled,
+                "The collapsed menu entry cannot receive a ray.");
+
+            panel.transform.SetPositionAndRotation(originalPosition, originalRotation);
+            Call("UpdateFoldedMenuHandlePose");
+            Call("RememberPanelPoseForCurrentMode");
+            SetField("fullScaleMenuPoseKnown", false);
+            Call("SetPanelVisible", true);
+            Call("EnterFullScale");
+            panel.transform.position += panel.transform.right * 0.16f;
+            Call("RememberPanelPoseForCurrentMode");
+            Vector3 rememberedFullScalePosition = panel.transform.position;
+            Call("ReturnToMiniature");
+            Require(Near(panel.transform.position, originalPosition), "Returning to the miniature did not restore its independently saved menu position.");
+            Call("EnterFullScale");
+            Require(Near(panel.transform.position, rememberedFullScalePosition), "Re-entering the 1:1 garden did not restore its independently saved menu position. Expected " +
+                rememberedFullScalePosition + ", actual " + panel.transform.position + ", full-scale pose known " + Field<bool>("fullScaleMenuPoseKnown") + ".");
+            Call("ReturnToMiniature");
+            panel.transform.SetPositionAndRotation(originalPosition, originalRotation);
+            Call("RememberPanelPoseForCurrentMode");
+            Call("SetPanelVisible", true);
+            report.observations.Add("The detached menu transform stayed fixed during synthetic head motion, moved with the title-bar drag path, and recalled to 1.1–1.3m. The folded entry remained ray-interactive.");
+        }
+
+        private void CheckPrimaryMenuGesture()
+        {
+            GameObject panel = Field<GameObject>("panelObject");
+            Call("SetPanelVisible", true);
+            Call("RefreshInputSuppression");
+            Call("ProcessMenuToggle", true, 100d);
+            Call("ProcessMenuToggle", false, 100.12d);
+            Require(!panel.activeSelf, "A short primary-button press did not collapse the menu.");
+
+            Call("RefreshInputSuppression");
+            Call("ProcessMenuToggle", true, 101d);
+            Call("ProcessMenuToggle", true, 101.7d);
+            Require(panel.activeSelf, "A held primary-button press did not recall the menu.");
+            Call("ProcessMenuToggle", true, 101.8d);
+            Require(panel.activeSelf, "Continued holding after long recall hid the menu again.");
+            Call("ProcessMenuToggle", false, 101.9d);
+            Require(panel.activeSelf && !Field<GameObject>("foldedMenuHandle").activeSelf,
+                "Releasing after long recall triggered another short press and hid the menu.");
+            Call("RefreshInputSuppression");
+            Call("ProcessMenuToggle", true, 102d);
+            Call("ProcessMenuToggle", false, 102.1d);
+            Require(!panel.activeSelf, "A new short press after a long recall did not toggle exactly once.");
+            Call("SetPanelVisible", true);
+            report.observations.Add("The production primary-button transition receives a short press, continued hold after recall, release, and a new short press. Neither the held state nor release after long recall hides the menu; subsequent input works again. Controller hardware mapping and headset visibility are not covered.");
+        }
+
+        private void CheckAssetBrowserCategoriesAndPlacement()
+        {
+            Call("SetMenuPage", 4);
+            List<GrayboxAssetSpec> filtered = Field<List<GrayboxAssetSpec>>("filteredAssets");
+            List<GrayboxAssetSpec> assets = Field<List<GrayboxAssetSpec>>("assets");
+            Require(filtered.Count == assets.Count && filtered.Count >= 30,
+                "The model library did not show all 30 mixed built-in and imported assets.");
+
+            Call("SetLibraryCategory", AssetLibraryCategory.Structure);
+            bool allMatches = filtered.Count >= 5;
+            foreach (GrayboxAssetSpec asset in filtered)
+                if (!EditorAssetLibraryFilter.Matches(asset, AssetLibraryCategory.Structure, null, null)) allMatches = false;
+            Require(allMatches,
+                "Structure category contains a non-structure asset or omitted the courtyard gates.");
+            Call("SetLibraryCategory", AssetLibraryCategory.All);
+            Call("ScrollModelLibrary", -100);
+            double scrollStart = Time.unscaledTimeAsDouble + 1d;
+            Call("RefreshInputSuppression");
+            Call("ProcessRightRay", new Ray(head.position, head.forward), false, -0.8f, scrollStart);
+            Call("ProcessRightRay", new Ray(head.position, head.forward), false, -0.8f, scrollStart + 0.2d);
+            Require(Field<int>("libraryOffset") == 2,
+                "The right thumbstick did not scroll the library without beginning a scene edit.");
+            Call("ScrollModelLibrary", -100);
+            string selectedBeforeDrag = Field<string>("selectedAssetId");
+            Ray rowStartRay = RayAtMenuButton("library_item_0");
+            Ray rowEndRay = RayAtMenuButton("library_item_3");
+            Call("RefreshInputSuppression");
+            Call("ProcessRightRay", rowStartRay, true, 0f, scrollStart + 0.4d);
+            Call("ProcessRightRay", rowEndRay, true, 0f, scrollStart + 0.5d);
+            Call("ProcessRightRay", rowEndRay, false, 0f, scrollStart + 0.6d);
+            Require(Field<int>("libraryOffset") > 0 && !Field<bool>("placementMode") &&
+                Field<string>("selectedAssetId") == selectedBeforeDrag,
+                "Dragging across model rows selected a model instead of only scrolling the list.");
+            Call("ScrollModelLibrary", -100);
+            Call("ScrollModelLibrary", 12);
+            Require(Field<int>("libraryOffset") == 12 && Field<TextMesh>("libraryPageText").text.Contains("13–17/"),
+                "The model library did not show its middle five-row window.");
+            Call("ScrollModelLibrary", 100);
+            Require(Field<int>("libraryOffset") == assets.Count - 5 &&
+                Field<TextMesh>("libraryPageText").text.Contains(assets.Count.ToString()),
+                "The model library did not expose its final items at the end of the scroll range.");
+            GrayboxAssetSpec lastAsset = filtered[filtered.Count - 1];
+            Require(Field<Dictionary<string, TextMesh>>("buttonLabels")["library_item_4"].text.Contains(lastAsset.DisplayName),
+                "The last visible model row does not show the final asset name.");
+            Call("ScrollModelLibrary", -100);
+            Require(Field<int>("libraryOffset") == 0, "The model library did not return to its first item.");
+
+            string recentAsset = assets[assets.Count - 1].Id;
+            string priorAsset = assets[0].Id;
+            Call("RememberRecentAsset", priorAsset);
+            Call("RememberRecentAsset", recentAsset);
+            Call("SetLibraryCategory", AssetLibraryCategory.Recent);
+            Require(filtered.Count >= 2 && filtered[0].Id == recentAsset && filtered[1].Id == priorAsset,
+                "The recent model filter did not put the newly used asset first while retaining prior history.");
+
+            Call("SetLibraryCategory", AssetLibraryCategory.All);
+            Call("SetMenuPage", 4);
+            PressMenuButton("library_item_0");
+            Require(Field<bool>("placementMode") && !Field<GameObject>("panelObject").activeSelf &&
+                Field<GameObject>("foldedMenuHandle").activeSelf,
+                "Selecting a visible model did not start placement and fold the large menu.");
+            PressMenuButton("menu_unfold");
+            Require(!Field<bool>("placementMode") && Field<GameObject>("panelObject").activeSelf &&
+                !Field<GameObject>("foldedMenuHandle").activeSelf,
+                "The narrow menu handle did not restore the model menu and cancel its uncommitted preview.");
+            report.observations.Add("The model menu filters built structures and recent items, scrolls its five-row window, and starts a placement preview from a visible row before folding.");
+        }
+
+        private void CheckRepeatedPlacement()
+        {
+            Call("SetPanelVisible", true);
+            Call("SetMenuPage", 0);
+            PressMenuButton("placement");
+            PressMenuButton("model_library");
+            PressMenuButton("library_all");
+            Call("ScrollModelLibrary", -100);
+            PressMenuButton("library_item_0");
+            Require(Field<bool>("continuousPlacement") && Field<bool>("placementMode") &&
+                adapter.CurrentSnapshot.entities.Count == 0, "Selecting a row created an object or cancelled continuous placement.");
+            Call("RefreshInputSuppression");
+            for (int index = 0; index < 10; index++)
+            {
+                Vector3 target = new Vector3(-4f + (index % 5) * 2f, 3f, index < 5 ? -2f : 2f);
+                Ray ray = new Ray(yard.TransformPoint(target), -yard.up);
+                Physics.SyncTransforms();
+                double now = Time.unscaledTimeAsDouble + index;
+                Call("ProcessRightRay", ray, true, 0f, now);
+                Call("ProcessRightRay", ray, true, 0f, now + 0.1d);
+                Call("ProcessRightRay", ray, false, 0f, now + 0.2d);
+                Require(adapter.CurrentSnapshot.entities.Count == index + 1 && Field<bool>("placementMode"),
+                    "Continuous placement did not create exactly one entity at step " + index + ": " + view.Status);
+            }
+            PressMenuButton("menu_unfold");
+            PressMenuButton("model_library");
+            PressMenuButton("cancel");
+            PressMenuButton("model_library");
+            long revision = adapter.CurrentSnapshot.revision;
+            for (int index = 0; index < 10; index++)
+            {
+                PressMenuButton("library_item_0");
+                Require(Field<bool>("placementMode"), "A cancelled preview could not be started again.");
+                PressMenuButton("menu_unfold");
+                Require(!Field<bool>("placementMode") && !Field<bool>("continuousPlacement") &&
+                    adapter.CurrentSnapshot.revision == revision && adapter.CurrentSnapshot.entities.Count == 10,
+                    "Cancelling an uncommitted preview left placement armed or changed the document.");
+            }
+        }
+
+        private void CheckImportedPlacement()
+        {
+            adapter.RefreshModels();
+            Call("RefreshAssetChoices");
+            Call("SetPanelVisible", true);
+            Call("SetMenuPage", 4);
+            PressMenuButton("library_imported");
+            List<GrayboxAssetSpec> imported = Field<List<GrayboxAssetSpec>>("filteredAssets");
+            Require(imported.Count == 6, "Expected the six baseline packages after refresh.");
+            string assetId = imported[0].Id;
+            PressMenuButton("library_item_0");
+            Require(Field<bool>("placementMode") && Field<string>("selectedAssetId") == assetId &&
+                adapter.CurrentSnapshot.entities.Count == 0, "XR import preview committed too early or changed asset.");
+            Ray ray = new Ray(yard.TransformPoint(new Vector3(2f, 3f, 1f)), -yard.up);
+            Physics.SyncTransforms();
+            Call("RefreshInputSuppression");
+            Call("ProcessRightRay", ray, true, 0f, Time.unscaledTimeAsDouble);
+            Call("ProcessRightRay", ray, false, 0f, Time.unscaledTimeAsDouble + 0.1d);
+            Require(!Field<bool>("placementMode"), "A single XR placement left placement enabled.");
+            VerifyImportedRoundTrip(assetId, 2f);
+            PressMenuButton("menu_unfold");
+            PressMenuButton("library_all");
+        }
+
+        private void VerifyImportedRoundTrip(string assetId, float initialX)
+        {
+            const string workId = "859b6ba6e45e4df898c35879ea753d9a";
+            SpaceDocument before = adapter.CurrentSnapshot;
+            Require(before.entities.Count == 1 && before.entities[0].assetId == assetId, "Imported asset was not created exactly once.");
+            string id = before.entities[0].entityId;
+            adapter.AcquireEdit(id);
+            CommandResult move = adapter.Submit(EditCommandType.SetTransform, id, Pose(-2f, 1f));
+            Require(move.accepted && FindDocumentEntity(id).transform.positionMeters.x == -2f, "Move failed: " + move.reason);
+            Require(string.IsNullOrEmpty(adapter.UndoLatest()) && FindDocumentEntity(id).transform.positionMeters.x == initialX,
+                "Imported model did not return to the original position on undo.");
+            string root = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "UserData", "SmokeWorks"));
+            Require(root.StartsWith(@"D:\VR_PICO\Builds\Windows\XrViewSmoke\", StringComparison.OrdinalIgnoreCase),
+                "Unexpected runtime work root for the isolated imported-model smoke.");
+            WorkStore store = new WorkStore(root, new UnityWorkStorage(root), new UnityWorkCodec(), EditorAssetLibrary.Catalog,
+                new SpaceRules(-6f, 6f, -6f, 6f, 60, EditorAssetLibrary.Catalog));
+            WorkSaveResult saved = adapter.SaveCurrentWork(store, workId);
+            Require(saved.Succeeded, saved.Error);
+            adapter.ResetWork();
+            WorkLoadResult loaded = adapter.LoadWork(store, workId);
+            Require(loaded.Succeeded && adapter.CurrentSnapshot.entities.Count == 1 && FindDocumentEntity(id)?.assetId == assetId &&
+                FindDocumentEntity(id).transform.positionMeters.x == initialX, "The saved model ID or pose did not survive reload: " + loaded.Error);
+            report.observations.Add("Reopened " + assetId + " with preserved ID " + id + " at x=" + initialX);
+        }
+
+        private void CheckLegacySlot()
+        {
+            const string id = "35991610b3864383a0ec11294137a69f";
+            string original = Path.Combine(@"D:\VR_PICO\UserData\Works", UnityWorkStoreFactory.MainWorkId);
+            if (!File.Exists(Path.Combine(original, "manifest.json")))
+            {
+                report.observations.Add("Original yard missing from workspace. Exercised generated reference instead.");
+                adapter.LoadCourtyardReference(false);
+                Require(adapter.SaveCurrentWork(SmokeStore(), id).Succeeded, "Save reference");
+            }
+            else
+            {
+                string copy = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "UserData", "SmokeWorks", id));
+                Require(copy.StartsWith(@"D:\VR_PICO\Builds\Windows\XrViewSmoke\", StringComparison.OrdinalIgnoreCase), "Wrong yard copy directory");
+                Directory.CreateDirectory(copy);
+                foreach (string file in new[] { "manifest.json", "scene.json" })
+                    File.Copy(Path.Combine(original, file), Path.Combine(copy, file));
+            }
+            var store = SmokeStore();
+            WorkLoadResult opened = adapter.LoadWork(store, id);
+            Require(opened.Succeeded && opened.Document.templateId == JiangnanCourtyardTemplate.TemplateId, "Old yard load: " + opened.Error);
+            var originalYard = adapter.CurrentSnapshot;
+            Require(originalYard.entities.Count > 0 && originalYard.entities.TrueForAll(e => e.craft == null), "Incorrect legacy defaults");
+            adapter.CreateOpenWorld(true);
+            Require(adapter.SaveCurrentWork(store, "441e0f166069437e9bf6c74ac2543af3").Succeeded, "Upgraded copy could not be saved");
+            WorkLoadResult reopened = store.Load(id);
+            Require(reopened.Succeeded && !WorldMap.IsOpen(reopened.Document) && adapter.CurrentSnapshot.tiles.Count == 25 &&
+                reopened.Document.entities.Count == originalYard.entities.Count && adapter.CurrentSnapshot.entities.Count == originalYard.entities.Count,
+                "Yard and 50 m copy were not isolated");
+            foreach (SceneEntity entity in originalYard.entities)
+                Require(Find(entity.entityId)?.assetId == entity.assetId && Find(entity.entityId).transform.positionMeters.Equals(entity.transform.positionMeters),
+                    "Legacy asset changed during conversion");
+            report.observations.Add($"Legacy courtyard: {originalYard.entities.Count} objects, original IDs and positions retained in an independent 25-tile copy; old slot reopened.");
+            Call("ProcessSnapshotTransitions");
+        }
+
+        private void CheckOpenWorld()
+        {
+            Call("SetPanelVisible", true);
+            Call("SetMenuPage", 5);
+            PressMenuButton("world_new");
+            Require(Field<string>("pendingWorkAction") == "world_new", "World replacement confirmation was skipped.");
+            Call("ResolveWorkReplacement", true);
+            Call("ProcessSnapshotTransitions");
+            WorldStage stage = Field<WorldStage>("worldStage");
+            Require(stage.ActiveTileCount == 25 && Near(yard.lossyScale, Vector3.one / 60f) && WorldMap.IsOpen(adapter.CurrentSnapshot),
+                "Initial 50m region was not rendered at 1:60.");
+            Require(RenderSettings.skybox != null && RenderSettings.skybox.mainTexture.name == "WorldDay", "Missing day panorama.");
+            Call("SetMenuPage", 5);
+            PressMenuButton("world_sky");
+            Require(RenderSettings.skybox.mainTexture.name == "WorldDusk" && adapter.CurrentSnapshot.environmentPreset == WorldMap.Dusk,
+                "Sky menu failed to update render and preset.");
+            foreach (string direction in new[] { "east", "west", "north", "south" }) PressMenuButton("world_" + direction);
+            Require(stage.ActiveTileCount == 29 && adapter.CurrentSnapshot.Tile(-3, 0) != null, "Four-direction expansion failed.");
+            SelectEntryPoint(24f, 0f);
+            PressMenuButton("world_local");
+            Require(stage.ActiveTileCount == 1 && Near(yard.lossyScale, Vector3.one / 15f) && stage.Origin.x == 20f,
+                "Local view did not keep the selected tile at 1:15.");
+            string cube = CreateCube(22f, 1f);
+            Require(Math.Abs(EntityView(cube).transform.localPosition.x - 2f) < .001f, "Wrong local entity coordinates.");
+            SelectEntryPoint(4f, 0f);
+            Call("EnterFullScale");
+            PositionMeters anchor = (PositionMeters)Call("ToGardenMeters", head.position);
+            Require(view.IsFullScale && Near(origin.lossyScale, Vector3.one) && Math.Abs(anchor.x - 24f) < .001f,
+                "Rebased entry drifted from the miniature selection.");
+            XrGardenMotor motor = Field<XrGardenMotor>("walkMotor");
+            Require(!motor.Move(new Vector3(2f, 0f, 0f)), "Former 12m boundary interrupted an extended-world walk.");
+            PositionMeters feet = (PositionMeters)Call("ToGardenMeters", head.position);
+            Require(Math.Abs(feet.x - 26f) < .01f, "Character controller did not cross the seam.");
+            Physics.SyncTransforms();
+            Call("TryTeleport", new Ray(new Vector3(-10f, 3f, 0f), Vector3.down));
+            Call("RecenterVisitor");
+            feet = (PositionMeters)Call("ToGardenMeters", head.position);
+            Require(Math.Abs(feet.x - 10f) < .01f && Math.Abs(head.position.x) < .01f,
+                $"Teleport or origin shift failed. Feet {feet.x:R} head {head.position.x:R} center {stage.Origin.x} status {view.Status}");
+            Call("ReturnToMiniature");
+            Require(stage.ActiveTileCount == 1 && Near(yard.lossyScale, Vector3.one / 15f), "Local view was lost on return.");
+            Call("SetMapView", false);
+            Require(stage.ActiveTileCount == 29, "Overview failed to restore distant tiles.");
+            VerifyWorldStore(cube);
+        }
+
+        private void VerifyWorldStore(string cube)
+        {
+            const string workId = "883be951917d44f280917e80c194d574";
+            string root = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "UserData", "SmokeWorks"));
+            Require(root.StartsWith(@"D:\VR_PICO\Builds\Windows\XrViewSmoke\", StringComparison.OrdinalIgnoreCase), "Wrong smoke work path.");
+            WorkStore store = new WorkStore(root, new UnityWorkStorage(root), new UnityWorkCodec(), EditorAssetLibrary.Catalog,
+                new SpaceRules(-6f, 6f, -6f, 6f, 60, EditorAssetLibrary.Catalog));
+            string stable = CreateCube(-19f, 1f);
+            WorkSaveResult saved = adapter.SaveCurrentWork(store, workId);
+            Require(saved.Succeeded, saved.Error);
+            string dir = Path.Combine(root, workId);
+            Require(Directory.GetFiles(dir, "tile-*.json").Length == 2, "Unexpected initial partition count.");
+            adapter.AcquireEdit(cube);
+            Require(adapter.Submit(EditCommandType.SetTransform, cube, Pose(31f, 1f)).accepted, "Cross-region move failed.");
+            Require(adapter.SaveCurrentWork(store, workId).Succeeded && Directory.GetFiles(dir, "tile-*.json").Length == 3,
+                "Saving a single migration did not reuse the unrelated tile.");
+            adapter.ResetWork();
+            WorkLoadResult result = adapter.LoadWork(store, workId);
+            Require(result.Succeeded && Find(cube).transform.positionMeters.x == 31f && Find(stable).transform.positionMeters.x == -19f &&
+                adapter.CurrentSnapshot.environmentPreset == WorldMap.Dusk, "Unity world reload lost identity, pose or sky.");
+            long bytes = 0;
+            foreach (string file in Directory.GetFiles(dir)) bytes += new FileInfo(file).Length;
+            report.observations.Add("29 tiles in overview, one in local view. XR entered at x=24, crossed to 26, teleported to 10. " +
+                $"Two versions and three immutable partitions total {bytes} bytes. Allocated Unity memory {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()} bytes.");
+            string path = Path.Combine(dir, "tile-" + result.Document.Tile(3, 0).contentHash + ".json");
+            File.WriteAllText(path, "damaged");
+            WorkLoadResult recovered = store.Load(workId);
+            Require(recovered.RecoveredFromBackup && recovered.Document.entities.Find(e => e.entityId == cube).transform.positionMeters.x == 22f,
+                "Corrupted partition did not recover from previous generation.");
+        }
+
+        private void CheckStreetVisit()
+        {
+            void Open(string action)
+            {
+                Call("SetPanelVisible", true);
+                Call("SetMenuPage", 6);
+                PressMenuButton(action);
+                Require(Field<string>("pendingWorkAction") == action, "Street template skipped confirmation");
+                Call("ResolveWorkReplacement", true);
+                Call("ProcessSnapshotTransitions");
+                Physics.SyncTransforms();
+            }
+            void Walk(float dx, float dz, int times)
+            {
+                XrGardenMotor motor = Field<XrGardenMotor>("walkMotor");
+                for (int i = 0; i < times; ++i)
+                {
+                    Require(!motor.Move(new Vector3(dx, 0, dz)), "Street traversal hit a hidden collision proxy: " + head.position);
+                    Call("RecenterVisitor");
+                    Physics.SyncTransforms();
+                }
+            }
+            Open("street_ancient");
+            SelectEntryPoint(0, -23);
+            Call("EnterFullScale");
+            Require(view.IsFullScale, "Street entry failed");
+            Walk(0, 2, 8);
+            Walk(-1, 0, 7);
+            PositionMeters feet = (PositionMeters)Call("ToGardenMeters", head.position);
+            Require(Math.Abs(feet.x + 7) < .03f && Math.Abs(feet.z + 7) < .03f, "Did not enter silk shop");
+            Walk(2, 0, 7);
+            feet = (PositionMeters)Call("ToGardenMeters", head.position);
+            Require(Math.Abs(feet.x - 7) < .03f, "Did not enter pottery shop");
+            Walk(-1, 0, 7);
+            Walk(0, 1, 7);
+            Walk(-1, 0, 9);
+            Call("RecallPanelToCurrentView");
+            Call("SetPanelVisible", true);
+            Call("SetMenuPage", 6);
+            PressMenuButton("pin_blocked");
+            Require(adapter.CurrentSnapshot.entities.Exists(e => e.assetId == StreetKit.Blocked), "Street pin did not arrive");
+            SceneEntity stall = adapter.CurrentSnapshot.entities.Find(e => e.assetId == StreetKit.Stall && e.transform.positionMeters.x == -11);
+            adapter.AcquireEdit(stall.entityId);
+            Require(adapter.Submit(EditCommandType.SetTransform, stall.entityId, Pose(-14, 6)).accepted, "Failed to move the alley stall");
+            PressMenuButton("pin_close");
+            Require(!adapter.CurrentSnapshot.entities.Exists(e => StreetKit.IsPin(e.assetId)), "Pin not closed on site");
+            Walk(-1, 0, 6);
+            Call("ReturnToMiniature");
+            Open("street_city");
+            SelectEntryPoint(0, 0);
+            Call("EnterFullScale");
+            Walk(2, 0, 5);
+            Walk(0, 2, 9);
+            feet = (PositionMeters)Call("ToGardenMeters", head.position);
+            Require(Math.Abs(feet.x - 10) < .03f && Math.Abs(feet.z - 18) < .03f, "Public hall unreachable");
+            Call("ReturnToMiniature");
+            report.observations.Add("XR street walk: gate (0,-23) to silk (-7,-7), clay (7,-7), reported the blocked alley, moved the stall, closed the pin and walked through. City crossing to public hall (10,18).");
+        }
+
+        private SceneEntity CraftItem(string asset) => adapter.CurrentSnapshot.entities.Find(e => e.assetId == asset);
+
+        private void EnterWorkshop(string asset, float x, float z)
+        {
+            SelectEntryPoint(x, z);
+            Call("EnterFullScale");
+            Require(view.IsFullScale, "Failed entry near " + asset + " " + view.Status);
+            Call("RefreshWorkshop");
+            Require(Field<string>("workshopId") == CraftItem(asset).entityId, "Missing nearby station " + asset);
+            Call("RecallPanelToCurrentView");
+            Call("SetPanelVisible", true);
+            Call("SetMenuPage", 7);
+            PressMenuButton("craft_find");
+            PressMenuButton("craft_enter");
+            Require(CraftItem(asset).craft.owner == adapter.ClientId && Field<int>("menuPageIndex") == 8, "Entry " + asset + " " + view.Status);
+        }
+
+        private void CheckWorkshopRays()
+        {
+            adapter.CreateStreet(false);
+            Call("ProcessSnapshotTransitions");
+            EnterWorkshop(Workshop.Loom, -7, -7);
+            Transform loom = EntityView(CraftItem(Workshop.Loom).entityId).transform;
+            Vector3 firstDot = loom.TransformPoint(WorkshopVisual.StitchPoint(1));
+            Ray needle = new Ray(firstDot - loom.forward * .8f, loom.forward);
+            Call("SetPanelVisible", false);
+            Call("RefreshInputSuppression");
+            Physics.SyncTransforms();
+            double now = Time.unscaledTimeAsDouble;
+            Call("ProcessRightRay", needle, true, 0f, now);
+            Call("ProcessRightRay", needle, false, 0f, now + .1);
+            Require(CraftItem(Workshop.Loom).craft.trace == "10", "Direct stitch ray failed " + view.Status);
+            Call("SetPanelVisible", true);
+            PressMenuButton("craft_palette");
+            PressMenuButton("craft_5");
+            PressMenuButton("craft_undo");
+            Require(CraftItem(Workshop.Loom).craft.trace == "10", "XR stitch undo failed " + view.Status);
+            Call("ReturnToMiniature");
+            Require(string.IsNullOrEmpty(CraftItem(Workshop.Loom).craft.owner), "Returning failed to release station");
+            EnterWorkshop(Workshop.Loom, -7, -7);
+            for (int i = 1; i < 9; ++i) PressMenuButton("craft_" + Workshop.Stitches[0][i]);
+            PressMenuButton("craft_tools");
+            PressMenuButton("craft_finish");
+            SceneEntity flag = CraftItem(Workshop.Banner);
+            Require(flag != null && flag.craft.Steps == 9 && flag.craft.trace.StartsWith("1051") &&
+                EntityView(flag.entityId).GetComponent<WorkshopVisual>() != null, "Unconfirmed flag " + view.Status);
+            PressMenuButton("craft_reset");
+            Require(CraftItem(Workshop.Loom).craft.Steps == 0 && Find(flag.entityId) != null, "Reset affected flag");
+            Call("ReturnToMiniature");
+
+            EnterWorkshop(Workshop.Wheel, 7, -7);
+            foreach (int index in new[] { 6, 2, 0, 4, 5 }) PressMenuButton("craft_" + index);
+            PressMenuButton("craft_tools");
+            PressMenuButton("craft_pause");
+            PressMenuButton("craft_enter");
+            PressMenuButton("craft_8");
+            SceneEntity pot = CraftItem(Workshop.Pot);
+            Require(pot != null && pot.craft.contour == "23456789" && pot.craft.color == 2 && pot.craft.rotation == 1 &&
+                EntityView(pot.entityId).transform.Find("Workshop surface/Vessel").GetComponent<MeshFilter>().sharedMesh.vertexCount > 500,
+                "Missing wheel result " + view.Status);
+            PressMenuButton("craft_reset");
+            Require(Find(pot.entityId) != null && CraftItem(Workshop.Wheel).craft.Steps == 0, "Reset affected pot");
+            Call("ReturnToMiniature");
+            report.observations.Add("XR: ray hit actual cloth with folded menu, two colors, one undone segment, WIM return and re-entry to finish all nine points. Turned a bowl, widened rim, paused, resumed and checked glaze, contour, mesh and reset retention.");
+        }
+
+        private IEnumerator CheckFestival()
+        {
+            EnterWorkshop(Workshop.Parade, 0, 15);
+            foreach (int index in new[] { 3, 4, 5, 6, 7 }) PressMenuButton("craft_" + index);
+            WorkshopState sequence = CraftItem(Workshop.Parade).craft;
+            Require(sequence.glide && sequence.route == 1 && sequence.order == 1 && sequence.Bpm == 75, "Festival settings " + view.Status);
+            Vector3 original = head.position;
+            Vector3 fixedMenu = Field<GameObject>("panelObject").transform.position;
+            Call("ProcessLocomotionInput", true, true, Vector2.zero, true, Vector2.zero, .05f);
+            for (int frame = 0; frame < 10; ++frame)
+                Call("ProcessLocomotionInput", true, true, Vector2.right, true, Vector2.zero, .05f);
+            Require(Mathf.Abs(head.position.x - original.x - .12f) < .01f && Near(fixedMenu, Field<GameObject>("panelObject").transform.position) &&
+                Near(origin.lossyScale, Vector3.one), "Comfort mode must move the visitor at .24 m/s while leaving the menu anchored. " + head.position);
+            yield return null;
+            Require(head.GetComponent<AudioListener>() != null && EntityView(CraftItem(Workshop.Parade).entityId).GetComponent<AudioSource>() != null,
+                "Missing festival beat playback components");
+            for (int i = 0; i < sequence.Next.Length; i++)
+            {
+                if (i == 3)
+                {
+                    PressMenuButton("craft_tools");
+                    PressMenuButton("craft_pause");
+                    PressMenuButton("craft_enter");
+                    PressMenuButton("craft_3");
+                    Vector3 fixedHead = head.position;
+                    Call("ProcessLocomotionInput", true, true, Vector2.right, true, Vector2.zero, .05f);
+                    Require(Near(head.position, fixedHead), "Stationary view drift");
+                }
+                yield return new WaitForSecondsRealtime(60f / sequence.Bpm);
+                PressMenuButton("craft_" + sequence.Next[i]);
+                Require(CraftItem(Workshop.Parade).craft.Steps == i + 1, $"Gate {i + 1} " + view.Status);
+            }
+            PressMenuButton("craft_8");
+            Require(CraftItem(Workshop.Pennant)?.craft.Steps == 6 && !CraftItem(Workshop.Pennant).craft.glide, "Missing pennant " + view.Status);
+            PressMenuButton("craft_reset");
+            Require(CraftItem(Workshop.Parade).craft.Steps == 0 && CraftItem(Workshop.Pennant) != null, "Reset affected pennant");
+            Call("ReturnToMiniature");
+            report.observations.Add("XR: curved procession, 75 BPM, six timed gate rays, 0.12 m in 0.5 s with world-fixed menu, audio components, pause and resume at halfway, stationary mode, finish and reset.");
+            Call("SetMenuPage", 6);
+            PressMenuButton("street_demo");
+            PressMenuButton("confirm_replace_work");
+            Call("ProcessSnapshotTransitions");
+            SpaceDocument exhibition = adapter.CurrentSnapshot;
+            Require(exhibition.documentId == StreetKit.ExhibitionId && exhibition.Tile(3, 1) != null &&
+                UnityWorkStoreFactory.SlotFor(exhibition) == UnityWorkStoreFactory.ExhibitionWorkId, "Exhibition menu or slot");
+            SetField("workStore", SmokeStore());
+            PressMenuButton("street_save");
+            adapter.CreateOpenWorld(false);
+            Call("ProcessSnapshotTransitions");
+            Call("SetMenuPage", 6);
+            PressMenuButton("street_demo_load");
+            PressMenuButton("confirm_replace_work");
+            Call("ProcessSnapshotTransitions");
+            Require(adapter.CurrentSnapshot.entities.Count == exhibition.entities.Count &&
+                adapter.CurrentSnapshot.entities.FindAll(e => Workshop.IsProduct(e.assetId)).Count == 3, "Exhibition load " + view.Status);
+            foreach (SceneEntity sample in exhibition.entities.FindAll(e => Workshop.IsProduct(e.assetId)))
+            {
+                SceneEntity restored = Find(sample.entityId);
+                Require(restored != null && Workshop.Same(sample.craft, restored.craft) &&
+                    Vector3.Distance(new Vector3(sample.transform.positionMeters.x, sample.transform.positionMeters.y, sample.transform.positionMeters.z),
+                        new Vector3(restored.transform.positionMeters.x, restored.transform.positionMeters.y, restored.transform.positionMeters.z)) < .0001f &&
+                    sample.transform.uniformScale == restored.transform.uniformScale && sample.transform.yawDegrees == restored.transform.yawDegrees,
+                    "Changed exhibition appearance or transform " + sample.assetId);
+            }
+            report.observations.Add($"Exhibition: {exhibition.entities.Count} objects on {exhibition.tiles.Count} tiles. Saved and reloaded 3 unique products from XR menu slot 03, full parameter and transform checks.");
+            SelectEntryPoint(0, 11.5f);
+            Call("EnterFullScale");
+            Require(view.IsFullScale, "Exhibition promenade not accessible");
+            for (int step = 0; step < 15; ++step)
+            {
+                Require(!Field<XrGardenMotor>("walkMotor").Move(Vector3.right * 2), "Passage blocked " + step + " " + head.position);
+                Call("RecenterVisitor");
+            }
+            PositionMeters destination = (PositionMeters)Call("ToGardenMeters", head.position);
+            Require(Mathf.Abs(destination.x - 30) < .03f && Mathf.Abs(destination.z - 11.5f) < .03f, "Visit missed the pennant");
+            Call("ReturnToMiniature");
+            report.observations.Add("Exhibition: walked the complete 30 m side street from the square to the pennant at tile (3,1) with three origin shifts.");
+        }
+
+        private IEnumerator CheckTelemetry()
+        {
+            adapter.CreateExhibition();
+            var telemetry = origin.gameObject.AddComponent<XrAcceptanceTelemetry>();
+            var messages = new List<string>();
+            const string prefix = "JIANGNAN_ACCEPTANCE_CHUNK ";
+            void Collect(string message, string stack, LogType type)
+            {
+                if (message.StartsWith(prefix, StringComparison.Ordinal)) messages.Add(message);
+            }
+            Application.logMessageReceived += Collect;
+            try
+            {
+                telemetry.Configure(view, adapter, head.GetComponent<Camera>(), origin);
+                yield return new WaitForSecondsRealtime(2.35f);
+            }
+            finally
+            {
+                Application.logMessageReceived -= Collect;
+                telemetry.enabled = false;
+                Destroy(telemetry);
+            }
+            int maximumBytes = 0;
+            foreach (string message in messages)
+                maximumBytes = Math.Max(maximumBytes, System.Text.Encoding.UTF8.GetByteCount(message));
+            Require(messages.Count >= 4 && maximumBytes < 1024 && view.VisibleTileCount == 26 && view.VisibleEntityCount == 67,
+                "An acceptance sample was lost or exceeded the observed Android Unity log cutoff.");
+            report.observations.Add($"Synthetic exhibition telemetry: {messages.Count} fragments, maximum {maximumBytes} bytes per message. Windows transport test only.");
+        }
+
+        private IEnumerator CheckWorldLink()
+        {
+            int port = int.Parse(Argument("--xr-view-port") ?? "47927");
+            var other = new GameObject("Synthetic TCP participant");
+            var client = other.AddComponent<GrayboxRoomAdapter>();
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            bool WaitFor(bool completed, string operation)
+            {
+                if (completed) { watch.Restart(); return false; }
+                Require(watch.Elapsed.TotalSeconds < 12, operation + " timed out. Host " + adapter.Status + " r" + adapter.CurrentSnapshot.revision +
+                    " client " + client.Status + " r" + client.CurrentSnapshot.revision + " acknowledgement: " + client.LastCommandResult?.reason);
+                return true;
+            }
+            try
+            {
+                adapter.CreateOpenWorld(false);
+                Call("ProcessSnapshotTransitions");
+                var extended = adapter.CurrentSnapshot;
+                for (int z = -5; z <= 4; z++)
+                    for (int x = -5; x <= 4; x++)
+                        if (extended.Tile(x, z) == null) extended.tiles.Add(new WorldTile { x = x, z = z, revision = 1 });
+                for (int i = 0; i < 180; i++)
+                    extended.entities.Add(new SceneEntity { entityId = "landmark-" + i, assetId = GrayboxRoomAdapter.CubeAssetId,
+                        entityVersion = 1, transform = Pose(-40f + i % 18 * 4f, -41f + i / 18 * 4f) });
+                string imported = null;
+                foreach (string id in RuntimeModels.Ids) { imported = id; break; }
+                Require(imported != null, "Missing staged import.");
+                extended.entities.Add(new SceneEntity { entityId = "model", assetId = imported, entityVersion = 1, transform = Pose(0, 12) });
+                typeof(GrayboxRoomAdapter).GetMethod("ReplaceWork", PrivateInstance).Invoke(adapter, new object[] { extended });
+                Call("ProcessSnapshotTransitions");
+                adapter.Host(port);
+                SpaceDocument local = client.CurrentSnapshot;
+                SpaceDocument preview = null;
+                bool previewIsolated = false;
+                void ObservePreview(SpaceDocument region)
+                {
+                    if (!client.ShowingWorldPreview) return;
+                    preview = region;
+                    previewIsolated = !client.IsReady && client.CurrentSnapshot.documentEpoch == local.documentEpoch &&
+                        client.CurrentSnapshot.entities.Count == local.entities.Count;
+                }
+                client.WorldPreviewChanged += ObservePreview;
+                client.Join("127.0.0.1", port);
+                while (WaitFor(client.IsReady && client.IsConnected, "100m initial join")) yield return null;
+                client.WorldPreviewChanged -= ObservePreview;
+                Require(previewIsolated && preview != null && preview.tiles.Count == 100 && preview.entities.Count > 0 &&
+                    preview.entities.Count < 181 && preview.entities.Exists(e => e.entityId == "model") && preview.tiles.Exists(t => t.loading) &&
+                    !client.ShowingWorldPreview && client.CurrentSnapshot.tiles.TrueForAll(t => !t.loading), "Invalid indexed near preview");
+                report.observations.Add($"TCP initial near preview with {preview.entities.Count}/181 objects and 100 indexed tiles, full join {client.LastJoinMilliseconds:F0} ms. Prior offline document retained until completion.");
+                Require(client.CurrentSnapshot.tiles.Count == 100 && client.CurrentSnapshot.entities.Count == 181 &&
+                    client.ReceivedWorldObjects == 181 && client.CanUseAsset(imported), "Incomplete indexed welcome or custom model.");
+                int sharedModels = 0;
+                foreach (string id in RuntimeModels.Ids) if (client.CanUseAsset(id)) sharedModels++;
+                Require(sharedModels == 1, "Unused imports were transferred before the first world view.");
+                SpaceDocument start = client.CurrentSnapshot;
+                RoomWireMessage lease = null;
+                client.MessageReceived += message => { if (message.kind == RoomMessageKind.LeaseResult && message.accepted) lease = message; };
+                string hostAsset = adapter.Create(GrayboxRoomAdapter.CubeAssetId, Pose(31, 12));
+                string remoteAsset = client.Create(GrayboxRoomAdapter.CubeAssetId, Pose(-32, 12));
+                while (WaitFor(client.CurrentSnapshot.revision == 2 && adapter.CurrentSnapshot.revision == 2, "Independent edits")) yield return null;
+                client.AcquireEdit(remoteAsset);
+                while (WaitFor(lease != null && lease.entityId == remoteAsset, "Client edit lease")) yield return null;
+                client.Submit(EditCommandType.SetTransform, remoteAsset, Pose(29, 12));
+                while (WaitFor(client.CurrentSnapshot.revision == 3, "Cross-tile edit")) yield return null;
+                Require(Find(remoteAsset).transform.positionMeters.x == 29 && Find(hostAsset) != null, "Host missed cross-tile migration.");
+                Require(client.UndoLatest() == null, "Remote undo did not start.");
+                while (WaitFor(client.CurrentSnapshot.revision == 4, "Remote undo")) yield return null;
+                Require(Find(remoteAsset).transform.positionMeters.x == -32 && client.ReceivedWorldDeltas == 4 &&
+                    client.ReceivedWorldObjects == 181, $"Remote undo x={Find(remoteAsset).transform.positionMeters.x}, " +
+                    $"deltas={client.ReceivedWorldDeltas}, downloaded={client.ReceivedWorldObjects}, status={client.Status}.");
+                client.ExtendTile(5, 0);
+                while (WaitFor(client.CurrentSnapshot.revision == 5, "Remote ground")) yield return null;
+                Require(client.CurrentSnapshot.Tile(5, 0) != null && adapter.CurrentSnapshot.tiles.Count == 101, "Wrong extension.");
+                client.SetSky(WorldMap.Dusk);
+                while (WaitFor(client.CurrentSnapshot.revision == 6, "Remote sky")) yield return null;
+                Require(client.CurrentSnapshot.environmentPreset == WorldMap.Dusk, "Environment missing from delta.");
+                // Restore a known-good old replica to exercise the real gap repair path.
+                typeof(GrayboxRoomAdapter).GetField("snapshot", PrivateInstance).SetValue(client, start);
+                adapter.ExtendTile(6, 0);
+                while (WaitFor(client.IsReady && client.CurrentSnapshot.revision == 7, "Partition repair")) yield return null;
+                Require(client.ReceivedWorldObjects == 183 && client.CurrentSnapshot.entities.Count == 183 && client.CurrentSnapshot.tiles.Count == 102,
+                    "Wrong recovery set. Received " + client.ReceivedWorldObjects);
+                client.StopSession();
+                while (WaitFor(!adapter.IsConnected, "Disconnect")) yield return null;
+                adapter.SetSky(WorldMap.Day);
+                client.Join("127.0.0.1", port);
+                while (WaitFor(client.IsReady && client.IsConnected && client.CurrentSnapshot.revision == 8, "Reconnect")) yield return null;
+                SpaceDocument restored = client.CurrentSnapshot;
+                Require(restored.entities.Count == 183 && restored.environmentPreset == WorldMap.Day &&
+                    restored.entities.Find(item => item.entityId == remoteAsset).transform.positionMeters.x == -32 &&
+                    restored.entities.Find(item => item.entityId == "model").assetId == imported, "Rejoin lost objects, sky or identity.");
+                long memory = UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
+                int bytes = System.Text.Encoding.UTF8.GetByteCount(JsonUtility.ToJson(restored));
+                int active = Field<WorldStage>("worldStage").ActiveTileCount;
+                report.observations.Add($"Two adapters in one Player over TCP. 100m square plus two tiles, {active} active tiles, " +
+                    $"{bytes} bytes JSON, {memory} allocated bytes. Joined with 181 objects, negotiated 1 of 6 imported assets. " +
+                    $"{client.ReceivedWorldDeltas} deltas, 2 repaired objects, reconnected at r8 with 183 objects.");
+                adapter.CreateStreet(false);
+                string streetEpoch = adapter.CurrentSnapshot.documentEpoch;
+                while (WaitFor(client.IsReady && client.CurrentSnapshot.documentEpoch == streetEpoch, "Street replacement")) yield return null;
+                client.UpdateVisitorPose(true, new PositionMeters(-9, 0, 0));
+                var feedback = new StreetPlan();
+                SceneEntity pin = feedback.Place(StreetKit.Narrow, -9, 0);
+                client.BuildPlan(feedback);
+                while (WaitFor(client.CurrentSnapshot.revision == 1 && Find(pin.entityId) != null, "Street pin")) yield return null;
+                var unsafeStreet = new StreetPlan();
+                unsafeStreet.Place(StreetKit.Desk, 2, 1);
+                unsafeStreet.Place(StreetKit.Stall, -9, 0);
+                Require(!adapter.BuildPlan(unsafeStreet).accepted && adapter.CurrentSnapshot.revision == 1, "Host blocked a visitor");
+                SceneEntity stall = adapter.CurrentSnapshot.entities.Find(e => e.assetId == StreetKit.Stall && e.transform.positionMeters.x == -11);
+                adapter.AcquireEdit(stall.entityId);
+                Require(adapter.Submit(EditCommandType.SetTransform, stall.entityId, Pose(-14, 6)).accepted, "Host failed to move stall");
+                while (WaitFor(client.CurrentSnapshot.revision == 2, "Move stall")) yield return null;
+                var close = new StreetPlan { remove = true };
+                close.edits.Add(client.CurrentSnapshot.entities.Find(e => e.entityId == pin.entityId));
+                client.BuildPlan(close);
+                while (WaitFor(client.CurrentSnapshot.revision == 3 && Find(pin.entityId) == null, "Close remote pin")) yield return null;
+                var avenue = new StreetPlan();
+                avenue.Road(new PositionMeters(0, 0, 18), new PositionMeters(0, 0, 58), 6, StreetKit.Avenue, StreetKit.Tree, 5);
+                Require(avenue.PrepareTiles(adapter.CurrentSnapshot) == null && adapter.BuildPlan(avenue).accepted, "Road expansion rejected");
+                while (WaitFor(client.CurrentSnapshot.revision == 4, "Street delta")) yield return null;
+                string group = avenue.edits[0].groupId;
+                Require(client.CurrentSnapshot.entities.FindAll(e => e.groupId == group).Count == avenue.edits.Count &&
+                    client.CurrentSnapshot.Tile(0, 6) != null, "Cross-partition group lost");
+                Require(adapter.UndoLatest() == null, "Group undo failed");
+                while (WaitFor(client.CurrentSnapshot.revision == 5, "Group undo delta")) yield return null;
+                Require(client.CurrentSnapshot.Tile(0, 6) == null && !client.CurrentSnapshot.entities.Exists(e => e.groupId == group), "Partial group undo");
+                report.observations.Add("TCP street session: remote pin, rejected visitor obstruction, host moved stall, remote closed pin. 40 m road plus trees and ground arrived together, then disappeared together on undo.");
+                SceneEntity Remote(string asset) => client.CurrentSnapshot.entities.Find(e => e.assetId == asset);
+                Require(adapter.Craft(CraftItem(Workshop.Loom), CraftAction.Skin, 0, imported).accepted, "Bind imported station");
+                while (WaitFor(Remote(Workshop.Loom).craft.skin == imported, "Workshop skin")) yield return null;
+                client.UpdateVisitorPose(true, new PositionMeters(-7, 0, -7));
+                client.Craft(Remote(Workshop.Loom), CraftAction.Start);
+                while (WaitFor(Remote(Workshop.Loom).craft.owner == client.ClientId, "Guest start")) yield return null;
+                Require(!adapter.Craft(CraftItem(Workshop.Loom), CraftAction.Start).accepted, "Occupied station allowed takeover");
+                Require(adapter.Craft(CraftItem(Workshop.Loom), CraftAction.Hint).accepted, "Host hint");
+                while (WaitFor(Remote(Workshop.Loom).craft.hint, "Hint")) yield return null;
+                for (int i = 0; i < 9; ++i)
+                {
+                    if (i == 4)
+                    {
+                        string partial = Remote(Workshop.Loom).craft.trace;
+                        client.StopSession();
+                        while (WaitFor(!adapter.IsConnected && string.IsNullOrEmpty(CraftItem(Workshop.Loom).craft.owner), "Release on disconnect")) yield return null;
+                        client.Join("127.0.0.1", port);
+                        while (WaitFor(client.IsReady && client.IsConnected, "Rejoin workshop")) yield return null;
+                        Require(Remote(Workshop.Loom).craft.trace == partial && Remote(Workshop.Loom).craft.skin == imported &&
+                            client.CanUseAsset(imported), "Missing partial stitches or bound model on rejoin");
+                        client.UpdateVisitorPose(true, new PositionMeters(-7, 0, -7));
+                        client.Craft(Remote(Workshop.Loom), CraftAction.Start);
+                        while (WaitFor(Remote(Workshop.Loom).craft.owner == client.ClientId, "Guest resume")) yield return null;
+                    }
+                    client.Craft(Remote(Workshop.Loom), CraftAction.Stitch, Remote(Workshop.Loom).craft.NextPoint);
+                    while (WaitFor(Remote(Workshop.Loom).craft.Steps == i + 1, "Stitch " + i)) yield return null;
+                    Require(Workshop.Same(Remote(Workshop.Loom).craft, CraftItem(Workshop.Loom).craft), "Stitch mismatch");
+                }
+                client.Craft(Remote(Workshop.Loom), CraftAction.Finish);
+                while (WaitFor(Remote(Workshop.Banner) != null, "Finish remote flag")) yield return null;
+                string banner = Remote(Workshop.Banner).entityId;
+                adapter.AcquireEdit(banner);
+                Require(adapter.Submit(EditCommandType.SetTransform, banner, Pose(-4, -5)).accepted, "Move flag outside");
+                while (WaitFor(Remote(Workshop.Banner).transform.positionMeters.x == -4, "Move flag")) yield return null;
+                var store = SmokeStore();
+                const string slot = "ca18a02d1cc84781aad299d9487f488e";
+                Require(adapter.SaveCurrentWork(store, slot).Succeeded && adapter.LoadWork(store, slot).Succeeded, "Workshop reload");
+                while (WaitFor(client.IsReady && client.CurrentSnapshot.documentEpoch == adapter.CurrentSnapshot.documentEpoch, "Reopen workshop")) yield return null;
+                Require(Remote(Workshop.Banner).entityId == banner && Remote(Workshop.Banner).transform.positionMeters.x == -4 &&
+                    Remote(Workshop.Banner).craft.trace == CraftItem(Workshop.Loom).craft.trace && Remote(Workshop.Loom).craft.skin == imported &&
+                    client.CurrentSnapshot.entities.FindAll(item => item.assetId == Workshop.Banner).Count == 1, "Reloaded flag or appearance differs");
+                report.observations.Add($"TCP guest stitched 4 of 9, disconnected and rejoined with negotiated skin {imported}, resumed, finished and saved one banner {banner} at (-4,-5). Both confirmed after host reload.");
+                client.UpdateVisitorPose(true, new PositionMeters(7, 0, -7));
+                client.Craft(Remote(Workshop.Wheel), CraftAction.Start);
+                while (WaitFor(Remote(Workshop.Wheel).craft.owner == client.ClientId, "Clay guest")) yield return null;
+                client.Craft(Remote(Workshop.Wheel), CraftAction.Narrow);
+                while (WaitFor(Remote(Workshop.Wheel).craft.Steps == 1, "Shape clay")) yield return null;
+                client.UpdateVisitorPose(true, new PositionMeters(0, 0, 15));
+                while (WaitFor(string.IsNullOrEmpty(Remote(Workshop.Wheel).craft.owner), "Leave pottery")) yield return null;
+                Require(adapter.Craft(CraftItem(Workshop.Wheel), CraftAction.Start).accepted &&
+                    adapter.Craft(CraftItem(Workshop.Wheel), CraftAction.Finish).accepted, "Clay handoff failed");
+                while (WaitFor(Remote(Workshop.Pot) != null, "Observe clay")) yield return null;
+                Require(Workshop.Same(CraftItem(Workshop.Pot).craft, Remote(Workshop.Pot).craft), "Remote contour differs");
+                Require(adapter.Craft(CraftItem(Workshop.Parade), CraftAction.Theme).accepted, "Festival clues");
+                while (WaitFor(Remote(Workshop.Parade).craft.theme == 1, "Theme")) yield return null;
+                client.Craft(Remote(Workshop.Parade), CraftAction.Start);
+                while (WaitFor(Remote(Workshop.Parade).craft.owner == client.ClientId, "Festival guest")) yield return null;
+                for (int gate = 0; gate < 6; gate++)
+                {
+                    yield return new WaitForSecondsRealtime(1f);
+                    client.Craft(Remote(Workshop.Parade), CraftAction.Beat, Remote(Workshop.Parade).craft.NextPoint);
+                    while (WaitFor(Remote(Workshop.Parade).craft.Steps == gate + 1, "Festival beat")) yield return null;
+                    Require(Workshop.Same(CraftItem(Workshop.Parade).craft, Remote(Workshop.Parade).craft), "Remote gate differs");
+                }
+                client.Craft(Remote(Workshop.Parade), CraftAction.Finish);
+                while (WaitFor(Remote(Workshop.Pennant) != null, "Festival complete")) yield return null;
+                Require(adapter.ExtendTile(3, 1).accepted, "Extend for pennant");
+                string pennant = Remote(Workshop.Pennant).entityId;
+                adapter.AcquireEdit(pennant);
+                Require(adapter.Submit(EditCommandType.SetTransform, pennant, Pose(30, 12)).accepted, "Move pennant");
+                while (WaitFor(Remote(Workshop.Pennant).transform.positionMeters.x == 30, "Remote pennant")) yield return null;
+                Require(adapter.SaveCurrentWork(store, slot).Succeeded && adapter.LoadWork(store, slot).Succeeded, "Reload three products");
+                while (WaitFor(client.IsReady && client.CurrentSnapshot.documentEpoch == adapter.CurrentSnapshot.documentEpoch, "Three product rejoin")) yield return null;
+                Require(Remote(Workshop.Pennant).entityId == pennant && Remote(Workshop.Pennant).transform.positionMeters.x == 30 &&
+                    Remote(Workshop.Pot).craft.contour == "25664334" && Remote(Workshop.Banner).entityId == banner,
+                    "Missing or changed final products");
+                report.observations.Add("TCP: guest left wheel, host resumed shaped clay. Guest completed six gates to a different clue theme. Host moved pennant to tile (3,1). Both reloaded the 3 products.");
+            }
+            finally
+            {
+                client.StopSession();
+                adapter.StopSession();
+                Destroy(other);
+            }
+        }
+
+        private static WorkStore SmokeStore()
+        {
+            string root = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "UserData", "SmokeWorks"));
+            Require(root.StartsWith(@"D:\VR_PICO\Builds\Windows\XrViewSmoke\", StringComparison.OrdinalIgnoreCase), "Wrong isolated store path");
+            return new WorkStore(root, new UnityWorkStorage(root), new UnityWorkCodec(), EditorAssetLibrary.Catalog,
+                new SpaceRules(-6, 6, -6, 6, 60, EditorAssetLibrary.Catalog));
+        }
+
+        // The same stage candidate can be opened interactively, using the desk exercised by
+        // the regression cameras. The synthetic rig exists only in the explicit report mode.
+        private static RoomGrayboxView CreateDesktopPreview()
+        {
+            var root = new GameObject("Jiangnan desktop");
+            root.SetActive(false);
+            GameObject cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            cube.name = "Editable Cube";
+            cube.transform.SetParent(root.transform, false);
+            GameObject ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
+            ground.name = "Ground";
+            ground.transform.SetParent(root.transform, false);
+            ground.transform.localScale = new Vector3(1.2f, 1f, 1.2f);
+            var camera = new GameObject("Main Camera").AddComponent<Camera>();
+            camera.transform.SetParent(root.transform, false);
+            camera.tag = "MainCamera";
+            camera.nearClipPlane = .05f;
+            Light light = new GameObject("PC daylight").AddComponent<Light>();
+            light.transform.SetParent(root.transform, false);
+            light.type = LightType.Directional;
+            light.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            light.intensity = 1.2f;
+            var room = root.AddComponent<GrayboxRoomAdapter>();
+            var desk = root.AddComponent<RoomGrayboxView>();
+            desk.Configure(cube.transform, room);
+            root.SetActive(true);
+            return desk;
+        }
+
+        private IEnumerator CaptureWorkstations()
+        {
+            CaseResult result = report.cases[report.cases.Count - 1];
+            result.startedUtc = DateTime.UtcNow.ToString("o");
+            RoomGrayboxView desk = null;
+            if (!TryRun(() =>
+            {
+                view.enabled = false;
+                yard.gameObject.SetActive(false);
+                origin.gameObject.SetActive(false);
+                desk = CreateDesktopPreview();
+                adapter = desk.GetComponent<GrayboxRoomAdapter>();
+                adapter.LoadCourtyardReference(false);
+            })) yield break;
+
+            yield return null;
+            var displays = new[] { (1280, 720, 1f, "Library"), (1366, 768, 1.25f, "Imported"),
+                (1920, 1080, 1.5f, "Properties"), (2560, 1440, 1.25f, "Work"),
+                (1280, 720, 1.5f, "Connection"), (1000, 660, 1.25f, "Drawer"),
+                (1366, 768, 1f, "World"), (1366, 768, 1f, "Dusk"), (1366, 768, 1f, "Changan"),
+                (1366, 768, 1f, "Gate"), (1366, 768, 1f, "City"), (1366, 768, 1f, "Plan"),
+                (1366, 768, 1f, "Loom"), (1366, 768, 1f, "Banner"), (1366, 768, 1f, "Clay"),
+                (1366, 768, 1f, "Vessel"), (1366, 768, 1f, "Festival"), (1366, 768, 1f, "Exhibition"),
+                (1366, 768, 1f, "Pennant"), (1366, 768, 1f, "Showcase"),
+                (1366, 768, 1f, "Prompt"), (1000, 660, 1.5f, "PromptDrawer") };
+            foreach (var display in displays)
+            {
+                var (width, height, scale, state) = display;
+                Screen.SetResolution(width, height, false);
+                if (!TryRun(() =>
+                {
+                    void Set(string name, object value) => typeof(RoomGrayboxView).GetField(name, PrivateInstance).SetValue(desk, value);
+                    object Desk(string name, params object[] args) => typeof(RoomGrayboxView).GetMethod(name, PrivateInstance).Invoke(desk, args);
+                    Set("manualUiScale", scale);
+                    Set("networkPanelExpanded", state == "Connection");
+                    Set("assetCategory", state == "Imported" ? AssetLibraryCategory.Imported : AssetLibraryCategory.All);
+                    Set("helpExpanded", state == "Connection");
+                    if (state == "World")
+                    {
+                        adapter.CreateOpenWorld(true);
+                        adapter.ExtendTile(-3, 0);
+                        adapter.ExtendTile(-3, -1);
+                        adapter.ExtendTile(3, 1);
+                        Set("activeTab", Enum.Parse(typeof(RoomGrayboxView).GetNestedType("DeskTab", BindingFlags.NonPublic), "Work"));
+                        Set("message", "开放世界 · 全景沙盘，沿地图边缘单击扩建。");
+                    }
+                    if (state == "Dusk")
+                    {
+                        adapter.SetSky(WorldMap.Dusk);
+                        Set("cameraDistance", 12f);
+                        typeof(RoomGrayboxView).GetMethod("UpdateCamera", PrivateInstance).Invoke(desk, null);
+                    }
+                    if (state == "Changan" || state == "City")
+                    {
+                        if (state == "City") Desk("ExitTaskObservation");
+                        adapter.CreateStreet(state == "City");
+                        Desk("OpenPlanning");
+                        Set("message", "选择街面观察，点击地面进入街区。右键转头，WASD 行走。");
+                    }
+                    if (state == "Gate") Desk("EnterStreet", new PositionMeters(0, 0, -24));
+                    void Step(string asset, CraftAction action, int value = 0)
+                    {
+                        SceneEntity item = CraftItem(asset);
+                        Desk("SubmitCraft", item, action, value, null, new PositionMeters());
+                        Require(CraftItem(asset).entityVersion == item.entityVersion + 1, "PC button failed " + action);
+                    }
+                    if (state == "Loom")
+                    {
+                        adapter.CreateStreet(false);
+                        Desk("OpenPlanning");
+                        Desk("FocusWorkshop", CraftItem(Workshop.Loom));
+                        Step(Workshop.Loom, CraftAction.Start);
+                        Step(Workshop.Loom, CraftAction.Hint);
+                        for (int i = 0; i < 5; ++i) Step(Workshop.Loom, CraftAction.Stitch, CraftItem(Workshop.Loom).craft.NextPoint);
+                    }
+                    if (state == "Banner")
+                    {
+                        Step(Workshop.Loom, CraftAction.Color);
+                        for (int i = 5; i < 9; ++i) Step(Workshop.Loom, CraftAction.Stitch, CraftItem(Workshop.Loom).craft.NextPoint);
+                        Step(Workshop.Loom, CraftAction.Finish);
+                        Desk("FocusWorkshop", CraftItem(Workshop.Banner));
+                    }
+                    if (state == "Clay")
+                    {
+                        Desk("FocusWorkshop", CraftItem(Workshop.Wheel));
+                        Step(Workshop.Wheel, CraftAction.Start);
+                        Step(Workshop.Wheel, CraftAction.Section, -1);
+                        Step(Workshop.Wheel, CraftAction.Widen);
+                    }
+                    if (state == "Vessel")
+                    {
+                        Step(Workshop.Wheel, CraftAction.Finish);
+                        Desk("FocusWorkshop", CraftItem(Workshop.Pot));
+                    }
+                    if (state == "Festival")
+                    {
+                        Desk("FocusWorkshop", CraftItem(Workshop.Parade));
+                        Step(Workshop.Parade, CraftAction.Start);
+                        Step(Workshop.Parade, CraftAction.Beat, 0);
+                    }
+                    if (state == "Exhibition")
+                    {
+                        adapter.CreateExhibition();
+                        Desk("ResetCamera");
+                        Desk("OpenPlanning");
+                        Set("message", "锦市灯会 · 向下滚动规划页定位三件作品。保存写入独立灯会存档。");
+                    }
+                    if (state == "Pennant") Desk("FocusWorkshop", CraftItem(Workshop.Pennant));
+                    if (state == "Showcase") Desk("FocusWorkshop", CraftItem(Workshop.Pot));
+                    if (state == "Prompt" || state == "PromptDrawer")
+                    {
+                        SceneEntity loom = CraftItem(Workshop.Loom);
+                        const string hint = "沿青石小巷向西走到绣旗坊，选择喜欢的纹样和丝线颜色，跟随金色提示依次落针，完成后在店门口挂起绣旗。";
+                        if (state == "Prompt") Desk("SubmitCraft", loom, CraftAction.Prompt, 0, hint.Substring(0, 48), new PositionMeters());
+                        Require(CraftItem(Workshop.Loom).craft.prompt.Length == 48, "Long workshop prompt was lost.");
+                        Desk("FocusWorkshop", CraftItem(Workshop.Loom));
+                        Set("propertyScroll", new Vector2(500, state == "Prompt" ? 140 : 268));
+                    }
+                    if (state == "Plan")
+                    {
+                        adapter.CreateOpenWorld(false);
+                        Set("liningAsset", StreetKit.Shop);
+                        var road = (StreetPlan)Desk("PlanRoad", new PositionMeters(0, 0, -20), new PositionMeters(0, 0, 29));
+                        Desk("ReviewPlan", road);
+                    }
+                    if (state == "Properties" || state == "Drawer")
+                        typeof(RoomGrayboxView).GetMethod("Select", PrivateInstance).Invoke(desk, new object[] { adapter.CurrentSnapshot.entities[0].entityId });
+                    if (state == "Work")
+                    {
+                        Set("activeTab", Enum.Parse(typeof(RoomGrayboxView).GetNestedType("DeskTab", BindingFlags.NonPublic), "Work"));
+                        Set("confirmLoad", true);
+                    }
+                    if (state == "Connection") Set("message", "连接失败，请核对主持端地址与端口。诊断目录  D:\\VR_PICO\\" + new string('长', 140) + "\\记录.log");
+                    if (state == "Drawer") Set("message", "已选中物件，可以复制、移动或调整方向。");
+                })) break;
+                for (int frame = 0; frame < 14; frame++) yield return null;
+                yield return new WaitForEndOfFrame();
+                if (!TryRun(() =>
+                {
+                    string path = Path.ChangeExtension(reportPath, null) + "-PC-" + state + ".png";
+                    Texture2D capture = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
+                    try
+                    {
+                        capture.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0, false);
+                        capture.Apply(false, false);
+                        File.WriteAllBytes(path, capture.EncodeToPNG());
+                        report.observations.Add($"PC {state} requested {width}x{height}, rendered {Screen.width}x{Screen.height} at {scale:P0} in {Path.GetFileName(path)}");
+                        Color top = capture.GetPixel((int)(24f * scale), Screen.height - (int)(25f * scale));
+                        Require(top.g > top.r && top.r < 0.18f, "The PC workbench did not render its top bar: " + state);
+                        if (state == "Plan") CheckDesktopStreet(desk);
+                        if (state == "Prompt" || state == "PromptDrawer")
+                        {
+                            var scroll = (Vector2)typeof(RoomGrayboxView).GetField("propertyScroll", PrivateInstance).GetValue(desk);
+                            Require(scroll.y > 0 && scroll.x < 1f, "Workshop prompt requires horizontal scrolling at " + state + ": " + scroll);
+                        }
+                        if (state == "Imported")
+                        {
+                            var visible = (List<GrayboxAssetSpec>)typeof(RoomGrayboxView).GetField("visibleAssets", PrivateInstance).GetValue(desk);
+                            var cache = (AssetThumbnailCache)typeof(RoomGrayboxView).GetField("thumbnails", PrivateInstance).GetValue(desk);
+                            Require(visible.Count == 6 && cache.TryGetCached(visible[0].Id, out _), "Imported PC assets or their thumbnails were missing.");
+                        }
+                    }
+                    finally { Destroy(capture); }
+                })) break;
+            }
+            if (report.error == null) TryRun(() =>
+            {
+                adapter.LoadCourtyardReference(false);
+                adapter.ResetWork();
+                GrayboxAssetSpec imported = null;
+                foreach (GrayboxAssetSpec asset in EditorAssetLibrary.Items)
+                    if (StaticModel.ValidId(asset.Id)) { imported = asset; break; }
+                Require(imported != null, "The PC library is missing the staged packages.");
+                typeof(RoomGrayboxView).GetMethod("BeginAssetPlacement", PrivateInstance).Invoke(desk, new object[] { imported });
+                string error = (string)typeof(RoomGrayboxView).GetMethod("UpdateAssetPlacementPreview", PrivateInstance).Invoke(desk, null);
+                Require(error == null, "PC import preview failed: " + error);
+                typeof(RoomGrayboxView).GetMethod("CommitAssetPlacement", PrivateInstance).Invoke(desk, null);
+                VerifyImportedRoundTrip(imported.Id, 0f);
+            });
+            result.status = report.error == null ? "PASS" : "FAIL";
+            result.error = report.error;
+            result.finishedUtc = DateTime.UtcNow.ToString("o");
+        }
+
+        private void CheckDesktopStreet(RoomGrayboxView desk)
+        {
+            object Desk(string name, params object[] args) => typeof(RoomGrayboxView).GetMethod(name, PrivateInstance).Invoke(desk, args);
+            Desk("ConfirmPlan");
+            SpaceDocument built = adapter.CurrentSnapshot;
+            Require(built.revision == 1 && built.tiles.Count > 25 && built.entities.Count == 19, "PC plan failed");
+            SceneEntity shop = built.entities.Find(e => e.assetId == StreetKit.Shop);
+            var adjusted = shop.transform.Clone();
+            adjusted.positionMeters.z += .25f;
+            adapter.AcquireEdit(shop.entityId);
+            Require(adapter.Submit(EditCommandType.SetTransform, shop.entityId, adjusted).accepted, "PC manual adjustment");
+            Desk("SelectRectangle", new PositionMeters(-9, 0, -24), new PositionMeters(9, 0, 30));
+            var members = (List<SceneEntity>)typeof(RoomGrayboxView).GetField("members", PrivateInstance).GetValue(desk);
+            Require(members.Count == 19, "PC rectangle omitted road members");
+            Desk("ReviewPlan", StreetPlan.Transform(members, default, new PositionMeters(15, 0, 0), 0, true));
+            Desk("ConfirmPlan");
+            Require(adapter.CurrentSnapshot.entities.Count == 38 && adapter.UndoLatest() == null && adapter.CurrentSnapshot.entities.Count == 19,
+                "PC copy or group undo failed");
+            string root = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "UserData", "SmokeWorks"));
+            var store = new WorkStore(root, new UnityWorkStorage(root), new UnityWorkCodec(), EditorAssetLibrary.Catalog,
+                new SpaceRules(-6, 6, -6, 6, 60, EditorAssetLibrary.Catalog));
+            const string slot = "3eef6b56d3c74962934b19d78119cbaa";
+            Require(adapter.SaveCurrentWork(store, slot).Succeeded, "PC street save failed");
+            adapter.ResetWork();
+            Require(adapter.LoadWork(store, slot).Succeeded && Find(shop.entityId).groupId == shop.groupId &&
+                Math.Abs(Find(shop.entityId).transform.positionMeters.z - adjusted.positionMeters.z) < .001f &&
+                adapter.CurrentSnapshot.entities.FindAll(e => e.transform.roadLength == 7).Count == 7, "PC street group reload failed");
+            report.observations.Add("PC built 49 m cross-tile road, adjusted one of twelve shops, box-selected 19, copied all, undid to 19 and reloaded the original IDs, group, lengths and adjusted pose.");
         }
 
         private void CheckMenuTextAndRenderEvidence()
@@ -696,13 +1805,14 @@ namespace Jiangnan.Validation
                 Call("RefreshStatusText");
                 Require(status.text.Contains("透窗遮挡") && status.text.Contains("窗洞边框"),
                     "The task status lost its actionable geometric explanation.");
-                for (int pageIndex = 0; pageIndex < 4; pageIndex++)
+                for (int pageIndex = 0; pageIndex < 9; pageIndex++)
                 {
                     Call("SetMenuPage", pageIndex);
                     camera.Render();
-                    Require(pageTitle.text.StartsWith("PICO " + (pageIndex + 1) + "/4 · ", StringComparison.Ordinal),
+                    Require(pageTitle.text.StartsWith("PICO " + (pageIndex + 1) + "/9 · ", StringComparison.Ordinal),
                         "The menu title does not identify its active page.");
-                    CheckTextPanelGeometry(panel.transform, camera, backing, statusPanel, heading, pageTitle, status, buttons, labels);
+                    CheckTextPanelGeometry(panel.transform, camera, backing, statusPanel, heading, pageTitle, status, buttons, labels,
+                        Field<TextMesh>("libraryPageText"));
                     if (pageIndex != 0) continue;
                     RenderTexture.active = target;
                     capture.ReadPixels(new Rect(0f, 0f, width, height), 0, 0, false);
@@ -731,8 +1841,9 @@ namespace Jiangnan.Validation
                     lines[2].StartsWith("1:15 沙盘", StringComparison.Ordinal) && lines[3].Contains("未选对象") &&
                     lines[4].Contains("任务") && lines[5].Contains(Field<string>("pcHostAddress") + ":" + Field<string>("pcHostPort")),
                     "A long connection hint did not truncate in two lines or replaced persistent menu state.");
-                CheckTextPanelGeometry(panel.transform, camera, backing, statusPanel, heading, pageTitle, status, buttons, labels);
-                report.observations.Add("The synthetic tracking camera rendered distinct menu surfaces and text pixels on page 1. Four pages fit their surfaces and remain left-to-right; a long connection hint truncates without hiding connection, occupancy, task or host endpoint rows. The PNG is a synthetic Windows render, not PICO output.");
+                CheckTextPanelGeometry(panel.transform, camera, backing, statusPanel, heading, pageTitle, status, buttons, labels,
+                    Field<TextMesh>("libraryPageText"));
+                report.observations.Add("The synthetic tracking camera rendered nine pages. The model library fits five scrolling rows. A long connection hint preserves the connection, occupancy, task and host endpoint rows.");
             }
             finally
             {
@@ -755,7 +1866,8 @@ namespace Jiangnan.Validation
         }
 
         private static void CheckTextPanelGeometry(Transform panel, Camera camera, Renderer backing, Renderer statusPanel, TextMesh heading,
-            TextMesh pageTitle, TextMesh status, Dictionary<Collider, string> buttons, Dictionary<string, TextMesh> labels)
+            TextMesh pageTitle, TextMesh status, Dictionary<Collider, string> buttons, Dictionary<string, TextMesh> labels,
+            TextMesh libraryPageText)
         {
             Bounds backingBounds = TransformBounds(backing, panel.InverseTransformPoint);
             Bounds statusPanelBounds = TransformBounds(statusPanel, panel.InverseTransformPoint);
@@ -765,11 +1877,17 @@ namespace Jiangnan.Validation
                 Bounds bounds = RequireTextOnFace(panel, camera, text, backingBounds);
                 AddDisjointRegion(disjointRegions, FaceRect(bounds), text.name);
             }
+            if (libraryPageText.gameObject.activeInHierarchy)
+            {
+                Bounds bounds = RequireTextOnFace(panel, camera, libraryPageText, backingBounds);
+                AddDisjointRegion(disjointRegions, FaceRect(bounds), libraryPageText.name);
+            }
             RequireStatusTextWithinLimits(status.text);
             RequireTextOnFace(panel, camera, status, statusPanelBounds);
             foreach (KeyValuePair<Collider, string> entry in buttons)
             {
                 if (!entry.Key.gameObject.activeInHierarchy) continue;
+                if (entry.Value == "menu_drag") continue;
                 Bounds bounds = TransformBounds(entry.Key.GetComponent<Renderer>(), panel.InverseTransformPoint);
                 RequireTextOnFace(panel, camera, labels[entry.Value], bounds);
                 AddDisjointRegion(disjointRegions, FaceRect(bounds), entry.Value);
@@ -884,11 +2002,13 @@ namespace Jiangnan.Validation
         {
             Dictionary<Collider, string> buttons = Field<Dictionary<Collider, string>>("buttonByCollider");
             Dictionary<string, TextMesh> labels = Field<Dictionary<string, TextMesh>>("buttonLabels");
+            Dictionary<string, GameObject> menuButtons = Field<Dictionary<string, GameObject>>("menuButtons");
+            TextMesh heading = panel.Find("Garden Menu Heading").GetComponent<TextMesh>();
             int activeCount = 0;
             bool expectedActive = false;
             foreach (KeyValuePair<Collider, string> button in buttons)
             {
-                TextMesh label = labels[button.Value];
+                TextMesh label = button.Value == "menu_drag" ? heading : labels[button.Value];
                 bool active = button.Key.gameObject.activeInHierarchy;
                 Require(label.gameObject.activeInHierarchy == active, "Menu label and collider visibility diverged: " + button.Value);
                 if (!active) continue;
@@ -898,24 +2018,47 @@ namespace Jiangnan.Validation
                 Require(button.Key.enabled && buttonNear < backingNear && !string.IsNullOrEmpty(label.text) &&
                     panel.InverseTransformPoint(label.transform.position).z < buttonNear, "Menu button or label lies behind an opaque surface: " + button.Value);
             }
-            Require(activeCount == 15 && expectedActive, "The selected page exposes the wrong number of interactive controls.");
+            int visibleRows = 0;
+            for (int row = 0; row < 5; row++)
+                if (menuButtons["library_item_" + row].activeInHierarchy) visibleRows++;
+            int pageIndex = Field<int>("menuPageIndex");
+            int pageButtonCount = pageIndex == 4 ? 6 + visibleRows : pageIndex == 0 ? 10 : 12;
+            // The keypad replaces the four navigation buttons as well as the current page.
+            int expectedCount = Field<string>("pendingHostEntry") == null ? pageButtonCount + 5 : 15 + 1;
+            List<string> activeActions = new List<string>();
+            foreach (KeyValuePair<Collider, string> button in buttons)
+                if (button.Key.gameObject.activeInHierarchy) activeActions.Add(button.Value);
+            Require(activeCount == expectedCount && expectedActive,
+                "Menu page " + pageIndex + " exposes " + activeCount + " controls, expected " + expectedCount +
+                "; expected action " + expectedPageAction + " active=" + expectedActive +
+                "; active actions=" + string.Join(", ", activeActions) + ".");
+        }
+
+        private Collider FindMenuCollider(string action)
+        {
+            foreach (KeyValuePair<Collider, string> button in Field<Dictionary<Collider, string>>("buttonByCollider"))
+                if (button.Value == action) return button.Key;
+            return null;
+        }
+
+        private Ray RayAtMenuButton(string action)
+        {
+            Collider target = FindMenuCollider(action);
+            Require(target != null && target.gameObject.activeInHierarchy, "The requested menu ray target is not active: " + action);
+            return new Ray(target.transform.TransformPoint(Vector3.back * 2f), target.transform.forward);
         }
 
         private void PressMenuButton(string action)
         {
-            Dictionary<Collider, string> buttons = Field<Dictionary<Collider, string>>("buttonByCollider");
-            foreach (KeyValuePair<Collider, string> button in buttons)
-            {
-                if (button.Value != action) continue;
-                Require(button.Key.gameObject.activeInHierarchy, "The requested action is not on the visible page: " + action);
-                Physics.SyncTransforms();
-                Ray ray = new Ray(button.Key.transform.TransformPoint(Vector3.back * 2f), button.Key.transform.forward);
-                Require(Physics.Raycast(ray, out RaycastHit hit, 0.09f) && hit.collider == button.Key,
-                    "The real menu ray was intercepted before reaching its active button: " + action);
-                Call("HandleRightTriggerDown", true, hit, ray);
-                return;
-            }
-            throw new InvalidOperationException("No menu collider was registered for " + action);
+            Collider target = FindMenuCollider(action);
+            Ray ray = RayAtMenuButton(action);
+            Physics.SyncTransforms();
+            Require(Physics.Raycast(ray, out RaycastHit hit, 0.09f, ~0, QueryTriggerInteraction.Collide) && hit.collider == target,
+                "The real menu ray was intercepted before reaching its active button: " + action);
+            Call("RefreshInputSuppression");
+            double now = Time.unscaledTimeAsDouble;
+            Call("ProcessRightRay", ray, true, 0f, now);
+            Call("ProcessRightRay", ray, false, 0f, now + 0.1d);
         }
 
         private void CheckCommandAcknowledgements()
@@ -1141,9 +2284,11 @@ namespace Jiangnan.Validation
             string cube = CreateCube(2f, 1f);
             string stone = adapter.Create("builtin.yard.stepping-stone", Pose(-2f, -1f));
             long revision = adapter.CurrentSnapshot.revision;
-            Call("SetMenuPage", 0);
-            PressMenuButton("placement");
+            Call("SetMenuPage", 4);
+            PressMenuButton("library_item_0");
             Require(Field<bool>("placementMode"), "The list-selection fixture did not start an uncommitted placement.");
+            PressMenuButton("menu_unfold");
+            PressMenuButton("model_library");
             PressMenuButton("select_prev");
             Require(Field<string>("selectedEntityId") == stone && !Field<bool>("placementMode") &&
                 EntityView(stone).GetComponent<BoxCollider>().bounds.size.y < 0.01f && view.Status.Contains("2/2") &&
@@ -1163,11 +2308,13 @@ namespace Jiangnan.Validation
             string originalAddress = Field<string>("pcHostAddress");
             string originalPort = Field<string>("pcHostPort");
             long revision = adapter.CurrentSnapshot.revision;
-            Call("SetMenuPage", 0);
-            PressMenuButton("placement");
+            Call("SetMenuPage", 4);
+            PressMenuButton("library_item_0");
+            Require(Field<bool>("placementMode"), "The disconnect fixture did not begin a placement.");
             readiness.SetValue(adapter, false);
             try
             {
+                PressMenuButton("menu_unfold");
                 PressMenuButton("page_prev");
                 PressMenuButton("page_prev");
                 Require(Field<int>("menuPageIndex") == 2 && !Field<bool>("placementMode"),

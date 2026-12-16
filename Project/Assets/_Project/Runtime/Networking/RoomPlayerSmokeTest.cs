@@ -38,6 +38,19 @@ namespace Jiangnan.Networking
                     "A storage smoke must not save or load the formal work slot.");
                 WorkStore store = UnityWorkStoreFactory.Create(EditorAssetLibrary.Catalog,
                     new SpaceRules(-6f, 6f, -6f, 6f, 60, EditorAssetLibrary.Catalog));
+                if (Directory.Exists(Path.Combine(report.root, UnityWorkStoreFactory.ExhibitionWorkId)))
+                {
+                    WorkLoadResult demo = store.Load(UnityWorkStoreFactory.ExhibitionWorkId);
+                    Require(demo.Succeeded && !demo.RecoveredFromBackup && demo.Document.documentId == StreetKit.ExhibitionId &&
+                        demo.Document.tiles.Count == 26 && demo.Document.entities.Count == 67,
+                        demo.Error ?? "The bundled exhibition is incomplete.");
+                    foreach (string id in new[] { "festival.example.1", "festival.example.2", "festival.example.3" })
+                    {
+                        SceneEntity product = Find(demo.Document, id);
+                        Require(product?.craft?.done == true && Workshop.IsProduct(product.assetId), "Missing exhibition work " + id);
+                        report.exhibitionProducts++;
+                    }
+                }
                 if (action == "write")
                 {
                     string manifest = Path.Combine(report.root, UnityWorkStoreFactory.MainWorkId, WorkStore.ManifestFileName);
@@ -89,6 +102,7 @@ namespace Jiangnan.Networking
         private sealed class WorkRootReport
         {
             public string action, buildGuid, startedUtc, finishedUtc, root, expectedRoot, evidenceKind, status, error;
+            public int exhibitionProducts;
             public SpaceDocument finalState;
         }
 
@@ -106,9 +120,10 @@ namespace Jiangnan.Networking
             try
             {
                 SpaceDocument initial = adapter.CurrentSnapshot;
+                Require(adapter.Status == "单机编辑已就绪", "Unexpected initial connection label: " + adapter.Status);
                 Require(initial.entities.Count == 1 && initial.revision == 0, "Offline graybox starter document differs.");
                 Require(GrayboxAssetSet.Items.Count == 23, "The built-in geometry catalog is incomplete.");
-                Require(EditorAssetLibrary.Items.Count == 24 + RuntimeModels.Count && EditorAssetLibrary.Version == "asset-library-4",
+                Require(EditorAssetLibrary.Items.Count == 24 + StreetKit.Items.Count + Workshop.Items.Count + RuntimeModels.Count && EditorAssetLibrary.Version == "asset-library-6",
                     "The shared editor library must expose 23 garden assets and one additional-topic example.");
                 report.checks.Add("offline room starts with one entity and exposes 23 garden modules plus the generic crate");
 
@@ -430,6 +445,8 @@ namespace Jiangnan.Networking
 
                 if (!hostRole)
                 {
+                    RoomGrayboxView desk = adapter.GetComponent<RoomGrayboxView>();
+                    Require(desk != null && !desk.CanUndoEdit, "A new participant should start without an undo target.");
                     acknowledgement = null;
                     string createdId = adapter.Create("builtin.yard.rock-a", SmokePose(1f, 1f));
                     yield return Await(() => acknowledgement != null && acknowledgement.entityId == createdId &&
@@ -462,7 +479,9 @@ namespace Jiangnan.Networking
                     for (int index = 0; index < 2; index++)
                     {
                         acknowledgement = null;
-                        Require(adapter.UndoLatest() == null, "Client could not queue its current undo target.");
+                        Require(desk.CanUndoEdit && !adapter.CanControlWork, "Client toolbar did not enable undo for its own edit.");
+                        desk.UndoEdit();
+                        Require(!desk.CanUndoEdit, "The toolbar allowed a second undo while waiting for acknowledgement.");
                         long expectedRevision = index + 4;
                         yield return Await(() => acknowledgement != null && adapter.CurrentSnapshot.revision == expectedRevision,
                             "chained client undo acknowledgement", 8f);
@@ -473,7 +492,7 @@ namespace Jiangnan.Networking
                             "Chained client undo did not use the snapshot's fresh version and restore the prior transform.");
                     }
 
-                    report.checks.Add("two consecutive remote undo requests use fresh snapshot versions and restore both transforms");
+                    report.checks.Add("the PC client toolbar and Ctrl+Z handler undo two edits and block duplicate pending requests");
                     lease = null;
                     acknowledgement = null;
                     adapter.AcquireEdit(createdId);
@@ -532,8 +551,10 @@ namespace Jiangnan.Networking
                     Require(adapter.HasKnownUndoTarget, "Post-replacement create did not enter the client's undo history.");
                     string retainedEpoch = adapter.CurrentSnapshot.documentEpoch;
                     adapter.StopSession();
-                    Require(!adapter.IsReady && adapter.CurrentSnapshot.revision == 1,
+                    desk.UndoEdit();
+                    Require(!adapter.IsReady && !desk.CanUndoEdit && adapter.CurrentSnapshot.revision == 1,
                         "Disconnect failed to freeze the last confirmed snapshot.");
+                    report.checks.Add("disconnected desktop undo is disabled and preserves the confirmed work");
                     yield return new WaitForSecondsRealtime(1.5f);
                     adapter.Join("127.0.0.1", port);
                     yield return Await(() => adapter.IsReady && adapter.IsConnected, "undo scenario rejoin", 20f);

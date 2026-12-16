@@ -1,0 +1,57 @@
+{
+    "role": "undo-host",
+    "buildGuid": "d3116ef9f2f043338b0bc39b7a400275",
+    "unity": "2022.3.34f1c1",
+    "startedUtc": "2026-12-16T06:29:51.0317935Z",
+    "finishedUtc": "2026-12-16T06:30:03.2926028Z",
+    "evidenceKind": "Two actual Windows Players over loopback TCP; not PICO, LAN, OS input, or performance verification",
+    "status": "PASSED",
+    "error": "",
+    "finalState": {
+        "schemaVersion": 1,
+        "documentId": "4f1ac509a0e749d082899c677dd4b5e1",
+        "documentEpoch": "7eb457fcf7164a129b458a6af0f09e13",
+        "revision": 3,
+        "templateId": "graybox",
+        "templateVersion": 1,
+        "environmentPreset": "neutral",
+        "entities": [
+            {
+                "entityId": "d80e58de811141aaabace938e5dca236",
+                "assetId": "builtin.graybox.cube",
+                "entityVersion": 2,
+                "transform": {
+                    "positionMeters": {
+                        "x": -1.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "yawDegrees": 15.0,
+                    "uniformScale": 1.0
+                }
+            },
+            {
+                "entityId": "01f16cdafe0945179f7a364c5b270bfc",
+                "assetId": "builtin.yard.rock-b",
+                "entityVersion": 1,
+                "transform": {
+                    "positionMeters": {
+                        "x": 1.0,
+                        "y": 0.0,
+                        "z": 1.0
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0
+                }
+            }
+        ]
+    },
+    "checks": [
+        "real loopback handshake starts with the same one-cube revision-zero snapshot",
+        "host observes remote create two transforms chained undo and delete undo at revision seven",
+        "host refuses remote undo across its own stack-top edit without changing formal state",
+        "host reset broadcasts an empty new-epoch work and clears host undo state",
+        "host retains one confirmed post-replacement entity through client disconnect and rejoin",
+        "post-rejoin two-way commits converge to the deterministic revision-three final snapshot"
+    ]
+}

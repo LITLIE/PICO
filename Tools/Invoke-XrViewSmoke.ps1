@@ -25,6 +25,9 @@ $buildLog = Join-Path $workspace "Logs\XrViewSmoke\Build-$runId.log"
 $playerLog = Join-Path $workspace "Logs\XrViewSmoke\Player-$runId.log"
 $crashDirectory = Join-Path $workspace 'Logs\XrViewSmoke\Crashes'
 $processTemp = Join-Path $workspace ".agent_tmp\xr-view-smoke\temp\$runId"
+$modelSourceDirectory = Join-Path $workspace 'UserData\Models'
+$modelBaselinePath = Join-Path $workspace 'Documents\TestEvidence\Editor-v12-baseline.json'
+$modelOutputDirectory = Join-Path $outputDirectory 'UserData\Models'
 $upmCache = Join-Path $workspace '.agent_cache\upm'
 $gradleCache = Join-Path $workspace '.agent_cache\gradle'
 $androidUser = Join-Path $workspace '.agent_cache\android-user'
@@ -41,6 +44,7 @@ $environmentValues = @{
     UPM_CACHE_ROOT = $upmCache
     UPM_CACHE_PATH = (Join-Path $upmCache 'packages')
     UPM_NPM_CACHE_PATH = (Join-Path $upmCache 'npm')
+    BEE_CACHE_DIRECTORY = (Join-Path $workspace '.agent_cache\bee')
     GRADLE_USER_HOME = $gradleCache
     JIANGNAN_XR_VIEW_SMOKE_OUTPUT = $player
 }
@@ -51,6 +55,7 @@ $playerExitCode = $null
 $report = $null
 $imageAudit = $null
 $cleanupVerified = $false
+$modelPackageFiles = @()
 
 function Assert-WorkspacePath {
     param([Parameter(Mandatory = $true)][string]$Path)
@@ -120,14 +125,39 @@ function Get-PngColorSamples {
     finally { $bitmap.Dispose() }
 }
 
-foreach ($path in @($cloneRoot, $outputDirectory, $evidenceRoot, $artEvidence, $menuEvidence, $manifestAsset, $manifestMeta, $buildLog, $playerLog,
-    $crashDirectory, $processTemp, $upmCache, $gradleCache, $androidUser, $sourceProjectRoot, $sourceRoot)) { Assert-WorkspacePath $path }
+foreach ($path in @($cloneBase, $cloneRoot, $outputDirectory, $evidenceRoot, $artEvidence, $menuEvidence, $manifestAsset, $manifestMeta, $buildLog, $playerLog,
+    $crashDirectory, $processTemp, $modelSourceDirectory, $modelBaselinePath, $modelOutputDirectory,
+    $upmCache, $environmentValues.BEE_CACHE_DIRECTORY, $gradleCache, $androidUser, $sourceProjectRoot, $sourceRoot)) { Assert-WorkspacePath $path }
 if (-not (Test-Path -LiteralPath $unity -PathType Leaf)) { throw "Unity Editor is not available at $unity" }
 if (-not (Test-Path -LiteralPath (Join-Path $sourceProjectRoot 'Assets') -PathType Container) -or
     -not (Test-Path -LiteralPath (Join-Path $sourceProjectRoot 'Packages') -PathType Container) -or
     -not (Test-Path -LiteralPath (Join-Path $sourceProjectRoot 'ProjectSettings') -PathType Container)) {
     throw "The selected Unity source project is incomplete: $sourceProjectRoot"
 }
+$baselineModels = @( (Get-Content -LiteralPath $modelBaselinePath -Raw | ConvertFrom-Json).models )
+$sourceModelFiles = @(Get-ChildItem -LiteralPath $modelSourceDirectory -File -Filter '*.pmodel' -Force | Sort-Object Name)
+if ($baselineModels.Count -ne 6 -or $sourceModelFiles.Count -ne $baselineModels.Count) {
+    throw "The smoke test requires the six v12 model packages. Baseline=$($baselineModels.Count), source=$($sourceModelFiles.Count)."
+}
+$modelPackageFiles = @(
+    foreach ($baselineModel in $baselineModels) {
+        $sourceFile = Join-Path $modelSourceDirectory ([string]$baselineModel.file)
+        Assert-WorkspacePath $sourceFile
+        if (-not (Test-Path -LiteralPath $sourceFile -PathType Leaf)) { throw "A v12 model package is missing: $sourceFile" }
+        $item = Get-Item -LiteralPath $sourceFile
+        $sha256 = (Get-FileHash -LiteralPath $sourceFile -Algorithm SHA256).Hash
+        if ($item.Length -ne [long]$baselineModel.bytes -or $sha256 -ine [IO.Path]::GetFileNameWithoutExtension($sourceFile) -or
+            -not $baselineModel.hashMatches) {
+            throw "A v12 model package no longer matches its baseline record: $sourceFile"
+        }
+        [ordered]@{
+            source = [IO.Path]::GetRelativePath($workspace, $sourceFile).Replace('\', '/')
+            destination = $null
+            bytes = $item.Length
+            sha256 = $sha256
+        }
+    }
+)
 if (Test-Path -LiteralPath $cloneRoot) { throw "Refusing to replace existing smoke clone: $cloneRoot" }
 if (Test-Path -LiteralPath $outputDirectory) { throw "Refusing to reuse build output directory: $outputDirectory" }
 if (Test-Path -LiteralPath $evidence) { throw "Refusing to overwrite prior test evidence: $evidence" }
@@ -242,6 +272,19 @@ try {
     if (-not $buildMarker.Success -or -not (Test-Path -LiteralPath $player)) { throw 'Unity did not produce the exact isolated regression Player.' }
     $buildGuid = $buildMarker.Groups[1].Value
     [IO.Directory]::CreateDirectory($outputDirectory) | Out-Null
+    Assert-WorkspacePath $modelOutputDirectory
+    [IO.Directory]::CreateDirectory($modelOutputDirectory) | Out-Null
+    for ($index = 0; $index -lt $modelPackageFiles.Count; $index++) {
+        $modelRecord = $modelPackageFiles[$index]
+        $sourceFile = Join-Path $workspace $modelRecord.source
+        $destination = Join-Path $modelOutputDirectory (Split-Path -Leaf $sourceFile)
+        Copy-Item -LiteralPath $sourceFile -Destination $destination
+        if ((Get-Item -LiteralPath $destination).Length -ne $modelRecord.bytes -or
+            (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash -ine $modelRecord.sha256) {
+            throw "A staged v12 model package failed copy verification: $destination"
+        }
+        $modelRecord.destination = [IO.Path]::GetRelativePath($workspace, $destination).Replace('\', '/')
+    }
     $playerProcess = Start-OwnedProcess $player @('-logFile', $playerLog, '-screen-fullscreen', '0', '-force-d3d11',
         '--xr-view-report', $evidence, '--garden-audit-report', $artEvidence, '--xr-view-port', [string]$port) $outputDirectory
     if (-not $playerProcess.WaitForExit($RuntimeTimeoutSeconds * 1000)) {
@@ -372,6 +415,7 @@ if (-not (Test-Path -LiteralPath $evidence)) {
         buildGuid = $buildGuid
         unityExitCode = $playerExitCode
         sourceHashes = $sourceHashes
+        modelPackageFiles = $modelPackageFiles
         cleanupVerified = $cleanupVerified
         failure = $failure
         files = $reportFiles
@@ -389,6 +433,7 @@ if (-not (Test-Path -LiteralPath $evidence)) {
     $report | Add-Member -NotePropertyName playerPath -NotePropertyValue ([IO.Path]::GetRelativePath($workspace, $player).Replace('\', '/')) -Force
     $report | Add-Member -NotePropertyName playerSha256 -NotePropertyValue (Get-FileHash -LiteralPath $player -Algorithm SHA256).Hash -Force
     $report | Add-Member -NotePropertyName expectedBuildGuid -NotePropertyValue $buildGuid -Force
+    $report | Add-Member -NotePropertyName modelPackageFiles -NotePropertyValue $modelPackageFiles -Force
     $report | Add-Member -NotePropertyName files -NotePropertyValue $reportFiles -Force
     $report | Add-Member -NotePropertyName imageAudit -NotePropertyValue $imageAudit -Force
     $report | Add-Member -NotePropertyName failure -NotePropertyValue $failure -Force
@@ -397,7 +442,46 @@ if (-not (Test-Path -LiteralPath $evidence)) {
     [IO.File]::WriteAllText($evidence, ($report | ConvertTo-Json -Depth 18), [Text.UTF8Encoding]::new($false))
     [IO.File]::WriteAllText("$evidence.sha256", ((Get-FileHash -LiteralPath $evidence -Algorithm SHA256).Hash + "  " + [IO.Path]::GetFileName($evidence) + [Environment]::NewLine), [Text.UTF8Encoding]::new($false))
 }
+$cloneCleanupStatus = 'NOT_PRESENT'
+$cloneCleanupError = $null
+if (Test-Path -LiteralPath $cloneBase -PathType Container) {
+    if (-not $cleanupVerified) {
+        $cloneCleanupStatus = 'PRESERVED_TEST_PROCESS_NOT_VERIFIED_STOPPED'
+    }
+    else {
+        try {
+            Assert-WorkspacePath $cloneBase
+            $allowedTempRoot = [IO.Path]::GetFullPath((Join-Path $workspace '.agent_tmp\xr-view-smoke')).TrimEnd('\') + '\'
+            $resolvedCloneBase = [IO.Path]::GetFullPath($cloneBase).TrimEnd('\') + '\'
+            if (-not $resolvedCloneBase.StartsWith($allowedTempRoot, [StringComparison]::OrdinalIgnoreCase)) {
+                throw "Refusing to remove a smoke clone outside its task temp root: $resolvedCloneBase"
+            }
+            $remainingProjectWorkers = @(Get-CimInstance Win32_Process | Where-Object {
+                -not [string]::IsNullOrEmpty($_.CommandLine) -and
+                $_.CommandLine.IndexOf($cloneRoot, [StringComparison]::OrdinalIgnoreCase) -ge 0
+            })
+            if ($remainingProjectWorkers.Count -gt 0) {
+                $cloneCleanupStatus = 'PRESERVED_PROJECT_WORKER_STILL_RUNNING'
+            }
+            else {
+                Remove-Item -LiteralPath $cloneBase -Recurse -Force
+                $cloneCleanupStatus = if (-not (Test-Path -LiteralPath $cloneBase)) { 'REMOVED' } else { 'REMOVE_NOT_VERIFIED' }
+            }
+        }
+        catch {
+            $cloneCleanupStatus = 'CLEANUP_FAILED'
+            $cloneCleanupError = $_.Exception.Message
+        }
+    }
+}
+$report | Add-Member -NotePropertyName workspaceCloneCleanup -NotePropertyValue $cloneCleanupStatus -Force
+$report | Add-Member -NotePropertyName workspaceCloneCleanupError -NotePropertyValue $cloneCleanupError -Force
+[IO.File]::WriteAllText($evidence, ($report | ConvertTo-Json -Depth 18), [Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText("$evidence.sha256", ((Get-FileHash -LiteralPath $evidence -Algorithm SHA256).Hash + "  " + [IO.Path]::GetFileName($evidence) + [Environment]::NewLine), [Text.UTF8Encoding]::new($false))
 if ($failure) { throw "Synthetic Unity XR view smoke failed; preserve outputs and inspect $evidence. $failure" }
+if ($cloneCleanupStatus -notin @('REMOVED', 'NOT_PRESENT')) {
+    throw "Synthetic Unity XR view passed, but workspace clone cleanup failed; inspect $cloneBase and $evidence. $cloneCleanupError"
+}
 Write-Output "Synthetic XR view regression passed: $player"
 Write-Output "Build GUID: $buildGuid"
 Write-Output "Evidence: $evidence"

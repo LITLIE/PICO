@@ -1,47 +1,49 @@
-# 咫尺江南 · Unity 与 PICO 实时双端自由场景编辑器
+# 咫尺江南 · 双端实时场景编辑器
 
-在 PC 上俯视搭建场景，另一位创作者在 PICO 沙盘中共同编辑，进入 1:1 视角检查尺度、通行和取景。PC 主持局域网房间，双方共享作品、物件占用、变换与撤销结果。首个模板是 12 m × 12 m 的江南庭院。
+版本 **1.0.16**（2026-12-16）。PC 端俯视搭建与 1:1 穿行，PICO 端佩戴沙盘与漫游，两端在局域网共同编辑同一份作品。支持 50 米开放街区、沿边铺地、路网与街坊、工坊互动和锦市灯会演示。
 
-**当前源码已加入自制模型导入与同步。** 仓库的 v11 安装包早于此功能，需先从当前源码重建并更新两端。之后可直接追加静态物件。操作见[导入指引](Documents/CustomModels.md)，后续玩法见[扩展计划](Documents/Next-Iteration-Plan.md)。
+## 当前交付物
 
-## 开始使用
+| 文件 | 用途 |
+| --- | --- |
+| [Jiangnan-Windows-1.0.16.zip](../../releases/download/v1.0.16/Jiangnan-Windows-1.0.16.zip) | PC 编辑器完整包，附六个自制模型、灯会存档、离线模型转换器 |
+| [Jiangnan-PICO-1.0.16-ARM64.apk](../../releases/download/v1.0.16/Jiangnan-PICO-1.0.16-ARM64.apk) | PICO 头显配套软件，versionCode 16 |
+| [Jiangnan-Unity-1.0.16.zip](../../releases/download/v1.0.16/Jiangnan-Unity-1.0.16.zip) | 同源源码工程、验证代码、原始 GLB 与转换器 |
+| 各阶段产物 G1–G3 | [Release v1.0.16](../../releases/tag/v1.0.16) 附件 |
 
-- Unity 版本：**2022.3.34f1c1**。在 Unity Hub 中打开 Project；园林场景为 Project/Assets/_Project/Scenes/M4-PicoGardenRoom.unity。
-- 依赖锁定文件：Project/Packages/manifest.json 和 packages-lock.json。
-- 当前源码散列：Project/SOURCE-SHA256SUMS.txt。
-- 构建与验证：Tools/、Validation/；脚本保留原 D:\VR_PICO 路径假设，其他位置使用前需调整守卫和工具路径。
-- 使用说明和开发状态：Documents/UserGuide.md、Progress.md、KnownIssues.md、Next-Iteration-Plan.md。
-- 资源来源、字体许可与 AI 使用披露：Documents/ 和 References/AssetLicenses/。
+本仓库 `Releases/Editor-1.0.16/` 保留交付目录中的文档、证据与可直接入库的产物；`Project/`、`Tools/`、`Validation/` 为同源源码工程。
 
-## 添加独立的自制物件
+## 快速开始
 
-1. 在 PC 端把每个模型和配套贴图放入 `Imports/` 下的独立目录，例如 `Imports/茶桌/茶桌.glb`。可用 GLB、glTF、FBX、OBJ、DAE、STL、PLY、3DS 的静态网格。
-2. 双击 `Import-Models.cmd`，或把模型拖到该脚本图标上。工具需要 Node.js 18+，首次联网获取解析器。输出为 `UserData/Models/*.pmodel`。
-3. PC 编辑器点“刷新模型库”及“预览放置”。主持时将向加入者共享整个已加载模型库。PICO 自动接收缺失物件，可在编辑页选择并放置。换机请一起保存 `UserData/Models` 与 `UserData/Works`。
+1. **PC**：完整解压 Windows 包到新的可写目录，双击 `Jiangnan.exe`。首次启动若出现 Windows 安全中心网络访问提示，请点「允许」。
+2. **看演示**：`作品 → 读取灯会存档 → 确认切换`，打开 `规划` 查看 26 块地、67 件物体与三件成品；点 `街面观察` 入场。
+3. **PICO**：安装 APK，佩戴启动。菜单按住标题栏移动，短按右手主键折叠/展开，长按召回。
+4. **双端联机**：PC 进「联机」页点「主持」（默认端口 `47777`）；PICO 在菜单第 3 页填写主持电脑的局域网 IPv4 和相同端口，点「加入PC」。开放世界先同步当前引用的模型，其余可在 `模型库 → 自制` 请求。共享作品由主持端保存。
+5. **单机灯会**：PICO 第 7 页可独立载入锦市灯会。
 
-## 替换内置园林物件的外观
+接口说明：PICO 端不提供主持；PICO 作为加入方承载当前房间的共享模型库（按块传输、SHA-256 校验）。PC 端「IP」输入框只用于 PC 反过来加入另一房间，主持时无需填写。
 
-以四柱亭 `builtin.yard.gazebo` 为例，目录规格为宽 2.4 m、高 2.8 m、深 2.4 m。
+## 自制模型
 
-1. 将 FBX、贴图和材质导入 `Project/Assets/Art/`。项目使用 Unity 内置渲染管线。用 `Standard` 或兼容的移动端材质配置 UV 贴图，检查所有子网格的材质槽。
-2. 将模型做成 [GardenPrefabs](Project/Assets/Resources/GardenPrefabs) 下的 `builtin_yard_gazebo.prefab`。也可直接放入已绑定材质的 `builtin_yard_gazebo.fbx`。同一路径只放一个模型。文件名优先按资产 ID 把点换成下划线，保留连字符，也兼容原始 ID。尺寸见 [GrayboxAssetSet.cs](Project/Assets/_Project/Runtime/Domain/GrayboxAssetSet.cs)。
-3. 模型保持 Y 轴朝上。加载器按全部可见部件的外包围盒等比适配、水平居中并落地。承托面、门洞和遮挡物须按目录比例建模。支持网格、静态姿态的蒙皮网格和 LODGroup。导入模型的碰撞、刚体模拟和动画会停用。附带脚本、灯光、相机，或网格、材质、着色器无效时，控制台会给出原因并回退到原有外观。
-4. 一起提交模型、贴图、材质和 `.meta`。PC 和 PICO 需用同一套资源重新构建。内置替换资源随各端安装包分发，房间同步该资产 ID 和场景改动。移除替换资源后重新加载，依次使用 `GardenModels` 烘焙网格和程序化配方。
+把 GLB 或带贴图的模型文件夹放进程序旁的 `Imports`，双击 `Import-Models.cmd`（需要 Node.js 18+），再回到模型库点「刷新」。每个模型约 64 MiB 解码 RGBA 贴图，头显端同时载入多件时需关注内存。详见 [Documents/CustomModels.md](Documents/CustomModels.md)。
 
-`Tools/Invoke-XrViewSmoke.ps1` 在隔离副本中生成双色 UV 与多材质样例，检查实际画面、预览颜色、碰撞隔离和缺失几何回退。目录模型审计同时检查透窗射线和三角形预算。
+## 目录
 
-当前共享资产目录版本为 `asset-library-4`，包含 23 个园林构件和一个通用货箱样例。参考庭院从早期 26 件增加到 42 件，遮挡任务样例使用 43 件，新增松、梅、荷花、太湖石、石灯笼、青釉花瓶和圆石桌茶具，增强漏窗菱花、石铺和水岸，并以 Unity 近景渲染审计主要模型。新建或迁移的工作空间两端使用相同资产目录和 M6 联机协议。
+- `Project/` — Unity 2022.3.34f1c1 工程（`Assets/_Project`、PICO Integration SDK 3.4.0 锁定依赖）。
+- `Releases/Editor-1.0.16/` — 1.0.16 交付：`Documents/`（使用说明、测试报告、人工验收表、已知问题）、`Evidence/`、`Screenshots/`、`Demo/`、`Stages/G1–G3/`、清单与校验脚本。
+- `Documents/`、`Tools/`、`Validation/` — 使用说明、构建与校验脚本、核心回归用例。
 
-新增几何由项目 C# 源码生成并由正式 Windows、Android 构建预先烘焙。24 个园林及通用资产的单体最坏三角形预算低于每件 3,334 个，`Invoke-XrViewSmoke.ps1` 保持每张证据 PNG 上限为 1,048,576 字节。当前桌面 Unity 合成回归不能代替 PICO 头显内的漫游舒适度和设备性能验证。
+## 构建与校验
 
-仓库还包含 `Project/Assets/Resources/GardenPrefabs/builtin_yard_bench.prefab` 的贴图接入样例。它使用 `Project/Assets/Art/GardenBench/` 中两张 CC0 diffuse 贴图，每张文件小于 1 MiB，正式交互仍由目录碰撞代理负责。
-
-## 版本边界
-
-**当前 Project 已在 v11 构建后更新，Releases/v11-NONFINAL 中 APK/Windows 包属于较早冻结源码。** 请从当前源码重新构建并重新记录输入及产物散列。首个 Git 提交保留了冻结 v11 的 Unity 输入，当前提交保留最新工作区源文件。
-
-项目负责人已验证局域网实时同步改动成功。v11 冻结记录里的真机交互、漫游、碰撞、WIM、舒适性、性能、离线使用和 Windows 人工操作仍有待验项。详见 [协作交接](Documents/v11-acceptance-handoff.md) 和 [候选说明](Releases/v11-NONFINAL/README.md)。
+- Unity 版本：**2022.3.34f1c1**。源码工程随 `Jiangnan-Unity-1.0.16.zip` 与 `Project/` 提供。
+- 依赖锁定：`Project/Packages/manifest.json` 与 `packages-lock.json`。
+- 构建入口：`Project/Assets/_Project/Editor/BuildAutomation.cs`。
+- 离线校验：`Verify-Release.ps1`（PowerShell 7）核对 `SHA256SUMS.txt` 与清单。
 
 ## 协作约定
 
-保留 Unity .meta 文件。个人签名密钥、许可证凭据、设备标识、用户数据、原始运行日志和 Unity Library 不进入公开提交。公开证据与文档已遮蔽设备序列号及个人用户目录，历史记录中的旧散列仅指原始本地文件。
+保留 Unity `.meta` 文件。个人签名密钥、许可证凭据、设备标识、用户数据、原始运行日志和 Unity `Library` 不进入公开提交。公开证据与文档已遮蔽设备序列号及个人用户目录。
+
+## 许可与来源
+
+资源来源、字体许可与 AI 使用披露见 `Documents/` 与 `References/AssetLicenses/`。六个示例模型的作者与再分发许可见 `Documents/GardenModelSources.csv`，第三方资产见 `Documents/ThirdPartyAssets.csv`。

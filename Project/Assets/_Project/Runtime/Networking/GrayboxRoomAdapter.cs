@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Net;
 using System.Threading;
@@ -9,10 +10,10 @@ using UnityEngine;
 
 namespace Jiangnan.Networking
 {
-    public sealed class GrayboxRoomAdapter : MonoBehaviour
+    public sealed partial class GrayboxRoomAdapter : MonoBehaviour
     {
         public const string CubeAssetId = "builtin.graybox.cube";
-        private const string ApplicationVersion = "m6-visit-1";
+        private const string ApplicationVersion = "editor-world-1";
         private const string CatalogVersion = EditorAssetLibrary.Version;
         private enum SessionMode { Offline, Host, Client, Disconnected }
         private readonly StopwatchClock clock = new StopwatchClock();
@@ -27,7 +28,8 @@ namespace Jiangnan.Networking
         private string clientId = "pc";
         private string remoteClientId;
         private string sessionId;
-        private string status = "Initializing";
+        private const string OfflineStatus = "单机编辑已就绪";
+        private string status = "正在初始化房间";
         private int ownerThreadId;
         private bool ready;
         private bool peerWelcomed;
@@ -42,6 +44,8 @@ namespace Jiangnan.Networking
         private RoomModelSync modelSync;
         private RoomWireMessage pendingWelcome;
         private double lastModelActivity;
+        private double joinStartedAt;
+        internal double LastJoinMilliseconds { get; private set; } = -1;
         public int ModelRevision { get; private set; }
         public string ModelStatus { get; private set; }
         public bool CanRefreshModels => CanControlWork && (peer == null || (peerWelcomed && modelSync != null && !modelSync.Busy));
@@ -89,26 +93,27 @@ namespace Jiangnan.Networking
             sessionId = authority.SessionId;
             mode = SessionMode.Offline;
             ready = true;
-            status = "Offline graybox";
+            status = OfflineStatus;
         }
 
         public void Host(int port = 47777)
         {
             EnsureOperation();
             if (mode == SessionMode.Client || mode == SessionMode.Disconnected)
-                throw new InvalidOperationException("Choose UseOfflineCopy before hosting a previously joined work.");
+                throw new InvalidOperationException("请先断开并保留离线副本，再主持这份作品。");
             CloseTransport();
             mode = SessionMode.Offline;
+            if (authority != null && authority.Snapshot().revision != snapshot.revision) Publish(authority.Snapshot());
             ready = true;
             if (port < 1 || port > 65535) throw new ArgumentOutOfRangeException(nameof(port));
             try { host = new FramedTcpHost(IPAddress.Any, port); }
-            catch (Exception exception) { status = "Could not host: " + exception.Message; throw; }
+            catch (Exception exception) { status = "主持失败，请核对端口。" + exception.Message; throw; }
             coordinator = CreateCoordinator();
-            host.RefusalMessage = JsonUtility.ToJson(new RoomWireMessage { kind = RoomMessageKind.Error, reason = "This room already has a VR participant." });
+            host.RefusalMessage = JsonUtility.ToJson(new RoomWireMessage { kind = RoomMessageKind.Error, reason = "房间已有一位参与者，请稍后重试。" });
             mode = SessionMode.Host;
             clientId = "pc";
             ready = true;
-            status = "Hosting on port " + host.Port;
+            status = "正在主持 · 端口 " + host.Port + " · 等待加入";
         }
 
         public void Join(string ipv4Address, int port = 47777)
@@ -116,14 +121,15 @@ namespace Jiangnan.Networking
             EnsureOperation();
             if (!IPAddress.TryParse(ipv4Address, out IPAddress address) ||
                 address.AddressFamily != System.Net.Sockets.AddressFamily.InterNetwork || port < 1 || port > 65535)
-                throw new ArgumentException("Enter a numeric IPv4 host address and a port between 1 and 65535.");
+                throw new ArgumentException("请填写主持电脑的 IPv4 地址和有效端口。");
             undoLedger.Clear();
             LastCommandResult = null;
             CloseTransport();
             mode = SessionMode.Client;
             clientId = "vr-" + Guid.NewGuid().ToString("N");
+            joinStartedAt = clock.Seconds;
             ready = false;
-            status = "Connecting";
+            status = "正在连接主持电脑…";
             connecting = Task.Run(() => FramedTcpPeer.Connect(ipv4Address, port));
         }
 
@@ -133,15 +139,68 @@ namespace Jiangnan.Networking
 
         public CommandResult Submit(EditCommandType type, string entityId, EntityTransform transform, string assetId = null)
         {
+            return SubmitEdit(type, entityId, transform, assetId, 0, 0, null);
+        }
+
+        public CommandResult ExtendTile(int x, int z) => SubmitEdit(EditCommandType.ExtendTile,
+            Guid.NewGuid().ToString("N"), null, null, x, z, null);
+
+        public CommandResult SetSky(string preset) => SubmitEdit(EditCommandType.SetSky,
+            Guid.NewGuid().ToString("N"), null, null, 0, 0, preset);
+
+        public CommandResult BuildPlan(StreetPlan plan) => SubmitEdit(EditCommandType.BuildPlan,
+            Guid.NewGuid().ToString("N"), null, null, 0, 0, null, plan);
+
+        public CommandResult Craft(SceneEntity station, CraftAction action, int value = 0, string text = null, PositionMeters point = default)
+        {
+            if (station?.craft == null) throw new InvalidOperationException("请先选择互动点。");
+            if (action == CraftAction.Skin && !string.IsNullOrEmpty(text) && !CanUseAsset(text))
+                throw new InvalidOperationException("请先在模型库的自制分类同步外观。");
+            return SubmitEdit(EditCommandType.Workshop, station.entityId, null, null, 0, 0, null,
+                craft: action, value: value, text: text, point: point, version: station.entityVersion);
+        }
+
+        public string Duplicate(SceneEntity source, EntityTransform pose)
+        {
+            if (source.craft == null) return Create(source.assetId, pose);
+            if (!string.IsNullOrEmpty(source.craft.owner)) throw new InvalidOperationException("请先暂停操作。");
+            SceneEntity copy = source.Clone();
+            copy.entityId = Guid.NewGuid().ToString("N");
+            copy.entityVersion = 0;
+            copy.groupId = null;
+            copy.transform = pose.Clone();
+            var plan = new StreetPlan();
+            plan.edits.Add(copy);
+            plan.copySources.Add(source.entityId);
+            CommandResult result = BuildPlan(plan);
+            if (result != null && !result.accepted) throw new InvalidOperationException(result.reason);
+            return copy.entityId;
+        }
+
+        private void CheckPlanModels(StreetPlan plan)
+        {
+            if (plan?.edits == null) return;
+            foreach (SceneEntity entity in plan.edits)
+                if (entity != null && (!CanUseAsset(entity.assetId) || !string.IsNullOrEmpty(entity.craft?.skin) && !CanUseAsset(entity.craft.skin)))
+                    throw new InvalidOperationException("沿街模型尚未在双方就绪，请先同步自制模型。");
+        }
+
+        private CommandResult SubmitEdit(EditCommandType type, string entityId, EntityTransform transform, string assetId,
+            int tileX, int tileZ, string sky, StreetPlan plan = null, CraftAction craft = default, int value = 0,
+            string text = null, PositionMeters point = default, int version = 0)
+        {
             EnsureOperation();
             RequireReady();
             if (type == EditCommandType.Create && !CanUseAsset(assetId)) throw new InvalidOperationException("该模型尚未在双方就绪。");
+            CheckPlanModels(plan);
             SceneEntity entity = FindEntity(entityId);
             EditCommand command = new EditCommand
             {
                 sessionId = sessionId, documentEpoch = snapshot.documentEpoch, clientId = clientId,
                 commandId = Guid.NewGuid().ToString("N"), type = type, entityId = entityId,
-                assetId = assetId, expectedEntityVersion = type == EditCommandType.Create ? 0 : entity == null ? -1 : entity.entityVersion,
+                assetId = assetId, tileX = tileX, tileZ = tileZ, sky = sky, plan = plan?.Clone(),
+                craftAction = craft, craftValue = value, craftText = text, craftPoint = point,
+                expectedEntityVersion = type == EditCommandType.SetTransform || type == EditCommandType.Delete ? entity?.entityVersion ?? -1 : version,
                 transform = transform == null ? null : transform.Clone()
             };
             RoomWireMessage envelope = Envelope(RoomMessageKind.CommitCommand, entityId);
@@ -173,11 +232,12 @@ namespace Jiangnan.Networking
             if (result.accepted && !result.isReplay)
             {
                 undoLedger.TrackCommitted(command.commandId, command.entityId, command.type);
+                SpaceDocument before = snapshot;
                 Publish(authority.Snapshot());
                 NotifyMessage(envelope);
                 if (mode == SessionMode.Host && (type == EditCommandType.SetTransform || type == EditCommandType.Delete))
                     SendLeaseState(entityId, clientId, RoomMessageKind.ReleaseEdit);
-                SendSnapshot(RoomMessageKind.StateChanged);
+                SendSnapshot(RoomMessageKind.StateChanged, before);
             }
             else
             {
@@ -205,14 +265,14 @@ namespace Jiangnan.Networking
                 if (result.accepted && !result.isReplay) undoLedger.PopLatest(target.CommandId);
                 if (result.accepted && !result.isReplay)
                 {
+                    SpaceDocument before = snapshot;
                     Publish(authority.Snapshot());
-                    if (mode == SessionMode.Host) SendSnapshot(RoomMessageKind.StateChanged);
+                    if (mode == SessionMode.Host) SendSnapshot(RoomMessageKind.StateChanged, before);
                 }
                 NotifyMessage(LastCommandResult);
                 return result.accepted ? null : result.reason;
             }
 
-            if (mode != SessionMode.Client) return "当前编辑模式不支持撤销。";
             int currentVersion = RoomUndoLedger.CurrentEntityVersion(snapshot, target.EntityId);
             EditCommand clientUndo = CreateUndoCommand(target.EntityId, currentVersion, target.CommandId);
             if (!undoLedger.BeginUndo(clientUndo.commandId, target.CommandId)) return "撤销请求已在等待确认，或最近操作已变化。";
@@ -273,6 +333,7 @@ namespace Jiangnan.Networking
         public void UpdateVisitorPose(bool active, PositionMeters floorPosition)
         {
             EnsureOperation();
+            if (active && VisitorSafety.ValidateFloorPosition(floorPosition, snapshot) == null) lastFocus = floorPosition;
             if (!ready) return;
             if (mode == SessionMode.Client)
             {
@@ -285,6 +346,12 @@ namespace Jiangnan.Networking
             }
             string error = authority.UpdateVisitorPose(sessionId, snapshot.documentEpoch, clientId, active, floorPosition);
             if (error != null) status = "Visitor update rejected: " + error;
+            if (snapshot.revision != authority.Revision)
+            {
+                SpaceDocument before = snapshot;
+                Publish(authority.Snapshot());
+                SendSnapshot(RoomMessageKind.StateChanged, before);
+            }
         }
 
         public string RequestChallenge(RoomChallengeObservation observation)
@@ -349,24 +416,10 @@ namespace Jiangnan.Networking
             WorkLoadResult result = store.Load(workId);
             if (!result.Succeeded) return result;
             foreach (SceneEntity entity in result.Document.entities)
-                if (!CanUseAsset(entity.assetId)) throw new InvalidOperationException("等待模型传输完成后再载入作品。");
+                if (!CanUseAsset(entity.assetId) && !(WorldMap.IsOpen(result.Document) && RuntimeModels.Has(entity.assetId)))
+                    throw new InvalidOperationException("等待模型传输完成后再载入作品。");
 
-            undoLedger.Clear();
-
-            if (mode == SessionMode.Host && coordinator != null)
-            {
-                RoomWireMessage replacement = coordinator.ReplaceDocument(result.Document);
-                Publish(replacement.snapshot);
-                undoLedger.Clear();
-                if (peer != null && peerWelcomed) Send(replacement);
-            }
-            else
-            {
-                authority.ReplaceDocument(result.Document);
-                Publish(authority.Snapshot());
-                undoLedger.Clear();
-            }
-
+            ReplaceWork(result.Document);
             return result;
         }
 
@@ -375,45 +428,37 @@ namespace Jiangnan.Networking
             EnsureOperation();
             RequireReady();
             if (mode == SessionMode.Client) throw new InvalidOperationException("Only the PC room host can reset the shared work.");
-            SpaceDocument empty = new SpaceDocument
+            SpaceDocument empty = snapshot.Clone();
+            empty.entities.Clear();
+            if (WorldMap.IsOpen(empty))
             {
-                schemaVersion = 1,
-                documentId = snapshot.documentId,
-                documentEpoch = snapshot.documentEpoch,
-                revision = snapshot.revision,
-                templateId = snapshot.templateId,
-                templateVersion = snapshot.templateVersion,
-                environmentPreset = snapshot.environmentPreset,
-                entities = new System.Collections.Generic.List<SceneEntity>()
-            };
-            undoLedger.Clear();
-            if (mode == SessionMode.Host && coordinator != null)
-            {
-                RoomWireMessage replacement = coordinator.ReplaceDocument(empty);
-                Publish(replacement.snapshot);
-                undoLedger.Clear();
-                if (peer != null && peerWelcomed) Send(replacement);
+                foreach (WorldTile tile in empty.tiles)
+                {
+                    tile.revision = 0;
+                    tile.contentHash = null;
+                    tile.objectCount = 0;
+                }
             }
-            else
-            {
-                authority.ReplaceDocument(empty);
-                Publish(authority.Snapshot());
-                undoLedger.Clear();
-            }
+            ReplaceWork(empty);
         }
 
-        public void LoadCourtyardReference(bool includeOccludingRock)
+        public void LoadCourtyardReference(bool includeOccludingRock) => ReplaceWork(JiangnanCourtyardTemplate.CreateReference(includeOccludingRock));
+
+        public void CreateOpenWorld(bool copyCurrent) => ReplaceWork(WorldMap.Create(copyCurrent ? snapshot : null));
+        public void CreateStreet(bool modern) => ReplaceWork(StreetKit.Template(modern));
+        public void CreateExhibition() => ReplaceWork(StreetKit.Exhibition());
+
+        private void ReplaceWork(SpaceDocument replacement)
         {
             EnsureOperation();
             RequireReady();
             if (mode == SessionMode.Client) throw new InvalidOperationException("Only the PC host can replace the shared garden template.");
-            SpaceDocument replacement = JiangnanCourtyardTemplate.CreateReference(includeOccludingRock);
             undoLedger.Clear();
             if (mode == SessionMode.Host && coordinator != null)
             {
                 RoomWireMessage message = coordinator.ReplaceDocument(replacement);
                 Publish(message.snapshot);
-                if (peer != null && peerWelcomed) Send(message);
+                if (peer != null && peerWelcomed) SendState(message, null);
             }
             else
             {
@@ -430,7 +475,8 @@ namespace Jiangnan.Networking
             CloseTransport();
             mode = wasClient ? SessionMode.Disconnected : SessionMode.Offline;
             ready = !wasClient;
-            status = wasClient ? "Disconnected. Rejoin or explicitly use an offline copy." : "Offline graybox";
+            if (ready) Publish(authority.Snapshot());
+            status = wasClient ? "已断开连接，请重新加入或保留离线副本。" : OfflineStatus;
         }
 
         public void UseOfflineCopy()
@@ -446,16 +492,17 @@ namespace Jiangnan.Networking
             clientId = "pc";
             mode = SessionMode.Offline;
             ready = true;
-            status = "Independent offline copy; not merged into the former room";
+            status = "正在编辑独立副本，修改仅保存在本机。";
             Publish(authority.Snapshot());
         }
 
         private void Update()
         {
+            RuntimeModels.ReleaseUnused();
             try
             {
                 CompleteConnection();
-                if (host != null && host.IsClosed) { string reason = host.LastError ?? "The host listener stopped."; StopSession(); status = reason; return; }
+                if (host != null && host.IsClosed) { string reason = host.LastError ?? "房间已关闭。"; StopSession(); status = reason; return; }
                 if (host != null && peer == null && host.TryTakeAcceptedPeer(out FramedTcpPeer accepted))
                 { peer = accepted; peerAcceptedAt = clock.Seconds; peerWelcomed = false; }
                 int handled = 0;
@@ -465,6 +512,8 @@ namespace Jiangnan.Networking
                     RoomWireMessage message = JsonUtility.FromJson<RoomWireMessage>(json);
                     if (message == null) throw new InvalidOperationException("The room sent an empty message.");
                     if (RoomModelSync.IsModelMessage(message.kind)) HandleModelMessage(message);
+                    else if (message.kind >= RoomMessageKind.WorldIndex && message.kind <= RoomMessageKind.ModelLibraryRequest)
+                        HandleWorldMessage(message);
                     else if (mode == SessionMode.Host) HandleHost(message);
                     else HandleClient(message);
                 }
@@ -476,8 +525,9 @@ namespace Jiangnan.Networking
                 }
                 if (modelSync != null && modelSync.Busy && clock.Seconds - lastModelActivity > 20d)
                 { peer.Close("模型传输超时，请重新加入。"); return; }
-                if (peer != null && !peerWelcomed && !(modelSync?.Busy ?? false) && clock.Seconds - peerAcceptedAt > 5d)
-                { peer.Close("The room handshake timed out."); return; }
+                if (peer != null && (!peerWelcomed || worldSender != null || worldReceiver != null) && !(modelSync?.Busy ?? false) &&
+                    clock.Seconds - peerAcceptedAt > (worldSender != null || worldReceiver != null ? 20d : 5d))
+                { peer.Close("连接或同步超时，请重新加入。"); return; }
                 if (peerWelcomed && clock.Seconds >= nextHeartbeat)
                 {
                     nextHeartbeat = clock.Seconds + 1d;
@@ -500,7 +550,7 @@ namespace Jiangnan.Networking
             }
             catch (Exception exception)
             {
-                string reason = "Room error: " + exception.Message;
+                string reason = (mode == SessionMode.Client && !peerWelcomed ? "加入失败，请核对地址、端口和两端版本。" : "房间出错。") + exception.Message;
                 if (mode == SessionMode.Host) { peer?.Close(reason); HandlePeerClosed(); }
                 else { undoLedger.Clear(); LastCommandResult = null; CloseTransport(); mode = SessionMode.Disconnected; ready = false; }
                 status = reason;
@@ -517,11 +567,12 @@ namespace Jiangnan.Networking
             RoomWireMessage hello = Envelope(RoomMessageKind.Hello, null);
             hello.sessionId = null;
             hello.modelProtocol = RoomModelSync.Protocol;
+            hello.worldProtocol = RoomWorldSync.Protocol;
             hello.documentEpoch = null;
             hello.templateId = snapshot.templateId;
             hello.templateVersion = snapshot.templateVersion;
             Send(hello);
-            status = "Checking room and receiving snapshot";
+            status = "正在核对房间并接收作品…";
         }
 
         private void HandleHost(RoomWireMessage message)
@@ -531,9 +582,9 @@ namespace Jiangnan.Networking
                 if (pendingWelcome != null) throw new InvalidOperationException("模型就绪后才能提交编辑。");
                 RoomJoinResult joined = coordinator.TryJoin(message);
                 if (joined.Accepted) remoteClientId = message.clientId;
-                if (!joined.Accepted || (RuntimeModels.Count > 0 && message.modelProtocol != RoomModelSync.Protocol))
+                if (!joined.Accepted || message.worldProtocol != RoomWorldSync.Protocol || message.modelProtocol != RoomModelSync.Protocol)
                 {
-                    string rejection = joined.Accepted ? "该房间含自定义模型，请在两端安装支持模型同步的版本。" : joined.Reason;
+                    string rejection = joined.Accepted ? "请在两端使用支持分区和模型同步的相同版本。" : joined.Reason;
                     Send(new RoomWireMessage { kind = RoomMessageKind.Error, sessionId = sessionId,
                         documentEpoch = snapshot.documentEpoch, clientId = "pc", sourceClientId = message.clientId,
                         applicationVersion = ApplicationVersion, catalogVersion = CatalogVersion, reason = rejection });
@@ -546,7 +597,7 @@ namespace Jiangnan.Networking
                 if (message.modelProtocol == RoomModelSync.Protocol)
                 {
                     modelSync = new RoomModelSync(sessionId, "pc", RuntimeModels.GetBytes, null);
-                    OfferModels();
+                    if (!WorldMap.IsOpen(snapshot)) OfferModels();
                 }
                 if (modelSync == null || !modelSync.Busy) WelcomePeer();
                 return;
@@ -554,7 +605,9 @@ namespace Jiangnan.Networking
             if (message.clientId != remoteClientId) throw new InvalidOperationException("The transport participant identity changed.");
             if (message.command?.type == EditCommandType.Create && !CanUseAsset(message.command.assetId))
                 throw new InvalidOperationException("不能创建尚未同步的模型。");
-            System.Collections.Generic.IReadOnlyList<RoomWireMessage> responses = coordinator.HandleRemote(message);
+            if (message.command?.type == EditCommandType.BuildPlan) CheckPlanModels(message.command.plan);
+            SpaceDocument before = snapshot;
+            IReadOnlyList<RoomWireMessage> responses = coordinator.HandleRemote(message);
             foreach (RoomWireMessage response in responses)
             {
                 if (response.kind == RoomMessageKind.StateChanged && response.snapshot != null) Publish(response.snapshot);
@@ -566,16 +619,17 @@ namespace Jiangnan.Networking
                 outgoing.clientId = "pc";
                 outgoing.applicationVersion = ApplicationVersion;
                 outgoing.catalogVersion = CatalogVersion;
-                Send(outgoing);
+                if (outgoing.kind == RoomMessageKind.StateChanged) SendState(outgoing, before);
+                else Send(outgoing);
             }
         }
 
-        private void OfferModels()
+        private void OfferModels(IEnumerable<string> ids = null)
         {
-            RoomWireMessage offer = modelSync.Offer(RuntimeModels.Ids);
+            RoomWireMessage offer = modelSync.Offer(ids ?? RuntimeModels.Ids);
             if (offer == null) return;
             lastModelActivity = clock.Seconds;
-            status = "正在同步自定义模型";
+            status = "正在同步自制模型…";
             Send(offer);
         }
 
@@ -590,8 +644,9 @@ namespace Jiangnan.Networking
             if (response != null) Send(response);
             if (previousCount != modelSync.SharedCount) ModelRevision++;
             lastModelActivity = peerAcceptedAt = clock.Seconds;
-            status = modelSync.Busy ? "正在同步自定义模型" : $"已同步 {modelSync.SharedCount} 件模型";
+            status = modelSync.Busy ? "正在同步自制模型…" : $"已同步 {modelSync.SharedCount} 件自制模型";
             if (hostSide && pendingWelcome != null && !modelSync.Busy) WelcomePeer();
+            if (hostSide && !modelSync.Busy) ResumeWorldTransfer();
         }
 
         private RoomModelSync CreateReceiver(string roomId) => new RoomModelSync(roomId, clientId,
@@ -606,14 +661,15 @@ namespace Jiangnan.Networking
             pendingWelcome.templateId = snapshot.templateId;
             pendingWelcome.templateVersion = snapshot.templateVersion;
             pendingWelcome.modelProtocol = modelSync == null ? 0 : RoomModelSync.Protocol;
-            Send(pendingWelcome);
+            SendState(pendingWelcome, null);
             pendingWelcome = null;
             peerWelcomed = true;
-            status = "PC host and one remote ready";
+            status = "参与者已加入，房间就绪。";
         }
 
         private void HandleClient(RoomWireMessage message)
         {
+            if (worldReceiver != null && !peerWelcomed && message.kind != RoomMessageKind.Error) return;
             if (!peerWelcomed)
             {
                 if (message.kind == RoomMessageKind.Error) throw new InvalidOperationException(message.reason);
@@ -630,7 +686,8 @@ namespace Jiangnan.Networking
                 ready = true;
                 ModelRevision++;
                 Publish(message.snapshot);
-                status = "Joined PC authority";
+                LastJoinMilliseconds = (clock.Seconds - joinStartedAt) * 1000;
+                status = "已加入主持电脑的房间。";
                 NotifyMessage(message);
                 return;
             }
@@ -644,6 +701,9 @@ namespace Jiangnan.Networking
             }
             if (message.kind == RoomMessageKind.WorkReplaced)
             {
+                worldReceiver = null;
+                awaitingRepair = false;
+                ready = true;
                 ValidateSnapshotMessage(message);
                 if (message.documentEpoch == snapshot.documentEpoch) throw new InvalidOperationException("Replacement must start a new epoch.");
                 undoLedger.Clear();
@@ -718,13 +778,13 @@ namespace Jiangnan.Networking
             return message.commandId;
         }
 
-        private void SendSnapshot(RoomMessageKind kind)
+        private void SendSnapshot(RoomMessageKind kind, SpaceDocument before)
         {
             if (peer == null || !peerWelcomed) return;
             RoomWireMessage message = Envelope(kind, null);
             message.snapshot = snapshot.Clone();
             message.revision = snapshot.revision;
-            try { Send(message); }
+            try { SendState(message, before); }
             catch (InvalidOperationException exception) { status = "The edit committed locally; remote resynchronization is required: " + exception.Message; }
         }
 
@@ -757,7 +817,7 @@ namespace Jiangnan.Networking
         {
             return new RoomWireMessage
             {
-                kind = kind, applicationVersion = ApplicationVersion, catalogVersion = CatalogVersion,
+                kind = kind, applicationVersion = ApplicationVersion, catalogVersion = CatalogVersion, worldProtocol = RoomWorldSync.Protocol,
                 sessionId = sessionId, documentEpoch = snapshot.documentEpoch, clientId = clientId,
                 commandId = Guid.NewGuid().ToString("N"), entityId = entityId,
                 templateId = snapshot.templateId, templateVersion = snapshot.templateVersion, revision = snapshot.revision
@@ -809,7 +869,8 @@ namespace Jiangnan.Networking
                     (message.templateId != incoming.templateId || message.templateVersion != incoming.templateVersion)) || incoming.entities == null)
                 throw new InvalidOperationException("The received snapshot metadata is invalid or incompatible.");
             foreach (SceneEntity entity in incoming.entities)
-                if (entity == null || !CanUseAsset(entity.assetId) || entity.entityVersion < 1 || entity.transform == null ||
+                if (entity == null || !CanUseAsset(entity.assetId) || !string.IsNullOrEmpty(entity.craft?.skin) && !CanUseAsset(entity.craft.skin) ||
+                    entity.entityVersion < 1 || entity.transform == null ||
                     entity.transform.yawDegrees < 0f || entity.transform.yawDegrees >= 360f)
                     throw new InvalidOperationException("The snapshot contains an invalid version or noncanonical transform.");
             NewAuthority().ReplaceDocument(incoming);
@@ -819,16 +880,25 @@ namespace Jiangnan.Networking
         {
             if (peer == null) return;
             ResetModelSync();
-            string reason = peer.CloseReason ?? "The peer disconnected.";
+            string reason = peer.CloseReason ?? "对方已断开连接。";
+            if (reason == "The remote participant closed the connection.") reason = "对方已退出房间。";
             if (mode == SessionMode.Host)
             {
                 if (remoteClientId != null) coordinator.Disconnect(remoteClientId);
                 peer.Dispose(); peer = null; peerWelcomed = false; remoteClientId = null; rejectingPeer = false;
                 host.ReleaseClosedPeer();
                 Publish(authority.Snapshot());
-                status = "Host active; " + reason;
+                status = "主持中，等待重新加入。" + reason;
             }
-            else { undoLedger.Clear(); LastCommandResult = null; CloseTransport(); mode = SessionMode.Disconnected; ready = false; status = reason + " Rejoin or use an offline copy."; }
+            else
+            {
+                undoLedger.Clear();
+                LastCommandResult = null;
+                CloseTransport();
+                mode = SessionMode.Disconnected;
+                ready = false;
+                status = "连接已断开，可重连或保留离线副本。" + reason;
+            }
         }
 
         private void CloseTransport()
@@ -886,11 +956,17 @@ namespace Jiangnan.Networking
         private void Publish(SpaceDocument value)
         {
             if (snapshot != null && snapshot.documentEpoch != value.documentEpoch) ClearChallengeRequest();
+            streamingPreview = null;
             snapshot = value.Clone();
-            if (SnapshotChanged == null) return;
+            NotifyViews(SnapshotChanged, snapshot);
+        }
+
+        private void NotifyViews(Action<SpaceDocument> subscribers, SpaceDocument value)
+        {
+            if (subscribers == null) return;
             notifying = true;
-            try { foreach (Action<SpaceDocument> subscriber in SnapshotChanged.GetInvocationList())
-                try { subscriber(snapshot.Clone()); } catch (Exception exception) { status = "View notification failed: " + exception.Message; } }
+            try { foreach (Action<SpaceDocument> subscriber in subscribers.GetInvocationList())
+                try { subscriber(value.Clone()); } catch (Exception exception) { status = "View notification failed: " + exception.Message; } }
             finally { notifying = false; }
         }
 
@@ -911,11 +987,13 @@ namespace Jiangnan.Networking
         private static bool IsKnownTemplate(string templateId, int templateVersion)
         {
             return templateId == "graybox" && templateVersion == 1 ||
+                templateId == WorldMap.Template && templateVersion == 1 ||
                 templateId == JiangnanCourtyardTemplate.TemplateId && templateVersion == JiangnanCourtyardTemplate.TemplateVersion;
         }
         private void OnApplicationQuit() { CloseTransport(); }
         private void ResetModelSync()
         {
+            ClearWorldTransfer();
             pendingWelcome = null;
             modelSync = null;
             ModelRevision++;

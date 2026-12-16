@@ -1,0 +1,63 @@
+{
+    "schemaVersion": 1,
+    "documentId": "",
+    "documentEpoch": "",
+    "revision": 0,
+    "templateId": "world.tile",
+    "templateVersion": 1,
+    "environmentPreset": "neutral",
+    "tiles": [
+        {
+            "x": -1,
+            "z": 1,
+            "revision": 0,
+            "contentHash": "",
+            "objectCount": 0
+        }
+    ],
+    "entities": [
+        {
+            "entityId": "eac6e462e2d346cdb0d81eee5fc91349",
+            "assetId": "street.changan.shop",
+            "entityVersion": 1,
+            "groupId": "",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": 2.0,
+                    "y": 0.0,
+                    "z": -3.0
+                },
+                "yawDegrees": 270.0,
+                "uniformScale": 1.0,
+                "roadLength": 0.0
+            }
+        }
+    ]
+}

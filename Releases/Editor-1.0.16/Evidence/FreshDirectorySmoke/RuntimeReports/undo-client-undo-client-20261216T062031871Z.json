@@ -1,0 +1,122 @@
+{
+    "role": "undo-client",
+    "buildGuid": "4a1f148405a94de79f7a7be71a875b25",
+    "unity": "2022.3.34f1c1",
+    "startedUtc": "2026-12-16T06:20:26.5518464Z",
+    "finishedUtc": "2026-12-16T06:20:31.8695664Z",
+    "evidenceKind": "Two actual Windows Players over loopback TCP; not PICO, LAN, OS input, or performance verification",
+    "status": "PASSED",
+    "error": "",
+    "finalState": {
+        "schemaVersion": 1,
+        "documentId": "1ec47fdd22de4c60851016df717b1d9a",
+        "documentEpoch": "1b85cc133c8d438ab7ea881b42867d9f",
+        "revision": 3,
+        "templateId": "graybox",
+        "templateVersion": 1,
+        "environmentPreset": "neutral",
+        "tiles": [],
+        "entities": [
+            {
+                "entityId": "484f60569ac949b88b32abbcd4186824",
+                "assetId": "builtin.graybox.cube",
+                "entityVersion": 2,
+                "groupId": "",
+                "craft": {
+                    "kind": 0,
+                    "owner": "",
+                    "skin": "",
+                    "prompt": "",
+                    "pattern": 0,
+                    "color": 0,
+                    "section": 0,
+                    "rotation": 0,
+                    "tempo": 0,
+                    "route": 0,
+                    "order": 0,
+                    "range": 0,
+                    "theme": 0,
+                    "trace": "",
+                    "contour": "",
+                    "done": false,
+                    "hint": false,
+                    "autoStart": false,
+                    "glide": false,
+                    "hasDisplay": false,
+                    "display": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
+                },
+                "transform": {
+                    "positionMeters": {
+                        "x": -1.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "yawDegrees": 15.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "3e4adc02df4042afa839ae3bf009edc8",
+                "assetId": "builtin.yard.rock-b",
+                "entityVersion": 1,
+                "groupId": "",
+                "craft": {
+                    "kind": 0,
+                    "owner": "",
+                    "skin": "",
+                    "prompt": "",
+                    "pattern": 0,
+                    "color": 0,
+                    "section": 0,
+                    "rotation": 0,
+                    "tempo": 0,
+                    "route": 0,
+                    "order": 0,
+                    "range": 0,
+                    "theme": 0,
+                    "trace": "",
+                    "contour": "",
+                    "done": false,
+                    "hint": false,
+                    "autoStart": false,
+                    "glide": false,
+                    "hasDisplay": false,
+                    "display": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    }
+                },
+                "transform": {
+                    "positionMeters": {
+                        "x": 1.0,
+                        "y": 0.0,
+                        "z": 1.0
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            }
+        ]
+    },
+    "checks": [
+        "real loopback handshake starts with the same one-cube revision-zero snapshot",
+        "client lease renewals retain the participant identity over the room protocol",
+        "remote create and two leased transforms receive authoritative acknowledgements",
+        "the PC client toolbar and Ctrl+Z handler undo two edits and block duplicate pending requests",
+        "remote delete undo sends expected version zero and restores the same ID at version six",
+        "client receives PC ownership and a competing acquire refusal names the owner",
+        "PC lease acquire and formal-edit release are broadcast to the connected participant",
+        "host later edit prevents remote undo; refusal preserves revision and local target",
+        "WorkReplaced changes epoch and clears confirmed undo targets and last acknowledgement",
+        "disconnected desktop undo is disabled and preserves the confirmed work",
+        "disconnect and fresh join preserve the work but clear previous participant undo targets",
+        "post-rejoin two-way commits converge to the deterministic revision-three final snapshot"
+    ]
+}

@@ -1,0 +1,364 @@
+{
+    "schemaVersion": 1,
+    "documentId": "",
+    "documentEpoch": "",
+    "revision": 0,
+    "templateId": "world.tile",
+    "templateVersion": 1,
+    "environmentPreset": "neutral",
+    "tiles": [
+        {
+            "x": 0,
+            "z": 2,
+            "revision": 0,
+            "contentHash": "",
+            "objectCount": 0
+        }
+    ],
+    "entities": [
+        {
+            "entityId": "e7fbf77b0e624896b977c2acc4340d90",
+            "assetId": "street.paving.stone",
+            "entityVersion": 1,
+            "groupId": "0c5d0c7bb646408f936c99daee3f602b",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -0.9166660308837891
+                },
+                "yawDegrees": 0.0,
+                "uniformScale": 1.25,
+                "roadLength": 7.833333492279053
+            }
+        },
+        {
+            "entityId": "c9fd49a733b14244a1df23547ec29f1a",
+            "assetId": "street.paving.plaza",
+            "entityVersion": 1,
+            "groupId": "",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -5.0
+                },
+                "yawDegrees": 0.0,
+                "uniformScale": 1.0,
+                "roadLength": 0.0
+            }
+        },
+        {
+            "entityId": "dfdf960b0de24baf9631977ba1b2ae6c",
+            "assetId": "builtin.yard.far-tower",
+            "entityVersion": 1,
+            "groupId": "",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 2.0
+                },
+                "yawDegrees": 0.0,
+                "uniformScale": 1.100000023841858,
+                "roadLength": 0.0
+            }
+        },
+        {
+            "entityId": "bc3bc60e75fd48238e74fc46036f0a2c",
+            "assetId": "street.changan.stall",
+            "entityVersion": 1,
+            "groupId": "",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": -4.0,
+                    "y": 0.0,
+                    "z": -3.0
+                },
+                "yawDegrees": 270.0,
+                "uniformScale": 1.0,
+                "roadLength": 0.0
+            }
+        },
+        {
+            "entityId": "b2bafbf77eef4f638b5256f79f3cd933",
+            "assetId": "street.changan.lantern",
+            "entityVersion": 1,
+            "groupId": "",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": -3.0999999046325685,
+                    "y": 0.0,
+                    "z": -3.0
+                },
+                "yawDegrees": 270.0,
+                "uniformScale": 1.0,
+                "roadLength": 0.0
+            }
+        },
+        {
+            "entityId": "c314548d880e49859717002b5c3edc32",
+            "assetId": "street.changan.stall",
+            "entityVersion": 1,
+            "groupId": "",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": 4.0,
+                    "y": 0.0,
+                    "z": -3.0
+                },
+                "yawDegrees": 90.0,
+                "uniformScale": 1.0,
+                "roadLength": 0.0
+            }
+        },
+        {
+            "entityId": "9955a1fd50cd4250a9adfae9a91c08fa",
+            "assetId": "street.changan.lantern",
+            "entityVersion": 1,
+            "groupId": "",
+            "craft": {
+                "kind": 0,
+                "owner": "",
+                "skin": "",
+                "prompt": "",
+                "pattern": 0,
+                "color": 0,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 0,
+                "theme": 0,
+                "trace": "",
+                "contour": "",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": 3.0999999046325685,
+                    "y": 0.0,
+                    "z": -3.0
+                },
+                "yawDegrees": 90.0,
+                "uniformScale": 1.0,
+                "roadLength": 0.0
+            }
+        },
+        {
+            "entityId": "a4f00dfddf66414c97e05179452d5ef6",
+            "assetId": "craft.festival.drum",
+            "entityVersion": 1,
+            "groupId": "",
+            "craft": {
+                "kind": 3,
+                "owner": "",
+                "skin": "",
+                "prompt": "草原节庆 · 观巡游，听鼓辨认旗纹",
+                "pattern": 0,
+                "color": 2,
+                "section": 0,
+                "rotation": 0,
+                "tempo": 0,
+                "route": 0,
+                "order": 0,
+                "range": 3,
+                "theme": 0,
+                "trace": "",
+                "contour": "35664334",
+                "done": false,
+                "hint": false,
+                "autoStart": false,
+                "glide": false,
+                "hasDisplay": false,
+                "display": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                }
+            },
+            "transform": {
+                "positionMeters": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": -3.0
+                },
+                "yawDegrees": 0.0,
+                "uniformScale": 1.0,
+                "roadLength": 0.0
+            }
+        }
+    ]
+}

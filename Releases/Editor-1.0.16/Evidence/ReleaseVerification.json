@@ -1,0 +1,46 @@
+{
+  "status": "PASSED",
+  "capturedUtc": "2026-12-16T07:12:44.2898614Z",
+  "checksumFilesVerified": 277,
+  "artifacts": 12,
+  "stages": [
+    {
+      "stage": "G1",
+      "windowsBuildGuid": "d3116ef9f2f043338b0bc39b7a400275",
+      "androidBuildGuid": "d22327ed546743f6ad07807d90a61409",
+      "androidVersionCode": 13,
+      "projectFilesCompared": 226,
+      "windowsZipFilesCompared": 178,
+      "playerProcessesPassed": 7
+    },
+    {
+      "stage": "G2",
+      "windowsBuildGuid": "8f03eeb851e54e34ac5fa697419a1229",
+      "androidBuildGuid": "42d75be995314e59b36b8adc1326d30f",
+      "androidVersionCode": 14,
+      "projectFilesCompared": 240,
+      "windowsZipFilesCompared": 181,
+      "playerProcessesPassed": 7
+    },
+    {
+      "stage": "G3",
+      "windowsBuildGuid": "220340256e204b348960ef9bb5a20a3d",
+      "androidBuildGuid": "ba2a302284b248d9a75ac250e5fd5576",
+      "androidVersionCode": 15,
+      "projectFilesCompared": 250,
+      "windowsZipFilesCompared": 186,
+      "playerProcessesPassed": 7
+    },
+    {
+      "stage": "G4",
+      "windowsBuildGuid": "4a1f148405a94de79f7a7be71a875b25",
+      "androidBuildGuid": "104f4e3daac54d649e5ffb17d8d53f94",
+      "androidVersionCode": 16,
+      "projectFilesCompared": 260,
+      "windowsZipFilesCompared": 220,
+      "playerProcessesPassed": 7
+    }
+  ],
+  "scope": "Offline release hashes, archive contents and recorded software evidence",
+  "physicalAcceptance": "用户按随包验收表执行"
+}

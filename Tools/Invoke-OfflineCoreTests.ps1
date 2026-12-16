@@ -12,10 +12,18 @@ $compilerRoot = 'D:\unity\2022.3.34f1c1\Editor\Data\DotNetSdkRoslyn'
 $referencePath = 'D:\unity\2022.3.34f1c1\Editor\Data\NetStandard\ref\2.1.0\netstandard.dll'
 $sourcePaths = @(
     'Project\Assets\_Project\Runtime\Domain\SpaceDocument.cs',
+    'Project\Assets\_Project\Runtime\Domain\WorldMap.cs',
+    'Project\Assets\_Project\Runtime\Domain\StreetKit.cs',
+    'Project\Assets\_Project\Runtime\Domain\StreetPlan.cs',
+    'Project\Assets\_Project\Runtime\Domain\Workshop.cs',
+    'Project\Assets\_Project\Runtime\Domain\SpaceAuthority.Workshop.cs',
+    'Project\Assets\_Project\Runtime\Domain\SpaceAuthority.Plan.cs',
     'Project\Assets\_Project\Runtime\Domain\GardenSpaceMapper.cs',
     'Project\Assets\_Project\Runtime\Domain\ThroughWindowChallenge.cs',
     'Project\Assets\_Project\Runtime\Domain\JiangnanCourtyardTemplate.cs',
     'Project\Assets\_Project\Runtime\Domain\EditorAssetLibrary.cs',
+    'Project\Assets\_Project\Runtime\Domain\EditorAssetLibraryFilter.cs',
+    'Project\Assets\_Project\Runtime\Domain\EditorMenu.cs',
     'Project\Assets\_Project\Runtime\Domain\StaticModel.cs',
     'Project\Assets\_Project\Runtime\Domain\AssetCatalog.cs',
     'Project\Assets\_Project\Runtime\Domain\VisitorSafety.cs',
@@ -26,6 +34,7 @@ $sourcePaths = @(
     'Project\Assets\_Project\Runtime\Networking\MessageFrameCodec.cs',
     'Project\Assets\_Project\Runtime\Networking\RoomWireMessage.cs',
     'Project\Assets\_Project\Runtime\Networking\RoomModelSync.cs',
+    'Project\Assets\_Project\Runtime\Networking\RoomWorldSync.cs',
     'Project\Assets\_Project\Runtime\Networking\RoomUndoLedger.cs',
     'Project\Assets\_Project\Runtime\Networking\RoomProtocolCoordinator.cs',
     'Project\Assets\_Project\Runtime\Persistence\WorkStore.cs',
@@ -38,6 +47,9 @@ $sourcePaths = @(
     'Validation\RejectedEditLeaseTests.cs',
     'Validation\RoomCoordinatorTests.cs',
     'Validation\WorkStoreTests.cs',
+    'Validation\WorldMapTests.cs',
+    'Validation\StreetPlanTests.cs',
+    'Validation\WorkshopTests.cs',
     'Validation\WorkRootResolverTests.cs',
     'Validation\TcpTransportTests.cs',
     'Validation\RoomUndoLedgerTests.cs',
@@ -46,6 +58,7 @@ $sourcePaths = @(
     'Validation\ThroughWindowChallengeTests.cs',
     'Validation\JiangnanCourtyardTemplateTests.cs',
     'Validation\EditorAssetLibraryTests.cs',
+    'Validation\EditorMenuTests.cs',
     'Validation\StaticModelTests.cs'
 )
 

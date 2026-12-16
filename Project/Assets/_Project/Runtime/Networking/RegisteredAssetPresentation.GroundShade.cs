@@ -9,12 +9,17 @@ namespace Jiangnan.Networking
         private const float CourtyardSpan = 12f;
         private Texture2D groundShade;
         private byte[] shadePixels;
+        private float shadeSpan;
+        private Vector2 shadeCenter;
 
         // A single yard-local mask follows committed edits, including undo and remote snapshots.
         // No per-eye shadow pass, additional renderers or colliders are required.
-        public void UpdateGroundShade(Material ground, SpaceDocument document)
+        public void UpdateGroundShade(Material ground, SpaceDocument document, Vector2 focus = default, float worldSpan = 50f)
         {
             if (ground == null || !ground.HasProperty("_GardenShade")) return;
+            shadeSpan = WorldMap.IsOpen(document) ? worldSpan : CourtyardSpan;
+            shadeCenter = WorldMap.IsOpen(document) ? focus : Vector2.zero;
+            ground.SetVector("_ShadeWindow", new Vector4(shadeCenter.x, shadeCenter.y, shadeSpan, 0));
             if (groundShade == null)
             {
                 groundShade = new Texture2D(ShadeResolution, ShadeResolution, TextureFormat.Alpha8, true, true)
@@ -66,8 +71,9 @@ namespace Jiangnan.Networking
         private void StampShade(Vector2 center, float angle, float halfWidth, float halfDepth, float opacity,
             float falloff, bool rectangular = false)
         {
-            const float pitch = CourtyardSpan / ShadeResolution;
-            const float half = CourtyardSpan * 0.5f;
+            float pitch = shadeSpan / ShadeResolution;
+            float half = shadeSpan * 0.5f;
+            center -= shadeCenter;
             float cosine = Mathf.Cos(angle);
             float sine = Mathf.Sin(angle);
             float extentX = Mathf.Abs(cosine) * halfWidth + Mathf.Abs(sine) * halfDepth + falloff;

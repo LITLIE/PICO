@@ -1,6 +1,15 @@
+[CmdletBinding()]
+param([string]$FreshPlayerDirectory)
+
 $ErrorActionPreference = 'Stop'
 $workspace = [IO.Path]::GetFullPath('D:\VR_PICO')
 $buildRoot = Join-Path $workspace 'Builds\Windows\M2'
+if ($FreshPlayerDirectory) {
+    $buildRoot = [IO.Path]::GetFullPath($FreshPlayerDirectory)
+    if (!$buildRoot.StartsWith((Join-Path $workspace '.agent_tmp\'), [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'An extracted Player must be in the workspace .agent_tmp directory.'
+    }
+}
 $executable = Join-Path $buildRoot 'Jiangnan.exe'
 $reportRoot = Join-Path $workspace 'Documents\TestEvidence\M2-Players'
 $logRoot = Join-Path $workspace 'Logs\Player'
@@ -20,7 +29,7 @@ foreach ($path in @($buildRoot, $reportRoot, $logRoot, $temporaryRoot)) {
         if ($ancestor -eq $workspace) { break }
         $ancestor = [IO.Path]::GetDirectoryName($ancestor)
     }
-    [IO.Directory]::CreateDirectory($resolved) | Out-Null
+    if ($resolved -ne $buildRoot) { [IO.Directory]::CreateDirectory($resolved) | Out-Null }
 }
 foreach ($entry in Get-ChildItem -LiteralPath $buildRoot -Force -Recurse) {
     if ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'The player directory contains a link.' }
@@ -31,12 +40,14 @@ if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) { throw 'M2 Window
 
 $oldTemp = $env:TEMP
 $oldTmp = $env:TMP
+$priorWorkRoot = $env:JIANGNAN_WORK_ROOT
 $hostProcess = $null
 $clientProcess = $null
 $report = [ordered]@{
     runId = $runId
     kind = 'Two actual Windows Players; local loopback scripted input; not PICO/LAN/OS input/performance evidence'
     status = 'FAILED'
+    playerDirectory = [IO.Path]::GetRelativePath($workspace, $buildRoot).Replace('\','/')
     hostPid = $null
     clientPid = $null
     hostExit = $null
@@ -50,6 +61,7 @@ $report = [ordered]@{
 try {
     $env:TEMP = $temporaryRoot
     $env:TMP = $temporaryRoot
+    $env:JIANGNAN_WORK_ROOT = if ($FreshPlayerDirectory) { Join-Path $buildRoot 'UserData\Works' } else { Join-Path $temporaryRoot "$runId\Works" }
     $startedAt = [DateTime]::UtcNow
     $common = @('-screen-fullscreen','0','-screen-width','1280','-screen-height','800','-force-d3d11')
     $hostLog = Join-Path $workspace $report.hostLog
@@ -88,10 +100,15 @@ try {
     if ($resultFiles.Count -ne 2) { throw 'Expected exactly two new per-player reports.' }
     $results = @($resultFiles | ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json })
     if (@($results | Where-Object status -ne 'PASSED').Count -gt 0 -or
-        $results[0].buildGuid -ne $results[1].buildGuid -or
+        (($results.role | Sort-Object) -join ',') -ne 'client,host' -or
+        $results[0].buildGuid -notmatch '^[0-9a-f]{32}$' -or $results[0].buildGuid -ne $results[1].buildGuid -or
+        $results[0].finalState.documentId -ne $results[1].finalState.documentId -or
         $results[0].finalState.documentEpoch -ne $results[1].finalState.documentEpoch -or
         $results[0].finalState.revision -ne 40 -or $results[1].finalState.revision -ne 40 -or
-        $results[0].finalState.entities[0].entityId -ne $results[1].finalState.entities[0].entityId) {
+        $results[0].finalState.entities.Count -ne 1 -or $results[1].finalState.entities.Count -ne 1 -or
+        $results[0].finalState.entities[0].entityId -ne $results[1].finalState.entities[0].entityId -or
+        (ConvertTo-Json -InputObject $results[0].finalState.entities -Depth 12 -Compress) -cne
+        (ConvertTo-Json -InputObject $results[1].finalState.entities -Depth 12 -Compress)) {
         throw 'The two Player reports do not prove one matching revision-40 document.'
     }
     $report.buildGuid = $results[0].buildGuid
@@ -106,6 +123,7 @@ catch {
 finally {
     $env:TEMP = $oldTemp
     $env:TMP = $oldTmp
+    $env:JIANGNAN_WORK_ROOT = $priorWorkRoot
     foreach ($ownedProcess in @($hostProcess,$clientProcess)) {
         if ($null -ne $ownedProcess) {
             $ownedProcess.Refresh()

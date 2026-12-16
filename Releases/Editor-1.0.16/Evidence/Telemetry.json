@@ -1,0 +1,305 @@
+{
+  "status": "PASSED",
+  "buildGuid": "92a68c7c1c8e4084a1b35fa567b16b94",
+  "scope": "Windows synthetic sample codec and offline parser",
+  "fragments": 10,
+  "maximumFragmentBytes": 754,
+  "validSamples": 2,
+  "reorderedSamples": 2,
+  "missingPart": {
+    "samples": 1,
+    "issues": 1
+  },
+  "duplicatePart": {
+    "samples": 1,
+    "issues": 1
+  },
+  "wrongGuid": {
+    "samples": 0,
+    "issues": 2
+  },
+  "historicalV12": {
+    "samples": 0,
+    "sha256": "6693724CDF77D8F92F83D2D998EBBF0A32BAAC0341E6A9C9FAA111BEF0BC918F",
+    "issues": 12
+  },
+  "samples": [
+    {
+      "sessionId": "0c41b609de6f43eaa37b2fc64e3ce9f7",
+      "buildGuid": "92a68c7c1c8e4084a1b35fa567b16b94",
+      "utc": "2026-12-16T04:10:15.4070018Z",
+      "templateId": "world.open",
+      "documentEpoch": "de624aee24fc4d9786b94b3d4ec99f2f",
+      "elapsedSeconds": 22.3375262,
+      "intervalSeconds": 1.0000305000000012,
+      "updateCadenceHz": 23405.28613877274,
+      "cpuMilliseconds": -1.0,
+      "gpuMilliseconds": -1.0,
+      "fullScale": false,
+      "menuVisible": true,
+      "stereo": false,
+      "focused": true,
+      "connected": false,
+      "ready": true,
+      "displayRunning": false,
+      "nearPreview": false,
+      "refreshRateAvailable": false,
+      "xrGpuAvailable": false,
+      "droppedFramesAvailable": false,
+      "frameTimingAvailable": false,
+      "sample": 1,
+      "movementMode": 2,
+      "templateVersion": 1,
+      "entityCount": 67,
+      "droppedFrames": -1,
+      "activeTiles": 26,
+      "totalTiles": 26,
+      "detailedObjects": 67,
+      "residentModels": 1,
+      "libraryModels": 6,
+      "longestFrameMilliseconds": 3.1762999999997987,
+      "lastJoinMilliseconds": -1.0,
+      "unityAllocatedBytes": 76244243,
+      "peakSampledUnityBytes": 76244243,
+      "renderOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "revision": 0,
+      "speedMetersPerSecond": 1.0,
+      "refreshRateHz": -1.0,
+      "xrGpuMilliseconds": -1.0,
+      "originPosition": {
+        "x": 2.0,
+        "y": 0.0,
+        "z": -1.0
+      },
+      "originScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "headLocal": {
+        "x": 0.2700001299381256,
+        "y": 1.649999976158142,
+        "z": -0.119999960064888
+      },
+      "headWorld": {
+        "x": 2.201648712158203,
+        "y": 1.649999976158142,
+        "z": -1.2159579992294312
+      },
+      "headForward": {
+        "x": 0.9205048084259033,
+        "y": 0.0,
+        "z": 0.39073115587234497
+      },
+      "head": {
+        "valid": false,
+        "trackedAvailable": false,
+        "tracked": false,
+        "positionAvailable": false,
+        "axisAvailable": false,
+        "triggerAvailable": false,
+        "trigger": false,
+        "primaryAvailable": false,
+        "primary": false,
+        "presenceAvailable": false,
+        "present": false,
+        "localPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "axis": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "left": {
+        "valid": false,
+        "trackedAvailable": false,
+        "tracked": false,
+        "positionAvailable": false,
+        "axisAvailable": false,
+        "triggerAvailable": false,
+        "trigger": false,
+        "primaryAvailable": false,
+        "primary": false,
+        "presenceAvailable": false,
+        "present": false,
+        "localPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "axis": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "right": {
+        "valid": false,
+        "trackedAvailable": false,
+        "tracked": false,
+        "positionAvailable": false,
+        "axisAvailable": false,
+        "triggerAvailable": false,
+        "trigger": false,
+        "primaryAvailable": false,
+        "primary": false,
+        "presenceAvailable": false,
+        "present": false,
+        "localPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "axis": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      }
+    },
+    {
+      "sessionId": "0c41b609de6f43eaa37b2fc64e3ce9f7",
+      "buildGuid": "92a68c7c1c8e4084a1b35fa567b16b94",
+      "utc": "2026-12-16T04:10:16.4072674Z",
+      "templateId": "world.open",
+      "documentEpoch": "de624aee24fc4d9786b94b3d4ec99f2f",
+      "elapsedSeconds": 23.337549,
+      "intervalSeconds": 1.0000228,
+      "updateCadenceHz": 21944.499665407628,
+      "cpuMilliseconds": -1.0,
+      "gpuMilliseconds": -1.0,
+      "fullScale": false,
+      "menuVisible": true,
+      "stereo": false,
+      "focused": true,
+      "connected": false,
+      "ready": true,
+      "displayRunning": false,
+      "nearPreview": false,
+      "refreshRateAvailable": false,
+      "xrGpuAvailable": false,
+      "droppedFramesAvailable": false,
+      "frameTimingAvailable": false,
+      "sample": 2,
+      "movementMode": 2,
+      "templateVersion": 1,
+      "entityCount": 67,
+      "droppedFrames": -1,
+      "activeTiles": 26,
+      "totalTiles": 26,
+      "detailedObjects": 67,
+      "residentModels": 1,
+      "libraryModels": 6,
+      "longestFrameMilliseconds": 2.080599999999322,
+      "lastJoinMilliseconds": -1.0,
+      "unityAllocatedBytes": 76340563,
+      "peakSampledUnityBytes": 76340563,
+      "renderOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "revision": 0,
+      "speedMetersPerSecond": 1.0,
+      "refreshRateHz": -1.0,
+      "xrGpuMilliseconds": -1.0,
+      "originPosition": {
+        "x": 2.0,
+        "y": 0.0,
+        "z": -1.0
+      },
+      "originScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "headLocal": {
+        "x": 0.2700001299381256,
+        "y": 1.649999976158142,
+        "z": -0.119999960064888
+      },
+      "headWorld": {
+        "x": 2.201648712158203,
+        "y": 1.649999976158142,
+        "z": -1.2159579992294312
+      },
+      "headForward": {
+        "x": 0.9205048084259033,
+        "y": 0.0,
+        "z": 0.39073115587234497
+      },
+      "head": {
+        "valid": false,
+        "trackedAvailable": false,
+        "tracked": false,
+        "positionAvailable": false,
+        "axisAvailable": false,
+        "triggerAvailable": false,
+        "trigger": false,
+        "primaryAvailable": false,
+        "primary": false,
+        "presenceAvailable": false,
+        "present": false,
+        "localPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "axis": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "left": {
+        "valid": false,
+        "trackedAvailable": false,
+        "tracked": false,
+        "positionAvailable": false,
+        "axisAvailable": false,
+        "triggerAvailable": false,
+        "trigger": false,
+        "primaryAvailable": false,
+        "primary": false,
+        "presenceAvailable": false,
+        "present": false,
+        "localPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "axis": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      },
+      "right": {
+        "valid": false,
+        "trackedAvailable": false,
+        "tracked": false,
+        "positionAvailable": false,
+        "axisAvailable": false,
+        "triggerAvailable": false,
+        "trigger": false,
+        "primaryAvailable": false,
+        "primary": false,
+        "presenceAvailable": false,
+        "present": false,
+        "localPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "axis": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      }
+    }
+  ],
+  "parserSha256": "298115773A408CF927A08619914A43BB8C491407A44953A20E70044DCE69F385"
+}

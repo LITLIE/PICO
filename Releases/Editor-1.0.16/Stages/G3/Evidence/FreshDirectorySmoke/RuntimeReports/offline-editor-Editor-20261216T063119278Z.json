@@ -1,0 +1,723 @@
+{
+    "role": "offline-editor",
+    "buildGuid": "220340256e204b348960ef9bb5a20a3d",
+    "unity": "2022.3.34f1c1",
+    "startedUtc": "2026-12-16T06:31:19.2092055Z",
+    "finishedUtc": "2026-12-16T06:31:19.2782404Z",
+    "evidenceKind": "Single Windows Unity Player logic and real D-drive JSON work-slot operations; not visible mouse/keyboard, PICO, or performance verification",
+    "status": "PASSED",
+    "error": "",
+    "finalState": {
+        "schemaVersion": 1,
+        "documentId": "e229127641214af08046d7099caa349f",
+        "documentEpoch": "4fda5335ffe04593a9538ba57450e2f6",
+        "revision": 0,
+        "templateId": "template.jiangnan.courtyard",
+        "templateVersion": 1,
+        "environmentPreset": "neutral",
+        "tiles": [],
+        "entities": [
+            {
+                "entityId": "dbedfbb2e534499ebe960d7bac34707d",
+                "assetId": "builtin.yard.wall",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -3.799999952316284,
+                        "y": 0.0,
+                        "z": 5.650000095367432
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "yard-window-host",
+                "assetId": "builtin.yard.moon-wall",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 5.650000095367432
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "8a5a458d11744cc594570c1046d23438",
+                "assetId": "builtin.yard.wall",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 3.799999952316284,
+                        "y": 0.0,
+                        "z": 5.650000095367432
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "1d39d8fcdb9c44c7b99401544fb77f54",
+                "assetId": "builtin.yard.wall",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -3.7200000286102297,
+                        "y": 0.0,
+                        "z": -5.650000095367432
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "a90e06e979594a15bbcd7d1f1c3551bd",
+                "assetId": "builtin.yard.low-wall",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": -5.650000095367432
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.149999976158142,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "9bcd9817fa2448efa67f2c24fa510eba",
+                "assetId": "builtin.yard.wall",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 3.7200000286102297,
+                        "y": 0.0,
+                        "z": -5.650000095367432
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "b8f455c47e984770a25c16f617fe2062",
+                "assetId": "builtin.yard.wall",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -5.650000095367432,
+                        "y": 0.0,
+                        "z": -3.700000047683716
+                    },
+                    "yawDegrees": 90.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "94e975269c8a4f61a317780f53460210",
+                "assetId": "builtin.yard.wall",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 5.650000095367432,
+                        "y": 0.0,
+                        "z": -3.700000047683716
+                    },
+                    "yawDegrees": 90.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "3df3234287af442096b92cc2c87ca0dd",
+                "assetId": "builtin.yard.wall",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -5.650000095367432,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "yawDegrees": 90.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "de0263b5e63a4c6b9b8b758bed7495e7",
+                "assetId": "builtin.yard.wall",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 5.650000095367432,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "yawDegrees": 90.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "ee3ff57724f149569c592946b099d970",
+                "assetId": "builtin.yard.wall",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -5.650000095367432,
+                        "y": 0.0,
+                        "z": 3.700000047683716
+                    },
+                    "yawDegrees": 90.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "a8fb9a5e22dc4a438a0a72814a2cdd34",
+                "assetId": "builtin.yard.wall",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 5.650000095367432,
+                        "y": 0.0,
+                        "z": 3.700000047683716
+                    },
+                    "yawDegrees": 90.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "785f2728588e401b8e7bb506756a92d0",
+                "assetId": "builtin.yard.gazebo",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -3.5,
+                        "y": 0.0,
+                        "z": 0.800000011920929
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "c7e1eb222b1a4e7aa220f5c8eda183a9",
+                "assetId": "builtin.yard.pond",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 2.4000000953674318,
+                        "y": 0.0,
+                        "z": -2.5
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "caac99ed7dc741c2adff81cdc58fead7",
+                "assetId": "builtin.yard.bamboo-dense",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 4.679999828338623,
+                        "y": 0.0,
+                        "z": 4.039999961853027
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "b82238179e1b457a9b5d73d9d1702e9f",
+                "assetId": "builtin.yard.paving",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -3.5,
+                        "y": 0.0,
+                        "z": -1.7000000476837159
+                    },
+                    "yawDegrees": 90.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "8000446b78934f2f897ed20a7fdbdd7c",
+                "assetId": "builtin.yard.paving",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -3.5,
+                        "y": 0.0,
+                        "z": -3.700000047683716
+                    },
+                    "yawDegrees": 90.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "4f843f77df9d4c9990a975f592dbdbd2",
+                "assetId": "builtin.yard.lattice-wall",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": -4.300000190734863
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "4d6b18c40963441c867c4013806365de",
+                "assetId": "builtin.yard.rock-a",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -4.420000076293945,
+                        "y": 0.0,
+                        "z": 3.0799999237060549
+                    },
+                    "yawDegrees": 25.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "7d170109327a417bbfc1b451486f5d1f",
+                "assetId": "builtin.yard.rock-c",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 4.570000171661377,
+                        "y": 0.0,
+                        "z": 0.28999999165534975
+                    },
+                    "yawDegrees": 40.0,
+                    "uniformScale": 1.149999976158142,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "93a225f0ce3c441b8aa32cf099063720",
+                "assetId": "builtin.yard.bamboo-sparse",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 4.0,
+                        "y": 0.0,
+                        "z": -4.550000190734863
+                    },
+                    "yawDegrees": 30.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "f51b0f82e1f84182b681805953a52ab9",
+                "assetId": "builtin.yard.bench",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 3.200000047683716,
+                        "y": 0.0,
+                        "z": 2.200000047683716
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "a061f0f978284c2e85a2977448fd18f7",
+                "assetId": "builtin.yard.lotus",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 2.3399999141693117,
+                        "y": 0.15000000596046449,
+                        "z": -2.4600000381469728
+                    },
+                    "yawDegrees": 353.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "b468da3f1b01451ba2726134b155efec",
+                "assetId": "builtin.yard.pine",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -3.7200000286102297,
+                        "y": 0.0,
+                        "z": 4.099999904632568
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0800000429153443,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "1b31a79d2c51441288b2a79ab1fb5537",
+                "assetId": "builtin.yard.pine",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 4.480000019073486,
+                        "y": 0.0,
+                        "z": -1.809999942779541
+                    },
+                    "yawDegrees": 90.0,
+                    "uniformScale": 0.8799999952316284,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "ea2a2cbee02a4d34904b1d91d00d3ca1",
+                "assetId": "builtin.yard.plum",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 3.240000009536743,
+                        "y": 0.0,
+                        "z": 3.869999885559082
+                    },
+                    "yawDegrees": 353.0,
+                    "uniformScale": 1.0399999618530274,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "ae6d1ce675b14b60a618b05e6251435c",
+                "assetId": "builtin.yard.plum",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -1.8799999952316285,
+                        "y": 0.0,
+                        "z": -3.140000104904175
+                    },
+                    "yawDegrees": 6.0,
+                    "uniformScale": 0.9599999785423279,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "479f974e865a4d949184e0e74691ddb1",
+                "assetId": "builtin.yard.stone-lantern",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 0.550000011920929,
+                        "y": 0.0,
+                        "z": -2.2300000190734865
+                    },
+                    "yawDegrees": 16.0,
+                    "uniformScale": 0.8500000238418579,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "6a572f4a947548cd9e2619ff9aeeea3f",
+                "assetId": "builtin.yard.stone-lantern",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -1.4800000190734864,
+                        "y": 0.0,
+                        "z": 2.4800000190734865
+                    },
+                    "yawDegrees": 351.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "2d9de264b2504c0a84f87eacf696ea83",
+                "assetId": "builtin.yard.vase",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 2.2300000190734865,
+                        "y": 0.0,
+                        "z": -4.329999923706055
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "475d92d120bb46b7bf4aa221f559edfd",
+                "assetId": "builtin.yard.taihu-rock",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -2.5199999809265138,
+                        "y": 0.0,
+                        "z": 3.700000047683716
+                    },
+                    "yawDegrees": 334.0,
+                    "uniformScale": 1.159999966621399,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "6e97c9095c884273a71fe0152d49d6db",
+                "assetId": "builtin.yard.taihu-rock",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 3.0299999713897707,
+                        "y": 0.0,
+                        "z": -0.5699999928474426
+                    },
+                    "yawDegrees": 311.0,
+                    "uniformScale": 0.9100000262260437,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "36a309cea71548f9820a3ce5b9f918d4",
+                "assetId": "builtin.yard.tea-table",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 1.9299999475479127,
+                        "y": 0.0,
+                        "z": 1.1299999952316285
+                    },
+                    "yawDegrees": 346.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "1f64d1d8555345e6acd342c5313cec9e",
+                "assetId": "builtin.yard.bamboo-sparse",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -4.929999828338623,
+                        "y": 0.0,
+                        "z": -3.1700000762939455
+                    },
+                    "yawDegrees": 90.0,
+                    "uniformScale": 0.8500000238418579,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "c52bb15d3fd640389fa4a088d0edb666",
+                "assetId": "builtin.yard.stepping-stone",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -1.75,
+                        "y": 0.0,
+                        "z": -0.9200000166893005
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "2983dd244953493e9adb78044e892c63",
+                "assetId": "builtin.yard.stepping-stone",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -0.6100000143051148,
+                        "y": 0.0,
+                        "z": 1.5299999713897706
+                    },
+                    "yawDegrees": 22.0,
+                    "uniformScale": 1.25,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "5f5367427cda4a59a9003d84c4107468",
+                "assetId": "builtin.yard.stepping-stone",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -1.5699999332427979,
+                        "y": 0.0,
+                        "z": -0.1899999976158142
+                    },
+                    "yawDegrees": 19.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "89e17479227048c288626af47a45ae78",
+                "assetId": "builtin.yard.stepping-stone",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -0.3799999952316284,
+                        "y": 0.0,
+                        "z": 2.190000057220459
+                    },
+                    "yawDegrees": 7.0,
+                    "uniformScale": 1.25,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "565865158a4e4f31be007d3aef8050b3",
+                "assetId": "builtin.yard.stepping-stone",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -1.3899999856948853,
+                        "y": 0.0,
+                        "z": 0.5400000214576721
+                    },
+                    "yawDegrees": 38.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "92e31929410241a0bd3107e4f7344038",
+                "assetId": "builtin.yard.stepping-stone",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -0.15000000596046449,
+                        "y": 0.0,
+                        "z": 2.8499999046325685
+                    },
+                    "yawDegrees": 352.0,
+                    "uniformScale": 1.25,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "924a7764862249ff8cf5459b0e5b8520",
+                "assetId": "builtin.yard.stepping-stone",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -1.2100000381469727,
+                        "y": 0.0,
+                        "z": 1.2699999809265137
+                    },
+                    "yawDegrees": 57.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "8ffaa10c50b4447c9c1a189a04f53ecc",
+                "assetId": "builtin.yard.stepping-stone",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 0.07999999821186066,
+                        "y": 0.0,
+                        "z": 3.509999990463257
+                    },
+                    "yawDegrees": 337.0,
+                    "uniformScale": 1.25,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "yard-task-rock",
+                "assetId": "builtin.yard.rock-b",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 4.449999809265137
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.5,
+                    "roadLength": 0.0
+                }
+            }
+        ]
+    },
+    "checks": [
+        "offline room starts with one entity and exposes 23 garden modules plus the generic crate",
+        "catalog module addition commits through the shared edit authority",
+        "edit lease + committed position/yaw/uniform scale produce a formal revision",
+        "top-of-stack undo restores before-transform and creates a new version/revision",
+        "undo create removes exactly the created entity",
+        "delete and undo restore the original entity ID with a fresh entity version",
+        "non-garden registered asset is created by its stable ID without changing the GardenAuthority command path",
+        "non-garden asset survives Unity work save/load using the same versioned shared catalog",
+        "Unity JsonUtility file save/load validates hashes and recovers a previous successful save on D",
+        "Unity Player loads passing and blocked courtyard templates, names the main rock occluder, invalidates old-epoch results, and resets task feedback",
+        "Unity task opening follows the edited window position and rejects a deleted task window"
+    ]
+}

@@ -1,0 +1,21 @@
+{
+  "pid": 38620,
+  "executable": "D:\\VR_PICO\\.agent_tmp\\final16-040912293\\Fresh-G4\\Jiangnan.exe",
+  "arguments": "-logFile <workspace> -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -force-d3d11",
+  "startedUtc": "2026-12-16T06:35:39.9421429Z",
+  "buildGuid": "4a1f148405a94de79f7a7be71a875b25",
+  "formalBefore": [
+    {
+      "path": "D:\\VR_PICO\\UserData\\Works\\00000000000000000000000000000001\\manifest.json",
+      "sha256": "B5940BF26A5E8C1224B2180727979D4F74291AFB5376A45E6D6E3A6712B677C0"
+    },
+    {
+      "path": "D:\\VR_PICO\\UserData\\Works\\00000000000000000000000000000001\\scene.json",
+      "sha256": "14ED657009CD88BB58D196CC51600D36D436BAC0925EEC51F71851200F3B71CB"
+    }
+  ],
+  "status": "NORMAL_ENTRY_RENDERED_WINDOWS_NETWORK_PERMISSION_PROMPT",
+  "observedUtc": "2026-12-16T06:36:47.0831208Z",
+  "responding": true,
+  "finishedUtc": "2026-12-16T06:42:31.5172280Z"
+}

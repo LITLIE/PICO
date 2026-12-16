@@ -430,22 +430,7 @@ namespace Jiangnan.Networking
             if (result.accepted && !result.isReplay)
             {
                 latestPreviews.Remove(command.entityId);
-                SpaceDocument snapshot = authority.Snapshot();
-                RoomWireMessage stateChanged = new RoomWireMessage
-                {
-                    protocolVersion = 1,
-                    kind = RoomMessageKind.StateChanged,
-                    applicationVersion = applicationVersion,
-                    catalogVersion = catalog.Version,
-                    sessionId = authority.SessionId,
-                    documentEpoch = snapshot.documentEpoch,
-                    clientId = "pc",
-                    revision = snapshot.revision,
-                    snapshot = snapshot,
-                    accepted = true
-                };
-                responses.Add(stateChanged);
-                NotifyHost(stateChanged);
+                responses.Add(ChangedState());
             }
             else if (!result.accepted && !result.isReplay && commandOwnedLeaseBefore &&
                 !authority.TryGetLeaseOwner(command.entityId, out _))
@@ -471,6 +456,19 @@ namespace Jiangnan.Networking
             return responses;
         }
 
+        private RoomWireMessage ChangedState()
+        {
+            SpaceDocument snapshot = authority.Snapshot();
+            var state = new RoomWireMessage
+            {
+                protocolVersion = 1, kind = RoomMessageKind.StateChanged, applicationVersion = applicationVersion,
+                catalogVersion = catalog.Version, sessionId = authority.SessionId, documentEpoch = snapshot.documentEpoch,
+                clientId = "pc", revision = snapshot.revision, snapshot = snapshot, accepted = true
+            };
+            NotifyHost(state);
+            return state;
+        }
+
         private IReadOnlyList<RoomWireMessage> HandleVisitorPose(RoomWireMessage message)
         {
             if (!IsFinite(message.positionMeters.x) || !IsFinite(message.positionMeters.y) || !IsFinite(message.positionMeters.z))
@@ -478,20 +476,15 @@ namespace Jiangnan.Networking
                 return Single(ErrorMessage(message, "Visitor position coordinates must be finite numbers."));
             }
 
+            long before = authority.Revision;
             string error = authority.UpdateVisitorPose(message.sessionId, message.documentEpoch, message.clientId,
                 message.visitorActive, message.positionMeters);
             if (error != null) return Single(ErrorMessage(message, error));
-            if (!message.visitorActive)
-            {
-                hasVisitorPosition = false;
-                return Empty();
-            }
-
             visitorPosition = message.positionMeters;
             visitorReceivedAt = ReadClock();
             visitorDocumentEpoch = message.documentEpoch;
-            hasVisitorPosition = true;
-            return Empty();
+            hasVisitorPosition = message.visitorActive;
+            return before == authority.Revision ? Empty() : Single(ChangedState());
         }
 
         private RoomWireMessage HandleChallenge(RoomWireMessage request)

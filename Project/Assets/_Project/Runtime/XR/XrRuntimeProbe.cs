@@ -162,14 +162,21 @@ namespace Jiangnan.XR
                 }));
                 return;
             }
+            LogChunks("JIANGNAN_XR_CHUNK ", json, sampleCount);
+        }
+
+        // Keep each UTF-8 log message below the Unity Android logger's observed 1 KiB cutoff.
+        internal static void LogChunks(string marker, string json, int number, string session = null)
+        {
             string encoded = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(json));
             int partCount = (encoded.Length + EncodedChunkLength - 1) / EncodedChunkLength;
             for (int part = 0; part < partCount; part++)
             {
                 int offset = part * EncodedChunkLength;
-                Debug.Log("JIANGNAN_XR_CHUNK " + JsonUtility.ToJson(new ProbeChunk
+                Debug.Log(marker + JsonUtility.ToJson(new ProbeChunk
                 {
-                    sample = sampleCount,
+                    sessionId = session,
+                    sample = number,
                     part = part,
                     count = partCount,
                     data = encoded.Substring(offset, Math.Min(EncodedChunkLength, encoded.Length - offset))
@@ -314,6 +321,7 @@ namespace Jiangnan.XR
         [Serializable]
         private sealed class ProbeChunk
         {
+            public string sessionId;
             public int sample;
             public int part;
             public int count;

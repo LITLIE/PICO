@@ -1,0 +1,167 @@
+{
+  "capturedUtc": "2026-12-16T06:31:55.7527966Z",
+  "status": "PASSED_NONFINAL_FRESH_DIRECTORY_SCRIPTED_SMOKES",
+  "boundary": "Freshly extracted complete Windows Player; actual Unity processes with scripted input, localhost TCP and a random temporary editor test work slot. Normal Windows saves default beside the extracted Player. Not visible GUI, PICO, LAN, performance or final T01/V1 acceptance.",
+  "executable": ".agent_tmp/final16-040912293/Fresh-G3/Jiangnan.exe",
+  "executableSha256": "9833CED143716DA20C76D90AB0E14F3416506EE7726C7EAEAB7DEA6DA030E41F",
+  "managedAssemblySha256": "E7C41D85ED325E391427C260F36D79DC9B1F7F03A517FBC0167FCE738AA0EB2B",
+  "ports": [
+    48151,
+    48152
+  ],
+  "temporaryDirectory": ".agent_tmp/checkpoint-smoke/20261216T063112834Z",
+  "originalWorkSlotUnchanged": true,
+  "originalWorkSlotBefore": [
+    {
+      "path": "00000000000000000000000000000001/manifest.json",
+      "bytes": 167,
+      "sha256": "B5940BF26A5E8C1224B2180727979D4F74291AFB5376A45E6D6E3A6712B677C0"
+    },
+    {
+      "path": "00000000000000000000000000000001/scene.json",
+      "bytes": 7171,
+      "sha256": "14ED657009CD88BB58D196CC51600D36D436BAC0925EEC51F71851200F3B71CB"
+    }
+  ],
+  "preexistingPlayers": [],
+  "afterPlayers": [],
+  "ownedPids": [
+    36044,
+    23656,
+    40012,
+    20308,
+    27148
+  ],
+  "ownedProcessesRemaining": 0,
+  "cases": [
+    {
+      "label": "offline-editor",
+      "role": "offline-editor",
+      "status": "PASSED",
+      "pid": 36044,
+      "processExitCode": 0,
+      "buildGuid": "220340256e204b348960ef9bb5a20a3d",
+      "finalRevision": 0,
+      "finalEpoch": "4fda5335ffe04593a9538ba57450e2f6",
+      "checks": [
+        "offline room starts with one entity and exposes 23 garden modules plus the generic crate",
+        "catalog module addition commits through the shared edit authority",
+        "edit lease + committed position/yaw/uniform scale produce a formal revision",
+        "top-of-stack undo restores before-transform and creates a new version/revision",
+        "undo create removes exactly the created entity",
+        "delete and undo restore the original entity ID with a fresh entity version",
+        "non-garden registered asset is created by its stable ID without changing the GardenAuthority command path",
+        "non-garden asset survives Unity work save/load using the same versioned shared catalog",
+        "Unity JsonUtility file save/load validates hashes and recovers a previous successful save on D",
+        "Unity Player loads passing and blocked courtyard templates, names the main rock occluder, invalidates old-epoch results, and resets task feedback",
+        "Unity task opening follows the edited window position and rejects a deleted task window"
+      ],
+      "log": "PlayerLogs/offline-editor-20261216T063112834Z.log",
+      "logSha256": "B6190E8C251AE039423796A997BB9FC7CBCDBED36C4B4008EAC704CCED629CD6",
+      "originalReport": "Documents/TestEvidence/M3-Editor/Editor-20261216T063119278Z.json",
+      "copiedReport": "RuntimeReports/offline-editor-Editor-20261216T063119278Z.json",
+      "runtimeReportSha256": "27D5FC8FDF220FC4CA674E2D2B465632EB8315611F41DBD48FABB6CEC44CA577"
+    },
+    {
+      "label": "sync-host",
+      "role": "host",
+      "status": "PASSED",
+      "pid": 23656,
+      "processExitCode": 0,
+      "buildGuid": "220340256e204b348960ef9bb5a20a3d",
+      "finalRevision": 40,
+      "finalEpoch": "3eb940a5a06b45d1a0a29eb046430ba2",
+      "checks": [
+        "real TCP handshake and initial snapshot",
+        "committed 20 owned transforms with matching acknowledgements and revisions",
+        "one shared entity and deterministic final transform at revision 40",
+        "Unity JsonUtility + file storage save/load preserves IDs in a workspace temp folder",
+        "corrupt-current runtime test recovers prior successful scene backup",
+        "host survived client disconnect and rejoin with unchanged epoch and formal state"
+      ],
+      "log": "PlayerLogs/sync-host-20261216T063112834Z.log",
+      "logSha256": "348B259416AA10F0A9632CB9858243B4321DE31E1BC31901E946929E19C47847",
+      "originalReport": "Documents/TestEvidence/M2-Players/host-20261216T063135877Z.json",
+      "copiedReport": "RuntimeReports/sync-host-host-20261216T063135877Z.json",
+      "runtimeReportSha256": "936739E5EDE7983F7E758C57632912CCD3833C3CB937B43F76EC623AB944782F"
+    },
+    {
+      "label": "sync-client",
+      "role": "client",
+      "status": "PASSED",
+      "pid": 40012,
+      "processExitCode": 0,
+      "buildGuid": "220340256e204b348960ef9bb5a20a3d",
+      "finalRevision": 40,
+      "finalEpoch": "3eb940a5a06b45d1a0a29eb046430ba2",
+      "checks": [
+        "real TCP handshake and initial snapshot",
+        "received 20 host operations in order",
+        "committed 20 owned transforms with matching acknowledgements and revisions",
+        "one shared entity and deterministic final transform at revision 40",
+        "disconnected state frozen then full rejoin snapshot restored without duplicates"
+      ],
+      "log": "PlayerLogs/sync-client-20261216T063112834Z.log",
+      "logSha256": "3E5D1E5625B750BD4F44D7036636A7378E499F5B40C5F32F29D98C5517759DC2",
+      "originalReport": "Documents/TestEvidence/M2-Players/client-20261216T063136879Z.json",
+      "copiedReport": "RuntimeReports/sync-client-client-20261216T063136879Z.json",
+      "runtimeReportSha256": "D6A5F4E619088393B6DB2D3503C89E221DA0FFA0019E6E903F6C4CF6A100F4E3"
+    },
+    {
+      "label": "undo-host",
+      "role": "undo-host",
+      "status": "PASSED",
+      "pid": 20308,
+      "processExitCode": 0,
+      "buildGuid": "220340256e204b348960ef9bb5a20a3d",
+      "finalRevision": 3,
+      "finalEpoch": "71efcf8387e14ce5bc3369c56b8c7eeb",
+      "checks": [
+        "real loopback handshake starts with the same one-cube revision-zero snapshot",
+        "host observes remote create two transforms chained undo and delete undo at revision seven",
+        "host refuses remote undo across its own stack-top edit without changing formal state",
+        "host reset broadcasts an empty new-epoch work and clears host undo state",
+        "host retains one confirmed post-replacement entity through client disconnect and rejoin",
+        "post-rejoin two-way commits converge to the deterministic revision-three final snapshot"
+      ],
+      "log": "PlayerLogs/undo-host-20261216T063112834Z.log",
+      "logSha256": "BEAF4EE2B16F0559848E2D768764ADBD4810E41912FC72409DAAD5B602F7AFDF",
+      "originalReport": "Documents/TestEvidence/M3-UndoPlayers/undo-host-20261216T063155136Z.json",
+      "copiedReport": "RuntimeReports/undo-host-undo-host-20261216T063155136Z.json",
+      "runtimeReportSha256": "9B51A3C40AEFD57199BB364E51A1AE7FD67F8C18642C4945459D8BB27CD3A594"
+    },
+    {
+      "label": "undo-client",
+      "role": "undo-client",
+      "status": "PASSED",
+      "pid": 27148,
+      "processExitCode": 0,
+      "buildGuid": "220340256e204b348960ef9bb5a20a3d",
+      "finalRevision": 3,
+      "finalEpoch": "71efcf8387e14ce5bc3369c56b8c7eeb",
+      "checks": [
+        "real loopback handshake starts with the same one-cube revision-zero snapshot",
+        "client lease renewals retain the participant identity over the room protocol",
+        "remote create and two leased transforms receive authoritative acknowledgements",
+        "two consecutive remote undo requests use fresh snapshot versions and restore both transforms",
+        "remote delete undo sends expected version zero and restores the same ID at version six",
+        "client receives PC ownership and a competing acquire refusal names the owner",
+        "PC lease acquire and formal-edit release are broadcast to the connected participant",
+        "host later edit prevents remote undo; refusal preserves revision and local target",
+        "WorkReplaced changes epoch and clears confirmed undo targets and last acknowledgement",
+        "disconnect and fresh join preserve the work but clear previous participant undo targets",
+        "post-rejoin two-way commits converge to the deterministic revision-three final snapshot"
+      ],
+      "log": "PlayerLogs/undo-client-20261216T063112834Z.log",
+      "logSha256": "5649F5C3D537C4DC5676A6F0E8CA040A9C0AD607F8AC9C1FCBC93976C328CBC5",
+      "originalReport": "Documents/TestEvidence/M3-UndoPlayers/undo-client-20261216T063154136Z.json",
+      "copiedReport": "RuntimeReports/undo-client-undo-client-20261216T063154136Z.json",
+      "runtimeReportSha256": "391223D0C3B9E5259D264E3EBFA4233375DC2060D2EEF00E34EBEE339360CD90"
+    }
+  ],
+  "physicalPico4": "NOT_EXECUTED_NO_DEVICE",
+  "visibleGui": "NOT_EXECUTED_IN_THIS_FRESH_DIRECTORY_RUN",
+  "performance": "NOT_EXECUTED",
+  "externalWriteAudit": "NOT_PERFORMED; explicit Player logs/temp and test data are on D:; engine/driver/OS external state not inventoried.",
+  "failure": null
+}

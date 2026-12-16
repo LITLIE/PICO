@@ -22,6 +22,7 @@ namespace Jiangnan.Validation
             Run(passed, "TcpTransport.DisposeInterruptsBlockedWorkers", DisposeInterruptsBlockedWorkers);
             Run(passed, "TcpTransport.RefusesAdditionalParticipantWithoutReplacingPeer", RefusesAdditionalParticipantWithoutReplacingPeer);
             Run(passed, "TcpTransport.DisconnectCanBeReleasedBeforeReconnect", DisconnectCanBeReleasedBeforeReconnect);
+            Run(passed, "TcpTransport.FastRejoinWaitsForMainThreadDrain", FastRejoinWaitsForMainThreadDrain);
             Run(passed, "TcpTransport.PortConflictDoesNotStopExistingHost", PortConflictDoesNotStopExistingHost);
             Run(passed, "TcpTransport.InvalidEndpointsAndStoppedListenerAreExplicit", InvalidEndpointsAndStoppedListenerAreExplicit);
             return passed;
@@ -219,6 +220,25 @@ namespace Jiangnan.Validation
                     Require(!ReferenceEquals(firstServer, secondServer), "Reconnect must create a fresh transport peer.");
                     Require(secondClient.TrySend("new-connection", out string reason), "Reconnected send failed: " + reason);
                     Require(ReceiveCount(secondServer, 1)[0] == "new-connection", "Reconnected transport cannot receive old or duplicate data.");
+                }
+            }
+        }
+
+        private static void FastRejoinWaitsForMainThreadDrain()
+        {
+            using (var host = new FramedTcpHost(IPAddress.Loopback, 0))
+            using (var first = FramedTcpPeer.Connect("127.0.0.1", host.Port))
+            {
+                FramedTcpPeer server = TakePeer(host);
+                first.Close();
+                WaitUntil(() => server.IsClosed, "Expected closed peer before main-thread drain.");
+                using (var next = FramedTcpPeer.Connect("127.0.0.1", host.Port))
+                {
+                    Require(next.TrySend("returning", out _), "Early reconnect could not queue its hello.");
+                    System.Threading.Thread.Sleep(50);
+                    Require(host.ReleaseClosedPeer(), "Main thread did not own the old peer during drain.");
+                    Require(ReceiveCount(TakePeer(host), 1)[0] == "returning" && host.RejectedConnections == 0,
+                        "Reconnection was rejected while the closed peer awaited drain.");
                 }
             }
         }

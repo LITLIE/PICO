@@ -1,0 +1,410 @@
+Mono path[0] = 'D:/VR_PICO/Builds/Windows/XrViewSmoke/20261216T040912293Z/Jiangnan_Data/Managed'
+Mono config path = 'D:/VR_PICO/Builds/Windows/XrViewSmoke/20261216T040912293Z/MonoBleedingEdge/etc'
+[PhysX] Initialized MultithreadedTaskDispatcher with 32 workers.
+Initialize engine version: 2022.3.34f1c1 (1e17368ca73f)
+[Subsystems] Discovering subsystems at path D:/VR_PICO/Builds/Windows/XrViewSmoke/20261216T040912293Z/Jiangnan_Data/UnitySubsystems
+[Subsystems] No descriptors matched for  examples in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  meshings in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json.
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; threaded=1; jobified=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 Laptop GPU (ID=0x28e0)
+    Vendor:   NVIDIA
+    VRAM:     7957 MB
+    Driver:   32.0.15.6094
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.090 seconds
+- Finished resetting the current domain, in  0.001 seconds
+<RI> Initializing input.
+New input system (experimental) initialized
+Using Windows.Gaming.Input
+<RI> Input initialized.
+<RI> Initialized touch support.
+[PhysX] Initialized MultithreadedTaskDispatcher with 32 workers.
+UnloadTime: 0.661800 ms
+GardenPrefabs/validation_garden_uv_empty (validation.garden.uv.empty): No visible mesh with a usable extent. Using the garden mesh fallback.
+JIANGNAN_ACCEPTANCE_CHUNK {"sessionId":"0c41b609de6f43eaa37b2fc64e3ce9f7","sample":1,"part":0,"count":5,"data":"eyJzZXNzaW9uSWQiOiIwYzQxYjYwOWRlNmY0M2VhYTM3YjJmYzY0ZTNjZTlmNyIsImJ1aWxkR3VpZCI6IjkyYTY4YzdjMWM4ZTQwODRhMWIzNWZhNTY3YjE2Yjk0IiwidXRjIjoiMjAyNi0xMi0xNlQwNDoxMDoxNS40MDcwMDE4WiIsInRlbXBsYXRlSWQiOiJ3b3JsZC5vcGVuIiwiZG9jdW1lbnRFcG9jaCI6ImRlNjI0YWVlMjRmYzRkOTc4NmI5NGIzZDRlYzk5ZjJmIiwiZWxhcHNlZFNlY29uZHMiOjIyLjMzNzUyNjIsImludGVydmFsU2Vjb25kcyI6MS4wMDAwMzA1MDAwMDAwMDEyLCJ1cGRhdGVDYWRlbmNlSHoiOjIzNDA1LjI4NjEzODc3Mjc0LCJjcHVNaWxsaXNlY29uZHMiOi0xLjAsImdwdU1pbGxpc2Vjb25kcyI6LTEuMCwiZnVsbFNjYWxlIjpmYWxzZSwibWVudVZpc2libGUiOnRydWUsInN0ZXJlbyI6ZmFsc2UsImZvY3VzZWQiOnRydWUsImNvbm5lY3RlZCI6ZmFsc2UsInJlYWR5Ijp0cnVlLCJkaXNwbGF5UnVubmluZyI6ZmFsc2UsIm5l"}
+JIANGNAN_ACCEPTANCE_CHUNK {"sessionId":"0c41b609de6f43eaa37b2fc64e3ce9f7","sample":1,"part":1,"count":5,"data":"YXJQcmV2aWV3IjpmYWxzZSwicmVmcmVzaFJhdGVBdmFpbGFibGUiOmZhbHNlLCJ4ckdwdUF2YWlsYWJsZSI6ZmFsc2UsImRyb3BwZWRGcmFtZXNBdmFpbGFibGUiOmZhbHNlLCJmcmFtZVRpbWluZ0F2YWlsYWJsZSI6ZmFsc2UsInNhbXBsZSI6MSwibW92ZW1lbnRNb2RlIjoyLCJ0ZW1wbGF0ZVZlcnNpb24iOjEsImVudGl0eUNvdW50Ijo2NywiZHJvcHBlZEZyYW1lcyI6LTEsImFjdGl2ZVRpbGVzIjoyNiwidG90YWxUaWxlcyI6MjYsImRldGFpbGVkT2JqZWN0cyI6NjcsInJlc2lkZW50TW9kZWxzIjoxLCJsaWJyYXJ5TW9kZWxzIjo2LCJsb25nZXN0RnJhbWVNaWxsaXNlY29uZHMiOjMuMTc2Mjk5OTk5OTk5Nzk4OSwibGFzdEpvaW5NaWxsaXNlY29uZHMiOi0xLjAsInVuaXR5QWxsb2NhdGVkQnl0ZXMiOjc2MjQ0MjQzLCJwZWFrU2FtcGxlZFVuaXR5Qnl0ZXMiOjc2MjQ0MjQzLCJyZW5kZXJPcmlnaW4iOnsieCI6MC4wLCJ5IjowLjAsInoiOjAu"}
+JIANGNAN_ACCEPTANCE_CHUNK {"sessionId":"0c41b609de6f43eaa37b2fc64e3ce9f7","sample":1,"part":2,"count":5,"data":"MH0sInJldmlzaW9uIjowLCJzcGVlZE1ldGVyc1BlclNlY29uZCI6MS4wLCJyZWZyZXNoUmF0ZUh6IjotMS4wLCJ4ckdwdU1pbGxpc2Vjb25kcyI6LTEuMCwib3JpZ2luUG9zaXRpb24iOnsieCI6Mi4wLCJ5IjowLjAsInoiOi0xLjB9LCJvcmlnaW5TY2FsZSI6eyJ4IjoxLjAsInkiOjEuMCwieiI6MS4wfSwiaGVhZExvY2FsIjp7IngiOjAuMjcwMDAwMTI5OTM4MTI1NiwieSI6MS42NDk5OTk5NzYxNTgxNDIsInoiOi0wLjExOTk5OTk2MDA2NDg4OH0sImhlYWRXb3JsZCI6eyJ4IjoyLjIwMTY0ODcxMjE1ODIwMywieSI6MS42NDk5OTk5NzYxNTgxNDIsInoiOi0xLjIxNTk1Nzk5OTIyOTQzMTJ9LCJoZWFkRm9yd2FyZCI6eyJ4IjowLjkyMDUwNDgwODQyNTkwMzMsInkiOjAuMCwieiI6MC4zOTA3MzExNTU4NzIzNDQ5OX0sImhlYWQiOnsidmFsaWQiOmZhbHNlLCJ0cmFja2VkQXZhaWxhYmxlIjpmYWxzZSwidHJhY2tlZCI6ZmFsc2UsInBvc2l0aW9u"}
+JIANGNAN_ACCEPTANCE_CHUNK {"sessionId":"0c41b609de6f43eaa37b2fc64e3ce9f7","sample":1,"part":3,"count":5,"data":"QXZhaWxhYmxlIjpmYWxzZSwiYXhpc0F2YWlsYWJsZSI6ZmFsc2UsInRyaWdnZXJBdmFpbGFibGUiOmZhbHNlLCJ0cmlnZ2VyIjpmYWxzZSwicHJpbWFyeUF2YWlsYWJsZSI6ZmFsc2UsInByaW1hcnkiOmZhbHNlLCJwcmVzZW5jZUF2YWlsYWJsZSI6ZmFsc2UsInByZXNlbnQiOmZhbHNlLCJsb2NhbFBvc2l0aW9uIjp7IngiOjAuMCwieSI6MC4wLCJ6IjowLjB9LCJheGlzIjp7IngiOjAuMCwieSI6MC4wfX0sImxlZnQiOnsidmFsaWQiOmZhbHNlLCJ0cmFja2VkQXZhaWxhYmxlIjpmYWxzZSwidHJhY2tlZCI6ZmFsc2UsInBvc2l0aW9uQXZhaWxhYmxlIjpmYWxzZSwiYXhpc0F2YWlsYWJsZSI6ZmFsc2UsInRyaWdnZXJBdmFpbGFibGUiOmZhbHNlLCJ0cmlnZ2VyIjpmYWxzZSwicHJpbWFyeUF2YWlsYWJsZSI6ZmFsc2UsInByaW1hcnkiOmZhbHNlLCJwcmVzZW5jZUF2YWlsYWJsZSI6ZmFsc2UsInByZXNlbnQiOmZhbHNlLCJsb2NhbFBvc2l0aW9u"}
+JIANGNAN_ACCEPTANCE_CHUNK {"sessionId":"0c41b609de6f43eaa37b2fc64e3ce9f7","sample":1,"part":4,"count":5,"data":"Ijp7IngiOjAuMCwieSI6MC4wLCJ6IjowLjB9LCJheGlzIjp7IngiOjAuMCwieSI6MC4wfX0sInJpZ2h0Ijp7InZhbGlkIjpmYWxzZSwidHJhY2tlZEF2YWlsYWJsZSI6ZmFsc2UsInRyYWNrZWQiOmZhbHNlLCJwb3NpdGlvbkF2YWlsYWJsZSI6ZmFsc2UsImF4aXNBdmFpbGFibGUiOmZhbHNlLCJ0cmlnZ2VyQXZhaWxhYmxlIjpmYWxzZSwidHJpZ2dlciI6ZmFsc2UsInByaW1hcnlBdmFpbGFibGUiOmZhbHNlLCJwcmltYXJ5IjpmYWxzZSwicHJlc2VuY2VBdmFpbGFibGUiOmZhbHNlLCJwcmVzZW50IjpmYWxzZSwibG9jYWxQb3NpdGlvbiI6eyJ4IjowLjAsInkiOjAuMCwieiI6MC4wfSwiYXhpcyI6eyJ4IjowLjAsInkiOjAuMH19fQ=="}
+JIANGNAN_ACCEPTANCE_CHUNK {"sessionId":"0c41b609de6f43eaa37b2fc64e3ce9f7","sample":2,"part":0,"count":5,"data":"eyJzZXNzaW9uSWQiOiIwYzQxYjYwOWRlNmY0M2VhYTM3YjJmYzY0ZTNjZTlmNyIsImJ1aWxkR3VpZCI6IjkyYTY4YzdjMWM4ZTQwODRhMWIzNWZhNTY3YjE2Yjk0IiwidXRjIjoiMjAyNi0xMi0xNlQwNDoxMDoxNi40MDcyNjc0WiIsInRlbXBsYXRlSWQiOiJ3b3JsZC5vcGVuIiwiZG9jdW1lbnRFcG9jaCI6ImRlNjI0YWVlMjRmYzRkOTc4NmI5NGIzZDRlYzk5ZjJmIiwiZWxhcHNlZFNlY29uZHMiOjIzLjMzNzU0OSwiaW50ZXJ2YWxTZWNvbmRzIjoxLjAwMDAyMjgsInVwZGF0ZUNhZGVuY2VIeiI6MjE5NDQuNDk5NjY1NDA3NjI4LCJjcHVNaWxsaXNlY29uZHMiOi0xLjAsImdwdU1pbGxpc2Vjb25kcyI6LTEuMCwiZnVsbFNjYWxlIjpmYWxzZSwibWVudVZpc2libGUiOnRydWUsInN0ZXJlbyI6ZmFsc2UsImZvY3VzZWQiOnRydWUsImNvbm5lY3RlZCI6ZmFsc2UsInJlYWR5Ijp0cnVlLCJkaXNwbGF5UnVubmluZyI6ZmFsc2UsIm5lYXJQcmV2aWV3"}
+JIANGNAN_ACCEPTANCE_CHUNK {"sessionId":"0c41b609de6f43eaa37b2fc64e3ce9f7","sample":2,"part":1,"count":5,"data":"IjpmYWxzZSwicmVmcmVzaFJhdGVBdmFpbGFibGUiOmZhbHNlLCJ4ckdwdUF2YWlsYWJsZSI6ZmFsc2UsImRyb3BwZWRGcmFtZXNBdmFpbGFibGUiOmZhbHNlLCJmcmFtZVRpbWluZ0F2YWlsYWJsZSI6ZmFsc2UsInNhbXBsZSI6MiwibW92ZW1lbnRNb2RlIjoyLCJ0ZW1wbGF0ZVZlcnNpb24iOjEsImVudGl0eUNvdW50Ijo2NywiZHJvcHBlZEZyYW1lcyI6LTEsImFjdGl2ZVRpbGVzIjoyNiwidG90YWxUaWxlcyI6MjYsImRldGFpbGVkT2JqZWN0cyI6NjcsInJlc2lkZW50TW9kZWxzIjoxLCJsaWJyYXJ5TW9kZWxzIjo2LCJsb25nZXN0RnJhbWVNaWxsaXNlY29uZHMiOjIuMDgwNTk5OTk5OTk5MzIyLCJsYXN0Sm9pbk1pbGxpc2Vjb25kcyI6LTEuMCwidW5pdHlBbGxvY2F0ZWRCeXRlcyI6NzYzNDA1NjMsInBlYWtTYW1wbGVkVW5pdHlCeXRlcyI6NzYzNDA1NjMsInJlbmRlck9yaWdpbiI6eyJ4IjowLjAsInkiOjAuMCwieiI6MC4wfSwicmV2aXNp"}
+JIANGNAN_ACCEPTANCE_CHUNK {"sessionId":"0c41b609de6f43eaa37b2fc64e3ce9f7","sample":2,"part":2,"count":5,"data":"b24iOjAsInNwZWVkTWV0ZXJzUGVyU2Vjb25kIjoxLjAsInJlZnJlc2hSYXRlSHoiOi0xLjAsInhyR3B1TWlsbGlzZWNvbmRzIjotMS4wLCJvcmlnaW5Qb3NpdGlvbiI6eyJ4IjoyLjAsInkiOjAuMCwieiI6LTEuMH0sIm9yaWdpblNjYWxlIjp7IngiOjEuMCwieSI6MS4wLCJ6IjoxLjB9LCJoZWFkTG9jYWwiOnsieCI6MC4yNzAwMDAxMjk5MzgxMjU2LCJ5IjoxLjY0OTk5OTk3NjE1ODE0MiwieiI6LTAuMTE5OTk5OTYwMDY0ODg4fSwiaGVhZFdvcmxkIjp7IngiOjIuMjAxNjQ4NzEyMTU4MjAzLCJ5IjoxLjY0OTk5OTk3NjE1ODE0MiwieiI6LTEuMjE1OTU3OTk5MjI5NDMxMn0sImhlYWRGb3J3YXJkIjp7IngiOjAuOTIwNTA0ODA4NDI1OTAzMywieSI6MC4wLCJ6IjowLjM5MDczMTE1NTg3MjM0NDk5fSwiaGVhZCI6eyJ2YWxpZCI6ZmFsc2UsInRyYWNrZWRBdmFpbGFibGUiOmZhbHNlLCJ0cmFja2VkIjpmYWxzZSwicG9zaXRpb25BdmFpbGFibGUi"}
+JIANGNAN_ACCEPTANCE_CHUNK {"sessionId":"0c41b609de6f43eaa37b2fc64e3ce9f7","sample":2,"part":3,"count":5,"data":"OmZhbHNlLCJheGlzQXZhaWxhYmxlIjpmYWxzZSwidHJpZ2dlckF2YWlsYWJsZSI6ZmFsc2UsInRyaWdnZXIiOmZhbHNlLCJwcmltYXJ5QXZhaWxhYmxlIjpmYWxzZSwicHJpbWFyeSI6ZmFsc2UsInByZXNlbmNlQXZhaWxhYmxlIjpmYWxzZSwicHJlc2VudCI6ZmFsc2UsImxvY2FsUG9zaXRpb24iOnsieCI6MC4wLCJ5IjowLjAsInoiOjAuMH0sImF4aXMiOnsieCI6MC4wLCJ5IjowLjB9fSwibGVmdCI6eyJ2YWxpZCI6ZmFsc2UsInRyYWNrZWRBdmFpbGFibGUiOmZhbHNlLCJ0cmFja2VkIjpmYWxzZSwicG9zaXRpb25BdmFpbGFibGUiOmZhbHNlLCJheGlzQXZhaWxhYmxlIjpmYWxzZSwidHJpZ2dlckF2YWlsYWJsZSI6ZmFsc2UsInRyaWdnZXIiOmZhbHNlLCJwcmltYXJ5QXZhaWxhYmxlIjpmYWxzZSwicHJpbWFyeSI6ZmFsc2UsInByZXNlbmNlQXZhaWxhYmxlIjpmYWxzZSwicHJlc2VudCI6ZmFsc2UsImxvY2FsUG9zaXRpb24iOnsieCI6MC4w"}
+JIANGNAN_ACCEPTANCE_CHUNK {"sessionId":"0c41b609de6f43eaa37b2fc64e3ce9f7","sample":2,"part":4,"count":5,"data":"LCJ5IjowLjAsInoiOjAuMH0sImF4aXMiOnsieCI6MC4wLCJ5IjowLjB9fSwicmlnaHQiOnsidmFsaWQiOmZhbHNlLCJ0cmFja2VkQXZhaWxhYmxlIjpmYWxzZSwidHJhY2tlZCI6ZmFsc2UsInBvc2l0aW9uQXZhaWxhYmxlIjpmYWxzZSwiYXhpc0F2YWlsYWJsZSI6ZmFsc2UsInRyaWdnZXJBdmFpbGFibGUiOmZhbHNlLCJ0cmlnZ2VyIjpmYWxzZSwicHJpbWFyeUF2YWlsYWJsZSI6ZmFsc2UsInByaW1hcnkiOmZhbHNlLCJwcmVzZW5jZUF2YWlsYWJsZSI6ZmFsc2UsInByZXNlbnQiOmZhbHNlLCJsb2NhbFBvc2l0aW9uIjp7IngiOjAuMCwieSI6MC4wLCJ6IjowLjB9LCJheGlzIjp7IngiOjAuMCwieSI6MC4wfX19"}
+JIANGNAN_XR_VIEW_SMOKE PASSED D:\VR_PICO\Documents\TestEvidence\XrViewSmoke\20261216T040912293Z.json
+Memory Statistics:
+[ALLOC_TEMP_TLS] TLS Allocator
+  StackAllocators : 
+    [ALLOC_TEMP_MAIN]
+      Peak usage frame count: [0-1.0 KB]: 225237 frames, [1.0 KB-2.0 KB]: 2 frames, [2.0 KB-4.0 KB]: 6 frames, [4.0 KB-8.0 KB]: 34 frames, [8.0 KB-16.0 KB]: 25 frames, [16.0 KB-32.0 KB]: 69 frames, [32.0 KB-64.0 KB]: 48 frames, [64.0 KB-128.0 KB]: 19 frames, [128.0 KB-256.0 KB]: 20 frames, [256.0 KB-0.5 MB]: 13 frames, [0.5 MB-1.0 MB]: 10 frames, [1.0 MB-2.0 MB]: 5 frames, [2.0 MB-4.0 MB]: 1 frames
+      Initial Block Size 4.0 MB
+      Current Block Size 4.0 MB
+      Peak Allocated Bytes 3.4 MB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 18]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.PreloadManager]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 12.8 KB
+      Overflow Count 4
+    [ALLOC_TEMP_Background Job.Worker 8]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 10]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 16]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 6]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 27]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 17]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 14]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 12]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 1]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_AssetGarbageCollectorHelper] x 31
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 138 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 5]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 13]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 11]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 9.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 3]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 20]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_HIDInput]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 10.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 11]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 4]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BatchDeleteObjects]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 30]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 6]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 21]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 26]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 9]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 25]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 14]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 29]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 13]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_EnlightenWorker] x 16
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 15]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 2]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 28]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 22]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_UnityGfxDeviceWorker]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 13.7 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 7]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 9]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 8]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 7]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 23]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 10.3 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 10]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 15]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 24]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 12]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.6 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 19]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 3.1 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Loading.AsyncRead]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 309 B
+      Overflow Count 0
+[ALLOC_DEFAULT] Dual Thread Allocator
+  Peak main deferred allocation count 1966
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 1.5 MB
+    [ALLOC_DEFAULT_MAIN]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 225489 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 2
+      Peak Allocated memory 31.0 MB
+      Peak Large allocation bytes 8.0 MB
+    [ALLOC_DEFAULT_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 225489 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 21.0 MB
+      Peak Large allocation bytes 16.0 MB
+[ALLOC_TEMP_JOB_1_FRAME]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_2_FRAMES]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_4_FRAMES (JobTemp)]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_ASYNC (Background)]
+  Initial Block Size 1.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_GFX] Dual Thread Allocator
+  Peak main deferred allocation count 10
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 1.5 MB
+    [ALLOC_GFX_MAIN]
+      Peak usage frame count: [4.0 MB-8.0 MB]: 225438 frames, [8.0 MB-16.0 MB]: 40 frames, [16.0 MB-32.0 MB]: 3 frames, [64.0 MB-128.0 MB]: 7 frames, [128.0 MB-256.0 MB]: 1 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 6
+      Peak Allocated memory 145.6 MB
+      Peak Large allocation bytes 85.3 MB
+    [ALLOC_GFX_THREAD]
+      Peak usage frame count: [128.0 KB-256.0 KB]: 20 frames, [0.5 MB-1.0 MB]: 225469 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 1
+      Peak Allocated memory 0.5 MB
+      Peak Large allocation bytes 0 B
+[ALLOC_CACHEOBJECTS] Dual Thread Allocator
+  Peak main deferred allocation count 4
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 1.5 MB
+    [ALLOC_CACHEOBJECTS_MAIN]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 225489 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 1
+      Peak Allocated memory 18.4 MB
+      Peak Large allocation bytes 15.7 MB
+    [ALLOC_CACHEOBJECTS_THREAD]
+      Peak usage frame count: [64.0 KB-128.0 KB]: 225488 frames, [128.0 KB-256.0 KB]: 1 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 1
+      Peak Allocated memory 160.0 KB
+      Peak Large allocation bytes 0 B
+[ALLOC_TYPETREE] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 1.5 MB
+    [ALLOC_TYPETREE_MAIN]
+      Peak usage frame count: [4.0 KB-8.0 KB]: 6 frames, [8.0 KB-16.0 KB]: 225483 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 8.8 KB
+      Peak Large allocation bytes 0 B
+    [ALLOC_TYPETREE_THREAD]
+      Peak usage frame count: [0-1.0 KB]: 225489 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 0
+      Peak Allocated memory 0 B
+      Peak Large allocation bytes 0 B

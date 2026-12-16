@@ -1,0 +1,44 @@
+{
+    "role": "host",
+    "buildGuid": "8f03eeb851e54e34ac5fa697419a1229",
+    "unity": "2022.3.34f1c1",
+    "startedUtc": "2026-12-16T06:30:29.2965594Z",
+    "finishedUtc": "2026-12-16T06:30:39.9125181Z",
+    "evidenceKind": "Two actual Windows Players over loopback TCP; not PICO, LAN, OS input, or performance verification",
+    "status": "PASSED",
+    "error": "",
+    "finalState": {
+        "schemaVersion": 1,
+        "documentId": "94b7939147a441479431a6ccdfce78de",
+        "documentEpoch": "1f56a266aac642f8b18f2c00f81887dd",
+        "revision": 40,
+        "templateId": "graybox",
+        "templateVersion": 1,
+        "environmentPreset": "neutral",
+        "tiles": [],
+        "entities": [
+            {
+                "entityId": "b919689dd93348d5ac43c5910fd7fed6",
+                "assetId": "builtin.graybox.cube",
+                "entityVersion": 41,
+                "transform": {
+                    "positionMeters": {
+                        "x": -0.09999997168779373,
+                        "y": 0.0,
+                        "z": 1.0
+                    },
+                    "yawDegrees": 285.0,
+                    "uniformScale": 1.0
+                }
+            }
+        ]
+    },
+    "checks": [
+        "real TCP handshake and initial snapshot",
+        "committed 20 owned transforms with matching acknowledgements and revisions",
+        "one shared entity and deterministic final transform at revision 40",
+        "Unity JsonUtility + file storage save/load preserves IDs in a workspace temp folder",
+        "corrupt-current runtime test recovers prior successful scene backup",
+        "host survived client disconnect and rejoin with unchanged epoch and formal state"
+    ]
+}

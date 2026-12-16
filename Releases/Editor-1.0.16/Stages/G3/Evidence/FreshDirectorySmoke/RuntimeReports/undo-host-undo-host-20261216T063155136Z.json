@@ -1,0 +1,62 @@
+{
+    "role": "undo-host",
+    "buildGuid": "220340256e204b348960ef9bb5a20a3d",
+    "unity": "2022.3.34f1c1",
+    "startedUtc": "2026-12-16T06:31:42.8658097Z",
+    "finishedUtc": "2026-12-16T06:31:55.1352523Z",
+    "evidenceKind": "Two actual Windows Players over loopback TCP; not PICO, LAN, OS input, or performance verification",
+    "status": "PASSED",
+    "error": "",
+    "finalState": {
+        "schemaVersion": 1,
+        "documentId": "ca02472b9b9044dbb05504700515444b",
+        "documentEpoch": "71efcf8387e14ce5bc3369c56b8c7eeb",
+        "revision": 3,
+        "templateId": "graybox",
+        "templateVersion": 1,
+        "environmentPreset": "neutral",
+        "tiles": [],
+        "entities": [
+            {
+                "entityId": "138b6ee30faa4bf8800f7cc94a72952d",
+                "assetId": "builtin.graybox.cube",
+                "entityVersion": 2,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": -1.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "yawDegrees": 15.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            },
+            {
+                "entityId": "535fd1ca661548a8a792f8ec563a2c90",
+                "assetId": "builtin.yard.rock-b",
+                "entityVersion": 1,
+                "groupId": "",
+                "transform": {
+                    "positionMeters": {
+                        "x": 1.0,
+                        "y": 0.0,
+                        "z": 1.0
+                    },
+                    "yawDegrees": 0.0,
+                    "uniformScale": 1.0,
+                    "roadLength": 0.0
+                }
+            }
+        ]
+    },
+    "checks": [
+        "real loopback handshake starts with the same one-cube revision-zero snapshot",
+        "host observes remote create two transforms chained undo and delete undo at revision seven",
+        "host refuses remote undo across its own stack-top edit without changing formal state",
+        "host reset broadcasts an empty new-epoch work and clears host undo state",
+        "host retains one confirmed post-replacement entity through client disconnect and rejoin",
+        "post-rejoin two-way commits converge to the deterministic revision-three final snapshot"
+    ]
+}

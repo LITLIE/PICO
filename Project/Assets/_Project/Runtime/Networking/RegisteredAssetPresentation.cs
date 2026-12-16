@@ -78,6 +78,8 @@ namespace Jiangnan.Networking
             presentation.Register("builtin.yard.taihu-rock", spec => TaihuRock());
             presentation.Register("builtin.yard.far-tower", spec => FarTower(spec, tower, roof, roofLight));
             presentation.Register(ExampleIndustrialCrateAssetId, spec => Crate(spec, timber, timberLight));
+            foreach (GrayboxAssetSpec spec in StreetKit.Items) presentation.Register(spec.Id, StreetAsset);
+            foreach (GrayboxAssetSpec spec in Workshop.Items) presentation.Register(spec.Id, WorkshopAsset);
             return presentation;
         }
 
@@ -700,13 +702,17 @@ namespace Jiangnan.Networking
                 {
                     Vector3 panel = RoofBeamPoint(0f, elevation - 0.01f, -0.383f, side, tierWidth, tierDepth);
                     blocks.Add(B(panel, new Vector3(tierWidth * 0.25f, height * 0.079f, 0.02f), inset, 0f, side * 90f));
+                    Vector3 muntin = RoofBeamPoint(0f, elevation - 0.01f, -0.404f, side, tierWidth, tierDepth);
+                    blocks.Add(B(muntin, new Vector3(0.024f, height * 0.079f, 0.022f), trim, 0f, side * 90f));
+                    blocks.Add(B(muntin + Vector3.up * (height * 0.018f), new Vector3(tierWidth * 0.25f, 0.022f, 0.025f),
+                        trim, 0f, side * 90f));
                     Vector3 sillStart = RoofBeamPoint(-0.16f, elevation - height * 0.043f, -0.395f, side, tierWidth, tierDepth);
                     Vector3 sillEnd = RoofBeamPoint(0.16f, elevation - height * 0.043f, -0.395f, side, tierWidth, tierDepth);
                     blocks.Add(Beam(sillStart, sillEnd, 0.025f, trim));
                 }
             }
-            blocks.Add(Cylinder(Vector3.up * (height * 0.93f), spec.WidthMeters * 0.12f, height * 0.105f, trim));
-            blocks.Add(Cylinder(Vector3.up * (height * 0.978f), spec.WidthMeters * 0.061f, height * 0.043f, Hex("b49564")));
+            blocks.Add(Cylinder(Vector3.up * (height * 0.922f), spec.WidthMeters * 0.077f, height * 0.084f, trim));
+            blocks.Add(Turned(MeshShape.Finial, Vector3.up * (height * 0.947f), 0.226f, height * 0.053f, Hex("b49564")));
             return blocks;
         }
 

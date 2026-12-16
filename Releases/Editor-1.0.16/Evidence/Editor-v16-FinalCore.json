@@ -1,0 +1,397 @@
+{
+  "timestampUtc": "2026-12-16T04:20:58.3760412Z",
+  "kind": "In-memory C# compile; pure logic and real loopback TCP transport checks; not Unity import/build, LAN collaboration, or Player/PICO verification",
+  "compiler": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\DotNetSdkRoslyn\\Microsoft.CodeAnalysis.CSharp.dll",
+  "reference": "D:\\unity\\2022.3.34f1c1\\Editor\\Data\\NetStandard\\ref\\2.1.0\\netstandard.dll",
+  "runtime": ".NET 11.0.0",
+  "sourceDirectory": "D:\\VR_PICO\\.agent_tmp\\final16-040912293\\Source",
+  "status": "PASSED",
+  "diagnostics": [],
+  "passedChecks": [
+    "EditorMenu: short toggle, single long recall, release gating, cancel, and responsive panel geometry",
+    "EditorAssetLibrary: non-garden asset resolves through stable ID without mutating yard template or protocol commands",
+    "EditorAssetLibraryFilter: categories, custom assets, recent use, and Chinese name search",
+    "Models: bounded geometry, floor origin and minimum proxy thickness",
+    "Models: idempotent registration reaches existing authority, work, visitor and occlusion rules",
+    "Models: missing content rejects work without replacing it",
+    "Models: reject mismatched hashes, out-of-range indices, invalid floats and paths",
+    "Models: three-chunk transfer, verified installation, cache hit and repeat refresh",
+    "Models: interrupted, reordered, corrupt or cross-room chunks cannot install",
+    "GardenSpaceMapper: miniature/full-scale round trips preserve meter coordinates and height",
+    "GardenSpaceMapper: full-scale head anchoring preserves local tracked height and heading",
+    "GardenSpaceMapper: repeated miniature/full-scale transitions restore the same frame",
+    "GardenSpaceMapper: non-finite frames and view coordinates are rejected",
+    "ThroughWindowChallenge: clear reference layout reports visible tower sample count",
+    "ThroughWindowChallenge: observation region and viewing direction are enforced",
+    "ThroughWindowChallenge: insufficient aperture visibility returns a geometry hint",
+    "ThroughWindowChallenge: target samples outside the observer view are excluded",
+    "ThroughWindowChallenge: blocked reference layout identifies its main occluder",
+    "ThroughWindowChallenge: aperture host is excluded from its own line-of-sight test",
+    "ThroughWindowChallenge: ellipse corners and the 32-edge inner contour reject blocked rays",
+    "ThroughWindowChallenge: both wall faces must be crossed inside the opening",
+    "ThroughWindowChallenge: transformed elliptical openings preserve local geometric decisions",
+    "ThroughWindowChallenge: invalid shape thickness and contour inputs are rejected",
+    "ThroughWindowChallenge: layout edits mark old results historical and reset clears state",
+    "ThroughWindowChallenge: observer position and view changes mark prior results historical",
+    "ThroughWindowChallenge: a received result keeps its exact pose revision and epoch while ignoring small tracking jitter",
+    "JiangnanCourtyardTemplate: success and blocked layouts produce bounded, versioned edit documents",
+    "JiangnanCourtyardTemplate: seven garden details, supported lotus and walkable tour stops",
+    "JiangnanCourtyardTemplate: success and obstacle layouts feed window task evaluation",
+    "JiangnanCourtyardTemplate: window translation, rotation, height and scale update its queried opening",
+    "JiangnanCourtyardTemplate: moon gate uses the model's 32-edge ellipse and actual wall thickness",
+    "JiangnanCourtyardTemplate: deleted, replaced and unsupported-template openings are rejected",
+    "JiangnanCourtyardTemplate: non-garden shared assets remain occlusion candidates",
+    "FrameCodec: ASCII JSON round-trip",
+    "FrameCodec: one-byte header and body segmentation",
+    "FrameCodec: coalesced messages read in order",
+    "FrameCodec: UTF-8 byte length and supplementary Unicode",
+    "FrameCodec: zero, maximum, oversized and unsigned-overflow lengths",
+    "FrameCodec: partial header and partial body disconnects",
+    "FrameCodec: malformed, overlong, surrogate and incomplete UTF-8 rejected",
+    "FrameCodec: clean disconnect before header",
+    "FrameCodec: invalid writer input rejected before any stream mutation",
+    "FrameCodec: null streams rejected",
+    "FrameCodec: caller-owned stream remains open",
+    "Authority.CreateAssignsVersions",
+    "Authority.SnapshotCommandAndResultAreIsolated",
+    "Authority.CommandReplayIsExactlyOnce",
+    "Authority.CommandIdPayloadReuseIsRejected",
+    "Authority.CommandIdsAreScopedPerClient",
+    "Authority.CommandBudgetPreservesReplayHistory",
+    "Authority.WrongContextCannotMutate",
+    "Authority.SetAndDeleteRequireOwnership",
+    "Authority.CompetingLeaseIsDenied",
+    "Authority.LeaseExpiresOnMonotonicClock",
+    "Authority.RenewExtendsOnlyOwnersLease",
+    "Authority.StaleEntityVersionIsRejected",
+    "Authority.CommitReleasesOwnership",
+    "Authority.DisconnectReleasesOwnership",
+    "Authority.DeleteReplayDoesNotResurrect",
+    "Authority.EntityLimitIsEnforced",
+    "Authority.InvalidNumbersAndScalesAreRejected",
+    "Assets.InvalidGenericDescriptionsAreRejected",
+    "Authority.RotatedFootprintStaysInBounds",
+    "Authority.OverlappingObjectsProduceWarningsWithoutBlocking",
+    "Authority.TransformCannotOverlapAnotherObject",
+    "Authority.StackingRequiresDeclaredFullSupport",
+    "Authority.SupportCannotMoveOrDeleteWhileObjectsRestOnIt",
+    "Authority.OverlappingDocumentLoadsWithWarning",
+    "Authority.CanonicalYawAndExactBoundaryAgree",
+    "Authority.HugeYawCannotBypassCreateSetOrLoadBounds",
+    "Authority.RejectedOutcomeCannotBeReplayedIntoSuccess",
+    "Authority.ExpiredLeaseCannotCommitAtExactExpiry",
+    "Authority.UnknownAssetIsRejected",
+    "Authority.ReplaceDocumentStartsFreshEpoch",
+    "Authority.ReplaceClearsTransientContext",
+    "Authority.InvalidDocumentPreservesCurrentState",
+    "Authority.DuplicateDocumentIdsAreRejected",
+    "Authority.LeaseMessagesCheckEpochAndSession",
+    "Authority.UndoCreateRemovesOnlyItsTopCreatedEntity",
+    "Authority.UndoTransformRestoresBeforeWithNewRevision",
+    "Authority.UndoDeleteRestoresSameIDWithNewVersion",
+    "Authority.UndoRejectsOtherAuthorAndActiveLease",
+    "Authority.UndoRejectsOldTargetAndDuplicateIsIdempotent",
+    "Authority.UndoHistoryRetainsOnlyThirtyEntries",
+    "VisitorSafety.RotatedFootprintAndBodyHeight",
+    "VisitorSafety.GroundDecalsAndWater",
+    "VisitorSafety.AuthorityCreateTransformPreview",
+    "VisitorSafety.UndoTransformAndDeleteRestore",
+    "VisitorSafety.ContextReleaseEpochDisconnect",
+    "VisitorSafety.RemotePoseProtectsHost",
+    "VisitorSafety.ContinuousWallSlideNoTunneling",
+    "VisitorSafety.PavilionPostsAndMoonCorridor",
+    "VisitorSafety.WaterBoundaryAndNoDocumentMutation",
+    "RejectedEditLease.VisitorTransformReleasesAndUndoWorks",
+    "RejectedEditLease.InvalidPlacementReleases",
+    "RejectedEditLease.SupportedDeleteReleases",
+    "RejectedEditLease.WrongOwnerAndStaleContextPreserve",
+    "RejectedEditLease.ReplayPreservesNewOwner",
+    "RoomCoordinator.JoinRejectsVersionCatalogTemplateAndSession",
+    "RoomCoordinator.JoinAdoptsHostCourtyardFromCompatibleLocalTemplate",
+    "RoomCoordinator.RejectsSecondRemote",
+    "RoomCoordinator.WelcomeContainsDeepClonedFullSnapshot",
+    "RoomCoordinator.LeaseUsesJoinedRemoteIdentity",
+    "RoomCoordinator.RejectsWrongContextForEveryKind",
+    "RoomCoordinator.RejectsOuterInnerCommandConflicts",
+    "RoomCoordinator.CreateAcknowledgesAndBroadcastsState",
+    "RoomCoordinator.ReplayOnlyAcknowledgesWithoutReplacingNewerState",
+    "RoomCoordinator.RejectsPreviewWithoutLease",
+    "RoomCoordinator.CoalescesPreviewsAtTenHertzWithoutDocumentChanges",
+    "RoomCoordinator.DoesNotDrainExpiredOrReleasedLeasePreviews",
+    "RoomCoordinator.VisitorPoseRequiresFiniteFreshCurrentContext",
+    "RoomCoordinator.ReplaceClearsTransientStateAndReturnsSnapshot",
+    "RoomCoordinator.InvalidReplacePreservesStateAndReconnectUsesCurrentEpoch",
+    "RoomCoordinator.PreviewUsesTheCommittedCanonicalPose",
+    "RoomCoordinator.RejectedCommitClearsThePendingPreview",
+    "RoomCoordinator.SemanticDenialBroadcastsOwnedLeaseRelease",
+    "RoomCoordinator.HeartbeatAndLeaseAcksRetainCorrelation",
+    "RoomCoordinator.NotificationIsolationAndReentryGuard",
+    "RoomCoordinator.RenewCannotReviveAnOldPendingPreview",
+    "RoomCoordinator.InitialJoinLearnsHostSessionFromWelcome",
+    "RoomCoordinator.ChallengeUsesOnlyCommittedLayout",
+    "RoomCoordinator.ChallengeRejectsWrongContextAndInvalidPose",
+    "RoomCoordinator.ChallengeReplyCorrelatesExactRequestAndBoundsOutcome",
+    "RoomCoordinator.LocalChallengeUsesTheSameAuthorityAndClearsOldEpoch",
+    "TcpTransport.LoopbackBidirectionalFramesPreserveOrder",
+    "TcpTransport.InvalidFramesCloseWithoutEscapingWorker",
+    "TcpTransport.ReceiveQueueHasCountAndByteBounds",
+    "TcpTransport.InvalidWriterInputNeverEntersQueue",
+    "TcpTransport.SendQueueBackpressureIsExplicit",
+    "TcpTransport.DisposeInterruptsBlockedWorkers",
+    "TcpTransport.RefusesAdditionalParticipantWithoutReplacingPeer",
+    "TcpTransport.DisconnectCanBeReleasedBeforeReconnect",
+    "TcpTransport.FastRejoinWaitsForMainThreadDrain",
+    "TcpTransport.PortConflictDoesNotStopExistingHost",
+    "TcpTransport.InvalidEndpointsAndStoppedListenerAreExplicit",
+    "RoomUndoLedger.ChainedUndoUsesCurrentSnapshotVersion",
+    "RoomUndoLedger.DeleteUndoUsesVersionZero",
+    "RoomUndoLedger.OtherAuthorTopKeepsLocalTarget",
+    "RoomUndoLedger.EpochClearDropsTargetsAndPendingCommands",
+    "RoomUndoLedger.HistoryMatchesAuthorityLimit",
+    "RoomUndoLedger.UndoMetadataSurvivesWireCloneAndAcknowledgement",
+    "WorkStore.SaveLoadPreservesIDs",
+    "WorkStore.WorldTileIndexAndLocalMeters",
+    "WorkStore.WorldDamagedPartitionRecovers",
+    "WorkStore.WorldCommitInterruption",
+    "WorkStore.PreviousSuccessfulSaveIsRecoverable",
+    "WorkStore.HashMismatchRecoversWithoutRepairingCurrent",
+    "WorkStore.CorruptCurrentRecoversBackup",
+    "WorkStore.CommitFailurePreservesBackup",
+    "WorkStore.SceneReplaceFailurePreservesCurrentPair",
+    "WorkStore.WriteFailurePreservesCurrentPair",
+    "WorkStore.RejectsUnsafeWorkIDsWithoutStorageAccess",
+    "WorkStore.RejectsInvalidDocumentsBeforeWriting",
+    "WorkStore.OverlappingGreyboxProxiesDoNotBlockSave",
+    "WorkStore.SerializerReceivesIsolatedDocument",
+    "WorkStore.TemporaryFilesStayInsideWorkFolder",
+    "WorkStore.InitialManifestCommitFailureDoesNotPromoteUncommittedDataToBackup",
+    "WorldSync.593Tiles6000ObjectsNearbyFirstAndDensePages",
+    "WorldSync.PreviewAfter1200NearbyObjectsBefore4800RemoteObjects",
+    "WorldSync.AtomicSingleEntityMigrationAndRejectStaleRevision",
+    "WorldSync.GapRepairReused4800UnchangedObjects",
+    "WorldSync.RemovalAndTileUndo",
+    "WorldMap.SignedSeamsAndIrregularFootprints",
+    "WorldMap.FourDirections100mAndBeyond1km",
+    "WorldMap.MoreThan60Objects",
+    "WorldMap.AtomicMoveReplayAndUndo",
+    "WorldMap.SkyVisitorProtectionAndSeamWalking",
+    "WorldMap.LegacyCopyAndReturn",
+    "StreetKit.Changan.WalkGateBothShopsFestivalStageAndClearStall",
+    "StreetKit.City.WalkCrossingPlazaAndPublicHall",
+    "StreetPlan.OneCrossingAtSegmentBoundary",
+    "StreetPlan.SignedExpansionRoadLengthSpacingReplaysAndSnapping",
+    "StreetPlan.LeaseStaleVersionManualAdjustCopyRotateUngroupUndo",
+    "StreetPlan.ProtectVisitorRejectPartialRollBackLandAndInvalidLength",
+    "Workshop.DistanceOwnerStaleInputWrongPointAndDisconnectResume",
+    "Workshop.StitchHandoffCompleteOnceAndRetainBannerAfterReset",
+    "Workshop.PotteryContourUndoRimGlazeReopenFinishAndReEdit",
+    "Workshop.FestivalRouteSequenceTempoDuplicateBeatPauseAndPennant",
+    "Workshop.InvalidContourRejectedAndOperatorClearedOnEpochChange",
+    "Workshop.ExhibitionSupportAndOnlyConfirmedProductCopies",
+    "Workshop.DisplayFollowsGroupAndWalkingAwayPauses",
+    "Workshop.SingleConfirmedProductCopyInOriginalCourtyard",
+    "Workshop.SingleSurfaceRevisionRefreshAndSpatialChangeFallback",
+    "WorkRootResolver.PackageDefaultStaysBesidePlayer",
+    "WorkRootResolver.EmptyOverrideKeepsFallback",
+    "WorkRootResolver.AbsoluteOverrideSelectsWorkspaceSlot",
+    "WorkRootResolver.RelativeOverrideIsRejected"
+  ],
+  "sourceHashes": [
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\SpaceDocument.cs",
+      "sha256": "474253CFF8B5593B492AEAA349BA472D768F405EC67AE80935FEA138857F8C29"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\WorldMap.cs",
+      "sha256": "EF7F43E9D067F45538AF677E1B58377C49DA12039120FC67920F5321DDB6BF3F"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\StreetKit.cs",
+      "sha256": "F957081015F6ED9455A1E554299DBECA6F2FD22E7A764A579746ED9C3F1B222B"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\StreetPlan.cs",
+      "sha256": "D84D0002903C50B6059D0D196A2519D8AE5D667936A6BD48328BC091E3168899"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\Workshop.cs",
+      "sha256": "622F5309360F7D24B01CE361C665F4A16E11A1A171BDFBF10134228348DEE063"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\SpaceAuthority.Workshop.cs",
+      "sha256": "1A40ECC4A2864384F68B0BD3DD244A92FF232A84F0E5657CCD0162D7E04A43FB"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\SpaceAuthority.Plan.cs",
+      "sha256": "26436801C116009B232D69C9A5AD43EEDB586055DB4B502C8F0BDBE61321B6A8"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\GardenSpaceMapper.cs",
+      "sha256": "4E58CA93867D7E1E1952DC724FC3C333241E9DDF10D71C268B0818DCDF089E53"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\ThroughWindowChallenge.cs",
+      "sha256": "1D07D40DF6B6322CA51BCD7B9C477C6C8289734545E61C6FDE22C87D56F81F66"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\JiangnanCourtyardTemplate.cs",
+      "sha256": "557AB00B8307E338B7ED77EEEAA0CD317BEE3F214AA3CC5AA4FCBF48734A1B7D"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\EditorAssetLibrary.cs",
+      "sha256": "F332EF7841E46FDE43FE67178238009967BBE7A0516D145709484F96EA299F1B"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\EditorAssetLibraryFilter.cs",
+      "sha256": "CD73D842949FE180BCBA4BCBCEE6D7D23FAE953B514729C903041193B406B889"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\EditorMenu.cs",
+      "sha256": "EE55B852BE365445A80F51C553D978FA1D757014A6689BF23F7D9636D9FD966F"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\StaticModel.cs",
+      "sha256": "04AAAD249C1E09362133FB5BEADB631C700D162355FC31CFBE88456A1C4E3DA0"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\AssetCatalog.cs",
+      "sha256": "A169D075BA90215DBF0741DF7909F993956DF32B2B29DE44197D695B93AEA437"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\VisitorSafety.cs",
+      "sha256": "E55B337E9DB3083EFF17BB943ED41A0C5C0301FB3FF5BC651B86F3D3E710192B"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\GardenTraversal.cs",
+      "sha256": "137A79ACD21337D93320885C9625010805898A83B24E7DF8A32187F06F130A1F"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\GrayboxAssetSet.cs",
+      "sha256": "4913287FB972CE5B311CAF8B1A1CE0D3C404BB02B099E53A8B0BC76FEAEF0DD9"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\EditCommand.cs",
+      "sha256": "2557DC8693A09FFB5A4ECA6C2290B924305A9BA70CE1A9629EE609B272564D73"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Domain\\SpaceAuthority.cs",
+      "sha256": "6F1FE266BAFBC8C2FC57B18F3D3CB795BCD67CD5869C275FA21833946194BC14"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\MessageFrameCodec.cs",
+      "sha256": "12A60300587AF2ED968392483D70D9128E463725FD9D3984617D0F53089E93CB"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomWireMessage.cs",
+      "sha256": "ACCDC3E8FD282471DC3F94F7647D39ACED925FDF905DB62539DCD3A7E5B0D649"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomModelSync.cs",
+      "sha256": "559D69DE6052AD5B38BAE9A0DBEAE63ADD75DADEAD112F166CA2DC6F65BBB8C5"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomWorldSync.cs",
+      "sha256": "447677ED918C5E1046F05850249A78B72417E53E205FF867F5F8059DB95BE13A"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomUndoLedger.cs",
+      "sha256": "1295581F1DB06AFE716E9135833985FE58884D595306F2F9F19861B22B99C971"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\RoomProtocolCoordinator.cs",
+      "sha256": "E1D0A4D8425BCA99A1DBFCDB7837420646BA73554C7206F84BC49C6CCD4983CA"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Persistence\\WorkStore.cs",
+      "sha256": "91036861975BE9AD81364F1B8D5934A2E373E8C88B4ADC0E7AC4987F454F1125"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Persistence\\WorkRootResolver.cs",
+      "sha256": "CBF5B470769379BE4922F0161C27D6BFEF89CE3232CE7C91DE1BC38C91858555"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\FramedTcpPeer.cs",
+      "sha256": "A4A351DE867053870377D02F7B44B8FAFD7C93CA181638ABAEF627DF24883DD8"
+    },
+    {
+      "path": "Project\\Assets\\_Project\\Runtime\\Networking\\FramedTcpHost.cs",
+      "sha256": "5745D423EB4F92FEF3CB4AF15F2388E290B98DA3B2C259985E9B35FCCE1938DB"
+    },
+    {
+      "path": "Validation\\FrameCodecTests.cs",
+      "sha256": "3A56BFB615EA3B73E74D691CA3C71110401159F352F291E8CA78F657AEC21B08"
+    },
+    {
+      "path": "Validation\\AuthorityTests.cs",
+      "sha256": "43A1B780B8330E1343B6FB801756EBEB712304082E6C891C59E74D948F030E9A"
+    },
+    {
+      "path": "Validation\\VisitorSafetyTests.cs",
+      "sha256": "3689EB0D5696BEFA6E76B9BEFEECB48EA8B9EE29A4F84AC05651AAC225F30D8B"
+    },
+    {
+      "path": "Validation\\RejectedEditLeaseTests.cs",
+      "sha256": "490FA37BEE28F9235BA2369D969B6A2B73B05738C40AEF5EB874D11EF9222473"
+    },
+    {
+      "path": "Validation\\RoomCoordinatorTests.cs",
+      "sha256": "F3B18CD90E2095D1250E57D99199B7752EFABB66361A4BE376A72BB6C9486442"
+    },
+    {
+      "path": "Validation\\WorkStoreTests.cs",
+      "sha256": "390E1EBCC03835A641033D66A82D7CE0CBA32E54C6431B9560E5106290CDB0B3"
+    },
+    {
+      "path": "Validation\\WorldMapTests.cs",
+      "sha256": "03F660AB681D48D35743D416FF590590E8A0A795775ED0BFAA03E51CEB431D5D"
+    },
+    {
+      "path": "Validation\\StreetPlanTests.cs",
+      "sha256": "146EDEB82D1D677CE8FBD330D0720CCB45E606FBCA896FC2EDA6B99C018E839E"
+    },
+    {
+      "path": "Validation\\WorkshopTests.cs",
+      "sha256": "588F6A2A4686235BF0C708FB1C98B2C38A97053D66092B7138061DD11A754764"
+    },
+    {
+      "path": "Validation\\WorkRootResolverTests.cs",
+      "sha256": "CCF3E99D9E23C6FA7AE86ECABF7A47670DD5FD27576A16C8079481BAA0FCE037"
+    },
+    {
+      "path": "Validation\\TcpTransportTests.cs",
+      "sha256": "A8AD9C221F5670C50703554CC47ABAD4B695E117D96EE685B5C2C1B7A9E54231"
+    },
+    {
+      "path": "Validation\\RoomUndoLedgerTests.cs",
+      "sha256": "80774D968FCC3CEA58287B445BE50121805D8A28B1D3F79FE33A438DD023ED78"
+    },
+    {
+      "path": "Validation\\OfflineTests.cs",
+      "sha256": "C8768FE1104DDA12EFA24730AC33FD1B37CF9274237F796DBDFFD0E7CA85FCC0"
+    },
+    {
+      "path": "Validation\\GardenSpaceMapperTests.cs",
+      "sha256": "8A62F29F3EADCE5F8DA3C892DDEAF373AFF9A36BB0CC100C7866156FBF7BF37F"
+    },
+    {
+      "path": "Validation\\ThroughWindowChallengeTests.cs",
+      "sha256": "1D09F10D45811C52FF13133C81F1A32E9EAA95CAE8025913E2838A9612080EFA"
+    },
+    {
+      "path": "Validation\\JiangnanCourtyardTemplateTests.cs",
+      "sha256": "889DED1B6F50833669CD6DCEB0F8E107B6927EBB2431592BB4E0F1B32451CE7E"
+    },
+    {
+      "path": "Validation\\EditorAssetLibraryTests.cs",
+      "sha256": "38C65DD67FA015632C07D339DF6F3B2A60009E4C6E74D12B4A6CFC445635BC08"
+    },
+    {
+      "path": "Validation\\EditorMenuTests.cs",
+      "sha256": "BEF57921E61C77DC5BB9E35E998A3C9822A396883CE39594FBC98FF9F4E8EE9D"
+    },
+    {
+      "path": "Validation\\StaticModelTests.cs",
+      "sha256": "9124BC84E9F6B5116A2741575B62F9549AED4DE51164ADB8E05DDB3C02787157"
+    }
+  ]
+}

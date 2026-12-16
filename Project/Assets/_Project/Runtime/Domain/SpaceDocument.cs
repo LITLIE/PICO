@@ -24,6 +24,8 @@ namespace Jiangnan.Domain
         public PositionMeters positionMeters;
         public float yawDegrees;
         public float uniformScale = 1f;
+        public float roadLength;
+        public float DepthScale => roadLength > 0 ? roadLength / StreetKit.RoadUnit : uniformScale;
 
         public EntityTransform Clone()
         {
@@ -31,7 +33,8 @@ namespace Jiangnan.Domain
             {
                 positionMeters = positionMeters,
                 yawDegrees = yawDegrees,
-                uniformScale = uniformScale
+                uniformScale = uniformScale,
+                roadLength = roadLength
             };
         }
     }
@@ -42,6 +45,8 @@ namespace Jiangnan.Domain
         public string entityId;
         public string assetId;
         public int entityVersion;
+        public string groupId;
+        public WorkshopState craft;
         public EntityTransform transform = new EntityTransform();
 
         public SceneEntity Clone()
@@ -51,6 +56,8 @@ namespace Jiangnan.Domain
                 entityId = entityId,
                 assetId = assetId,
                 entityVersion = entityVersion,
+                groupId = groupId,
+                craft = craft != null && craft.kind != 0 ? craft.Clone() : null,
                 transform = transform == null ? null : transform.Clone()
             };
         }
@@ -66,7 +73,25 @@ namespace Jiangnan.Domain
         public string templateId;
         public int templateVersion = 1;
         public string environmentPreset = "neutral";
+        public List<WorldTile> tiles;
+        [NonSerialized] private Dictionary<long, WorldTile> tileIndex;
+        [NonSerialized] private List<WorldTile> indexedTiles;
         public List<SceneEntity> entities = new List<SceneEntity>();
+
+        public WorldTile Tile(int x, int z)
+        {
+            if (tiles == null) return null;
+            if (indexedTiles != tiles || tileIndex == null || tileIndex.Count != tiles.Count)
+            {
+                tileIndex = new Dictionary<long, WorldTile>(tiles.Count);
+                foreach (WorldTile tile in tiles) tileIndex.Add(WorldMap.Key(tile.x, tile.z), tile);
+                indexedTiles = tiles;
+            }
+            tileIndex.TryGetValue(WorldMap.Key(x, z), out WorldTile result);
+            return result;
+        }
+
+        internal void InvalidateTileIndex() => tileIndex = null;
 
         public SpaceDocument Clone()
         {
@@ -79,6 +104,7 @@ namespace Jiangnan.Domain
                 templateId = templateId,
                 templateVersion = templateVersion,
                 environmentPreset = environmentPreset,
+                tiles = tiles?.ConvertAll(tile => tile?.Clone()),
                 entities = new List<SceneEntity>()
             };
 

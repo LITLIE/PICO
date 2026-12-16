@@ -154,11 +154,12 @@ namespace Jiangnan.Domain
         public GardenViewFrame ActiveFrame => Mode == GardenViewMode.Miniature ? MiniatureFrame : FullScaleFrame;
         public PositionMeters LastEntryAnchorMeters { get; private set; }
 
-        public GardenViewTransitionState(GardenViewFrame miniatureFrame)
+        public GardenViewTransitionState(GardenViewFrame miniatureFrame, SpaceDocument world = null)
         {
             MiniatureFrame = miniatureFrame ?? throw new ArgumentNullException(nameof(miniatureFrame));
-            if (Math.Abs(MiniatureFrame.UniformScale - GardenSpaceMapper.MiniatureScale) > 1e-7f)
-                throw new ArgumentException("The miniature view frame must use the fixed 1:15 garden scale.", nameof(miniatureFrame));
+            if (Math.Abs(MiniatureFrame.UniformScale - GardenSpaceMapper.MiniatureScale) > 1e-7f &&
+                Math.Abs(MiniatureFrame.UniformScale - WorldMap.OverviewScale(world)) > 1e-7f)
+                throw new ArgumentException("The miniature scale must match the current template or its local view.", nameof(miniatureFrame));
             Mode = GardenViewMode.Miniature;
         }
 

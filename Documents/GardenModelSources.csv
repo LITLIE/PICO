@@ -3,14 +3,14 @@ builtin.graybox.cube,方石,RegisteredAssetPresentation.cs,Unity 单位方块基
 builtin.yard.wall,粉墙黛瓦,RegisteredAssetPresentation.cs,石基粉墙滴水分层屋脊和灰缝,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
 builtin.yard.low-wall,短粉墙,RegisteredAssetPresentation.cs,压顶和勒脚墙段,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
 builtin.yard.moon-wall,月洞门墙,RegisteredAssetPresentation.cs,双面门券勒脚与闭合内外洞壁真实椭圆开口,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
-builtin.yard.lattice-wall,漏窗格屏,RegisteredAssetPresentation.cs,镂空木格与框架,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
+builtin.yard.lattice-wall,漏窗格屏,RegisteredAssetPresentation.cs,四扇木框、十二组双层菱花格及嵌钉,自编顶点色和米制木纹,AI 辅助程序化建模
 builtin.yard.gazebo,四柱亭,RegisteredAssetPresentation.cs,石阶12边柱斜撑檐枋与上翘四坡瓦屋面,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
 builtin.yard.rock-a,景石甲,RegisteredAssetPresentation.cs,分面不规则岩层组合,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
 builtin.yard.rock-b,景石乙,RegisteredAssetPresentation.cs,分面挡景石组合,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
 builtin.yard.rock-c,景石丙,RegisteredAssetPresentation.cs,小型块石组合,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
-builtin.yard.bamboo-sparse,疏竹,RegisteredAssetPresentation.cs,六秆竹节与变化长度姿态枝叶,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
-builtin.yard.bamboo-dense,密竹,RegisteredAssetPresentation.cs,十秆竹节与变化长度姿态枝叶,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
-builtin.yard.pond,曲池,RegisteredAssetPresentation.cs,由边界网格构造的静水面与石岸浮叶,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
+builtin.yard.bamboo-sparse,疏竹,RegisteredAssetPresentation.cs + RegisteredAssetPresentation.GardenDetails.cs,六秆竹节、枝叶及苔地,自编顶点色和米制植物纹理,AI 辅助程序化建模
+builtin.yard.bamboo-dense,密竹,RegisteredAssetPresentation.cs + RegisteredAssetPresentation.GardenDetails.cs,十秆竹节、枝叶及苔地,自编顶点色和米制植物纹理,AI 辅助程序化建模
+builtin.yard.pond,曲池,RegisteredAssetPresentation.cs,曲线石岸及与荷花承托面等高的水面,自编顶点色和米制水波,AI 辅助程序化建模
 builtin.yard.paving,石铺地,RegisteredAssetPresentation.cs,16格独立接缝与薄缘铺面,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
 builtin.yard.stepping-stone,汀步,RegisteredAssetPresentation.cs,碎边覆土汀步石板,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
 builtin.yard.bench,园凳,RegisteredAssetPresentation.cs + GardenPrefabs/builtin_yard_bench.prefab + Tools/Build-TexturedBench.py,1.4m木座面、石制支座、靠背与倒角边,Poly Haven CC0 diffuse贴图 + Unity Standard材质；目录交互使用独立代理,AI 辅助程序化建模与资源接入
@@ -21,5 +21,5 @@ builtin.yard.lotus,荷花组,RegisteredAssetPresentation.GardenDetails.cs,贴水
 builtin.yard.vase,釉陶花瓶,RegisteredAssetPresentation.GardenDetails.cs + GardenSurface.shader,内外壁青瓷胆瓶、瓶口与足线,青瓷釉面高光和器身水波暗纹,AI 辅助程序化建模
 builtin.yard.tea-table,石桌茶具,RegisteredAssetPresentation.GardenDetails.cs,车削石圆桌、桌边和两只鼓凳、壶身壶嘴把手及带茶汤茶盏,青灰石材与赭红茶壶、青瓷小杯,AI 辅助程序化建模
 builtin.yard.taihu-rock,太湖石,RegisteredAssetPresentation.GardenDetails.cs,带天然孔洞的扭曲灰岩主体与石座附石,分层灰色表面和孔洞内壁,AI 辅助程序化建模
-builtin.yard.far-tower,远塔背景,RegisteredAssetPresentation.cs,虚构五层塔身瓦檐与栏槛不属于编辑对象,自编顶点色与六类米制程序化表面,AI 辅助程序化建模
+builtin.yard.far-tower,远塔背景,RegisteredAssetPresentation.cs + RegisteredAssetPresentation.GardenDetails.cs,虚构五层塔身、分层瓦檐、四面窗棂与塔刹,自编顶点色和米制表面,AI 辅助程序化建模
 builtin.industry.crate,通用货箱示例,RegisteredAssetPresentation.cs,板箱并角木,自编顶点色与六类米制程序化表面,AI 辅助程序化建模

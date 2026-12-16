@@ -4,14 +4,15 @@ using System.Threading;
 
 namespace Jiangnan.Domain
 {
-    public sealed class SpaceAuthority
+    public sealed partial class SpaceAuthority
     {
         public const int MaximumRememberedCommands = 8192;
         public const int MaximumUndoHistory = 30;
         private const double LeaseDurationSeconds = 5.0;
 
         private readonly AssetCatalog catalog;
-        private readonly SpaceRules rules;
+        private readonly SpaceRules baseRules;
+        private SpaceRules rules;
         private readonly IMonotonicClock clock;
         private readonly int ownerThreadId;
         private readonly Dictionary<string, SceneEntity> entities = new Dictionary<string, SceneEntity>(StringComparer.Ordinal);
@@ -33,7 +34,7 @@ namespace Jiangnan.Domain
             }
 
             this.catalog = catalog;
-            this.rules = rules;
+            this.rules = baseRules = rules;
             this.clock = clock;
             SessionId = sessionId;
             ownerThreadId = Thread.CurrentThread.ManagedThreadId;
@@ -60,6 +61,10 @@ namespace Jiangnan.Domain
                 return Reject(null, "A command is required.");
             }
 
+            if (command.type == EditCommandType.BuildPlan && (command.plan == null ||
+                command.plan.edits == null || command.plan.edits.Count > StreetPlan.MaxChanges || command.plan.copySources?.Count > StreetPlan.MaxChanges ||
+                command.plan.additions == null || command.plan.additions.Count > StreetPlan.MaxTiles))
+                return Reject(command, "批量建造清单超出范围或缺失。");
             EditCommand request = command.Clone();
             string contextError = ValidateContext(request.sessionId, request.documentEpoch, request.clientId);
             if (request.protocolVersion != 1 || contextError != null || !ValidId(request.commandId) || !ValidId(request.entityId) ||
@@ -91,6 +96,18 @@ namespace Jiangnan.Domain
             if (document.revision == long.MaxValue)
             {
                 result = Reject(request, "Document revision capacity was reached. Save and explicitly reload.");
+            }
+            else if (request.type == EditCommandType.Workshop)
+            {
+                result = ApplyWorkshop(request);
+            }
+            else if (request.type == EditCommandType.BuildPlan)
+            {
+                result = ApplyPlan(request);
+            }
+            else if (request.type == EditCommandType.ExtendTile || request.type == EditCommandType.SetSky)
+            {
+                result = ApplyMapChange(request);
             }
             else if (request.type == EditCommandType.Create)
             {
@@ -127,6 +144,7 @@ namespace Jiangnan.Domain
             {
                 return new LeaseResult(false, "The object no longer exists.");
             }
+            if (!string.IsNullOrEmpty(entities[entityId].craft?.owner)) return new LeaseResult(false, "请先暂停工坊再移动物件。");
 
             if (leases.TryGetValue(entityId, out Lease lease) && lease.ClientId != clientId)
             {
@@ -179,14 +197,17 @@ namespace Jiangnan.Domain
             if (error != null) return error;
             if (!active)
             {
-                visitorPositions.Remove(clientId);
+                if (visitorPositions.Remove(clientId)) ReleaseWorkshops(clientId);
                 return null;
             }
-            error = VisitorSafety.ValidateFloorPosition(floorPosition);
+            error = VisitorSafety.ValidateFloorPosition(floorPosition, document);
             if (error != null) return error;
             visitorPositions[clientId] = floorPosition;
+            ReleaseWorkshops(clientId, floorPosition);
             return null;
         }
+
+        public long Revision { get { EnsureOwnerThread(); return document.revision; } }
 
         public bool ValidateRoomEpoch(string sessionId, string documentEpoch, string clientId, out string reason)
         {
@@ -227,7 +248,11 @@ namespace Jiangnan.Domain
                 return false;
             }
 
-            if (entry.After == null)
+            if (entry.Plan != null)
+            {
+                if (entities.TryGetValue(entry.EntityId, out SceneEntity target)) expectedEntityVersion = target.entityVersion;
+            }
+            else if (entry.After == null)
             {
                 if (entities.ContainsKey(entry.EntityId))
                 {
@@ -310,6 +335,7 @@ namespace Jiangnan.Domain
         {
             EnsureOwnerThread();
             visitorPositions.Remove(clientId);
+            ReleaseWorkshops(clientId);
             List<string> released = new List<string>();
             foreach (KeyValuePair<string, Lease> entry in leases)
             {
@@ -330,22 +356,29 @@ namespace Jiangnan.Domain
             EnsureOwnerThread();
             if (replacement == null || replacement.schemaVersion != 1 || !ValidId(replacement.documentId) ||
                 !ValidId(replacement.templateId) || replacement.templateVersion < 1 ||
-                !ValidId(replacement.environmentPreset) || replacement.entities == null || replacement.entities.Count > rules.EntityLimit)
+                !ValidId(replacement.environmentPreset) || replacement.entities == null || replacement.entities.Count > baseRules.ForDocument(replacement).EntityLimit)
             {
                 throw new ArgumentException("The replacement document metadata or object count is invalid.");
             }
 
             SpaceDocument candidate = replacement.Clone();
+            string mapError = WorldMap.Validate(candidate);
+            if (mapError != null) throw new ArgumentException(mapError);
+            SpaceRules candidateRules = baseRules.ForDocument(candidate);
             HashSet<string> candidateIds = new HashSet<string>(StringComparer.Ordinal);
             foreach (SceneEntity entity in candidate.entities)
             {
                 if (entity == null || !ValidId(entity.entityId) || !candidateIds.Add(entity.entityId) ||
+                    (!string.IsNullOrEmpty(entity.groupId) && !ValidId(entity.groupId)) ||
                     !catalog.TryGet(entity.assetId, out AssetDefinition asset))
                 {
                     throw new ArgumentException("Replacement objects must have unique IDs and known assets.");
                 }
 
-                string transformError = rules.ValidateTransform(asset, entity.transform, candidate.entities, entity.entityId);
+                string craftError = Workshop.Validate(entity, catalog.TryGet);
+                if (craftError != null) throw new ArgumentException(craftError);
+                if (entity.craft != null) entity.craft.owner = null;
+                string transformError = candidateRules.ValidateTransform(asset, entity.transform, candidate.entities, entity.entityId);
                 if (transformError != null)
                 {
                     throw new ArgumentException(transformError);
@@ -358,17 +391,43 @@ namespace Jiangnan.Domain
             candidate.documentEpoch = Guid.NewGuid().ToString("N");
             candidate.revision = 0;
             document = candidate;
+            rules = candidateRules;
             entities.Clear();
             usedEntityIds.Clear();
             leases.Clear();
             commandResults.Clear();
             history.Clear();
             visitorPositions.Clear();
+            lastBeats.Clear();
             foreach (SceneEntity entity in document.entities)
             {
                 entities.Add(entity.entityId, entity);
                 usedEntityIds.Add(entity.entityId);
             }
+        }
+
+        private CommandResult ApplyMapChange(EditCommand request)
+        {
+            if (entities.ContainsKey(request.entityId) || request.expectedEntityVersion != 0 || !string.IsNullOrEmpty(request.assetId))
+                return Reject(request, "地图指令参数无效。");
+            HistoryEntry entry = new HistoryEntry(request.commandId, request.clientId, request.entityId, null, null);
+            if (request.type == EditCommandType.ExtendTile)
+            {
+                if (!WorldMap.CanExtend(document, request.tileX, request.tileZ)) return Reject(request, "请选择已铺地块的相邻空地。");
+                entry.AddedTile = new WorldTile { x = request.tileX, z = request.tileZ, revision = 1 };
+                document.tiles.Add(entry.AddedTile);
+            }
+            else
+            {
+                if ((request.sky != WorldMap.Day && request.sky != WorldMap.Dusk) || request.sky == document.environmentPreset)
+                    return Reject(request, "天空预设无效或已启用。");
+                entry.PreviousSky = document.environmentPreset;
+                document.environmentPreset = request.sky;
+            }
+            document.revision++;
+            history.Add(entry);
+            if (history.Count > MaximumUndoHistory) history.RemoveAt(0);
+            return Accept(request, null);
         }
 
         private CommandResult ApplyCreate(EditCommand request)
@@ -387,6 +446,7 @@ namespace Jiangnan.Domain
             {
                 return Reject(request, "This asset is not in the current catalog.");
             }
+            if (Workshop.IsProduct(request.assetId)) return Reject(request, "请在工坊完成作品，或复制已确认成品。");
 
             string error = rules.ValidateTransform(asset, request.transform, entities.Values, null);
             if (error == null) error = ValidateVisitorPlacement(asset, request.transform);
@@ -399,12 +459,14 @@ namespace Jiangnan.Domain
             {
                 entityId = request.entityId,
                 assetId = request.assetId,
+                craft = Workshop.Default(request.assetId),
                 entityVersion = 1,
                 transform = CanonicalTransform(request.transform)
             };
             entities.Add(entity.entityId, entity);
             usedEntityIds.Add(entity.entityId);
             document.entities.Add(entity);
+            WorldMap.Touch(document, entity.transform.positionMeters);
             document.revision++;
             AddHistory(request, null, entity);
             return Accept(request, entity);
@@ -443,6 +505,7 @@ namespace Jiangnan.Domain
                 SceneEntity beforeDelete = entity.Clone();
                 entities.Remove(entity.entityId);
                 document.entities.Remove(entity);
+                WorldMap.Touch(document, entity.transform.positionMeters);
                 leases.Remove(entity.entityId);
                 document.revision++;
                 AddHistory(request, beforeDelete, null);
@@ -464,9 +527,11 @@ namespace Jiangnan.Domain
 
             SceneEntity beforeTransform = entity.Clone();
             entity.transform = CanonicalTransform(request.transform);
+            Workshop.MoveDisplay(beforeTransform, entity);
             entity.entityVersion++;
             document.revision++;
             leases.Remove(entity.entityId);
+            TouchMove(beforeTransform.transform.positionMeters, entity.transform.positionMeters);
             AddHistory(request, beforeTransform, entity);
             return Accept(request, entity);
         }
@@ -511,6 +576,25 @@ namespace Jiangnan.Domain
                 return Reject(request, "The object changed after that operation; refresh before undo.");
             }
 
+            if (entry.Plan != null) return UndoPlan(request, entry.Plan);
+            if (!string.IsNullOrEmpty(current?.craft?.owner)) return Reject(request, "请先暂停工坊。");
+            if (entry.AddedTile != null || entry.PreviousSky != null)
+            {
+                if (entry.AddedTile != null)
+                {
+                    foreach (PositionMeters feet in visitorPositions.Values)
+                        if (Math.Abs(feet.x - WorldMap.Center(entry.AddedTile.x)) < WorldMap.HalfTile + VisitorSafety.BodyRadiusMeters &&
+                            Math.Abs(feet.z - WorldMap.Center(entry.AddedTile.z)) < WorldMap.HalfTile + VisitorSafety.BodyRadiusMeters)
+                            return Reject(request, "请先离开准备撤销的地块。");
+                    WorldTile tile = document.Tile(entry.AddedTile.x, entry.AddedTile.z);
+                    if (tile == null || !document.tiles.Remove(tile)) return Reject(request, "地块已变化，请刷新后重试。");
+                }
+                else document.environmentPreset = entry.PreviousSky;
+                document.revision++;
+                history.RemoveAt(history.Count - 1);
+                return Accept(request, null);
+            }
+
             if (entry.Before == null)
             {
                 if (current == null || request.expectedEntityVersion < 1)
@@ -520,6 +604,7 @@ namespace Jiangnan.Domain
 
                 entities.Remove(entry.EntityId);
                 document.entities.Remove(current);
+                WorldMap.Touch(document, current.transform.positionMeters);
                 leases.Remove(entry.EntityId);
                 document.revision++;
                 history.RemoveAt(history.Count - 1);
@@ -543,6 +628,7 @@ namespace Jiangnan.Domain
                 restored.entityVersion = entry.Before.entityVersion + 1;
                 entities.Add(restored.entityId, restored);
                 document.entities.Add(restored);
+                WorldMap.Touch(document, restored.transform.positionMeters);
                 document.revision++;
                 history.RemoveAt(history.Count - 1);
                 return Accept(request, restored);
@@ -561,7 +647,9 @@ namespace Jiangnan.Domain
             string error = rules.ValidateTransform(asset, entry.Before.transform, entities.Values, entry.EntityId);
             if (error == null) error = ValidateVisitorPlacement(asset, entry.Before.transform);
             if (error != null) return Reject(request, error);
+            TouchMove(current.transform.positionMeters, entry.Before.transform.positionMeters);
             current.transform = entry.Before.transform.Clone();
+            current.craft = entry.Before.craft?.Clone();
             current.entityVersion++;
             document.revision++;
             leases.Remove(entry.EntityId);
@@ -569,11 +657,18 @@ namespace Jiangnan.Domain
             return Accept(request, current);
         }
 
+        private void TouchMove(PositionMeters before, PositionMeters after)
+        {
+            if (!WorldMap.IsOpen(document)) return;
+            WorldMap.Touch(document, before);
+            if (WorldMap.Key(before) != WorldMap.Key(after)) WorldMap.Touch(document, after);
+        }
+
         private string ValidateVisitorPlacement(AssetDefinition asset, EntityTransform transform)
         {
             foreach (PositionMeters position in visitorPositions.Values)
             {
-                string error = VisitorSafety.ValidatePlacement(catalog, entities.Values, asset, transform, position);
+                string error = VisitorSafety.ValidatePlacement(catalog, entities.Values, asset, transform, position, document);
                 if (error != null) return error;
             }
             return null;
@@ -679,7 +774,10 @@ namespace Jiangnan.Domain
                 first.commandId == second.commandId && first.type == second.type && first.entityId == second.entityId &&
                 first.assetId == second.assetId && first.undoTargetCommandId == second.undoTargetCommandId &&
                 first.expectedEntityVersion == second.expectedEntityVersion &&
-                TransformsEqual(first.transform, second.transform);
+                first.tileX == second.tileX && first.tileZ == second.tileZ && first.sky == second.sky &&
+                first.craftAction == second.craftAction && first.craftValue == second.craftValue && first.craftText == second.craftText &&
+                first.craftPoint.Equals(second.craftPoint) &&
+                TransformsEqual(first.transform, second.transform) && PlansEqual(first.plan, second.plan);
         }
 
         private static bool TransformsEqual(EntityTransform first, EntityTransform second)
@@ -691,7 +789,7 @@ namespace Jiangnan.Domain
 
             return first.positionMeters.x.Equals(second.positionMeters.x) && first.positionMeters.y.Equals(second.positionMeters.y) &&
                 first.positionMeters.z.Equals(second.positionMeters.z) && first.yawDegrees.Equals(second.yawDegrees) &&
-                first.uniformScale.Equals(second.uniformScale);
+                first.uniformScale.Equals(second.uniformScale) && first.roadLength.Equals(second.roadLength);
         }
 
         private static bool ValidId(string value)
@@ -751,6 +849,9 @@ namespace Jiangnan.Domain
             public string EntityId { get; }
             public SceneEntity Before { get; }
             public SceneEntity After { get; }
+            public WorldTile AddedTile;
+            public string PreviousSky;
+            public PlanHistory Plan;
 
             public HistoryEntry(string commandId, string clientId, string entityId, SceneEntity before, SceneEntity after)
             {

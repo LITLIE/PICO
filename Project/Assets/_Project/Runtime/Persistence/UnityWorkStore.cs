@@ -49,6 +49,10 @@ namespace Jiangnan.Persistence
     public static class UnityWorkStoreFactory
     {
         public const string MainWorkId = "00000000000000000000000000000001";
+        public const string WorldWorkId = "00000000000000000000000000000002";
+        public const string ExhibitionWorkId = "00000000000000000000000000000003";
+        public static string SlotFor(SpaceDocument document) => document?.documentId == StreetKit.ExhibitionId ?
+            ExhibitionWorkId : WorldMap.IsOpen(document) ? WorldWorkId : MainWorkId;
         public const int MaximumFileBytes = 32 * 1024 * 1024;
         public const string WindowsWorkRootEnvironmentVariable = "JIANGNAN_WORK_ROOT";
 
@@ -88,10 +92,13 @@ namespace Jiangnan.Persistence
         private readonly string root;
         private readonly string rootPrefix;
         private readonly StringComparison comparison;
+        private readonly int maximumBytes;
 
-        public UnityWorkStorage(string rootDirectory)
+        public UnityWorkStorage(string rootDirectory, int maximumBytes = UnityWorkStoreFactory.MaximumFileBytes)
         {
             if (string.IsNullOrWhiteSpace(rootDirectory)) throw new ArgumentException("A work root path is required.", nameof(rootDirectory));
+            if (maximumBytes <= 0 || maximumBytes > StaticModel.MaximumBytes) throw new ArgumentOutOfRangeException(nameof(maximumBytes));
+            this.maximumBytes = maximumBytes;
             root = Path.GetFullPath(rootDirectory);
             rootPrefix = root.EndsWith(Path.DirectorySeparatorChar.ToString(), StringComparison.Ordinal) ||
                 root.EndsWith(Path.AltDirectorySeparatorChar.ToString(), StringComparison.Ordinal)
@@ -111,8 +118,8 @@ namespace Jiangnan.Persistence
             AssertSafePath(path);
             FileInfo info = new FileInfo(path);
             if (!info.Exists) throw new FileNotFoundException("Work file not found.", path);
-            if (info.Length < 1 || info.Length > UnityWorkStoreFactory.MaximumFileBytes)
-                throw new InvalidDataException("The work file is empty or exceeds the 32 MiB safety limit.");
+            if (info.Length < 1 || info.Length > maximumBytes)
+                throw new InvalidDataException($"The file is empty or exceeds the {maximumBytes / (1024 * 1024)} MiB limit.");
             return File.ReadAllBytes(path);
         }
 
@@ -126,8 +133,8 @@ namespace Jiangnan.Persistence
         public void WriteAllBytes(string path, byte[] contents)
         {
             AssertSafePath(path);
-            if (contents == null || contents.Length < 1 || contents.Length > UnityWorkStoreFactory.MaximumFileBytes)
-                throw new InvalidDataException("The work file payload is empty or exceeds the 32 MiB safety limit.");
+            if (contents == null || contents.Length < 1 || contents.Length > maximumBytes)
+                throw new InvalidDataException($"The payload is empty or exceeds the {maximumBytes / (1024 * 1024)} MiB limit.");
             string parent = Path.GetDirectoryName(Path.GetFullPath(path));
             if (!Directory.Exists(parent)) throw new DirectoryNotFoundException("The same-directory work folder must exist before writing.");
             using (FileStream stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None, 65536, FileOptions.WriteThrough))

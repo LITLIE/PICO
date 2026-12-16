@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Security.Cryptography;
@@ -129,6 +130,9 @@ namespace Jiangnan.Persistence
                 return "Document revision and template version must be non-negative and positive, respectively.";
             }
 
+            string mapError = WorldMap.Validate(document);
+            if (mapError != null) return mapError;
+            rules = rules.ForDocument(document);
             if (document.entities == null || document.entities.Count > rules.EntityLimit)
             {
                 return "The work document object list is missing or exceeds the current object limit.";
@@ -153,6 +157,8 @@ namespace Jiangnan.Persistence
                     return "A work object references an unknown or invalid asset ID.";
                 }
 
+                string craftError = Workshop.Validate(entity, catalog.TryGet);
+                if (craftError != null) return craftError;
                 string transformError = rules.ValidateTransform(asset, entity.transform, document.entities, entity.entityId);
                 if (transformError != null)
                 {
@@ -247,6 +253,13 @@ namespace Jiangnan.Persistence
                         return new WorkSaveResult(false, validationError);
                     }
 
+                    foreach (SceneEntity item in candidate.entities)
+                        if (item.craft != null) item.craft.owner = null;
+                    if (WorldMap.IsOpen(candidate))
+                    {
+                        storage.EnsureDirectory(workDirectory);
+                        WritePartitions(workDirectory, candidate);
+                    }
                     byte[] sceneBytes = codec.SerializeDocument(candidate);
                     if (sceneBytes == null || sceneBytes.Length == 0)
                     {
@@ -276,16 +289,16 @@ namespace Jiangnan.Persistence
                     byte[] writtenScene = storage.ReadAllBytes(sceneTempPath);
                     byte[] writtenManifest = storage.ReadAllBytes(manifestTempPath);
                     string temporaryError;
-                    if (!TryValidateCurrentPair(writtenScene, writtenManifest, out _, out temporaryError))
+                    if (!TryValidateCurrentPair(workDirectory, writtenScene, writtenManifest, out _, out temporaryError))
                     {
                         return new WorkSaveResult(false, temporaryError);
                     }
 
-                    byte[] backupBytes = SelectBackupBytes(scenePath, manifestPath, previousPath);
+                    byte[] backupBytes = SelectBackupBytes(workDirectory, scenePath, manifestPath, previousPath);
                     if (backupBytes != null)
                     {
                         storage.WriteAllBytes(previousTempPath, backupBytes);
-                        ParseAndValidateDocument(backupBytes, out _, out string backupValidationError);
+                        ParseAndValidateDocument(workDirectory, storage.ReadAllBytes(previousTempPath), out _, out string backupValidationError);
                         if (backupValidationError != null)
                         {
                             return new WorkSaveResult(false, backupValidationError);
@@ -339,7 +352,7 @@ namespace Jiangnan.Persistence
 
                 try
                 {
-                    if (TryLoadCurrent(scenePath, manifestPath, out SpaceDocument currentDocument, out string currentError))
+                    if (TryLoadCurrent(workDirectory, scenePath, manifestPath, out SpaceDocument currentDocument, out string currentError))
                     {
                         return new WorkLoadResult(true, false, currentDocument, null, null, null, null);
                     }
@@ -351,7 +364,7 @@ namespace Jiangnan.Persistence
                     }
 
                     byte[] previousBytes = storage.ReadAllBytes(previousPath);
-                    if (ParseAndValidateDocument(previousBytes, out SpaceDocument backupDocument, out string backupError))
+                    if (ParseAndValidateDocument(workDirectory, previousBytes, out SpaceDocument backupDocument, out string backupError))
                     {
                         string warning = "Current work could not be loaded: " + currentError + " Recovered the previous scene backup.";
                         return new WorkLoadResult(true, true, backupDocument, null, warning, currentError, null);
@@ -366,13 +379,13 @@ namespace Jiangnan.Persistence
             }
         }
 
-        private byte[] SelectBackupBytes(string scenePath, string manifestPath, string previousPath)
+        private byte[] SelectBackupBytes(string workDirectory, string scenePath, string manifestPath, string previousPath)
         {
             if (storage.FileExists(scenePath) && storage.FileExists(manifestPath))
             {
                 byte[] currentScene = storage.ReadAllBytes(scenePath);
                 byte[] currentManifest = storage.ReadAllBytes(manifestPath);
-                if (TryValidateCurrentPair(currentScene, currentManifest, out _, out _))
+                if (TryValidateCurrentPair(workDirectory, currentScene, currentManifest, out _, out _))
                 {
                     return currentScene;
                 }
@@ -381,7 +394,7 @@ namespace Jiangnan.Persistence
             if (storage.FileExists(previousPath))
             {
                 byte[] previousBytes = storage.ReadAllBytes(previousPath);
-                if (ParseAndValidateDocument(previousBytes, out _, out _))
+                if (ParseAndValidateDocument(workDirectory, previousBytes, out _, out _))
                 {
                     return previousBytes;
                 }
@@ -390,7 +403,7 @@ namespace Jiangnan.Persistence
             return null;
         }
 
-        private bool TryLoadCurrent(string scenePath, string manifestPath, out SpaceDocument document, out string error)
+        private bool TryLoadCurrent(string workDirectory, string scenePath, string manifestPath, out SpaceDocument document, out string error)
         {
             document = null;
             if (!storage.FileExists(manifestPath))
@@ -405,12 +418,19 @@ namespace Jiangnan.Persistence
                 return false;
             }
 
-            byte[] sceneBytes = storage.ReadAllBytes(scenePath);
-            byte[] manifestBytes = storage.ReadAllBytes(manifestPath);
-            return TryValidateCurrentPair(sceneBytes, manifestBytes, out document, out error);
+            try
+            {
+                return TryValidateCurrentPair(workDirectory, storage.ReadAllBytes(scenePath),
+                    storage.ReadAllBytes(manifestPath), out document, out error);
+            }
+            catch (Exception exception)
+            {
+                error = exception.Message;
+                return false;
+            }
         }
 
-        private bool TryValidateCurrentPair(byte[] sceneBytes, byte[] manifestBytes, out SpaceDocument document, out string error)
+        private bool TryValidateCurrentPair(string workDirectory, byte[] sceneBytes, byte[] manifestBytes, out SpaceDocument document, out string error)
         {
             document = null;
             error = null;
@@ -445,7 +465,7 @@ namespace Jiangnan.Persistence
                 return false;
             }
 
-            if (!ParseAndValidateDocument(sceneBytes, out document, out error))
+            if (!ParseAndValidateDocument(workDirectory, sceneBytes, out document, out error))
             {
                 return false;
             }
@@ -460,7 +480,7 @@ namespace Jiangnan.Persistence
             return true;
         }
 
-        private bool ParseAndValidateDocument(byte[] sceneBytes, out SpaceDocument document, out string error)
+        private bool ParseAndValidateDocument(string workDirectory, byte[] sceneBytes, out SpaceDocument document, out string error)
         {
             document = null;
             error = null;
@@ -473,9 +493,11 @@ namespace Jiangnan.Persistence
             try
             {
                 document = codec.DeserializeDocument(sceneBytes);
+                if (WorldMap.IsOpen(document)) ReadPartitions(workDirectory, document);
             }
             catch (Exception exception)
             {
+                document = null;
                 error = exception.Message;
                 return false;
             }
@@ -488,6 +510,85 @@ namespace Jiangnan.Persistence
             }
 
             return true;
+        }
+
+        // A committed index only refers to immutable, fully written partition files. Both
+        // generations can safely share a partition even if a later commit is interrupted.
+        private void WritePartitions(string directory, SpaceDocument index)
+        {
+            var groups = new Dictionary<long, List<SceneEntity>>();
+            foreach (SceneEntity entity in index.entities)
+            {
+                PositionMeters point = entity.transform.positionMeters;
+                int x = WorldMap.TileAt(point.x), z = WorldMap.TileAt(point.z);
+                long key = WorldMap.Key(x, z);
+                if (!groups.TryGetValue(key, out List<SceneEntity> group))
+                {
+                    group = new List<SceneEntity>();
+                    groups.Add(key, group);
+                }
+                entity.transform.positionMeters = new PositionMeters(point.x - WorldMap.Center(x), point.y,
+                    point.z - WorldMap.Center(z));
+                group.Add(entity);
+            }
+            index.entities.Clear();
+            foreach (WorldTile tile in index.tiles)
+            {
+                tile.contentHash = null;
+                tile.objectCount = 0;
+                if (!groups.TryGetValue(WorldMap.Key(tile.x, tile.z), out List<SceneEntity> group)) continue;
+                tile.objectCount = group.Count;
+                var partition = new SpaceDocument
+                {
+                    templateId = "world.tile",
+                    tiles = new List<WorldTile> { new WorldTile { x = tile.x, z = tile.z } },
+                    entities = group
+                };
+                byte[] bytes = codec.SerializeDocument(partition);
+                tile.contentHash = ComputeSha256(bytes);
+                string path = GetWorkFile(directory, "tile-" + tile.contentHash + ".json");
+                if (storage.FileExists(path) && ComputeSha256(storage.ReadAllBytes(path)) == tile.contentHash) continue;
+                string temporary = GetWorkFile(directory, "tile." + Guid.NewGuid().ToString("N") + ".tmp");
+                try
+                {
+                    storage.WriteAllBytes(temporary, bytes);
+                    if (ComputeSha256(storage.ReadAllBytes(temporary)) != tile.contentHash)
+                        throw new InvalidDataException("写入地块后校验失败。");
+                    InstallAtomic(temporary, path);
+                }
+                finally { DeleteTemporary(directory, temporary); }
+            }
+        }
+
+        private void ReadPartitions(string directory, SpaceDocument index)
+        {
+            string error = WorldMap.Validate(index);
+            if (error != null) throw new InvalidDataException(error);
+            if (index.entities == null || index.entities.Count != 0) throw new InvalidDataException("开放世界索引包含内嵌物件。");
+            foreach (WorldTile tile in index.tiles)
+            {
+                if (tile.objectCount == 0 && string.IsNullOrEmpty(tile.contentHash)) continue;
+                if (!ValidSha256(tile.contentHash) || tile.objectCount == 0) throw new InvalidDataException("地块摘要无效。");
+                string path = GetWorkFile(directory, "tile-" + tile.contentHash + ".json");
+                byte[] bytes = storage.ReadAllBytes(path);
+                if (ComputeSha256(bytes) != tile.contentHash) throw new InvalidDataException("地块 SHA-256 校验失败。");
+                SpaceDocument part = codec.DeserializeDocument(bytes);
+                if (part == null || part.schemaVersion != 1 || part.templateId != "world.tile" || part.templateVersion != 1 ||
+                    part.tiles?.Count != 1 || part.tiles[0] == null || part.tiles[0].x != tile.x || part.tiles[0].z != tile.z ||
+                    part.entities?.Count != tile.objectCount) throw new InvalidDataException("地块坐标或物件数量与索引不匹配。");
+                foreach (SceneEntity entity in part.entities)
+                {
+                    if (entity?.transform == null) throw new InvalidDataException("地块内物件缺少位置。");
+                    PositionMeters local = entity.transform.positionMeters;
+                    if (WorldMap.TileAt(local.x) != 0 || WorldMap.TileAt(local.z) != 0)
+                        throw new InvalidDataException("物件位置超出所属地块。");
+                    entity.transform.positionMeters = new PositionMeters(local.x + WorldMap.Center(tile.x), local.y,
+                        local.z + WorldMap.Center(tile.z));
+                    if (WorldMap.Key(entity.transform.positionMeters) != WorldMap.Key(tile.x, tile.z))
+                        throw new InvalidDataException("物件坐标还原失败。");
+                    index.entities.Add(entity);
+                }
+            }
         }
 
         private void InstallAtomic(string sourcePath, string destinationPath)

@@ -29,7 +29,20 @@ namespace Jiangnan.Domain
             float height = asset.HeightMeters;
             if (asset.BlocksGroundTraversal)
             {
-                if (asset.AssetId == "builtin.yard.gazebo")
+                if (StreetKit.HasInterior(asset.AssetId)) StreetKit.AddShopWalls(boxes);
+                else if (asset.AssetId == StreetKit.Gate)
+                {
+                    for (int side = -1; side <= 1; side += 2)
+                        foreach (float column in new[] { 2.65f, 4.15f })
+                            boxes.Add(new TraversalBox(column * side, 2, 0, .65f, 4, .88f));
+                    boxes.Add(new TraversalBox(0, 5.25f, 0, width, 3.5f, depth));
+                }
+                else if (asset.AssetId == StreetKit.Lamp || asset.AssetId == StreetKit.Tree)
+                {
+                    float size = asset.AssetId == StreetKit.Tree ? 1.15f : .45f;
+                    boxes.Add(new TraversalBox(0, height / 2, 0, size, height, size));
+                }
+                else if (asset.AssetId == "builtin.yard.gazebo")
                 {
                     // Four posts match the authored pavilion, leaving its interior accessible.
                     for (int x = -1; x <= 1; x += 2)
@@ -88,12 +101,12 @@ namespace Jiangnan.Domain
         // Bounded small steps supplement Unity's capsule sweep and protect tracked physical motion too.
         // A step is <= 2cm, far smaller than the 60cm protected body diameter.
         public static PositionMeters Slide(AssetCatalog catalog, IEnumerable<SceneEntity> entities,
-            PositionMeters start, PositionMeters delta, out bool blocked)
+            PositionMeters start, PositionMeters delta, out bool blocked, SpaceDocument world = null)
         {
             blocked = false;
             if (!AssetDefinition.IsFinite(delta.x) || !AssetDefinition.IsFinite(delta.z) ||
                 Math.Abs(delta.y) > 0.0001f || Math.Abs(delta.x) > 5f || Math.Abs(delta.z) > 5f ||
-                VisitorSafety.ValidateStandingPosition(catalog, entities, start) != null)
+                VisitorSafety.ValidateStandingPosition(catalog, entities, start, world) != null)
             {
                 blocked = true;
                 return start;
@@ -105,12 +118,12 @@ namespace Jiangnan.Domain
             for (int step = 0; step < steps; step++)
             {
                 PositionMeters candidate = new PositionMeters(position.x + dx, 0f, position.z + dz);
-                if (VisitorSafety.ValidateStandingPosition(catalog, entities, candidate) == null) { position = candidate; continue; }
+                if (VisitorSafety.ValidateStandingPosition(catalog, entities, candidate, world) == null) { position = candidate; continue; }
                 blocked = true;
                 candidate = new PositionMeters(position.x + dx, 0f, position.z);
-                if (VisitorSafety.ValidateStandingPosition(catalog, entities, candidate) == null) position = candidate;
+                if (VisitorSafety.ValidateStandingPosition(catalog, entities, candidate, world) == null) position = candidate;
                 candidate = new PositionMeters(position.x, 0f, position.z + dz);
-                if (VisitorSafety.ValidateStandingPosition(catalog, entities, candidate) == null) position = candidate;
+                if (VisitorSafety.ValidateStandingPosition(catalog, entities, candidate, world) == null) position = candidate;
             }
             return position;
         }

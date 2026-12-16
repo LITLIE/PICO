@@ -7,6 +7,7 @@ namespace Jiangnan.Validation
         public static List<string> RunAll()
         {
             List<string> passed = new List<string>();
+            passed.AddRange(EditorMenuTests.RunAll());
             passed.AddRange(EditorAssetLibraryTests.RunAll());
             passed.AddRange(StaticModelTests.RunAll());
             passed.AddRange(GardenSpaceMapperTests.RunAll());
@@ -20,6 +21,9 @@ namespace Jiangnan.Validation
             passed.AddRange(TcpTransportTests.RunAll());
             passed.AddRange(RoomUndoLedgerTests.RunAll());
             passed.AddRange(WorkStoreTests.RunAll());
+            passed.AddRange(WorldMapTests.RunAll());
+            passed.AddRange(StreetPlanTests.RunAll());
+            passed.AddRange(WorkshopTests.RunAll());
             passed.AddRange(WorkRootResolverTests.RunAll());
             return passed;
         }

@@ -14,12 +14,12 @@ namespace Jiangnan.Domain
         public static SpaceDocument CreateReference(bool includeOccludingRock)
         {
             List<SceneEntity> entities = new List<SceneEntity>();
-            Add(entities, "builtin.yard.wall", -4f, 0f, 5.65f, 0f);
+            Add(entities, "builtin.yard.wall", -3.8f, 0f, 5.65f, 0f);
             Add(entities, "builtin.yard.moon-wall", 0f, 0f, 5.65f, 0f, WindowHostEntityId);
-            Add(entities, "builtin.yard.wall", 4f, 0f, 5.65f, 0f);
-            Add(entities, "builtin.yard.wall", -4f, 0f, -5.65f, 0f);
-            Add(entities, "builtin.yard.low-wall", 0f, 0f, -5.65f, 0f);
-            Add(entities, "builtin.yard.wall", 4f, 0f, -5.65f, 0f);
+            Add(entities, "builtin.yard.wall", 3.8f, 0f, 5.65f, 0f);
+            Add(entities, "builtin.yard.wall", -3.72f, 0f, -5.65f, 0f);
+            Add(entities, "builtin.yard.low-wall", 0f, 0f, -5.65f, 0f, scale: 1.15f);
+            Add(entities, "builtin.yard.wall", 3.72f, 0f, -5.65f, 0f);
 
             for (int index = 0; index < 3; index++)
             {

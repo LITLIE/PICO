@@ -8,6 +8,18 @@ const cache = path.join(root, '.agent_cache', 'assimpjs-0.0.10');
 const formats = new Set(['.glb', '.gltf', '.fbx', '.obj', '.dae', '.stl', '.ply', '.3ds']);
 const sidecars = new Set(['.mtl', '.bin', '.jpg', '.jpeg', '.png']);
 const MiB = 1024 * 1024;
+
+// Import budget (raised 2026-12-14 to admit 4096-square three-map exports).
+// Keep in step with StaticModel.MaximumBytes / MaximumPixels / MaximumTextureEdge.
+const MAX_SOURCE_BYTES = 96 * MiB;
+const MAX_SIDECAR_BYTES = 192 * MiB;
+const MAX_PACKET_BYTES = 96 * MiB;
+const MAX_TEXTURE_EDGE = 4096;
+const MAX_PACKET_PIXELS = 50331648;
+const HIGH_TEXTURE_PIXELS = 12582912; // decoded RGBA above ~48 MiB per model warrants a device check
+const MAX_VERTICES = 90000;
+const MAX_TRIANGLES = 30000;
+const MAX_MATERIALS = 8;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 function ensureLocalDirectory(folder) {
@@ -75,7 +87,7 @@ function parseSource(assimp, file) {
     let output;
     try {
         if (!formats.has(extension(file)) || !fs.statSync(file).isFile()) throw Error('请指定支持的模型文件');
-        if (fs.statSync(file).size > 20 * MiB) throw Error('源模型超过 20 MiB');
+        if (fs.statSync(file).size > MAX_SOURCE_BYTES) throw Error('源模型超过 96 MiB');
         const main = fs.readFileSync(file);
         const binary = extension(file) === '.glb';
         if (binary || extension(file) === '.gltf') {
@@ -97,7 +109,7 @@ function parseSource(assimp, file) {
             for (const name of collect(directory, sidecars)) {
                 const full = path.join(directory, name);
                 total += fs.statSync(full).size;
-                if (total > 64 * MiB) throw Error('配套文件总量超过 64 MiB，请为该模型单独建文件夹');
+                if (total > MAX_SIDECAR_BYTES) throw Error('配套文件总量超过 192 MiB，请为该模型单独建文件夹');
                 const bytes = fs.readFileSync(full);
                 input.AddFile(name, bytes);
                 images.set(name.toLowerCase(), bytes);
@@ -155,7 +167,8 @@ function readMaterial(scene, index, images, warnings) {
         if (!material.texture) throw Error(`缺少基础色贴图 ${name}，请放入模型文件夹`);
     }
     const [width, height] = imagePixels(material.texture);
-    if (!width || !height || width > 2048 || height > 2048) throw Error('单张贴图上限 2048 × 2048');
+    if (!width || !height || width > MAX_TEXTURE_EDGE || height > MAX_TEXTURE_EDGE)
+        throw Error('单张贴图上限 4096 × 4096，请先降采样');
     material.pixels = width * height;
     return material;
 }
@@ -184,10 +197,10 @@ function bake({ scene, images }, name, meters) {
             const mesh = scene.meshes[meshIndex];
             const offset = vertices.length / 5;
             const count = mesh.vertices.length / 3;
-            if (!Number.isInteger(count) || count < 3 || offset + count > 90000 || !det) throw Error('顶点超限或网格无效');
+            if (!Number.isInteger(count) || count < 3 || offset + count > MAX_VERTICES || !det) throw Error('顶点超限或网格无效');
             const index = mesh.materialindex;
             if (!materials.has(index)) materials.set(index, readMaterial(scene, index, images, warnings));
-            if (materials.size > 8) throw Error('请合并到 8 种材质以内');
+            if (materials.size > MAX_MATERIALS) throw Error('请合并到 8 种材质以内');
             const material = materials.get(index);
             const uv = mesh.texturecoords?.[0];
             if (material.texture.length && (!uv || mesh.numuvcomponents[0] !== 2 || uv.length !== count * 2)) throw Error('贴图需要有效的二维 UV0');
@@ -206,7 +219,7 @@ function bake({ scene, images }, name, meters) {
             }
             for (const face of mesh.faces) {
                 if (face.length !== 3 || !face.every(n => Number.isInteger(n) && n >= 0 && n < count)) throw Error('需要三角网格，请先三角化并移除点和线');
-                if (++triangles > 30000) throw Error('三角形超过 30,000，请先减面');
+                if (++triangles > MAX_TRIANGLES) throw Error('三角形超过 30,000，请先减面');
                 const [a, b, c] = face;
                 material.indices.push(offset + a, offset + (det > 0 ? c : b), offset + (det > 0 ? b : c));
             }
@@ -225,7 +238,10 @@ function bake({ scene, images }, name, meters) {
         pixels += mat.pixels || 0;
         if (!mat.indices.length) throw Error('空材质组');
     }
-    if (bytes > 8 * MiB || pixels > 4194304) throw Error('模型包超过 8 MiB 或贴图合计超过 4194304 像素');
+    if (bytes > MAX_PACKET_BYTES || pixels > MAX_PACKET_PIXELS)
+        throw Error(`模型包超过 ${MAX_PACKET_BYTES / MiB} MiB 或贴图合计超过 ${MAX_PACKET_PIXELS} 像素`);
+    if (pixels > HIGH_TEXTURE_PIXELS)
+        warnings.add(`贴图合计 ${pixels} 像素，解码后约 ${Math.round(pixels * 4 / MiB)} MiB RGBA，头显端需确认内存`);
     const data = Buffer.alloc(bytes);
     data.write('PSM1');
     data.writeUInt16LE(label.length, 4);

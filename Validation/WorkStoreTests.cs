@@ -16,6 +16,9 @@ namespace Jiangnan.Validation
         {
             List<string> passed = new List<string>();
             Run(passed, "WorkStore.SaveLoadPreservesIDs", SaveLoadPreservesIDs);
+            Run(passed, "WorkStore.WorldTileIndexAndLocalMeters", WorldTileIndexAndLocalMeters);
+            Run(passed, "WorkStore.WorldDamagedPartitionRecovers", WorldDamagedPartitionRecovers);
+            Run(passed, "WorkStore.WorldCommitInterruption", WorldCommitInterruption);
             Run(passed, "WorkStore.PreviousSuccessfulSaveIsRecoverable", PreviousSuccessfulSaveIsRecoverable);
             Run(passed, "WorkStore.HashMismatchRecoversWithoutRepairingCurrent", HashMismatchRecoversWithoutRepairingCurrent);
             Run(passed, "WorkStore.CorruptCurrentRecoversBackup", CorruptCurrentRecoversBackup);
@@ -29,6 +32,60 @@ namespace Jiangnan.Validation
             Run(passed, "WorkStore.TemporaryFilesStayInsideWorkFolder", TemporaryFilesStayInsideWorkFolder);
             Run(passed, "WorkStore.InitialManifestCommitFailureDoesNotPromoteUncommittedDataToBackup", InitialManifestCommitFailureDoesNotPromoteUncommittedDataToBackup);
             return passed;
+        }
+
+        private static void WorldTileIndexAndLocalMeters()
+        {
+            var fixture = new Fixture();
+            SpaceDocument world = WorldMap.Create(fixture.Document("origin", "west", -15.5f));
+            world.entities.Add(fixture.Document("other", "east", 5f).entities[0]);
+            world.Tile(-2, 0).revision = 19;
+            WorkSaveResult saved = fixture.Store.Save(WorkId, world);
+            Require(saved.Succeeded, saved.Error);
+            Require(world.entities.Count == 2 && world.entities[0].transform.positionMeters.x == -15.5f, "Save changed live coordinates.");
+            SpaceDocument index = fixture.Codec.DeserializeDocument(fixture.Storage.Files[fixture.FilePath(WorkStore.SceneFileName)]);
+            WorldTile west = index.Tile(-2, 0);
+            Require(index.entities.Count == 0 && west.objectCount == 1 && west.contentHash.Length == 64 &&
+                index.Tile(1, 0).objectCount == 1 && fixture.Storage.Files.Count == 4, "Incorrect partition index or empty tile payload.");
+            SpaceDocument part = fixture.Codec.DeserializeDocument(fixture.Storage.Files[fixture.FilePath("tile-" + west.contentHash + ".json")]);
+            Require(part.entities[0].transform.positionMeters.x == 4.5f, "Negative tile did not use local meters.");
+            WorkLoadResult loaded = fixture.Store.Load(WorkId);
+            Require(loaded.Succeeded && loaded.Document.Tile(-2, 0).revision == 19 && loaded.Document.entities.Count == 2 &&
+                loaded.Document.entities.Find(entity => entity.entityId == "east").transform.positionMeters.x == 5f &&
+                loaded.Document.entities.Find(entity => entity.entityId == "west").transform.positionMeters.x == -15.5f, "Bad world roundtrip.");
+        }
+
+        private static void WorldDamagedPartitionRecovers()
+        {
+            var fixture = new Fixture();
+            SpaceDocument world = WorldMap.Create(fixture.Document("origin", "moving", -5f));
+            Require(fixture.Store.Save(WorkId, world).Succeeded, "Initial save failed.");
+            world.entities[0].transform.positionMeters.x = 11f;
+            world.revision++;
+            Require(fixture.Store.Save(WorkId, world).Succeeded, "Second save failed.");
+            SpaceDocument index = fixture.Codec.DeserializeDocument(fixture.Storage.Files[fixture.FilePath(WorkStore.SceneFileName)]);
+            string path = fixture.FilePath("tile-" + index.Tile(1, 0).contentHash + ".json");
+            fixture.Storage.Files[path] = new byte[] { 1, 2, 3 };
+            WorkLoadResult recovered = fixture.Store.Load(WorkId);
+            Require(recovered.RecoveredFromBackup && recovered.CurrentError.Contains("SHA-256") &&
+                recovered.Document.entities[0].transform.positionMeters.x == -5f, "Did not recover complete prior partition set.");
+            fixture.Storage.Files.Remove(path);
+            Require(fixture.Store.Load(WorkId).RecoveredFromBackup, "Missing partition skipped as empty ground.");
+        }
+
+        private static void WorldCommitInterruption()
+        {
+            var fixture = new Fixture();
+            SpaceDocument world = WorldMap.Create(fixture.Document("origin", "moving", -5.25f));
+            Require(fixture.Store.Save(WorkId, world).Succeeded, "Initial save failed.");
+            world.entities[0].transform.positionMeters.x = 14.5f;
+            fixture.Storage.FailNextOperation = "replace:manifest.json";
+            Require(!fixture.Store.Save(WorkId, world).Succeeded, "Interrupted save reported success.");
+            WorkLoadResult recovered = fixture.Store.Load(WorkId);
+            Require(recovered.RecoveredFromBackup && recovered.Document.entities[0].transform.positionMeters.x == -5.25f,
+                "Interrupted world update split the two generations.");
+            Require(fixture.Store.Save(WorkId, world).Succeeded && fixture.Store.Load(WorkId).Document.entities[0].transform.positionMeters.x == 14.5f,
+                "Interrupted world update could not be retried.");
         }
 
         private static void SaveLoadPreservesIDs()

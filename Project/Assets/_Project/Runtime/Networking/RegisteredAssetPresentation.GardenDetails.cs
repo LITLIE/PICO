@@ -87,8 +87,8 @@ namespace Jiangnan.Networking
                 B(Vector3.up * 0.805f, new Vector3(0.56f, 0.06f, 0.56f), edge),
                 B(Vector3.up * 0.849f, new Vector3(0.49f, 0.034f, 0.49f), shade),
                 B(Vector3.up * 1.051f, new Vector3(0.365f, 0.38f, 0.365f), Hex("ffcf76")),
-                B(Vector3.up * 1.249f, new Vector3(0.54f, 0.06f, 0.54f), edge),
-                new PresentationBlock(Vector3.up * 1.322f, new Vector3(0.9f, 0.305f, 0.9f), shade,
+                B(Vector3.up * 1.224f, new Vector3(0.454f, 0.052f, 0.454f), edge),
+                new PresentationBlock(Vector3.up * 1.352f, new Vector3(0.9f, 0.305f, 0.9f), shade,
                     MeshShape.HipRoof, Quaternion.identity),
                 Turned(MeshShape.Finial, Vector3.up * 1.434f, 0.185f, 0.216f, baseStone)
             };
@@ -102,7 +102,7 @@ namespace Jiangnan.Networking
                     blocks.Add(B(turn * new Vector3(0f, y, 0.195f), new Vector3(0.37f, 0.021f, 0.02f), shade, 0f, face * 90f));
                 for (int band = 0; band < 4; band++)
                 {
-                    Vector3 Ridge(int i) => Vector3.up * 1.328f + Vector3.Scale(RoofPoint(face, i / 4f, -1f),
+                    Vector3 Ridge(int i) => Vector3.up * 1.358f + Vector3.Scale(RoofPoint(face, i / 4f, -1f),
                         new Vector3(0.9f, 0.305f, 0.9f));
                     blocks.Add(Beam(Ridge(band), Ridge(band + 1), 0.026f, baseStone));
                 }
